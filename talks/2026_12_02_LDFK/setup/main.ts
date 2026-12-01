@@ -13,11 +13,17 @@ import HexTile from './HexTile.vue'
 import HexTeam from './HexTeam.vue'
 import Tex from './Tex.vue'
 import AtClipEnd from './AtClipEnd.vue'
+import Dalitz3D from './Dalitz3D.vue'
+import DecayTree from './DecayTree.vue'
+import AugustasDiagram from './AugustasDiagram.vue'
 
 export default ({ app }: { app: import('vue').App }) => {
   installInteriors(registerBuilder)   // `interior`: the three pictures of the pentaquark (molecule, compact, hadroquarkonium), station `hero`
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)
   app.component('Tex', Tex)
+  app.component('Dalitz3D', Dalitz3D)              // the 2019 J/ψ p Dalitz plot in 3D (the Tokyo/Licėjus talks')
+  app.component('DecayTree', DecayTree)            // the two open-charm channels as decay trees
+  app.component('AugustasDiagram', AugustasDiagram) // the AUGUSTAS architecture in the deck's style
   app.component('AtClipEnd', AtClipEnd)   // the Licejus talk's: what it wraps comes in as the slide's clip ends (the 2027 finale)
 }

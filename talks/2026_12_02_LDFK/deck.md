@@ -588,7 +588,7 @@ space: { at: projects, yaw: 20, pitch: 10, dim: 0.5 }
   <table class="people">
     <tbody>
     <tr><td class="pt">„Penta-Charm“</td><td>LMT ir JSPS · 2026–2028</td><td>Mindaugas</td></tr>
-    <tr><td class="pt">PHANTOM</td><td>„Europos horizontas“ · 2025–2027</td><td>–</td></tr>
+    <tr><td class="pt">PHANTOM</td><td>„Europos horizontas“ · 2025–2027</td><td>Mindaugas</td></tr>
     <tr><td class="pt">ChipsC²-LT</td><td>„Skaitmeninė Europa“ · 2025–2029</td><td>Adam</td></tr>
     <tr><td class="pt">HIγS</td><td>eksperimento pasiūlymas: X17</td><td>Adam</td></tr>
     <tr><td class="pt">ERC</td><td>2 paraiškos · 4&nbsp;mln.&nbsp;EUR</td><td>Mindaugas, Gediminas</td></tr>
@@ -645,6 +645,27 @@ Kalbėtojui. Visos lėšos vienoje skaidrėje: kas pritraukta ir kas pateikta. P
 -->
 
 ---
+space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 1 }
+---
+
+<!-- 1 Dec 2026, the owner, of this slide: "I would totally rework this... give the decay topology of these two channels,
+     can show the 3D dalitz plot from other talks": the Tokyo/Licėjus talks' Dalitz3D (its own WebGL; without WebGL and in
+     print its end as a picture, public/figures/dalitz_end.jpg) -->
+<div class="kick" style="position: relative; z-index: 3; text-shadow: 0 0 6px rgba(0,0,0,.9)"><b>5</b>Mokslinė veikla</div>
+<Dalitz3D />
+<div class="dz-cap">LHCb, 2019: <Tex v="\Lambda_b^0 \to J/\psi\, p K^-" />, PRL 122 (2019) 222001 · pentakvarkai atrasti 2015&nbsp;m.</div>
+
+<!-- facts: lhcb-pentaquark-2015, lhcb-pentaquark-2019 -->
+
+<!--
+Kalbėtojui. Penktas punktas: mokslinė veikla; pirmoji kryptis išsamiau. Pentakvarkas – dalelė iš penkių kvarkų; LHCb pirmuosius atrado 2015 m. Tai 2019 m. LHCb Dalitz diagrama skilimui Λb0 → J/ψ p K−, iškelta į tris matmenis: kiekvienas skilimas – taškas pagal dvi mases (skersai – kaono ir protono, aukštyn – J/ψ ir protono); juosta skersai – pentakvarkai Pc(4440)+ ir Pc(4457)+, silpnesnė žemiau – Pc(4312)+; aukštas ketera – žinoma dalelė Λ(1520). Tai ne mūsų duomenys: su šiuo atradimo kanalu lyginami mūsų „open charm“ kanalai. Neaišku, ar Pc yra kompaktiški penkių kvarkų dariniai, ar bariono ir mezono molekulės; „open charm“ kanalai Λc+ D̄(*)0 ir Σc+ D̄0 padeda tai atskirti.
+Vaizdas: LHCb, PRL 122 (2019) 222001 (CC BY 4.0), paveikslas suskaitmenintas Tokijo pranešimui (skaičiai apytiksliai).
+Šaltiniai: LHCb, PRL 122 (2019) 222001; lhcb-outreach.web.cern.ch (2015 07 14).
+(~0,6 min)
+-->
+
+---
+class: snug
 space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.75 }
 ---
 
@@ -652,49 +673,46 @@ space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.75 }
 
 # Pentakvarkų paieškos <em>open charm</em> kanaluose
 
-<div class="panel" style="margin-bottom: 0.75em">
-  <p>Atrasti LHCb, 2015&nbsp;m. · <Tex v="P_c" />: kompaktiški ar bariono ir mezono molekulės? · Atskiria <em>open charm</em> kanalai <Tex v="\Lambda_c^+ \bar{D}^{(*)0}" />, <Tex v="\Sigma_c^+ \bar{D}^{0}" /></p>
+<div class="g2" style="gap: 0.6rem; margin-bottom: 0.4rem">
+  <div><DecayTree kind="lc" /></div>
+  <div><DecayTree kind="sc" /></div>
 </div>
 
 <div class="g3 stretch">
   <div class="panel">
-    <h3>ECC (<em>Extended Cone Closure</em>) metodo straipsnis</h3>
+    <h3>ECC metodas</h3>
     <div class="who">Mindaugas, Adam, Rūta</div>
     <ul>
-      <li>Prarastos neutralios dalelės <span style="white-space: nowrap">(<Tex v="\pi^0" />, <Tex v="\gamma" />)</span> judesio kiekio atkūrimas</li>
+      <li>Neatkurtų <Tex v="\pi^0" />, <Tex v="\gamma" /> judesio kiekis</li>
       <li>Rankraštis baigiamas</li>
-      <li>Taikomas Run&nbsp;2 ir Run&nbsp;3 analizėse</li>
     </ul>
   </div>
   <div class="panel">
     <h3>Run 2: du straipsniai (rengiami)</h3>
     <div class="who">Mindaugas, Olegas, Adam</div>
     <ul>
-      <li><Tex v="\Lambda_b^0 \to \Lambda_c^+ \bar{D}^{*0} K^-" /></li>
-      <li>I – rengiamas pirmas, LHCb fizikos koordinatoriaus prašymu</li>
-      <li>II – planuojamas 2027&nbsp;m. pradžioje</li>
+      <li>I – LHCb fizikos koordinatoriaus prašymu</li>
+      <li>II – 2027&nbsp;m. pradžioje</li>
     </ul>
   </div>
   <div class="panel">
-    <h3>Run 3: dvi analizės</h3>
+    <h3>Run 3: abu kanalai</h3>
     <div class="who">Rūta, Šarūnas</div>
     <ul>
-      <li><Tex v="\Lambda_b^0 \to \Lambda_c^+ \bar{D}^{*0} K^-" /> ir <Tex v="\Lambda_b^0 \to \Sigma_c^+ \bar{D}^{0} K^-" /></li>
-      <li>2024&nbsp;m. duomenys: paruošti</li>
-      <li>Atranka: vyksta</li>
+      <li>2024&nbsp;m. duomenys paruošti; atranka</li>
       <li>Pirmieji rezultatai: metų pabaigoje</li>
     </ul>
   </div>
 </div>
 
-<div class="panel" style="margin-top: 0.75em">
+<div class="panel" style="margin-top: 0.5em">
   <strong>Naujos temos:</strong> 2 neatkurtos neutralios dalelės · modeliai su Japonijos teoretikais („Penta-Charm“) · pentakvarkų femtoskopija
 </div>
 
 <!-- facts: lhcb-pentaquark-2015 -->
 
 <!--
-Kalbėtojui. Penktas punktas: mokslinė veikla; pirmoji kryptis išsamiau. Pentakvarkas – dalelė iš penkių kvarkų; LHCb pirmuosius atrado 2015 m., bet iki šiol neaišku, kaip jie sudaryti. Fone – tos pačios trys galimos sandaros kaip titulinėje skaidrėje: molekulė, kompaktiškas darinys ir „hadroquarkonium“. Mes pentakvarkų ieškome „open charm“ kanaluose: skilimuose į du hadronus, kurių kiekvienas turi po žavųjį kvarką. Juose prarandama minkšta neutrali dalelė, π0 arba γ. Tam sukurtas ECC („Extended Cone Closure“) metodas; jo straipsnio rankraštis baigiamas. Run 2 analizė virsta dviem straipsniais; pirmojo prašo LHCb fizikos koordinatorius. Run 3 analizes atlieka doktorantai.
+Kalbėtojui. Mūsų du kanalai, kaip skilimo medžiai: Λb0 → Λc+ D̄*0 K− ir Λb0 → Σc+ D̄0 K−. Juosta – bariono ir mezono pora, į kurią skiltų Pc+. Fone – tos pačios trys galimos sandaros kaip titulinėje skaidrėje. Mes pentakvarkų ieškome „open charm“ kanaluose: skilimuose į du hadronus, kurių kiekvienas turi po žavųjį kvarką. Pirmame kanale D̄*0 → D̄0 π0 arba γ, antrame Σc+ → Λc+ π0: neutrali dalelė detektoriuje neatkuriama (punktyras). Juose prarandama minkšta neutrali dalelė, π0 arba γ. Tam sukurtas ECC („Extended Cone Closure“) metodas; jo straipsnio rankraštis baigiamas. Run 2 analizė virsta dviem straipsniais; pirmojo prašo LHCb fizikos koordinatorius. Run 3 analizes abiejuose kanaluose atlieka doktorantai: 2024 m. duomenys paruošti, atranka vyksta, pirmieji rezultatai – metų pabaigoje. ECC metodas taikomas Run 2 ir Run 3 analizėse. Naujos temos: kanalai su dviem neatkurtomis neutraliomis dalelėmis, modeliai su Japonijos teoretikais, pentakvarkų femtoskopija.
 Šaltiniai: grupės pasitarimo skaidrės (2026 10 14); pranešimas Nagojos darbo seminare (2026 11 25); lhcb-outreach.web.cern.ch (2015 07 14).
 (~1 min)
 -->
@@ -906,23 +924,19 @@ space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.8 }
 
 # ERC Starting Grant paraiška: AUGUSTAS
 
-<p class="muted" style="margin: -0.2rem 0 0.8rem"><em>Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches</em> · vadovas – dr.&nbsp;M.&nbsp;Šarpis (VU)</p>
 
-<div class="g3 stretch" style="margin-bottom: 0.8rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr)">
-  <div class="panel kpi"><div class="n">60<small>mėn.</small></div><div class="l">trukmė</div></div>
-  <div class="panel kpi"><div class="n">≥20</div><div class="l">neištirtų kanalų</div></div>
-  <div class="panel" style="display: grid; align-content: center"><div>Autonominė pentakvarkų paieška LHCb duomenyse<br>1 etapas: žinomi <Tex v="P_c" /> iš naujo, „aklai“</div></div>
-</div>
 
-<div class="arch"><img src="/figures/augustas_architecture.png" alt="AUGUSTAS sandara: žmonių priežiūra keturiuose patikros taškuose, agentų orkestravimas ir deterministiniai fizikos įrankiai su nekeičiamu veiksmų žurnalu"></div>
+<div class="panel nums-line" style="margin-bottom: 0.5rem">Dr.&nbsp;M.&nbsp;Šarpis (VU) · <b>60</b> mėn. · <b>≥20</b> neištirtų kanalų<br>Autonominė pentakvarkų paieška LHCb duomenyse; 1 etapas: žinomi <Tex v="P_c" /> iš naujo, „aklai“</div>
+
+<AugustasDiagram />
 
 <!--
-Kalbėtojui. Viena iš 2027 m. krypčių – ERC pradedančiųjų tyrėjų dotacijos paraiška AUGUSTAS, 60 mėnesių, vadovas – grupės vadovas, institucija – Vilniaus universitetas. Klausimas: kaip kvarkai jungiasi į pentakvarkus; jei tai hadronų molekulės, sunkiųjų kvarkų simetrija numato septynių būsenų šeimą, iš kurios keturios dar nepatvirtintos. LHCb duomenų jau yra (daugiau nei 600 PB, Run 1–3), bet vienos amplitudžių analizės komandai reikia metų, todėl ištirta tik keletas kanalų.
+Kalbėtojui. Viena iš 2027 m. krypčių – ERC pradedančiųjų tyrėjų dotacijos paraiška AUGUSTAS („Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches“), 60 mėnesių, vadovas – grupės vadovas, institucija – Vilniaus universitetas. Klausimas: kaip kvarkai jungiasi į pentakvarkus; jei tai hadronų molekulės, sunkiųjų kvarkų simetrija numato septynių būsenų šeimą, iš kurios keturios dar nepatvirtintos. LHCb duomenų jau yra (daugiau nei 600 PB, Run 1–3), bet vienos amplitudžių analizės komandai reikia metų, todėl ištirta tik keletas kanalų.
 Schema (anglų k., paraiškos paveikslas): apačioje – deterministiniai fizikos įrankiai (duomenų rinkiniai, kalibravimas, amplitudžių modelio generatorius ir GPU pritaikymas, anomalijų statistika); fizikos neskaičiuoja kalbos modelis. Viduryje – agentas, kuris planuoja, kviečia įrankius, tikrina ir dokumentuoja. Viršuje – fizikai, kurie keturiuose patikros taškuose (analizės strategija, akli rezultatai, atakinimas, publikacija) išleidžia rezultatą arba grąžina. Kiekvienas veiksmas įrašomas į nekeičiamą žurnalą, bet kurį žingsnį galima pakartoti.
 Programa: pradžioje „aklai“ iš naujo atrasti žinomus P_c, toliau – bent 20 neištirtų kanalų.
 AUGUSTAS – viena iš dviejų 2026 m. pateiktų ERC paraiškų (abi kartu – 4 mln. EUR; grupės vadovo žodžiai, 2026 12 01).
 Šaltiniai: grupės vadovo ERC paraiškos B1 dalies titulinis puslapis ir sandaros paveikslas (2026 12 01).
-Vaizdas: paraiškos sandaros paveikslas (grupės vadovo).
+Vaizdas: paraiškos sandaros paveikslas (grupės vadovo), perpieštas šios ataskaitos stiliumi.
 (~0,6 min)
 -->
 

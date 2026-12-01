@@ -435,6 +435,26 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, night (the owner went to sleep: "finish to completion"): "Mindaugas" for PHANTOM's
+  person; of the pentaquark slide "I would totally rework this... give the decay topology of these two
+  channels, can show the 3D dalitz plot from other talks"; of the AUGUSTAS figure "can this be redrawn
+  to fit the style of these slides?". Done:
+  - Slide 19, new: the Tokyo/Licėjus talks' `Dalitz3D` (copied with `public/data/dalitz-2019.json` and
+    `public/figures/dalitz_end.jpg`; its own WebGL, about 16 s, then holds; without WebGL and in print
+    its end as a picture), captioned „LHCb, 2019: Λb0 → J/ψ p K−, PRL 122 (2019) 222001 · pentakvarkai
+    atrasti 2015 m.“ (CC BY 4.0; the plot the open-charm channels are compared against, not the
+    group's data).
+  - Slide 20: `setup/DecayTree.vue`, the two channels as trees (Λb0 → Λc+ D̄*0 K− with D̄*0 → D̄0 π0/γ;
+    Λb0 → Σc+ D̄0 K− with Σc+ → Λc+ π0), the baryon–meson pair in a band „Pc+ ?“, the neutral dashed,
+    „neatkurta“; under them the three panels in short lines (ECC, „Run 2: du straipsniai (rengiami)“,
+    „Run 3: abu kanalai“) and the strip of new topics; the prose is in the notes.
+  - Slide 25: `setup/AugustasDiagram.vue`, the owner's figure redrawn in the deck's panels (English as
+    his): the three layers, G1–G4 as bars through layers 3 and 2, input and outputs, the tool calls,
+    the route back, the dashed provenance log; the PNG is gone. For room the KPI boxes became one line
+    („Dr. M. Šarpis (VU) · 60 mėn. · ≥20 neištirtų kanalų“ and the aim) and the long English title went
+    to the notes.
+  - 27 slides; 19.2 min by the lint.
+
 - 1 Dec 2026, late night, the owner: "not published yet" (Run 2: „du straipsniai (rengiami)“, „I – rengiamas
   pirmas …“, „II – planuojamas 2027 m. pradžioje“); "just modeliai" („modeliai su Japonijos teoretikais“);
   "neatkurtomis" („2 neatkurtos neutralios dalelės“); the talks slide "difficult to read … bullets and

@@ -341,3 +341,5 @@ html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0
 /* the talks slide (1 Dec, the owner: bullets and sub-bullets, no dates) */
 .talks2 ul ul { margin: 0.1rem 0 0.45rem 1.1rem; list-style: none; padding-left: 0; color: var(--soft); }
 .talks2 ul ul li::before { content: '– '; }
+/* the Dalitz slide (1 Dec): the 2019 plot full-bleed, its source on one line at the foot */
+.dz-cap { position: absolute; left: 2.5rem; bottom: 1.2rem; z-index: 3; font-size: 0.95rem; color: #dbeafe; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);  background: rgba(4, 14, 36, 0.78); padding: 0.15rem 0.55rem; border-radius: 8px; }
