@@ -540,7 +540,7 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      „FCC – jūsų greitintuvas“. „Starfire“ (Scott Buckley, CC BY 4.0) comes in, its 1:37 arrival on the collision. 1 Dec (the owner, of the close: "way way
      too loud"; "innoday had a good sound level"): level 0.22 (0.4), entering at 0.35 of it and opening on the arrival, as
      Innoday's close (0.3, quiet before its peak). -->
-<VideoPlayer src="close.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="close2.mp4" muted :controls="false" transition="fade" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.22" start keys :drop="{ at: 18.85, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 0.35 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
