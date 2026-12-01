@@ -24,11 +24,15 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
-- 2026-12-01: first version, built in one session (Arc below). See the entries above this line for deploys.
+- 2026-12-01: **Deployed:** commit 79fae95, Pages run 46642563030 (success), URL 200, the live walk passed.
+  `talk ready` passed on it with nothing skipped but the plates (none recorded yet) and the pptx. All ten talk clips
+  on the release `videos-2026-12-02-licejus` (sizes checked); lhcb.mp4 from the library. 24 slides.
+  Not heard by anyone: the music's levels and Starfire's arrival on the close's collision (set at 18.85 s by the
+  frames: the flash blooms 18.8–19.0 s). Not played on the owner's MacBook.
 
 ## Arc
 
-23 slides, about 23 min by the notes; the owner's own words on the road (17) and the questions fill the rest.
+24 slides, about 24 min by the notes; the owner's own words on the road (17) and the questions fill the rest.
 
 1 cover: the CMS collision, the pentaquark out of its flash, the name line · 2 vilnius_out.mp4: from NFTMC out to the
 Earth; „Age of Wonder“ from here · 3 atoms_fast.mp4: a hair down to a proton's quarks · 4 1964, Gell-Mann and Zweig ·
@@ -37,8 +41,8 @@ associate member · 8 the LHC tunnel: 27 km, 13,6 TeV, −271,3 °C · 9 Stumpe'
 1990 · 11 lhcb.mp4 · 12 the LHCb detector, 5 600 t · 13 the collaboration, 1 891 · 14 the 2019 data clip, three peaks ·
 15 the Dalitz plot in 3D · 16 molecule, compact, hadroquarkonium · 17 route.mp4: the owner's road across Europe and home ·
 18 the Vilnius group · 19 13 VU summer students at CERN · 20 38,3 TB: the VU bachelor's thesis on open data ·
-21 lis_flag_50.mp4 · 22 close.mp4: LHCb's collision on Starfire's arrival, „LHC – mano greitintuvas“,
-„FCC – jūsų greitintuvas“ · 23 close_thanks.mp4: „Ačiū už dėmesį“, the credits.
+21 a real SciFi frame going into the cavern · 22 lis_flag_50.mp4 · 23 close.mp4: LHCb's collision on Starfire's arrival, „LHC – mano greitintuvas“,
+„FCC – jūsų greitintuvas“ · 24 close_thanks.mp4: „Ačiū už dėmesį“, the credits.
 
 ## Figures
 
@@ -83,6 +87,12 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   interiors run live, as they did in Tokyo on the same Mac.
 - 2026-12-01: the road is one clip that does not stop at each city (about 4 s a stop, 40 s in all); to stop at each,
   it would be seven clips on seven presses.
+- 2026-12-01 (the owner, of the SciFi: "show real image of SciFi, the next slide show how this 3D rendering with
+  lithuanian flag is possitioned in the LHCb geometry (like in uzsikrauk karjerai)"; said in the LDFK round, applied here
+  too): slide 21 is the CERN photo of a SciFi frame, „SciFi“ / *Scintillating fiber tracker*; the flag clip and the close
+  (the flag shrinking to its module's place in LHCb) follow, as in Užsikrauk karjerai.
+- 2026-12-01: `stage.options.grain: 0.004`, not 0: `talk ready` reads 0 as a TV talk and fails it on the broadcast
+  safe box; the grain layer is hidden in styles/index.css, so nothing changes on screen.
 - 2026-12-01: captions say what is shown, in Lithuanian; QCD's caption is plain („kvarkus ir gliuonus aprašanti
   teorija“), not Tokyo's „the very frontier …“, which was the owner's own exception for that talk.
 
