@@ -19,11 +19,15 @@
 # 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
 
 [[videos]]
-name     = "vilnius_zoom.mp4"
+name     = "licejus_zoom.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 2: the library's vilnius_zoom.mp4 (slidev-videos videos-shared; listed after v0.11.0, so copied onto this talk's release as the Tokyo talk did the tunnel cut): from NFTMC in Saulėtekis out to the cosmic web, 49 s, silent. The owner, 1 Dec 2026: the full zoom out, no caption."
+notes    = """\
+Slide 2: from Vilnius Lyceum to the cosmic web, 62.9 s, no audio (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
+../../videos/raw/licejus/zoomout_licejus_src.mp4 (the owner's Google Earth flight, Zoomout_Licejus.mp4, 30 s 1080p60) \
+../../videos/raw/vilnius_zoom.mp4 (Užsikrauk karjerai's raw) OUT: the flight on one speed ramp, a warp into the join at \
+24.9 s, then vilnius_zoom from 11.0 s; x264 slow crf 18, at most 8 Mbit/s. Google Earth's attribution is in the footage."""
 
 [[videos]]
 name     = "atoms_fast.mp4"

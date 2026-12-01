@@ -46,8 +46,8 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 22 slides shown (3 hidden), about 23 min by the notes; the owner's road (18) and the questions fill the rest.
 
-1 cover: the CMS collision, the pentaquark out of its flash, the name line · 2 vilnius_zoom.mp4 (49 s, no caption): from
-NFTMC out to the cosmic web; „Age of Wonder“ from here · 3 atoms_fast.mp4 · 4 1964, Gell-Mann and Zweig · 5 QCD's
+1 cover: the CMS collision, the pentaquark out of its flash, the name line · 2 licejus_zoom.mp4 (62,9 s, no caption): from
+the Lyceum out to the cosmic web, timed to the music; „Age of Wonder“ from here · 3 atoms_fast.mp4 · 4 1964, Gell-Mann and Zweig · 5 QCD's
 equations flying past · 6 the quark recipes, „Kvarkai: šešios rūšys“, the pentaquark with heartbeats · 7 CERN clip,
 2018 · 8 the LHC tunnel: 27 km, 13,6 TeV, −271,3 °C · 9 lhcb.mp4 · 10 the LHCb detector, 5 600 t · 11 the collaboration,
 1 891 · 12 Stumpe's touchscreen, 1972 · 13 the first website, 1990 · 14 data2019e.mp4: the 2019 pentaquarks, the smooth
@@ -129,6 +129,12 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   and good effect"): close3.mp4 and close_thanks3.mp4 carry the data clip's smooth low hit on their collisions (18,75 s and
   0,70 s, the crossings read frame by frame), -16 LUFS, played unmuted; Starfire at one even level, 0.3 (≈ the bed's 0.36,
   the file 1,6 LU louder), no quiet entry, its arrival still on the collision. Not heard by anyone.
+
+- 2026-12-01, night (the owner's Zoomout_Licejus.mp4: "replace the nftmc one with this", "a full length version", "With
+  these warp effects", "Match the soundtrack", "can also improve on uzsikrauk karjerai one"): slide 2 is licejus_zoom.mp4,
+  made by videos/clips/licejus_zoom.py (its docstring has the timing against „Age of Wonder“). The first cut (speed in
+  two steps, a plain fade) was replaced by one smooth ramp and a warp into the join; the warp's first strength (0,75 from
+  20,5 s) smeared the land for 4 s and was halved and shortened.
 
 ## Open (for the owner)
 
