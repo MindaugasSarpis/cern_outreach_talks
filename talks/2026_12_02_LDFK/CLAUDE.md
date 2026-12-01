@@ -46,6 +46,11 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, night: moving forms, the split by kind, Neilas' 4,7, „sustabdytas“ (Decisions). 26 slides,
+  32 PDF pages, 18.6 min by the lint. Deployed on the owner's "deploy, I will review again", only the
+  length check skipped: commit 797c1a1, Pages run 46723277295 green, the URL and the PDF answer 200, the
+  live walk passed all 26 slides.
+
 - 1 Dec 2026, night: the owner's answers 3–7 and the VVT trolleybus (Decisions). Deployed with only the
   length check skipped: commit 54b82ce, Pages run 46718658723 green, the URL and the PDF answer 200, the
   live walk passed all 25 slides. 18.3 min by the lint.
