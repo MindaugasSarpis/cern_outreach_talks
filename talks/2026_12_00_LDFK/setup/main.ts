@@ -12,10 +12,12 @@ import { installInteriors } from './interiors.js'
 import HexTile from './HexTile.vue'
 import HexTeam from './HexTeam.vue'
 import Tex from './Tex.vue'
+import AtClipEnd from './AtClipEnd.vue'
 
 export default ({ app }: { app: import('vue').App }) => {
   installInteriors(registerBuilder)   // `interior`: the three pictures of the pentaquark (molecule, compact, hadroquarkonium), station `hero`
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)
   app.component('Tex', Tex)
+  app.component('AtClipEnd', AtClipEnd)   // the Licejus talk's: what it wraps comes in as the slide's clip ends (the 2027 finale)
 }

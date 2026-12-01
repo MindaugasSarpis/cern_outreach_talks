@@ -286,6 +286,9 @@ html[data-stage] .chain .st { background: rgba(4, 12, 32, 0.74); backdrop-filter
   border-right: 2px solid var(--blue);
   transform: translateY(-50%) rotate(45deg);
 }
+/* a chain whose steps name their people at the foot (the data and software slide, 1 Dec 2026) */
+.chain-who .st { display: flex; flex-direction: column; }
+.chain-who .st i { display: block; margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.94rem; color: var(--blue); }
 
 /* the credits a licence asks for: tiny print at the foot of the last slide */
 .credits { position: absolute; left: 2.5rem; right: 2.5rem; bottom: 1.2rem; font-size: 0.8rem; line-height: 1.35; color: var(--soft); }
@@ -298,3 +301,15 @@ html[data-stage] .chain .st { background: rgba(4, 12, 32, 0.74); backdrop-filter
 .world-legend .k2 { background: #8fb4f5; }
 .world-legend .k3 { background: #2f4fd6; }
 html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+
+/* the 2027 finale (1 Dec 2026): the outlook comes in over the clip's last frame, the LHC and FCC rings;
+   a veil from the left keeps the list legible, the rings stay clear on the right */
+.finale { position: absolute; inset: 0; }
+.finale .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 6, 18, 0.92) 0%, rgba(2, 6, 18, 0.82) 40%, rgba(2, 6, 18, 0.15) 62%, rgba(2, 6, 18, 0) 75%); }
+.finale .out { position: absolute; left: 2.5rem; top: 2.2rem; bottom: 2rem; width: 54%; display: flex; flex-direction: column; justify-content: center; }
+.finale .yr { font-size: 4.6rem; line-height: 1; font-weight: 700; color: #fff; }
+.finale .yr small { font-size: 1.05rem; font-weight: 400; color: var(--blue); margin-left: 0.6rem; letter-spacing: 0.04em; }
+.finale .tl { font-size: 1.04rem; row-gap: 0.5rem; column-gap: 1rem; margin-top: 1.1rem; }
+.finale .tl .d { font-weight: 700; }
+.finale .ctx { margin-top: 1.2rem; font-size: 0.95rem; color: var(--soft); line-height: 1.35; }
+.finale .ring-lbl { position: absolute; font-size: 1rem; letter-spacing: 0.08em; color: #cfe3ff; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }
