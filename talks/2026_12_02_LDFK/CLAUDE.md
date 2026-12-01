@@ -429,6 +429,19 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, late night, the owner's review notes (simuliacijų koordinatorius; ERC rows „Mindaugas,
+  Gediminas“; plain names in the projects table; no „3 santraukos (Adam)“; „66 Kauno mokyklų vadovai“;
+  „Magistrantai: Dominykas“), then "on ldfk just see if the slides are not sloppy / too wordy / flow is
+  good, improve if needed and deploy". From a fresh outside reader's pass: slides 3, 14 and 19 in short
+  lines (no sentences), the directions' one-line leads, the group slide's lines in one „Name: role“ form,
+  the data chain's columns evened, the LHCb Week kicker back to „2 Organizacinė veikla: LHCb savaitė“,
+  LIS named on its first slide, SiPM named one way, „Kiti leidiniai“ under the papers, Olegas' February
+  DPA/RTA talk on the talks slide, one row per item on the finale („ERC sprendimai: Mindaugas,
+  Gediminas“), „ECC metodo ir dviejų Run 2 analizių“, the cover's direction line in short items.
+  Not changed (owner content or unknown): Run 3's „Pirmieji rezultatai: metų pabaigoje“; dates of the
+  CHEP talk and the ML workshop; the media chart's caption; the LHCb Week title; PHANTOM's person
+  („–“).
+
 - 1 Dec 2026, night, the owner: "these should be moving and not in squares" (the pentaquark pictures);
   "Neilas 4700 EUR"; "this needs to be compacted - papers with papers, projects with projects
   (applications), talks with talks"; "so to separate slides, slides shouldn't be so wordy"; "not
