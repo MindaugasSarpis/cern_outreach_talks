@@ -429,6 +429,12 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, late night, the owner: "not published yet" (Run 2: „du straipsniai (rengiami)“, „I – rengiamas
+  pirmas …“, „II – planuojamas 2027 m. pradžioje“); "just modeliai" („modeliai su Japonijos teoretikais“);
+  "neatkurtomis" („2 neatkurtos neutralios dalelės“); the talks slide "difficult to read … bullets and
+  sub-bullets", "dates not that important" (two columns, one bullet per event, the names under it, no
+  dates); "not ministras - viceministrė" (the CERN tours: „EIMIN viceministrė“, the notes too).
+
 - 1 Dec 2026, late night, the owner's review notes (simuliacijų koordinatorius; ERC rows „Mindaugas,
   Gediminas“; plain names in the projects table; no „3 santraukos (Adam)“; „66 Kauno mokyklų vadovai“;
   „Magistrantai: Dominykas“), then "on ldfk just see if the slides are not sloppy / too wordy / flow is

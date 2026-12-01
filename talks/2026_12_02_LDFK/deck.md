@@ -667,12 +667,12 @@ space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.75 }
     </ul>
   </div>
   <div class="panel">
-    <h3>Run 2: du straipsniai</h3>
+    <h3>Run 2: du straipsniai (rengiami)</h3>
     <div class="who">Mindaugas, Olegas, Adam</div>
     <ul>
       <li><Tex v="\Lambda_b^0 \to \Lambda_c^+ \bar{D}^{*0} K^-" /></li>
-      <li>I – pirmiausia, LHCb fizikos koordinatoriaus prašymu</li>
-      <li>II – 2027&nbsp;m. pradžioje</li>
+      <li>I – rengiamas pirmas, LHCb fizikos koordinatoriaus prašymu</li>
+      <li>II – planuojamas 2027&nbsp;m. pradžioje</li>
     </ul>
   </div>
   <div class="panel">
@@ -688,7 +688,7 @@ space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.75 }
 </div>
 
 <div class="panel" style="margin-top: 0.75em">
-  <strong>Naujos temos:</strong> 2 prarastos neutralios dalelės · linijos formos modeliai („Penta-Charm“) · pentakvarkų femtoskopija
+  <strong>Naujos temos:</strong> 2 neatkurtos neutralios dalelės · modeliai su Japonijos teoretikais („Penta-Charm“) · pentakvarkų femtoskopija
 </div>
 
 <!-- facts: lhcb-pentaquark-2015 -->
@@ -749,15 +749,28 @@ space: { at: [-18.52, 1.74, -3.48], dist: 26, yaw: 34, pitch: 10, dim: 0.75 }
 
 # Pranešimai
 
-<div class="panel">
-  <div class="tl">
-    <div class="d">02</div><div><strong>DPA ir RTA posėdis, CERN</strong> · Olegas</div>
-    <div class="d">04 27</div><div><strong>„Open Readings“, Vilnius</strong> · stendiniai: Meda, Neilas, Šarūnas</div>
-    <div class="d">05</div><div><strong>CHEP 2026, Bankokas</strong> · Mindaugas</div>
-    <div class="d">09 15</div><div><strong>LHCb savaitė, Vilnius</strong> · Mindaugas; stendinis: Šarūnas</div>
-    <div class="d">10 13</div><div><strong>„CERN Baltic Conference“, Ryga</strong> · stendinis: Šarūnas</div>
-    <div class="d">11 25</div><div><strong>„Exotic Hadrons“, Nagoja</strong> · Mindaugas, Šarūnas, Rūta, Meda, Neilas, Dominykas</div>
-    <div class="d">2026</div><div><strong>LHC mašininio mokymosi seminaras</strong> · Adam</div>
+<div class="g2 stretch talks2">
+  <div class="panel">
+    <ul>
+      <li><strong>„Exotic Hadrons“, Nagoja</strong>
+        <ul><li>Mindaugas, Šarūnas, Rūta, Meda, Neilas, Dominykas</li></ul></li>
+      <li><strong>CHEP 2026, Bankokas</strong>
+        <ul><li>Mindaugas</li></ul></li>
+      <li><strong>LHCb savaitė, Vilnius</strong>
+        <ul><li>Mindaugas; stendinis: Šarūnas</li></ul></li>
+      <li><strong>LHC mašininio mokymosi seminaras</strong>
+        <ul><li>Adam</li></ul></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <ul>
+      <li><strong>„Open Readings“, Vilnius</strong>
+        <ul><li>stendiniai: Meda, Neilas, Šarūnas</li></ul></li>
+      <li><strong>„CERN Baltic Conference“, Ryga</strong>
+        <ul><li>stendinis: Šarūnas</li></ul></li>
+      <li><strong>DPA ir RTA posėdis, CERN</strong>
+        <ul><li>Olegas</li></ul></li>
+    </ul>
   </div>
 </div>
 
@@ -793,7 +806,7 @@ space: { at: [-16.91, 1.85, 5.63], dist: 26, yaw: -32, pitch: 12, dim: 0.75 }
         <li>Paskaitos: Skeptikų draugija, „EditAI“, „Yaga“</li>
         <li>„World of Particles“: atviro kurso įvadinė paskaita</li>
         <li><Tex v="\Xi_{cc}^+" />: „Mokslo sriuba“; interviu – Fizikos fakultetas, LRT (Adam)</li>
-        <li>Ekskursijos CERN: EIMIN ministras, LMT ir ministerijų patarėjai, VU vadovai, VVT vadovas (Adam)</li>
+        <li>Ekskursijos CERN: EIMIN viceministrė, LMT ir ministerijų patarėjai, VU vadovai, VVT vadovas (Adam)</li>
       </ul>
     </div>
   </div>
@@ -824,7 +837,7 @@ space: { at: [-16.91, 1.85, 5.63], dist: 26, yaw: -32, pitch: 12, dim: 0.75 }
 <!-- facts: lhcb-masterclass-vilnius-2026 -->
 
 <!--
-Kalbėtojui. Visa sklaida vienoje skaidrėje. Kauno mokyklų vadovų CERN aplankė 66 (grupės vadovo duomenys, 2026 12 01; anksčiau skaidrėje buvo 33). Adam vedė ekskursijas CERN: sausį – ekonomikos ir inovacijų ministrui, vasarį – LMT, Finansų ir Ekonomikos ir inovacijų ministerijų mokslo patarėjams, rugsėjį – VU kancleriui ir Senato pirmininkui, lapkritį – VVT (Vilniaus viešojo transporto, LHCb savaitės rėmėjo) vadovui; jo interviu apie Ξcc+ – Fizikos fakulteto pranešime (ff.vu.lt/en/news/3627), kurį perspausdino LRT (lrt.lt/naujienos/mokslas-ir-it/11/2891374). Šarūnas – tarp LHCb savaitės ir meistriškumo pamokos organizatorių. Mokykloms – antroji LHCb meistriškumo pamoka ir „Užsikrauk karjerai“ transliacija, kurią matė apie 20 000 moksleivių (grupės vadovo duomenys, 2026 12 01). Verslui – „Innoday 2026“. Žiniasklaidoje per dešimt mėnesių – 71 įrašas: vasarį – Rūtos Racz interviu, balandį – Adamo ir Mindaugo komentarai apie naują dalelę, liepą – LHCb koordinatoriaus pareigos, rugsėjį – LHCb savaitė, spalį – „Innoday“ ir CERN Tarybos prezidento vizitas. Metų pabaigoje – nominacija LRT apdovanojimams.
+Kalbėtojui. Visa sklaida vienoje skaidrėje. Kauno mokyklų vadovų CERN aplankė 66 (grupės vadovo duomenys, 2026 12 01; anksčiau skaidrėje buvo 33). Adam vedė ekskursijas CERN: sausį – ekonomikos ir inovacijų viceministrei, vasarį – LMT, Finansų ir Ekonomikos ir inovacijų ministerijų mokslo patarėjams, rugsėjį – VU kancleriui ir Senato pirmininkui, lapkritį – VVT (Vilniaus viešojo transporto, LHCb savaitės rėmėjo) vadovui; jo interviu apie Ξcc+ – Fizikos fakulteto pranešime (ff.vu.lt/en/news/3627), kurį perspausdino LRT (lrt.lt/naujienos/mokslas-ir-it/11/2891374). Šarūnas – tarp LHCb savaitės ir meistriškumo pamokos organizatorių. Mokykloms – antroji LHCb meistriškumo pamoka ir „Užsikrauk karjerai“ transliacija, kurią matė apie 20 000 moksleivių (grupės vadovo duomenys, 2026 12 01). Verslui – „Innoday 2026“. Žiniasklaidoje per dešimt mėnesių – 71 įrašas: vasarį – Rūtos Racz interviu, balandį – Adamo ir Mindaugo komentarai apie naują dalelę, liepą – LHCb koordinatoriaus pareigos, rugsėjį – LHCb savaitė, spalį – „Innoday“ ir CERN Tarybos prezidento vizitas. Metų pabaigoje – nominacija LRT apdovanojimams.
 Skaičiai suskaičiuoti iš suvestinės eilučių apie LHCb, grupės narius ir narystę CERN; CMS ir kitų grupių eilutės neįtrauktos. Suvestinė baigiasi 2026 10 28.
 Šaltiniai: indico.cern.ch/event/1648092; Fizikos fakulteto žiniasklaidos suvestinė (2026 10 28); lrt.lt/naujienos/tavo-lrt/15/3125037.
 (~0,6 min)
