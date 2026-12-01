@@ -420,6 +420,17 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, the owner's answers 3–7: "take out" (Run 1: the open-data step of the data slide shows
+  „LHCb Ntupling Service“ (arXiv:2610.28296), Mindaugas and Adam, in its place); "Physics in Advent take
+  out" (gone; the LRT nomination stays); "don't need" (Mikas' topic, closed); "it's ok" (VTT, see
+  below); "can do ordering" (the directions slide now runs spectroscopy, detector, data, as the point-3
+  slides do). Then "also need the VVT bus wrapped in LHCb sticker photo / video": a VU communications
+  video of 17 Sep 2026 in the organisers' Drive folder („quick Troleibusas … BE GARSO.mp4“, 8 s,
+  vertical) shows the wrapped trolleybus (VVT runs trolleybuses); a frame from it, cut to 2:1, is on
+  slide 5 („VVT troleibusas, 2026 m. rugsėjis“), the line beside it names it. "VTT" on the people
+  table was VVT (Vilniaus viešasis transportas: its logo is in the sponsors' logo folder, „6. VVT“),
+  now spelled so, and VVT is among the sponsors' tags. Neilas' LMT row still waits for its amount.
+
 - 1 Dec 2026, late night, the owner: "skip the length check, see if the flow is good"; "make sure there
   are no sloppy or marketing-like phrases"; the embassy photo; "Ramunas in ldfk with detektoriu
   technologijos"; "With budgets - VU 55k for LHCb week". Done, from an outside reader's flow and copy
