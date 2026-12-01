@@ -46,6 +46,12 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, late night: the final pass and the five notes after it are live: commit 0060fed (after
+  37f0733), Pages run 46736342334 green, the URL and the PDF answer 200, the live walk passed all 26
+  slides; only the length check skipped (18.6 min by the lint). Open from the owner, not yet done:
+  PHANTOM's person „Mindaugas“; slide 19 reworked with the two decay topologies and the 3D Dalitz plot;
+  the AUGUSTAS diagram redrawn in the deck's style.
+
 - 1 Dec 2026, night: moving forms, the split by kind, Neilas' 4,7, „sustabdytas“ (Decisions). 26 slides,
   32 PDF pages, 18.6 min by the lint. Deployed on the owner's "deploy, I will review again", only the
   length check skipped: commit 797c1a1, Pages run 46723277295 green, the URL and the PDF answer 200, the
