@@ -175,7 +175,7 @@ space: { at: families, dim: 0.97 }   # the world nearly dark: the flat slide car
 The six quarks, then the recipes: mesons (a quark and an antiquark: π⁺ u d̄, K⁺ u s̄, D⁰ c ū, J/ψ c c̄, B⁺ u b̄, Υ b b̄),
 baryons (three quarks: p uud, n udd, Λ uds, Ω⁻ sss, Λc⁺ udc, Ξcc⁺⁺ ucc, Λb⁰ udb), and last five, u u d c c̄, a
 pentaquark, with four slow heartbeats as it comes to the front. The top quark stays dim: it decays before it can bind.
-The Lithuanian quark names: u aukštutinis, d žemutinis, s keistasis, c žavusis, b gražusis, t tikrasis.
+The quark names on screen are in English (the owner, 1 Dec: "english quark names"): up, down, strange, charm, bottom, top.
 Sources: PDG (quark model); LHCb, PRL 119 (2017) 112001 (Ξcc⁺⁺). (~1 min)
 -->
 

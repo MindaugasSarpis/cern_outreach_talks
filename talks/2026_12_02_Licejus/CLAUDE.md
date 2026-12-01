@@ -119,6 +119,10 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   slide" (in its notes now: the licences' attribution is recorded there, not shown); "the collision on last slide should
   fill up the screen" (close_thanks.mp4 recorded again: the CMS collision at 2,6× and the camera at 18 from 22).
 
+- 2026-12-01, evening (the owner: "english quark names"): the six quark names in the recipes' frame in English (up, charm,
+  top, down, strange, bottom); the headings stay Lithuanian, and the top quark's note, which was still English, is now
+  „t kvarkas suyra nespėjęs sudaryti hadrono“.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
