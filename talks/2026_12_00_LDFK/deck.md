@@ -516,6 +516,39 @@ Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės
 -->
 
 ---
+space: { at: [173.48, 3.9, 0], dist: 18, yaw: -6, pitch: 4, sway: 0.5, dim: 0.75 }
+steps: { det: 1, lis: 0 }
+---
+
+<div class="kick"><b>1–6</b>Grupės nariai</div>
+
+# Adam ir Šarūnas: 2026 m.
+
+<div class="panel">
+  <table class="people">
+    <tbody>
+    <tr><th></th><th>Adam (tyrėjas)</th><th>Šarūnas (doktorantas)</th></tr>
+    <tr><td class="pt">2</td><td>CERN ekskursijos: ekonomikos ir inovacijų ministrui (sausį), LMT ir ministerijų patarėjams (vasarį), VU kancleriui ir Senato pirmininkui (rugsėjį), VTT vadovui (lapkritį)</td><td></td></tr>
+    <tr><td class="pt">3</td><td>LHCb simuliacijų darbo paketų koordinatorius: „Framework &amp; New Technologies“ iki birželio 30&nbsp;d., „Detailed and Fast Simulation“ nuo liepos 1&nbsp;d. · 3 savaitės simuliacijų gamybos vadovo budėjimų · CERN projekto asocijuotasis (PJAS) sausį–vasarį</td><td><Tex v="\Lambda_b^0 \to \Sigma_c^+ \bar{D}^{0} K^-" />, Run&nbsp;3 duomenys</td></tr>
+    <tr><td class="pt">4</td><td>ChipsC²-LT („Skaitmeninė Europa“, 2025–2029) · HIγS eksperimentas: X17 hipotezės tikrinimas · DAINA&nbsp;4 paraiška su NCBJ</td><td>„Penta-Charm“: jaunesnysis mokslo darbuotojas nuo gegužės</td></tr>
+    <tr><td class="pt">5</td><td>arXiv:2610.28296 · pranešimas „Fast simulation in LHCb“ (LHC ML seminaras) · 3 CHEP santraukos · FF ir LRT apie <Tex v="\Xi_{cc}^+" /></td><td>1 žodinis (Nagoja) · 3 stendiniai (Open Readings, LHCb savaitė, CERN Baltic)</td></tr>
+    <tr><td class="pt">6</td><td>CERN vasaros studento vadovas: „New Decay Descriptor Parsing for LHCb“ (J.&nbsp;Kimmins)</td><td>2 doktorantų mokyklos (DESY, CERN)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- facts: cern-summer-report-kimmins-2026, lhcb-vilnius-work -->
+
+<!--
+Kalbėtojui. Du pavyzdžiai, ką grupės nariai darė per metus, pagal konsorciumo punktus (grupės vadovo sąrašai, 2026 12 01).
+Adam Morris. Antras punktas: vedė ekskursijas CERN – sausį ekonomikos ir inovacijų ministrui, vasarį LMT, Finansų ir Ekonomikos ir inovacijų ministerijų mokslo patarėjams, rugsėjį VU kancleriui ir Senato pirmininkui, lapkritį VTT vadovui (LHCb savaitės rėmėjas). Trečias: LHCb simuliacijų projekto darbo paketo „Framework & New Technologies“ koordinatorius iki birželio 30 d., nuo liepos 1 d. – „Detailed and Fast Simulation“; tris savaites budėjo „MC Production Chief“ (simuliacijų gamybos vadovo) ekspertu; sausį–vasarį – CERN projekto asocijuotasis (PJAS) LHCb simuliacijų projekte. Ketvirtas: „Lithuanian Chips Competence Centre (ChipsC²-LT)“ dalyvis; HIγS (Duke universitetas / TUNL) eksperimento pasiūlymas HIgS-P-18-26 „Constraining the axial-vector X17 interpretation with precision photo-dissociation measurements of the 17.23 MeV 1− state in 12C“; DAINA 4 Lietuvos ir Lenkijos paraiškos su NCBJ bendravadovis (sprendimo dar nėra). Penktas: straipsnio „Open Science with the LHCb Ntupling Service“ bendraautoris (arXiv:2610.28296, pateiktas „EPJ Research Infrastructures“); pranešimas „Fast simulation in LHCb“ 8-ajame LHC eksperimentų mašininio mokymosi seminare; trijų CHEP pranešimų santraukų bendraautoris („LHCb Ntupling Service: official public release with access to Run 2 open data“; „Deploying the new LHCb simulation framework based on Gaussino for distributed production of simulated samples“; „New developments in the experiment-independent Gaussino simulation software and its use in LHCb“); interviu Fizikos fakulteto pranešimui apie naują dalelę Ξcc+, kurį perspausdino LRT ir kiti. Šeštas: vadovavo CERN vasaros studentui J. Kimminsui („New Decay Descriptor Parsing for LHCb“, 2026 09 11, kartu su C. Burru).
+Šarūnas Jacevičius. Analizė: pentakvarkų paieška Λb0 → Σc+ D̄0 K− skilimuose Run 3 duomenyse. Nuo gegužės – jaunesnysis mokslo darbuotojas projekte S-LJB-26-1 („Penta-Charm“). Pranešimai: žodinis – „Exotic Hadrons“ darbo seminare Nagojoje (lapkričio 24–27 d.); stendiniai – „Open Readings 2026“ (Vilnius, balandžio 27–30 d.), 121-ojoje LHCb savaitėje (Vilnius, rugsėjo 14–18 d.) ir „CERN Baltic Conference 2026“ (Ryga, spalio 13–15 d.). Doktorantų mokyklos: „Terascale Statistics School 2026“ (DESY, Hamburgas, vasario 23–27 d.) ir „Flavour physics at LHC School 2026“ (CERN, birželio 15–19 d.).
+PJAS metai grupės vadovo sąraše nenurodyti; skaidrėje – 2026 m. (atviras klausimas).
+Šaltiniai: grupės vadovo sąrašai (2026 12 01); repository.cern/records/n2818-90761; lhcb-simulation.web.cern.ch/WPF, /WPS, /mcchief/production_chief; indico.cern.ch/event/1691500/contributions/7350974; indico.cern.ch/event/1471803/contributions/6968302, 6967955, 6968023; ff.vu.lt/en/news/3627; lrt.lt/naujienos/mokslas-ir-it/11/2891374; arxiv.org/abs/2610.28296; en.ktu.edu/projects/lithuanian-chips-competence-centre-chipsc2-lt; indico.desy.de/event/51468; indico.cern.ch/event/1606446; indico.cern.ch/event/1691653; indico.rcnp.osaka-u.ac.jp/event/2981.
+(~0,7 min)
+-->
+
+---
 class: snug
 space: { at: projects, dim: 0.45 }
 steps: { det: 0, lis: 0 }
@@ -567,7 +600,7 @@ Vaizdas: darbo seminaro dalyvių nuotrauka (organizatorių).
 -->
 
 ---
-class: roomy
+class: dense
 space: { at: projects, yaw: 40, pitch: 14, dim: 0.45 }
 ---
 
@@ -579,33 +612,37 @@ space: { at: projects, yaw: 40, pitch: 14, dim: 0.45 }
   <table class="money">
     <tbody>
     <tr><th>Šaltinis</th><th>Kam</th><th>Suma, tūkst. EUR</th><th>Laikotarpis</th></tr>
-    <tr><td>Europos Komisija, „Horizon Europe“</td><td>PHANTOM</td><td class="n">197</td><td>2025 08 – 2027 07</td></tr>
-    <tr><td>LMT ir JSPS</td><td>„Penta-Charm“</td><td class="n">100</td><td>2026 04 – 2028 03</td></tr>
-    <tr><td>ŠMSM</td><td>LHCb savaitė</td><td class="n">100</td><td>2026</td></tr>
-    <tr><td>Privatus sektorius</td><td>LHCb savaitė</td><td class="n">65</td><td>2026</td></tr>
-    <tr class="sum"><td colspan="2">Iš viso per projektų laikotarpį</td><td class="n">462</td><td></td></tr>
+    <tr><td>Europos Komisija, „Horizon Europe“</td><td>PHANTOM</td><td class="n">197,0</td><td>2025 08 – 2027 07</td></tr>
+    <tr><td>LMT ir JSPS</td><td>„Penta-Charm“</td><td class="n">100,0</td><td>2026 04 – 2028 03</td></tr>
+    <tr><td>ŠMSM</td><td>LHCb savaitė</td><td class="n">100,0</td><td>2026</td></tr>
+    <tr><td>Privatus sektorius</td><td>LHCb savaitė</td><td class="n">65,0</td><td>2026</td></tr>
+    <tr><td>„Erasmus+“</td><td>3 studentų stažuotės CERN</td><td class="n">6,6</td><td>2026</td></tr>
+    <tr><td>LMT</td><td>studentės vasaros praktika</td><td class="n">3,8</td><td>2026</td></tr>
+    <tr class="sum"><td colspan="2">Iš viso per projektų laikotarpį</td><td class="n">472,4</td><td></td></tr>
     </tbody>
   </table>
 </div>
 
-<div class="g2 stretch" style="margin-top: 0.75em; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr)">
+<div class="g2 stretch" style="margin-top: 0.75em; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr)">
   <div class="panel">
     <h3>Į lentelę neįtraukta</h3>
     <ul>
-      <li>LHCb savaitės dalyvio mokesčiai</li>
-      <li>VU edukacinių iniciatyvų lėšos dalykui atnaujinti</li>
+      <li>LHCb savaitės dalyvio mokesčiai; VU edukacinių iniciatyvų lėšos dalykui atnaujinti</li>
+      <li>LHCb: 3&nbsp;441&nbsp;CHF studentės stažuotei prie VELO</li>
     </ul>
   </div>
   <div class="panel">
     <h3>Pateiktos paraiškos</h3>
     <div class="kpi"><div class="n">4<small>mln. EUR</small></div><div class="l">dvi ERC paraiškos</div></div>
+    <p style="margin-top: 0.4rem">DAINA&nbsp;4 (LT–PL, su NCBJ): Adam – bendravadovis</p>
   </div>
 </div>
 
 <!--
-Kalbėtojui. Visos lėšos vienoje skaidrėje: kas pritraukta ir kas pateikta. PHANTOM – Europos Komisijos finansuojamas projektas, tęsiasi iki 2027 m. liepos; Japonijos projektas prasidėjo šiemet; LHCb savaitę finansavo ministerija, privatus sektorius ir dalyviai. Šiemet pateiktos dvi ERC paraiškos.
-462 tūkst. EUR – keturių lentelės eilučių suma (197 + 100 + 100 + 65); PHANTOM ir „Penta-Charm“ sumos skirtos visam projekto laikotarpiui, ne vieniems metams. 65 tūkst. EUR iš privataus sektoriaus – LHCb savaitės rėmėjų lėšos; į šią eilutę įtrauktas ir „Go Vilnius“ įnašas. Dalyvio mokesčių ir VU edukacinių iniciatyvų lėšų sumos į lentelę neįtrauktos.
-Šaltiniai: PHANTOM dotacijos sutartis (projektas 101244743); grupės pasitarimų skaidrės (2026 01 13, 2026 04 14, 2026 10 14); pranešimas Lietuvos ambasadoje Tokijuje (2026 11 18); VU edukacinės iniciatyvos ataskaita (2026 10 28).
+Kalbėtojui. Visos lėšos vienoje skaidrėje: kas pritraukta ir kas pateikta. PHANTOM – Europos Komisijos finansuojamas projektas, tęsiasi iki 2027 m. liepos; Japonijos projektas prasidėjo šiemet; LHCb savaitę finansavo ministerija, privatus sektorius ir dalyviai. Šiemet pateiktos dvi ERC paraiškos. Adam – bendravadovis DAINA 4 (Lietuva–Lenkija) paraiškos su NCBJ Varšuvoje „Fast Simulation and Efficient Monte Carlo Integration for Amplitude Analysis in Hadron Spectroscopy at LHCb“; sprendimo dar nėra.
+Adam dalyvauja dar dviejuose projektuose (jie – ir skaidrėje apie Adamą ir Šarūną): „Lithuanian Chips Competence Centre (ChipsC²-LT)“ (programa „Skaitmeninė Europa“, Nr. 101217991, 2025 06 02 – 2029 06 01; koordinatorius FTMC, partneriai – VU, KTU, VILNIUS TECH) ir HIγS (High Intensity Gamma-Ray Source, Duke universitetas / TUNL) eksperimento pasiūlyme HIgS-P-18-26 „Constraining the axial-vector X17 interpretation with precision photo-dissociation measurements of the 17.23 MeV 1− state in 12C“.
+472,4 tūkst. EUR – lentelės eilučių suma (197 + 100 + 100 + 65 + 6,612 + 3,8); „Erasmus+“ – trys stažuotės CERN po 2 204 EUR (Meda, Eliza, Dominykas), LMT – Medos vasaros praktika (2 000 EUR stipendija ir 1 800 EUR praktikos išlaidoms); LHCb Margaritos stažuotei prie VELO skyrė 3 441 CHF – frankais, todėl į sumą neįtraukta; PHANTOM ir „Penta-Charm“ sumos skirtos visam projekto laikotarpiui, ne vieniems metams. 65 tūkst. EUR iš privataus sektoriaus – LHCb savaitės rėmėjų lėšos; į šią eilutę įtrauktas ir „Go Vilnius“ įnašas. Dalyvio mokesčių ir VU edukacinių iniciatyvų lėšų sumos į lentelę neįtrauktos.
+Šaltiniai: PHANTOM dotacijos sutartis (projektas 101244743); en.ktu.edu/projects/lithuanian-chips-competence-centre-chipsc2-lt; grupės vadovo žodžiai (Adamo projektai ir DAINA 4 paraiška, 2026 12 01); grupės pasitarimų skaidrės (2026 01 13, 2026 04 14, 2026 10 14); pranešimas Lietuvos ambasadoje Tokijuje (2026 11 18); VU edukacinės iniciatyvos ataskaita (2026 10 28).
 (~0,6 min)
 -->
 
@@ -672,12 +709,12 @@ space: { at: [-18.52, 1.74, -3.48], dist: 24, yaw: 28, pitch: 8, dim: 0.75 }
 
 # Straipsniai ir pranešimai
 
-<div class="split stretch">
+<div class="split stretch" style="grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr)">
   <div class="panel ref">
     <h3>Paskelbta 2026 m.</h3>
     <p><span class="ttl">„Monte Carlo simulation for the LHC experiments at CERN: A&nbsp;comprehensive overview“</span></p>
     <p>„Physics Open“ 29 (2026) 100478<br>M.&nbsp;Rapševičiūtė, A.&nbsp;Šilalė, M.&nbsp;Šarpis, V.&nbsp;Rapševičius</p>
-    <p class="muted">Apžvalga, kaip keturi LHC eksperimentai simuliuoja duomenis.</p>
+    <div class="nums-line" style="margin-top: 0.5rem"><b>66</b> straipsniai · <b>28</b> publikuoti – LHCb kolaboracijos straipsniai su grupės autoriais (INSPIRE, nuo 2026&nbsp;m.)</div>
   </div>
   <div>
     <img class="ph" src="/figures/veritasium.jpg" alt="Straipsnio pirmas puslapis „Veritasium“ vaizdo įraše" style="aspect-ratio: 1500 / 574; object-position: left top">
@@ -686,7 +723,8 @@ space: { at: [-18.52, 1.74, -3.48], dist: 24, yaw: 28, pitch: 8, dim: 0.75 }
 </div>
 
 <div class="panel ref" style="margin-top: 0.75em; font-size: 0.97em">
-  <span class="ttl">„Būtini pokyčiai ir investicijų kryptys siekiant Lietuvos įsijungimo į Europos atvirojo mokslo debesį: galimybių studija“</span><br>Lietuvos mokslo taryba, 2026 · M.&nbsp;Šarpis – vienas iš 12&nbsp;studijos ekspertų
+  <span class="ttl">„Būtini pokyčiai ir investicijų kryptys siekiant Lietuvos įsijungimo į Europos atvirojo mokslo debesį: galimybių studija“</span><br>Lietuvos mokslo taryba, 2026 · M.&nbsp;Šarpis – vienas iš 12&nbsp;studijos ekspertų<br>
+  <span class="ttl">„Open Science with the LHCb Ntupling Service“</span> · pateikta „EPJ Research Infrastructures“, arXiv:2610.28296 · Adam – bendraautoris
 </div>
 
 <div class="panel" style="margin-top: 0.75em">
@@ -698,13 +736,15 @@ space: { at: [-18.52, 1.74, -3.48], dist: 24, yaw: 28, pitch: 8, dim: 0.75 }
   </div>
 </div>
 
-<!-- facts: physics-open-mc-overview-2026, lt-eosc-feasibility-study-2026 -->
+<!-- facts: physics-open-mc-overview-2026, lt-eosc-feasibility-study-2026, lhcb-ntupling-service-arxiv-2026 -->
 
 <!--
 Kalbėtojui. Rezultatai ir jų viešinimas. Šiemet žurnale „Physics Open“ paskelbta apžvalga apie Monte Karlo simuliacijas LHC eksperimentuose, parašyta kartu su Matematikos ir informatikos fakulteto kolegomis M. Rapševičiūte, A. Šilale ir V. Rapševičiumi. Lapkritį jos pirmas puslapis parodytas „Veritasium“ vaizdo įraše apie atsitiktinumą „Randomness is a lie. Let me explain“; tai vienas didžiausių mokslo populiarinimo kanalų „YouTube“, 21,5 mln. prenumeratorių, įrašas iki gruodžio 1 d. peržiūrėtas 5,5 mln. kartų. Trys LHCb straipsniai rengiami, apie juos – ankstesnėje skaidrėje.
 Antras šių metų leidinys – Lietuvos mokslo tarybos galimybių studija, kaip Lietuvai įsijungti į Europos atvirojo mokslo debesį (EOSC): 170 puslapių, dvylikos ekspertų grupė, vadovė – prof. Rūta Petrauskaitė (VDU); grupės vadovas – vienas iš jos narių. Ministerijos svečiams: EOSC – bendra Europos erdvė mokslinių tyrimų duomenims rasti ir pakartotinai naudoti. Iš trijų alternatyvų studija tinkamiausia pripažįsta nacionalinį EOSC-LT mazgą; sprendimą priims ministerija.
+Kolaboracijos straipsniai: pagal INSPIRE, nuo 2026 m. – 66 LHCb kolaboracijos straipsniai su grupės autoriais, iš jų 28 publikuoti (grupės vadovo duomenys, 2026 12 01). Viešoje INSPIRE paieškoje „a Sarpis and collaboration:LHCb and de >= 2026“ 2026 12 01 rasta 69 įrašai, su „refereed:true“ – 30; skaidrėje – grupės vadovo skaičiai.
+Adam – vienas iš 12 autorių straipsnio „Open Science with the LHCb Ntupling Service“ (arXiv:2610.28296, 2026 10 20), pateikto žurnalui „EPJ Research Infrastructures“; jis apie atvirųjų duomenų paslaugą LHCb.
 Pranešimai: du kviestiniai tarptautiniai – CHEP 2026 Bankoke ir Nagojos darbo seminaras, kuriame Mindaugas kalbėjo LHCb vardu ir buvo mokslinio komiteto narys; Nagojoje pranešimus skaitė ir Rūta, Šarūnas, Meda, Neilas bei Dominykas. Vasarį Olegas pristatė grupės darbus DPA ir RTA posėdyje CERN.
-Šaltiniai: doi.org/10.1016/j.physo.2026.100478; Lietuvos mokslo taryba, ISBN 978-609-95905-7-8 (lmt.lrv.lt, 2026 04 28; lmt.lrv.lt/news, 2026 05 04); „Veritasium“, „Randomness is a lie. Let me explain“ („YouTube“, ekrano nuotrauka 2026 11 26: 4,4 mln. peržiūrų, „prieš 7 d.“; 5,5 mln. – grupės vadovo žodžiai, 2026 12 01); indico.cern.ch/event/1635603; indico.rcnp.osaka-u.ac.jp/event/2981; grupės pasitarimų skaidrės (2026 05 05, 2026 10 14); grupės vadovo žodžiai (Nagojos pranešimai, 2026 12 01).
+Šaltiniai: inspirehep.net (grupės vadovo paieška, 2026 12 01); arxiv.org/abs/2610.28296; doi.org/10.1016/j.physo.2026.100478; Lietuvos mokslo taryba, ISBN 978-609-95905-7-8 (lmt.lrv.lt, 2026 04 28; lmt.lrv.lt/news, 2026 05 04); „Veritasium“, „Randomness is a lie. Let me explain“ („YouTube“, ekrano nuotrauka 2026 11 26: 4,4 mln. peržiūrų, „prieš 7 d.“; 5,5 mln. – grupės vadovo žodžiai, 2026 12 01); indico.cern.ch/event/1635603; indico.rcnp.osaka-u.ac.jp/event/2981; grupės pasitarimų skaidrės (2026 05 05, 2026 10 14); grupės vadovo žodžiai (Nagojos pranešimai, 2026 12 01).
 Vaizdas: kadras iš „Veritasium“ vaizdo įrašo (grupės vadovo ekrano nuotrauka).
 (~0,7 min)
 -->
@@ -773,7 +813,7 @@ Skaičiai suskaičiuoti iš suvestinės eilučių apie LHCb, grupės narius ir n
 -->
 
 ---
-class: full
+class: snug
 space: { at: group, dist: 20, yaw: 30, pitch: 16, dim: 0.45 }
 ---
 
@@ -795,8 +835,9 @@ space: { at: group, dist: 20, yaw: 30, pitch: 16, dim: 0.45 }
     <h3>Stažuotės CERN</h3>
     <ul>
       <li><strong>Neilas</strong>: CERN vasaros studentų programa (ALICE); LMT finansuota 3 savaičių stažuotė meistriškumo pamokai atnaujinti</li>
-      <li><strong>Margarita</strong>: LHCb finansuojama vieta prie VELO</li>
-      <li><strong>Meda, Eliza, Dominykas</strong>: „Erasmus+“ praktika</li>
+      <li><strong>Margarita</strong>: VELO grupė, LHCb lėšomis (3&nbsp;441&nbsp;CHF)</li>
+      <li><strong>Meda, Dominykas, Eliza</strong> (VELO grupė): „Erasmus+“, 3&nbsp;×&nbsp;2&nbsp;204 = 6&nbsp;612&nbsp;EUR</li>
+      <li><strong>Meda</strong>: LMT vasaros praktika, 3&nbsp;800&nbsp;EUR</li>
       <li>Iš viso 2026 m. vasarą CERN stažavosi 13&nbsp;VU studentų</li>
       <li>Kiekvienas studentas dirba poroje su doktorantu arba tyrėju</li>
     </ul>
@@ -818,6 +859,7 @@ space: { at: group, dist: 20, yaw: 30, pitch: 16, dim: 0.45 }
 
 <!--
 Kalbėtojui. Studentai – didžioji grupės dalis. Jie rašo baigiamuosius darbus iš tų pačių analizių, vasarą dirba CERN ir patys rengia meistriškumo pamoką. Sophia dabar doktorantė Groningeno LHCb grupėje; jos darbas – „Development of a Kinematic Over-Constraint Method for Pentaquark Search in Λb0 decays at LHCb in Run 3“. Neilas vasarį tris savaites CERN su B. Couturier ir S. Ponce atnaujino LHCb meistriškumo pamokos programą.
+Stažuotės (grupės vadovo duomenys, 2026 12 01): Margarita – LHCb VELO grupėje, LHCb lėšomis 3 441 CHF; Dominykas ir Meda – LHCb, Eliza – LHCb VELO grupėje, visi „Erasmus+“ lėšomis po 2 204 EUR (iš viso 6 612 EUR); Meda – LMT vasaros praktika: 2 000 EUR stipendija ir 1 800 EUR praktikos vykdymo išlaidoms. Neilas – CERN vasaros studentų programa. Adam vadovavo CERN vasaros studentui J. Kimminsui (skaidrė apie Adamą ir Šarūną).
 Dėstymas: dalykas „CERN duomenų analizės metodai“ per metus dėstytas trijuose semestruose dviejuose padaliniuose, iš viso 140 studentų.
 Šiemet magistro darbus apgynė du grupės studentai: Sophia ir Mikas. Dominykas – magistrantūros pirmame kurse.
 Šaltiniai: grupės pasitarimų skaidrės (2026 02 17, 2026 03 31, 2026 05 05); vu.lt (2026 08 20); VU edukacinės iniciatyvos ataskaita (2026 10 28); grupės vadovo žodžiai (2026 11 26).

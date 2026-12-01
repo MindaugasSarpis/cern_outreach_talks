@@ -46,6 +46,12 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, night: the owner's lists of the group's 2026 items (Decisions, 1 Dec, night). 25 slides,
+  31 PDF pages, 18.3 min by the lint (limit 15.8 for 15 min). Committed and pushed, NOT deployed (the
+  coordinator: wait for the owner's choice on the length). `talk check` ok; shots of all 25 slides
+  without overflow or page errors; a subagent's look at the four changed PDF pages, its fixes applied.
+  Stills renumbered by copying for the new slide 16. The live site is still 2c732a1.
+
 - 1 Dec 2026, late: the LRT clips, AUGUSTAS, slide 16's pictures, the dimmer close (Decisions, 1 Dec,
   late). 24 slides, 30 PDF pages. NOT deployed: `talk lint` stops on TIME-OVER, 17.6 min of notes and
   clips (5.1 min of clips) against the limit of 15.8 for `duration: 15min`, so `talk ready` and
@@ -234,7 +240,7 @@ source line in its slide's notes.
 | 100 k EUR | the ministry's funding for LHCb Week | the group briefings of 13 Jan and 14 Apr 2026 | CHECK |
 | 65 k EUR | LHCb Week's funds from the private sector, Go Vilnius' contribution merged into it (20 k EUR in the briefings) | the owner's word (27 Nov 2026) | OK |
 | 197 k EUR, Aug 2025 – Jul 2027 | PHANTOM's maximum grant amount and dates | the grant agreement (project 101244743) | CHECK (show it publicly?) |
-| 462 k EUR | the sum of the four budget rows (197 + 100 + 100 + 65) | arithmetic on the rows above | OK as a sum |
+| 472,4 k EUR (462 before 1 Dec) | the sum of the six budget rows (197 + 100 + 100 + 65 + 6,612 + 3,8; Erasmus+ 3 × 2 204 EUR, LMT 2 000 + 1 800 EUR, the owner 1 Dec) | arithmetic on the rows above | OK as a sum |
 | 100 k EUR, Apr 2026 – Mar 2028 | the Lithuania–Japan project | the group briefing of 14 Apr 2026; the Tokyo talk | OK |
 | 2, 4 M EUR | ERC proposals | the group briefing of 14 Oct 2026 | OK |
 | 140, 16, 1 231, 15 | the course's students, lectures, slides, seminars | VU's educational-initiative report, 28 Oct 2026 | OK |
@@ -294,7 +300,11 @@ and `pnpm talk ready` runs with its lint step.
 15. Slide 22: is AUGUSTAS one of the two ERC proposals of 2026 (4 M EUR together)? Until known the
     finale shows both facts apart (its row: „paraiška AUGUSTAS“). Slide 16: a photo of the embassy event of
     18 Nov (still none).
-16. The talk runs 16.8 min by the map against 15: which slide to drop if the council keeps time.
+16. The talk runs 18.3 min by the lint against 15 (limit 15.8): `ready` refuses until the owner skips
+    the lint step, raises `duration`, or names slides to drop.
+17. Slide 16: the year of Adam's PJAS ("Jan, Feb"): the slide says 01–02 among the 2026 items. The
+    Nagoya line of slide 20: Šarūnas's talk there is confirmed by his own list; Rūta's, Meda's,
+    Neilas' and Dominykas' still rest on the owner's note.
 
 ## Talk-owned code
 
@@ -411,6 +421,32 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, night, the owner's lists (relayed): "Acording INSPIRE since 2026 LHCb colab: * 66 articles * 28
+  published"; Adam's 2026 items (the Ntupling Service paper, ChipsC²-LT, HIγS HIgS-P-18-26, the DAINA 4
+  application with NCBJ, PJAS "Jan, Feb", the summer student J. Kimmins, the two simulation work-package
+  roles, 3 weeks as MC Production Chief, the ML workshop talk, 3 CHEP abstracts, four CERN tours, the FF
+  and LRT interview); Šarūnas's 2026 list; the internships (Dominykas, Meda and Eliza on Erasmus+ at
+  2 204 EUR each, Eliza in the VELO group; Meda's LMT summer practice 2 000 + 1 800 EUR; Margarita in the
+  VELO group on LHCb's 3 441 CHF); "Neilas - CERN summer student programme". No deploy (the owner has
+  not chosen how to handle the length). Done:
+  - Slide 20 (publications): „66 straipsniai · 28 publikuoti – LHCb kolaboracijos straipsniai su grupės
+    autoriais, INSPIRE, nuo 2026 m.“ (the owner's counts; INSPIRE's public API gave 69 and 30 refereed
+    for „a Sarpis and collaboration:LHCb and de >= 2026“ on 1 Dec, noted in the slide's notes); the
+    Ntupling Service paper (arXiv:2610.28296, fact `lhcb-ntupling-service-arxiv-2026`); the muted line
+    under the Physics Open paper is gone and the Veritasium column narrower, for room.
+  - Slide 16, new: „Adam ir Šarūnas: 2026 m.“, a table by the consortium's points 2–6 (Claude's call:
+    the items of two people over five slides would have overflowed each; one table keeps them
+    schematic), at the default type size, months spelled out. Full titles and links in its notes. Šarūnas: 1 oral talk (Nagoya) and 3 posters (Open
+    Readings, LHCb Week, CERN Baltic), 2 PhD schools, the Penta-Charm post from May.
+  - Slide 18 (funds): rows „Erasmus+ – 3 studentų stažuotės CERN – 6,6“ and „LMT – studentės vasaros
+    praktika – 3,8“, total 472,4 (was 462); LHCb's 3 441 CHF named under the table, in francs, not
+    summed; DAINA 4 under the applications.
+  - Slide 22 (students): the internships with their sums; Neilas' summer programme was already there.
+  - The summer-student report is fact `cern-summer-report-kimmins-2026`. The work-package pages and the
+    Indico links were not checked (the WP pages name no coordinator); they are in the notes as the
+    owner's links.
+  - 25 slides; the lint counts 18.3 min of notes and clips against the 15.8 limit.
 
 - 1 Dec 2026, late, the owner: "for ldfk can we have a cut from labas rytas of me and Tim?"; "and from
   panorama"; "don't need this:" (the strip „Taip pat: Neilas …“ of the data slide); "On slide 14 also
