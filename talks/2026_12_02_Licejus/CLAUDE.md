@@ -163,6 +163,15 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   The pentaquarks for the owner as a GIF and an MP4 (4K take of the LDFK cover's three forms, 2700×800, 60 fps MP4 and
   50 fps GIFs) went to his Downloads, not into the repo.
 
+- 2026-12-01, late night: the map's route at 5,5× (route_quick.mp4, 5,9 s; "just do the quick bounding around (like 5
+  seconds) and then i zoom in on click"). The close's sound redone from scratch ("slide 21 still huge jump in audio!!! and
+  then the effect is silent … Needs to be tidied up"): measured, Starfire after its arrival sat 3-4 dB over the bed and the
+  clip's riser and hit played at 0.4 under Starfire's loudest passage; the toolkit's drop also nudged the clip's speed to
+  the music. Now no drop: close5.mp4 and close_thanks5.mp4 carry the music and the effects, mixed offline at measured
+  levels (music about -24 LUFS short-term, as the bed plays; the hit about 10 dB over it), played at full volume; the bed
+  fades out over 10 s on slide 21 (a drop whose file never comes: at 9999 s), and slide 22 has no toolkit music.
+  Plates of the current order on the release. Not heard by anyone.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
