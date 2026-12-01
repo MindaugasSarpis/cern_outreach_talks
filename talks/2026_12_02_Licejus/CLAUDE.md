@@ -24,6 +24,9 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, night: **Deployed:** commit c382aaa, Pages run 46715256761 (success), URL 200, `ready` passed: the
+  Lyceum zoom (slide 2), the English names, the group photo hidden, the low hit on both collisions, Starfire even, the
+  plates of the new order. Not heard by anyone: the hits and Starfire at 0.3.
 - 2026-12-01, evening: **Deployed:** commit 143b3bb, Pages run 46696317455 (success), URL 200, the live walk passed;
   `ready` passed. close2.mp4 on the release: the close recorded again with the person beside LHCb at weight 0.3 (the
   owner: "don't like the extremities and head glowing on this one"); the plates are unchanged (close is a clip slide).
@@ -135,6 +138,18 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   made by videos/clips/licejus_zoom.py (its docstring has the timing against „Age of Wonder“). The first cut (speed in
   two steps, a plain fade) was replaced by one smooth ramp and a warp into the join; the warp's first strength (0,75 from
   20,5 s) smeared the land for 4 s and was halved and shortened.
+
+- 2026-12-01, late (the owner: "panning out to cosmic web should be slow and dramatic, then we also need the expansion
+  funnel slide like uzsikrauk karjerai", "with that transition from frame to 3d rendering"; "on stransition to 11 and 10
+  photo frames, photo jumps a bit"; "on map clicks the particles rerender, can just do the quick one"; "the slide 20 audio
+  transition is still too sharp, could be slower fade in"; "maybe some ramping up sound for the beam"):
+  licejus_zoom3.mp4 (86,3 s: from the galaxy on at 0,42 speed, the web landing on the music's phrase at 54,2 s, ending on
+  the frame the next clip starts on); two new clip slides after it, web_grains.mp4 (Užsikrauk karjerai's slide 3: the web
+  picture breaking into grains, the flight through the 3D web) and funnel.mp4 (its slide 4: the funnel, the CMB disk,
+  „13,8 mlrd. metų“), recorded on that deck's pin; every photo pan starts at zoom 1 on the photo's own crop (the canvas
+  came in at its own zoom and crop once the image loaded: the jump); the road back to the one 40 s clip (each press's
+  leg was its own take, so the background grains were re-placed at every join); Starfire fades in over 12 s and the bed
+  out over 9 s; close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py).
 
 ## Open (for the owner)
 

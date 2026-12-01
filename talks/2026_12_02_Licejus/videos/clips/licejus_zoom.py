@@ -29,12 +29,35 @@ W, H, FPS = 1920, 1080, 50
 LIC_FPS, LIC_LEN = 60, 30.0
 JOIN, XF = 24.9, 0.8                 # the join (output s) and the dissolve before it
 VZ_AT = 11.0                         # VZ's second that lands on the join
-VZ_END = 49.0
+VZ_END = 49.0                       # VZ's last frame: the next slide (web_grains.mp4) starts on this very picture
 WARP_IN, WARP_OUT = 22.6, 26.2       # the warp builds from here, peaks on the join, gone by here (20.5-27 at 0.75 smeared 4 s)
 WARP_PEAK = 0.4
 V0 = 0.85                            # the speed on the building
 B = 2 * (LIC_LEN - V0 * JOIN) / JOIN ** 2   # its linear rise: covers the 30 s in JOIN s
 WARP_BLUR, WARP_BULGE, WARP_VIGNETTE = 0.32, 0.22, 0.7   # Užsikrauk karjerai's, at full warp
+# the pull-out to the web, slow (the owner, 1 Dec: "panning out to cosmic web should be slow and dramatic"): from VZ's
+# SLOW_FROM s (the galaxy whole) its speed eases down to SLOW over SLOW_EASE output seconds and stays there to the end,
+# so the galaxy shrinks away and the web opens at about half speed, frames blended; the web's arrival (VZ 35.5 s) lands
+# on the music's phrase at about 54.2 s
+SLOW_FROM, SLOW, SLOW_EASE = 31.0, 0.42, 2.0   # 0.42: the web lands at 54.2 s
+
+
+def vz_times():
+    """VZ's second for each output frame from the dissolve's start to VZ's end."""
+    out, v, t = [], VZ_AT - XF, JOIN - XF
+    slow_t = None
+    while v < VZ_END:
+        out.append(v)
+        if v >= SLOW_FROM and slow_t is None:
+            slow_t = t
+        if slow_t is None:
+            sp = 1.0
+        else:
+            u = min((t - slow_t) / SLOW_EASE, 1.0)
+            sp = 1.0 + (SLOW - 1.0) * u * u * (3 - 2 * u)
+        v += sp / FPS
+        t += 1 / FPS
+    return out
 
 
 def src_time(t):
@@ -110,7 +133,24 @@ def main(lic, vz, out):
 
     vz_start = VZ_AT - XF                     # VZ from here, under the dissolve
     vr = reader(vz, ss=vz_start, fps=FPS)
-    n_out = int(round((JOIN + (VZ_END - VZ_AT)) * FPS))
+    vbuf, vnxt = {}, 0
+
+    def vz_frame(k):
+        nonlocal vnxt
+        while vnxt <= k:
+            try:
+                vbuf[vnxt] = next(vr)
+            except StopIteration:
+                vbuf[vnxt] = vbuf[vnxt - 1]
+            vnxt += 1
+        for j in [j for j in vbuf if j < k - 1]:
+            del vbuf[j]
+        return vbuf[k]
+
+    vt = vz_times()
+    i0 = int(round((JOIN - XF) * FPS))
+    n_out = i0 + len(vt)
+    print(f'{n_out / FPS:.1f} s in all; the web (VZ 35.5 s) at {(i0 + next(j for j, v in enumerate(vt) if v >= 35.5)) / FPS:.1f} s', file=sys.stderr)
     for i in range(n_out):
         t = i / FPS
         frame = None
@@ -121,7 +161,9 @@ def main(lic, vz, out):
             f1 = lic_frame(min(k + 1, int(LIC_LEN * LIC_FPS) - 1)).astype(np.float32)
             frame = f0 * (1 - a) + f1 * a
         if t >= JOIN - XF:
-            v = next(vr).astype(np.float32)
+            q = (vt[i - i0] - vz_start) * FPS
+            k = int(q); a = q - k
+            v = vz_frame(k).astype(np.float32) * (1 - a) + vz_frame(k + 1).astype(np.float32) * a
             if frame is None:
                 frame = v
             else:

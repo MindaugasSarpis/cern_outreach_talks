@@ -19,12 +19,12 @@
 # 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
 
 [[videos]]
-name     = "licejus_zoom.mp4"
+name     = "licejus_zoom3.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-Slide 2: from Vilnius Lyceum to the cosmic web, 62.9 s, no audio (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
+Slide 2: from Vilnius Lyceum to the cosmic web, 86.3 s, no audio (licejus_zoom.mp4, 62.9 s, until the owner asked for a slow pull-out: from VZ 31 s at 0.42 speed, to VZ 49 s, the frame web_grains.mp4 starts on) (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
 ../../videos/raw/licejus/zoomout_licejus_src.mp4 (the owner's Google Earth flight, Zoomout_Licejus.mp4, 30 s 1080p60) \
 ../../videos/raw/vilnius_zoom.mp4 (Užsikrauk karjerai's raw) OUT: the flight on one speed ramp, a warp into the join at \
 24.9 s, then vilnius_zoom from 11.0 s; x264 slow crf 18, at most 8 Mbit/s. Google Earth's attribution is in the footage."""
@@ -65,12 +65,12 @@ loudnorm = false
 notes    = "Slide 21: Užsikrauk karjerai's SciFi clip (videos-2026-10-26-uzsikraukkarjerai): the module, its cold box, the flag. 16.4 s."
 
 [[videos]]
-name     = "close3.mp4"
+name     = "close4.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-close2.mp4's picture (copied) with a sound: videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
+close2.mp4's picture (copied) with a sound (close4: the riser added, videos/clips/riser.py OUT.wav 75 18.75 6.5 at 0.7 under the hit, the mix at -16 LUFS): videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
 lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recording, as they crossed the two ring labels). \
 No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision). Recorded again the same evening\
 as close2.mp4 (the owner, of the person beside LHCb: "don't like the extremities and head glowing on this one"): in that\
@@ -95,132 +95,23 @@ substantial, low sound, high fidelity"): videos/clips/lowbang.py OUT.wav 34.2 10
 smooth hit: a glide from 92 Hz to 36 Hz with exact harmonics and a soft low rush, on the crossing at 10.65 s), with \
 data2019d's own sound from 16 s on (the grains, the swoosh, the landing; faded in over 2 s, at half), set to -16 LUFS \
 (alimiter at 0.85, peak -1.4 dBFS), AAC 192k."""
-
 [[videos]]
-name     = "route_0.mp4"
+name     = "route.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (on arrival: Vilnius → CERN): Užsikrauk karjerai's 13.mp4 from 1.1 s, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "The road, one clip (40 s): Užsikrauk karjerai's slides 13 (all five clicks) and 14 recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3), the seven files concatenated, the first 1.1 s cut, x264 slow crf 17, at most 9.5 Mbit/s (9.2), no audio. The owner, 1 Dec night: \"can just do the quick one\" (the clickable seven clips' joins showed the background grains re-placed)."
 
 [[videos]]
-name     = "route_1.mp4"
+name     = "web_grains.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 1: → Glasgow → CERN): Užsikrauk karjerai's 13-c1.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 3: Užsikrauk karjerai's slide 3 (WebTakeover: the zoom's last picture of the cosmic web breaks into grains, the flight through the 3D web) recorded 1 Dec 2026 on its own pin (slidev-stage-record --slides 3-4 --clicks none --hold 5 --max 32, arriving over its vilnius_zoom.mp4's last frame), x264 slow crf 18, at most 8 Mbit/s, no audio. 32 s."
 
 [[videos]]
-name     = "route_2.mp4"
+name     = "funnel.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 2: → Ireland → Vilnius): Užsikrauk karjerai's 13-c2.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
-
-[[videos]]
-name     = "route_3.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 18, the road (press 3: → Heidelberg → CERN): Užsikrauk karjerai's 13-c3.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
-
-[[videos]]
-name     = "route_4.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 18, the road (press 4: → Bonn → CERN): Užsikrauk karjerai's 13-c4.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
-
-[[videos]]
-name     = "route_5.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 18, the road (press 5: → Vilnius): Užsikrauk karjerai's 13-c5.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
-
-[[videos]]
-name     = "route_6.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 18, the road (press 6: → CERN → Manchester → CERN → Vilnius, the dive to Vilnius): Užsikrauk karjerai's 14.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
-
-# >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
-
-[[videos]]
-name      = "01-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 1"]
-generated = true
-notes     = "the world of slide 1 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "04-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 4"]
-generated = true
-notes     = "the world of slide 4 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "05-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 5"]
-generated = true
-notes     = "the world of slide 5 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "06-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 6"]
-generated = true
-notes     = "the world of slide 6 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "10-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 10"]
-generated = true
-notes     = "the world of slide 10 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "11-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 11"]
-generated = true
-notes     = "the world of slide 11 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "12-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 12"]
-generated = true
-notes     = "the world of slide 12 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "13-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 13"]
-generated = true
-notes     = "the world of slide 13 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "15-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 15"]
-generated = true
-notes     = "the world of slide 15 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "16-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 16"]
-generated = true
-notes     = "the world of slide 16 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "17-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 17"]
-generated = true
-notes     = "the world of slide 17 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-# <<< plates
+notes    = "Slide 4: Užsikrauk karjerai's slide 4 (Innoday's funnel: the web's grains pour into the Universe's history, the CMB disk, „13,8 mlrd. metų“) from the same recording, 21 s, x264 slow crf 18, no audio."
