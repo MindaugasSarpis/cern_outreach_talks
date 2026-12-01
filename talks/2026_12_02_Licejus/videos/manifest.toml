@@ -94,46 +94,46 @@ name     = "route_0.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (on arrival: Vilnius → CERN): Užsikrauk karjerai's 13.mp4 from 1.1 s, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (on arrival: Vilnius → CERN): Užsikrauk karjerai's 13.mp4 from 1.1 s, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_1.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 1: → Glasgow → CERN): Užsikrauk karjerai's 13-c1.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 1: → Glasgow → CERN): Užsikrauk karjerai's 13-c1.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_2.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 2: → Ireland → Vilnius): Užsikrauk karjerai's 13-c2.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 2: → Ireland → Vilnius): Užsikrauk karjerai's 13-c2.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_3.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 3: → Heidelberg → CERN): Užsikrauk karjerai's 13-c3.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 3: → Heidelberg → CERN): Užsikrauk karjerai's 13-c3.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_4.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 4: → Bonn → CERN): Užsikrauk karjerai's 13-c4.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 4: → Bonn → CERN): Užsikrauk karjerai's 13-c4.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_5.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 5: → Vilnius): Užsikrauk karjerai's 13-c5.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 5: → Vilnius): Užsikrauk karjerai's 13-c5.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
 
 [[videos]]
 name     = "route_6.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 18, the road (press 6: → CERN → Manchester → CERN → Vilnius, the dive to Vilnius): Užsikrauk karjerai's 14.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+notes    = "Slide 18, the road (press 6: → CERN → Manchester → CERN → Vilnius, the dive to Vilnius): Užsikrauk karjerai's 14.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 18, at most 8 Mbit/s, no audio. <ClipSteps> plays one a press."
