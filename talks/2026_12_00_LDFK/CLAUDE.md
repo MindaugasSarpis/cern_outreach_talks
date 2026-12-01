@@ -46,6 +46,15 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, the owner's sixteen notes of the day before the talk (Decisions, 1 Dec). 20 slides,
+  26 PDF pages, 14.2 of 15 min. Deployed: commit c6553be (talk/ldfk with main merged in), `talk
+  ready` passed with nothing skipped, Pages run 46655475758 green, the URL and the PDF answer 200,
+  the live walk passed all 20 slides (tier 0). Shots of all 20 slides without overflow, page or
+  HTTP errors; three subagent passes (the changed slides and the tiles, a recheck, the PDF's
+  pages), their findings applied except the tiles under Open questions, 13. New on the release
+  `videos-2026-12-00-ldfk`: `lis_in_lhcb.mp4` (published 1 Dec), with its frame strip and poster
+  in `public/video-frames/`. The world's stills and the PDF are of this version.
+
 - 27 Nov 2026, the EOSC study on slide 16 (Decisions, 27 Nov, the last entry). 19 slides, 25 PDF
   pages, 14.2 of 15 min. Deployed on the owner's word: commit 2b5f849, `talk ready` passed with
   nothing skipped, Pages run 45931716965 green, the URL and the PDF answer 200, the live walk
