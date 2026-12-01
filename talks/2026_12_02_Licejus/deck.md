@@ -19,7 +19,7 @@ stage:
   palette: { base: classic, bg: '#020203' }
   plugins: [hadron]
   lang: lt
-  options: { maxBufferWidth: 1920, grain: 0, aberration: 0, bloom: 0.32, density: 0.6 }   # the drawing buffer at most 1920 wide: a MacBook's Retina screen at about half its pixels
+  options: { maxBufferWidth: 1920, grain: 0.004, aberration: 0, bloom: 0.32, density: 0.6 }   # grain 0.004, not 0: `talk ready` reads 0 as a TV talk; the grain layer is hidden in styles/index.css   # the drawing buffer at most 1920 wide: a MacBook's Retina screen at about half its pixels
   sound: { flight: false, clip: false }
   motion: floor   # v0.11: under reduced motion the world runs, floored; without WebGL the slides' recorded plates play
 title: "CERN ir LHCb · Vilniaus licėjus"
@@ -465,6 +465,28 @@ A VU bachelor's thesis (defended 2 June 2026) reproduced, qualitatively, LHCb's 
 LHCb open data, 38,3 TB filtered on CERN computing: a reproduction, not an independent observation. The data are open
 to anyone, so a student can do this from Vilnius.
 Source: D. Stonkus, BSc thesis, Vilnius University (2026), epublications.vu.lt. (~0.75 min)
+-->
+
+---
+space: { at: project, dim: 0.6 }
+---
+
+<StagePhoto src="figures/scifi.jpg" alt="SciFi detektoriaus rėmas su šviesolaidžių moduliais leidžiamas į LHCb kaverną, 2021 m. gegužė" focus="50% 50%">
+<PanCanvas src="figures/scifi.jpg" :from="1.12" :to="1" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
+<div class="shade tl strong"></div>
+<div class="num tl">SciFi<span class="name"><em>Scintillating fiber tracker</em></span></div>
+<div class="cap">SciFi rėmas su šviesolaidžių moduliais leidžiamas į LHCb kaverną</div>
+</StagePhoto>
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.36" start keys />
+
+<!-- facts: lhcb-scifi, lhcb-vilnius-scifi-lis -->
+
+<!--
+A real SciFi frame with its fibre modules going into the LHCb cavern (CERN photo, May 2021; cropped clear of the
+workers), before the rendered module with the flag. The SciFi tracker holds over 11 000 km of 250 µm scintillating
+fibre and records where the particles passed; the Vilnius group's service work includes the SciFi and its light
+injection system (never "we built it").
+Sources: CERN photo archive; arXiv:2305.10515; CERN Indico (LHCb Vilnius, 3 October 2024). (~0.5 min)
 -->
 
 ---
