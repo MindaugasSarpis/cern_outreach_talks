@@ -34,6 +34,23 @@
       "duration": 16.42,
       "poster": "lis_flag_50.mp4.poster.jpg",
       "lit": 0.0
+    },
+    "lis_in_lhcb.mp4": {
+      "file": "lis_in_lhcb.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 4,
+      "count": 4,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 16.0,
+      "poster": "lis_in_lhcb.mp4.poster.jpg",
+      "lit": 0.0
     }
   }
 }
