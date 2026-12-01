@@ -422,6 +422,10 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, the owner: "brown can be removed". The data slide's open-data step says „Run 1 atvėrimas“
+  only; the Brown University paper (arXiv:2609.09275) left the slide, its notes and its facts line
+  (the fact `lhcb-opendata-brown-2026` stays in the bank).
+
 - 1 Dec 2026, night, the owner's lists (relayed): "Acording INSPIRE since 2026 LHCb colab: * 66 articles * 28
   published"; Adam's 2026 items (the Ntupling Service paper, ChipsC²-LT, HIγS HIgS-P-18-26, the DAINA 4
   application with NCBJ, PJAS "Jan, Feb", the summer student J. Kimmins, the two simulation work-package

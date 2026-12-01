@@ -504,14 +504,14 @@ steps: { det: 1, lis: 0 }
   <div class="st"><b>Programinė įranga (DPA)</b><span>FSR – LHCb programinėje įrangoje; „Snakemake“</span><i>Olegas, Adam, Dominykas</i></div>
   <div class="st"><b>Simuliacijos</b><span>analizių atkuriamumas</span><i>Adam</i></div>
   <div class="st"><b>Analizių išsaugojimas</b><span>visos kolaboracijos koordinatorius nuo 2026&nbsp;m. rugpjūčio</span><i>Mindaugas</i></div>
-  <div class="st"><b>Atvirieji duomenys</b><span>Run&nbsp;1 atvėrimas; Brauno universiteto darbas su jais (2026&nbsp;m. rugsėjis)</span><i>Mindaugas</i></div>
+  <div class="st"><b>Atvirieji duomenys</b><span>Run&nbsp;1 atvėrimas</span><i>Mindaugas</i></div>
 </div>
 
-<!-- facts: lhcb-open-data-coordinator-2026, lhcb-opendata-brown-2026 -->
+<!-- facts: lhcb-open-data-coordinator-2026 -->
 
 <!--
-Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės į dešinę: eksperimento darbas, programinė įranga, simuliacijos, analizių išsaugojimas ir atvirieji duomenys. Rūta budi LHCb valdymo centre; Margarita dirba prie VELO detektoriaus CERN. Olegas, Adam ir Dominykas – programinė įranga; Adam – ir simuliacijos bei analizių atkuriamumas. Grupės vadovas nuo rugpjūčio 1 d. koordinuoja visos kolaboracijos analizių išsaugojimą ir duomenų atvėrimą; anksčiau vadovavo LHCb Run 1 duomenų atvėrimui. Pirma, duomenų apdorojimas ir analizė (DPA projektas): analizių išsaugojimas reiškia, kad paskelbtą rezultatą po daugelio metų galima pakartoti iš tų pačių duomenų ir programų; atvirieji duomenys – kad LHCb duomenis gali naudoti ir ne kolaboracijos nariai. Brauno universiteto darbas rodo, kad atverti duomenys jau naudojami. Olegas vasarį pristatė grupės darbus DPA ir RTA posėdyje; jo FSR („File Summary Record“) darbas įtrauktas į bendrą programinę įrangą. Antra, eksperimento priežiūra: budėjimai valdymo centre, VELO, vidinis straipsnių recenzavimas.
-Šaltiniai: vu.lt (2026 07 30); indico.cern.ch/event/1635603; grupės vadovo žodžiai (Dominykas – programinė įranga, 2026 12 01); grupės pasitarimų skaidrės (2026 01 13, 2026 02 03, 2026 02 17, 2026 10 14); DPA ataskaita LHCb savaitėje (2026 09); arxiv.org/abs/2609.09275.
+Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės į dešinę: eksperimento darbas, programinė įranga, simuliacijos, analizių išsaugojimas ir atvirieji duomenys. Rūta budi LHCb valdymo centre; Margarita dirba prie VELO detektoriaus CERN. Olegas, Adam ir Dominykas – programinė įranga; Adam – ir simuliacijos bei analizių atkuriamumas. Grupės vadovas nuo rugpjūčio 1 d. koordinuoja visos kolaboracijos analizių išsaugojimą ir duomenų atvėrimą; anksčiau vadovavo LHCb Run 1 duomenų atvėrimui. Pirma, duomenų apdorojimas ir analizė (DPA projektas): analizių išsaugojimas reiškia, kad paskelbtą rezultatą po daugelio metų galima pakartoti iš tų pačių duomenų ir programų; atvirieji duomenys – kad LHCb duomenis gali naudoti ir ne kolaboracijos nariai. Olegas vasarį pristatė grupės darbus DPA ir RTA posėdyje; jo FSR („File Summary Record“) darbas įtrauktas į bendrą programinę įrangą. Antra, eksperimento priežiūra: budėjimai valdymo centre, VELO, vidinis straipsnių recenzavimas.
+Šaltiniai: vu.lt (2026 07 30); indico.cern.ch/event/1635603; grupės vadovo žodžiai (Dominykas – programinė įranga, 2026 12 01); grupės pasitarimų skaidrės (2026 01 13, 2026 02 03, 2026 02 17, 2026 10 14); DPA ataskaita LHCb savaitėje (2026 09).
 (~0,8 min)
 -->
 
