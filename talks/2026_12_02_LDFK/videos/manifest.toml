@@ -85,3 +85,15 @@ antimatter, a question still not understood) and 31:12,7–31:38,9 (the reporter
 experiment's institutes beside MIT, Oxford and Cambridge; Mindaugas Šarpis: an equal member, 55 PB of \
 data, quadrillions of collisions). Downloaded with yt-dlp on 1 Dec 2026; cut and normalised as \
 labas_rytas_lhcb.mp4. © LRT; credit in the notes (the owner's request, 1 Dec 2026)."""
+
+[[videos]]
+name    = "pc_forms_loop2.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+The cover's three pictures of the pentaquark moving (molecule, compact, hadroquarkonium), for the \
+Lithuania–Japan project slide (the owner, 1 Dec 2026: "these should be moving and not in squares"). \
+The world alone at the cover's pose, recorded on 1 Dec 2026 (slidev-stage-record --slides 1 \
+--plate-only --fps 25 --hold 16, x264), 2,0–9,5 s; three 450 px crops side by side, the background \
+crushed to black (curves 0,2→0) and vignetted, 1200×400, played forward then reversed (15 s) so it \
+loops without a seam; muted; then colorlevels rimin/gimin 0,08, bimin 0,2 so the ground is true black (pc_forms_loop2: the first cut left a navy box). Shown with mix-blend-mode: screen and feathered edges, so no box shows."""

@@ -104,6 +104,23 @@
       "poster": "panorama_lhcb.mp4.poster.jpg",
       "lit": 30.0,
       "poster_at": "0:30"
+    },
+    "pc_forms_loop2.mp4": {
+      "file": "pc_forms_loop2.mp4.jpg",
+      "tile": [
+        320,
+        108
+      ],
+      "cols": 4,
+      "count": 4,
+      "interval": 4.0,
+      "size": [
+        1200,
+        400
+      ],
+      "duration": 15.04,
+      "poster": "pc_forms_loop2.mp4.poster.jpg",
+      "lit": 0.0
     }
   }
 }

@@ -46,6 +46,18 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, night: the owner's answers 3–7 and the VVT trolleybus (Decisions). Deployed with only the
+  length check skipped: commit 54b82ce, Pages run 46718658723 green, the URL and the PDF answer 200, the
+  live walk passed all 25 slides. 18.3 min by the lint.
+
+- 1 Dec 2026, late night: the rename to 2026_12_02_LDFK, the flow and copy pass, the embassy photo,
+  Ramūnas, VU's 55 k EUR (Decisions, 1 Dec, late night). 25 slides, 31 PDF pages, 18.3 min by the lint.
+  Deployed on the owner's word with only the length check skipped (`talk deploy --ready-skip lint`;
+  lint's only error was TIME-OVER): commit f776936, `ready`'s other steps passed (check, shots, pages,
+  preflight, venue), Pages run 46713917715 green, https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_LDFK/
+  and its PDF answer 200, the live walk passed all 25 slides. The old /2026_12_00_LDFK/ URL no longer
+  answers.
+
 - 1 Dec 2026, night: the owner's lists of the group's 2026 items (Decisions, 1 Dec, night). 25 slides,
   31 PDF pages, 18.3 min by the lint (limit 15.8 for 15 min). Committed and pushed, NOT deployed (the
   coordinator: wait for the owner's choice on the length). `talk check` ok; shots of all 25 slides
@@ -412,6 +424,40 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, night, the owner: "these should be moving and not in squares" (the pentaquark pictures);
+  "Neilas 4700 EUR"; "this needs to be compacted - papers with papers, projects with projects
+  (applications), talks with talks"; "so to separate slides, slides shouldn't be so wordy"; "not
+  ilgoji stotelė "sustabdytas""; "deploy, I will review again". Done:
+  - Slide 16: `pc_forms_loop.mp4` (new on the release): the cover's world recorded alone
+    (slidev-stage-record --plate-only), the three forms cropped side by side, the ground crushed to
+    black, played forward then back (15 s), muted and looped, shown with `mix-blend-mode: screen` so
+    no box shows; the labels under it. Print shows its poster (crushed to black and feathered by hand). The three still crops are gone. The first cut
+    (`pc_forms_loop.mp4`) left a navy box; `pc_forms_loop2.mp4` is on true black, with feathered edges.
+    In the PDF a faint darker patch remains behind the forms (print does not blend).
+  - The table „Adam ir Šarūnas“ is gone; its items went by kind: Adam's simulation roles into the data
+    chain's „Simuliacijos“ step; a new slide „Projektai ir paraiškos“ (Penta-Charm with Šarūnas' post,
+    PHANTOM, ChipsC²-LT, HIγS, ERC with AUGUSTAS, DAINA 4), one row each, the funds slide keeping the
+    money only („Pritrauktos lėšos“); the publications slide keeps the papers („Straipsniai“) and a
+    new slide „Pranešimai“ holds every talk (Šarūnas' posters and Nagoya, Adam's ML talk and CHEP
+    abstracts with the others); the CERN tours and the Ξcc+ interview on the outreach slide, Šarūnas
+    with the masterclass; the summer student and the PhD schools on the students' slide, which is now
+    short lines only. Full titles and links are in the notes.
+  - Funds: „LMT – studento stažuotė CERN – 4,7“, total 532,1 (197 + 100 + 100 + 55 + 65 + 6,612 + 3,8
+    + 4,7 = 532,112); Neilas' 4 700 EUR on the students' slide.
+  - „LHC: sustabdytas iki 2030 m.“ on the finale (and „sustabdymas“ in its notes); the term is in the
+    lt-copy glossary.
+
+- 1 Dec 2026, the owner's answers 3–7: "take out" (Run 1: the open-data step of the data slide shows
+  „LHCb Ntupling Service“ (arXiv:2610.28296), Mindaugas and Adam, in its place); "Physics in Advent take
+  out" (gone; the LRT nomination stays); "don't need" (Mikas' topic, closed); "it's ok" (VTT, see
+  below); "can do ordering" (the directions slide now runs spectroscopy, detector, data, as the point-3
+  slides do). Then "also need the VVT bus wrapped in LHCb sticker photo / video": a VU communications
+  video of 17 Sep 2026 in the organisers' Drive folder („quick Troleibusas … BE GARSO.mp4“, 8 s,
+  vertical) shows the wrapped trolleybus (VVT runs trolleybuses); a frame from it, cut to 2:1, is on
+  slide 5 („VVT troleibusas, 2026 m. rugsėjis“), the line beside it names it. "VTT" on the people
+  table was VVT (Vilniaus viešasis transportas: its logo is in the sponsors' logo folder, „6. VVT“),
+  now spelled so, and VVT is among the sponsors' tags. Neilas' LMT row still waits for its amount.
+
 - 1 Dec 2026, late night, the owner: "skip the length check, see if the flow is good"; "make sure there
   are no sloppy or marketing-like phrases"; the embassy photo; "Ramunas in ldfk with detektoriu
   technologijos"; "With budgets - VU 55k for LHCb week". Done, from an outside reader's flow and copy
@@ -431,8 +477,9 @@ and `pnpm talk ready` runs with its lint step.
     caption „71 įrašas … (Fizikos fakulteto suvestinė)“.
   - Ramūnas is picked out with the detector direction; VU's 55 k EUR for LHCb Week is its own row, the
     total 527,4 (it was in no other row).
-  - Left as questions (they would change owner-given content): whether ~200 should go; the LMT-funded
-    3-week stay of Neilas (no sum in the table); „Run 1 atvėrimas“ is past work; „Physics in Advent“
+  - Left as questions (they would change owner-given content): whether ~200 should go (the owner, 1 Dec:
+    "yes", keep it as „VU prognozė“; closed); the LMT-funded 3-week stay of Neilas (the owner: "can add";
+    no amount in his Drive or mail, so no row until he gives the sum); „Run 1 atvėrimas“ is past work; „Physics in Advent“
     and the LRT nomination say no who; Mikas' thesis topic; VTT unexplained; the directions' order
     (spectroscopy, data, detector) against point 3's (detector, then data).
 
