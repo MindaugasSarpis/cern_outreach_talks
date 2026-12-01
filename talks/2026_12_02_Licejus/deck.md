@@ -62,17 +62,17 @@ Who is speaking, a Lyceum graduate; what the next half hour shows: CERN, the par
 space: { at: lhc, dist: 22, yaw: 15, pitch: 22 }
 ---
 
-<VideoPlayer src="vilnius_out.mp4" muted :controls="false" />
+<VideoPlayer src="vilnius_zoom.mp4" muted :controls="false" />
 <!-- „Age of Wonder“ (Scott Buckley, CC BY 4.0), the Tokyo talk's bed, from here to the close; `+` / `-` set the level -->
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
-<AtClipEnd :lead="13"><div class="cap">Vilnius, Saulėtekis: Vilniaus universiteto Fizinių ir technologijos mokslų centras</div></AtClipEnd>
 
 <!-- facts: lhcb-vilnius-joined, nftmc-opened-2016 -->
 
 <!--
-vilnius_out.mp4 (17,8 s, no sound of its own): from the NFTMC building in Saulėtekis, where the VU physicists work, out
-over Vilnius (Google Earth) to the clouds and the Earth's limb (SpaceEngine). It ends and waits for the press.
-The caption names the building, 4,8 s into the clip. (~0.5 min)
+vilnius_zoom.mp4 (49 s, no sound of its own; the owner, 1 Dec: "can show the full zoomout, without the caption"): the
+owner's SpaceEngine edit as Užsikrauk karjerai showed it: the NFTMC building in Saulėtekis, where the VU physicists work,
+out over Vilnius (Google Earth) to the clouds, the Earth from space, our galaxy whole (the flight past its stars), and
+the cosmic web. It ends on the web and waits for the press. No caption. (~1 min)
 -->
 
 ---

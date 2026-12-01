@@ -19,11 +19,11 @@
 # 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
 
 [[videos]]
-name     = "vilnius_out.mp4"
+name     = "vilnius_zoom.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 2: the Tokyo talk's cut (videos-2026-11-18-tokyo): NFTMC in Saulėtekis out over Vilnius (Google Earth) to the Earth's limb (SpaceEngine), 17.8 s, no audio."
+notes    = "Slide 2: the library's vilnius_zoom.mp4 (slidev-videos videos-shared; listed after v0.11.0, so copied onto this talk's release as the Tokyo talk did the tunnel cut): from NFTMC in Saulėtekis out to the cosmic web, 49 s, silent. The owner, 1 Dec 2026: the full zoom out, no caption."
 
 [[videos]]
 name     = "atoms_fast.mp4"

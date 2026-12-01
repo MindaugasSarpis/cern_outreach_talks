@@ -70,7 +70,7 @@ const still = computed(() => !live.value || !gl.value)
 
 const frameIn = ref(0)
 const topDim = ref(false)
-const phase = ref('Kvarkai: šeši kvapai')
+const phase = ref('Kvarkai: šešios rūšys')
 const frameOut = ref(false)
 const labels = reactive([])               // { html, x, y, size, op, cls }
 
@@ -338,7 +338,7 @@ const later = (s, fn) => timers.push(setTimeout(fn, s * 1000))
 function start() {
   stop()
   if (!build()) return
-  frameIn.value = 0; topDim.value = false; frameOut.value = false; phase.value = 'Kvarkai: šeši kvapai'
+  frameIn.value = 0; topDim.value = false; frameOut.value = false; phase.value = 'Kvarkai: šešios rūšys'
   for (let i = 1; i <= 6; i++) later(0.3 + i * 0.16, () => { frameIn.value = i })
   later(2.6, () => { topDim.value = true })
   later(T_MES, () => { phase.value = 'Mezonai: kvarkas ir antikvarkas' })

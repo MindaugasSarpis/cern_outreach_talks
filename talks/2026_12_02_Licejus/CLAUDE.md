@@ -34,8 +34,8 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 24 slides, about 24 min by the notes; the owner's own words on the road (17) and the questions fill the rest.
 
-1 cover: the CMS collision, the pentaquark out of its flash, the name line · 2 vilnius_out.mp4: from NFTMC out to the
-Earth; „Age of Wonder“ from here · 3 atoms_fast.mp4: a hair down to a proton's quarks · 4 1964, Gell-Mann and Zweig ·
+1 cover: the CMS collision, the pentaquark out of its flash, the name line · 2 vilnius_zoom.mp4 (49 s, no caption): from NFTMC out to the
+cosmic web; „Age of Wonder“ from here · 3 atoms_fast.mp4: a hair down to a proton's quarks · 4 1964, Gell-Mann and Zweig ·
 5 QCD's equations flying past · 6 the quark recipes, the pentaquark with heartbeats · 7 CERN clip, 2018 Lithuania an
 associate member · 8 the LHC tunnel: 27 km, 13,6 TeV, −271,3 °C · 9 Stumpe's touchscreen, 1972 · 10 the first website,
 1990 · 11 lhcb.mp4 · 12 the LHCb detector, 5 600 t · 13 the collaboration, 1 891 · 14 the 2019 data clip, three peaks ·
@@ -71,8 +71,7 @@ names and the recipe headings (QuarkRecipes.vue), the three interiors' labels (s
 
 The clips are copies of other talks' web encodes or recordings made here (`videos/manifest.toml` says which):
 `route.mp4`, `close.mp4` and `close_thanks.mp4` were recorded on 1 Dec from Užsikrauk karjerai's deck on its own pin
-(a scratch worktree, `talk/uzsikraukkarjerai`, with the close's 100 m and ~200 m labels taken out for the take; not
-committed). To record again: build that deck with `VITE_VIDEOS_LOCAL_FIRST=1` and lis_flag_50.mp4 in its
+(a scratch worktree of `talk/uzsikraukkarjerai`, removed afterwards; for the take the close's two `<WorldLabel>`s „100 m“ and „~200 m“ were deleted, as they crossed the ring labels; nothing committed there). To record again: build that deck with `VITE_VIDEOS_LOCAL_FIRST=1` and lis_flag_50.mp4 in its
 public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks all --hold 3` and
 `--slides 16 --clicks all --hold 4 --max 75`, under the render lock.
 
@@ -93,6 +92,8 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   (the flag shrinking to its module's place in LHCb) follow, as in Užsikrauk karjerai.
 - 2026-12-01: `stage.options.grain: 0.004`, not 0: `talk ready` reads 0 as a TV talk and fails it on the broadcast
   safe box; the grain layer is hidden in styles/index.css, so nothing changes on screen.
+- 2026-12-01 (the owner: "can show the full zoomout, without the caption"): slide 2 is the library's 49 s
+  vilnius_zoom.mp4 (Užsikrauk karjerai's), copied onto this release, in place of Tokyo's 18 s vilnius_out.mp4.
 - 2026-12-01: captions say what is shown, in Lithuanian; QCD's caption is plain („kvarkus ir gliuonus aprašanti
   teorija“), not Tokyo's „the very frontier …“, which was the owner's own exception for that talk.
 
