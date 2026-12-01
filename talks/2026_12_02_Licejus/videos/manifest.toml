@@ -65,12 +65,12 @@ loudnorm = false
 notes    = "Slide 21: Užsikrauk karjerai's SciFi clip (videos-2026-10-26-uzsikraukkarjerai): the module, its cold box, the flag. 16.4 s."
 
 [[videos]]
-name     = "close5.mp4"
+name     = "close6.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-close5 (1 Dec late night): the picture of close4 with the whole sound mixed offline: starfire_finale.m4a at -10.8 dB (after its arrival -24 LUFS, the bed's loudness as it plays at 0.38), faded in over its first 8 s, from 2.73 s so its arrival (its 16.02 s) lands on the collision at 18.75 s, out over 72-75 s; riser.py at +0.5 dB (up to -18 LUFS short-term); lowbang.py --boom at -1.4 dB (peak -14 LUFS short-term); alimiter 0.89. Played at full volume, no toolkit drop. Before: close2.mp4's picture (copied) with a sound (close4: the riser added, videos/clips/riser.py OUT.wav 75 18.75 6.5 at 0.7 under the hit, the mix at -16 LUFS): videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
+close6: close5 with its mix raised 5.9 dB to -16 LUFS (preflight), alimiter 0.94, played at volume 0.5. close5 (1 Dec late night): the picture of close4 with the whole sound mixed offline: starfire_finale.m4a at -10.8 dB (after its arrival -24 LUFS, the bed's loudness as it plays at 0.38), faded in over its first 8 s, from 2.73 s so its arrival (its 16.02 s) lands on the collision at 18.75 s, out over 72-75 s; riser.py at +0.5 dB (up to -18 LUFS short-term); lowbang.py --boom at -1.4 dB (peak -14 LUFS short-term); alimiter 0.89. Played at full volume, no toolkit drop. Before: close2.mp4's picture (copied) with a sound (close4: the riser added, videos/clips/riser.py OUT.wav 75 18.75 6.5 at 0.7 under the hit, the mix at -16 LUFS): videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
 lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recording, as they crossed the two ring labels). \
 No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision). Recorded again the same evening\
 as close2.mp4 (the owner, of the person beside LHCb: "don't like the extremities and head glowing on this one"): in that\
@@ -110,11 +110,11 @@ loudnorm = false
 notes    = "The same take from 32.3 s (7.7 s): the names go and the camera dives to Vilnius with Lithuania's outline; <ClipSteps> plays it on the press. One take cut in two, so nothing is re-placed at the join."
 
 [[videos]]
-name     = "close_thanks5.mp4"
+name     = "close_thanks6.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Last slide. close_thanks5 (1 Dec late night): close_thanks4's picture with Starfire from its 2:54.85 downbeat (Užsikrauk karjerai's starfire_downbeat.m4a from 1.9 s, so the downbeat lands on the collision at 0.70 s; -8.6 dB: -24 LUFS) and the hit at -1.2 dB; out over 40-43 s; full volume. Before: (the owner, 1 Dec night: \"particles keep flying, some orbiting\"): Užsikrauk karjerai's close after its click recorded again (its accel.js word shader, in a scratch copy: after the gather every grain drifts about its letter, a fifth orbit the word in tilted ellipses, a sixth stream out as sparks that fade and return; the collision at 4.0, the ClickPose at dist 14; --hold 45 --max 50), cut from 1.8 s for 43 s; its sound the low hit on the crossing at 0.70 s (lowbang.py --boom), -16 LUFS; played at volume 0.4."
+notes    = "Last slide. close_thanks6: close_thanks5 raised 5.3 dB to -16 LUFS, played at volume 0.55. close_thanks5 (1 Dec late night): close_thanks4's picture with Starfire from its 2:54.85 downbeat (Užsikrauk karjerai's starfire_downbeat.m4a from 1.9 s, so the downbeat lands on the collision at 0.70 s; -8.6 dB: -24 LUFS) and the hit at -1.2 dB; out over 40-43 s; full volume. Before: (the owner, 1 Dec night: \"particles keep flying, some orbiting\"): Užsikrauk karjerai's close after its click recorded again (its accel.js word shader, in a scratch copy: after the gather every grain drifts about its letter, a fifth orbit the word in tilted ellipses, a sixth stream out as sparks that fade and return; the collision at 4.0, the ClickPose at dist 14; --hold 45 --max 50), cut from 1.8 s for 43 s; its sound the low hit on the crossing at 0.70 s (lowbang.py --boom), -16 LUFS; played at volume 0.4."
 
 [[videos]]
 name     = "close_thanks4_loop.mp4"

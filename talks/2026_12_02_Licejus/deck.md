@@ -571,13 +571,14 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      (6,5) and the bed out over 9 s (4,5); close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py). Then ("fade in audio for longer to slide 22 and
      at the same level as other soundtrack now it blasts at first then quiets donwn"): the clips' riser and hit at volume 0.4 (they
      are -16 LUFS, the bed plays at about 0.3 of that), Starfire in over 16 s and the bed out over 12 s. -->
-<VideoPlayer src="close5.mp4" :controls="false" transition="fade" />
+<VideoPlayer src="close6.mp4" :controls="false" :volume="0.5" transition="fade" />
 <!-- 1 Dec, late night (the owner: "slide 21 still huge jump in audio!!! and then the effect is silent. Please reevaluate this from
      scratch. The jump is on slide transition not on collision, the colision is then tuned down. Needs to be tidied up"): the
      toolkit's drop (a cross-fade into Starfire, the clip's speed nudged to the music) is gone. The clip carries the whole sound,
      mixed offline at measured levels (videos/manifest.toml): Starfire in from silence through its own quiet opening, at the bed's
      loudness after its arrival (about -24 LUFS, as the bed plays at 0.38), the riser and the low hit about 10 dB over it on the
-     collision; the bed here only fades out, over 10 s, on the slide's own clock. -->
+     collision; the bed here only fades out, over 10 s, on the slide's own clock. The files are at -16 LUFS (the venue's rule) and play at
+     volume 0.5 / 0.55, which is the mix's level. -->
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.38" keys :drop="{ at: 9999, file: 'audio/wonder_bed.m4a', hit: 0, duck: 0, out: 0, fade: 10000, clock: 'music' }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
@@ -596,7 +597,7 @@ Sources: home.cern (FCC, 2025-11; LS3); ff.vu.lt (2025-09-22). (~1.5 min)
 space: { at: project, dim: 1, ambient: 0 }
 ---
 
-<VideoPlayer src="close_thanks5.mp4" :controls="false" transition="fade" />
+<VideoPlayer src="close_thanks6.mp4" :controls="false" :volume="0.55" transition="fade" />
 <!-- 1 Dec night (the owner: "on 23 particles keep flying, some orbiting so it doesn't end up just stuck"): the word's grains drift,
      a fifth orbit it, a sixth stream out as sparks (that deck's accel.js word shader, for this take); 43 s, then its loop
      (for videos:check: <VideoPlayer src="close_thanks4_loop.mp4" muted loop />) -->
