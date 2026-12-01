@@ -45,7 +45,8 @@ space: { at: [-32.2, 0.4, 0], dist: 12, yaw: -30, pitch: 14, sway: 1.5, dim: 0.1
 <CoverCollision />
 
 <div class="tokyo-title">
-  <div class="who">Dr. Mindaugas Šarpis<br><span class="nt">LHCb</span> grupė, Vilniaus universitetas</div>
+  <div class="t">Dr. Mindaugas Šarpis</div>
+  <div class="who">LHCb grupė, Vilniaus universitetas</div>
 </div>
 
 <!-- facts: lhcb-vilnius-joined, lhcb-pentaquark-2015 -->
@@ -491,7 +492,7 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      to LHCb, its collision, the cascade, the climb to the LHC and the FCC rings, „LHC – mano greitintuvas“,
      „FCC – jūsų greitintuvas“. „Starfire“ (Scott Buckley, CC BY 4.0) comes in, its 1:37 arrival on the collision. -->
 <VideoPlayer src="close.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.4" start keys :drop="{ at: CLOSE_HIT, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.4" start keys :drop="{ at: 18.85, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
