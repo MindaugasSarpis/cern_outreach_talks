@@ -149,35 +149,40 @@ brackets (`public/data/space.json`).
 1. Title: the group's name, leader and direction in one sentence; it stands while the room
    settles. [hero: the three pictures of the pentaquark]
 2. The opener: the LHCb Week aftermovie, whole (2:28), on the first press; the first words come
-   after it. May be skipped with a press.
-3. Point 1, the group: the honeycomb, three clicks (2024, 2025, 2026, 2027). The 2027 step:
-   Gustė and two open places. [group: open dust]
-4. Point 1, the three directions on the honeycomb, three clicks, the people of each picked out;
-   the PhD students and the postdoc are spoken here (the notes carry what each does).
-5. Point 2, organisational: LHCb Week, the facts and the full hall. [lhc: a collider ring]
-6. LHCb Week: patron, organisers, partners, sponsors; the media figures of the communication
+   after it, at slide 3. May be skipped with a press.
+3. Point 2 (shown first, the owner, 1 Dec), LHCb Week: the facts (~200 in Vilnius, ~300 with the
+   remote ones, 5 days), the venues, the opening; the full hall. [lhc: a collider ring]
+4. LHCb Week, the programme day by day (Indico's timetable), three stills of the film.
+5. LHCb Week: patron, organisers, partners, sponsors; the media figures of the communication
    report (52 mentions, 11.9 M potential audience).
-7. Lithuania and CERN in 2026: a dated list, the coordinator post on it.
-8. Point 3, participation in the experiment: SciFi inside LHCb. The world is the picture: LHCb's
-   real geometry as grains, SciFi brightest; three numbers. [det]
+6. Point 1, the group: the honeycomb, three clicks (2024, 2025, 2026, 2027). The 2027 step:
+   Gustė and two open places. [group: open dust]
+7. Point 1, the three directions on the honeycomb, three clicks, the people of each picked out
+   (students too, the owner, 1 Dec); the PhD students and the postdoc are spoken here.
+8. Point 3, participation in the experiment: SciFi (*Scintillating fiber tracker*), CERN's photo
+   of a SciFi frame going into the cavern, three numbers; LHCb's geometry dimmed behind. [det]
 9. A SciFi module, the Blender clip of Užsikrauk karjerai (16 s): down the module to the cold
    box, the flag.
-10. The module's end from its CAD model as grains, the light injection parts white; a legend.
+10. Where that module sits in LHCb: the first 16 s of Užsikrauk karjerai's close, recorded
+    (`lis_in_lhcb.mp4`): the flag breaks into grains, the camera draws back through LHCb as a
+    point cloud, a 1.83 m person for scale.
+11. The module's end from its CAD model as grains, the light injection parts white; a legend.
     [lis]
-11. How the light injection system works (a chain of five steps), what it is for, what Vilnius
-    does; CERN's SciFi photo.
-12. Data, software, open data, shifts and VELO. [det, from afar]
-13. Point 4, projects: the Lithuania–Japan project, the embassy event of 18 Nov and the Nagoya
+12. How the light injection system works (a chain of five steps), what it is for, what Vilnius
+    does.
+13. Data, software and the experiment's work as a flow of five steps, the people under each.
+    [det, from afar]
+14. Point 4, projects: the Lithuania–Japan project, the embassy event of 18 Nov and the Nagoya
     workshop. [projects: open dust]
-14. Projects and attracted funds: the only slide with money on it.
-15. Point 5, science: pentaquark searches (the ECC paper, two Run 2 papers, two Run 3 analyses).
+15. Projects and attracted funds: the only slide with money on it.
+16. Point 5, science: pentaquark searches (the ECC paper, two Run 2 papers, two Run 3 analyses).
     [hero]
-16. Papers and talks: the Physics Open review with the Veritasium frame, the EOSC feasibility
-    study, the year's talks.
-17. Outreach, one slide: schools, public and business, the year's media items by month (the
+17. Papers and talks: the Physics Open review with the Veritasium frame (5.5 M views), the EOSC
+    feasibility study, the year's talks.
+18. Outreach, one slide: schools, public and business, the year's media items by month (the
     Faculty's list), recognition (the LRT nomination).
-18. Point 6, young researchers: students and teaching. [group]
-19. Thanks, credits. [hero]
+19. Point 6, young researchers: students and teaching. [group]
+20. Thanks; no credits on it (the owner, 1 Dec; they are in its notes). [hero]
 
 ## Figures
 
@@ -190,7 +195,11 @@ source line in its slide's notes.
 | 37 | media items on LHCb Week, 8–20 Sep 2026 | the Faculty of Physics media list (to 28 Oct 2026), counted by script | OK as a count of that list; now only the September bar of slide 17's chart |
 | 52, 11.9 M, 35, 16, 7 | mentions of LHCb Week in the media on 10–17 Sep 2026; the week's potential audience; items on the opening day, 14 Sep; LRT's and Delfi's mentions | „CERN „LHCb Week Vilnius“ renginio komunikacijos ataskaita“ (VU communications, the owner's file, 27 Nov 2026) | OK |
 | 71 | media items on the group and LHCb, Jan–Oct 2026 | the same list; CMS and other groups' rows left out | OK as a count of that list |
-| 21, 3 | posters at LHCb Week, poster prizes | the poster registration list; the event's cost sheet | CHECK |
+| 21, 3 | posters at LHCb Week, poster prizes | the poster registration list; the event's cost sheet | CHECK (only 21 is on a slide) |
+| ~300 | LHCb Week's participants with the remote ones | the owner's word (1 Dec 2026); it replaces VU's forecast of ~600 | OK |
+| ~200 | LHCb Week's participants in Vilnius | VU's press release before the event (a forecast) | CHECK |
+| 14–18 Sep, the day-by-day programme, 8 parallel sessions | LHCb Week's timetable | Indico's public export of event 1696594 (fact `lhcb-week-vilnius-programme`) | OK |
+| ~20 000 | pupils who watched Užsikrauk karjerai | the owner's word (1 Dec 2026) | OK |
 | 100 k EUR | the ministry's funding for LHCb Week | the group briefings of 13 Jan and 14 Apr 2026 | CHECK |
 | 65 k EUR | LHCb Week's funds from the private sector, Go Vilnius' contribution merged into it (20 k EUR in the briefings) | the owner's word (27 Nov 2026) | OK |
 | 197 k EUR, Aug 2025 – Jul 2027 | PHANTOM's maximum grant amount and dates | the grant agreement (project 101244743) | CHECK (show it publicly?) |
@@ -202,7 +211,7 @@ source line in its slide's notes.
 
 | „Būtini pokyčiai ir investicijų kryptys siekiant Lietuvos įsijungimo į Europos atvirojo mokslo debesį: galimybių studija“, Vilnius, 2026, ISBN 978-609-95905-7-8; 12 experts | the Research Council's feasibility study on Lithuania joining EOSC; the owner is one of the twelve experts of its group | the study's PDF on lmt.lrv.lt (fact `lt-eosc-feasibility-study-2026`) | OK |
 | Physics Open 29 (2026) 100478 | the review with Rapševičiūtė, Šilalė and Rapševičius | Crossref's record of DOI 10.1016/j.physo.2026.100478 (fact `physics-open-mc-overview-2026`) | OK |
-| "parodytas „Veritasium“ vaizdo įraše", 4,4 mln., 21,5 mln. | the review's first page is shown in Veritasium's "Randomness is a lie. Let me explain"; 4.4 M views "7d ago", 21.5 M subscribers | the owner's screenshot of the YouTube page, 26 Nov 2026 (`public/figures/veritasium.jpg` is its video frame) | OK as of that screenshot |
+| "parodytas „Veritasium“ vaizdo įraše", 5,5 mln. (was 4,4), 21,5 mln. | the review's first page is shown in Veritasium's "Randomness is a lie. Let me explain"; 4.4 M views "7d ago", 21.5 M subscribers | the owner's screenshot of the YouTube page, 26 Nov 2026 (`public/figures/veritasium.jpg` is its video frame); 5,5 mln. views: the owner, 1 Dec 2026 | OK as of 1 Dec |
 | 18 Nov 2026, the embassy | the project's presentation at the Embassy of Lithuania in Tokyo: the Ambassador's welcome, the two project leaders (15 min each), RIKEN researchers; scientists of both countries and the embassy's guests | the Tokyo talk's Brief (`talks/2026_11_18_Tokyo/CLAUDE.md`: the owner, 5 and 11 Nov) | OK; no public page found; the event's name and a photo: CHECK |
 | Sophia and Mikas | MSc theses defended in 2026; Margarita's thesis is not on VELO; Dominykas is in MSc year 1 | the owner's word (26 Nov 2026) | OK |
 | "Nominacija LRT apdovanojimams" | an LRT award nomination | the owner's word (26 Nov 2026); LRT's page of 25 Nov 2026 names categories, no nominees | CHECK (award, category, who) |
@@ -215,36 +224,36 @@ For the owner, one list. Since 27 Nov 2026 the open marks are here and no longer
 in their notes (`docs/talk-quality.md` §3, rule 11): the slides say only what a source supports,
 and `pnpm talk ready` runs with its lint step.
 
-1. Slides 10 and 11: what the group did on the light injection system in 2026 and what comes
-   next; the results of the fibre measurements; what the prototype module of slide 10 is (the CAD
-   names a prototype with a cold box; the slide calls it „SciFi modulio prototipas“ and no more),
-   and whether its geometry may be shown publicly as grains. Publicly confirmed is only that SciFi
+1. Slides 11 and 12: what the group did on the light injection system in 2026 and what comes
+   next; the results of the fibre measurements; what the prototype module of slide 11 is, and
+   whether its geometry may be shown publicly as grains. Publicly confirmed is only that SciFi
    and the LIS are the group's service work.
-2. Slide 13: a photo of the embassy event of 18 Nov (none in Drive, Gmail or on this Mac on
-   27 Nov; the workshop's photos are in Drive, `Photos/2026-11-24_Nagoya_Japan/Workshop`); the
-   event's name and who else spoke. The slide's place for the photo is gone: the Nagoya group
-   photo stands whole in its column.
-3. Slide 17: which LRT award and category, and who is nominated. LRT's page lists the categories
-   (the science one is „Metų atradimas“), no nominees in its text (27 Nov); the slide says
-   „Nominacija LRT apdovanojimams“.
-4. Slide 14: LDFK's funds to the group in 2026, LHCb Week's total budget, the fees' sum, the VU
-   educational-initiative sum (the last two are named under the table without a sum); whether
-   PHANTOM's 197 k EUR may be shown.
-5. Slide 3 (optional): whether Dainius, Karolina and Venera left; when Anni starts; Gustė's
+2. Slide 14: a photo of the embassy event of 18 Nov; the event's name and who else spoke.
+3. Slide 18: which LRT award and category, and who is nominated.
+4. Slide 15: LDFK's funds to the group in 2026, LHCb Week's total budget, the fees' sum, the VU
+   educational-initiative sum; whether PHANTOM's 197 k EUR may be shown.
+5. Slide 6 (optional): whether Dainius, Karolina and Venera left; when Anni starts; Gustė's
    surname.
-6. Slide 5: the final attendance of LHCb Week from Indico (the slide's ~200 and ~600 are the
-   forecasts of VU's news item); the poster count (21) is from the registration list.
-7. Slide 16 (optional): summer talks; Confinement 2026; the students' talk titles.
-8. Slide 6: the sponsor list and its tiers; one logo of the grid was not read („VVT“?). The reach
-   figures are settled (the communication report, 27 Nov).
-9. Slide 18 (optional): Mikas' and Margarita's thesis topics; the BSc theses' topics and dates.
-10. Slides 12 and 15: the state of the VELO work and of the three papers on the day of the talk;
-    how many shifts the group took in 2026.
-11. Slide 7 (optional): the dates of the October visit and whether U. Bassler came with
-    C. Fountas.
-12. Slide 13 (optional): the place and dates of the October 2027 workshop; the project's start
+6. Slide 3: the ~200 in Vilnius is still VU's forecast (the owner gave ~300 with the remote ones
+   on 1 Dec); a check-in count would settle it. The poster count (21) is from the registration
+   list.
+7. Slide 17: the Nagoya line reads the owner's "nagoya, Neilas, Dominykas, Meda, Sarunas, Ruta
+   also gave talks" as talks at the Nagoya workshop (the workshop's Indico needs a login; not
+   confirmed); the students' talk titles; summer talks; Confinement 2026.
+8. Slide 5: the sponsor list and its tiers; one logo of the grid was not read („VVT“?).
+9. Slide 19 (optional): Mikas' thesis topic; the BSc theses' topics and dates.
+10. Slides 13 and 16: the state of the VELO work and of the three papers on the day of the talk;
+    how many shifts the group took in 2026; what Dominykas does in software (the slide names him
+    on the owner's word only).
+11. Slide 14 (optional): the place and dates of the October 2027 workshop; the project's start
     (1 May in the briefing, April 2026 in the Tokyo talk).
-13. Slide 1 (optional): the date of the council's meeting (a Doodle was open on 24 Nov).
+12. The date is known now (2 Dec 2026, 14:10–14:30): the directory still carries `2026_12_00`,
+    kept so the deployed URL and the PDF link do not change the day before the talk.
+13. The hexes: Adam's tile is still the 360 px selfie (Drive's Adam.png is 128 px); Anni's,
+    Karolina's and Margarita's originals are 387, 472 and 480 px wide, so their tiles are their
+    native size; Anni's narrow selfie is centred by `zoom`; Venera's original is soft; Šarūnas' and
+    Dominykas' faces fill their photos, so the name still touches the chin (a wider margin, mirrored
+    or blurred, looked worse): wider photos of the two would fix it.
 
 ## Talk-owned code
 
@@ -270,16 +279,20 @@ and `pnpm talk ready` runs with its lint step.
   everything: `class: dense | snug | full | roomy | airy` in a slide's
   frontmatter.
 - `slide-top.vue`: the page number, on screen and in the PDF.
-- `public/team/`: 360 px square portraits, from the group briefing's
-  `public/team/` and last year's deck.
+- `public/team/`: square portraits, 720 px (or the original's own size when smaller), re-cut on
+  1 Dec 2026 from the originals in the owner's Drive (the group's photo folder): eyes centred at
+  38 % of the square, `pos: '50% 40%'` in `team.ts` for all; Rūta's is her portrait, not the
+  control-room shot (its 11 MB original is over the connector's limit). Adam's and Mindaugas'
+  squares are the older ones (no larger original).
 - `public/figures/veritasium.jpg`: the video frame cut from the owner's
   screenshot (26 Nov 2026), credited on the last slide.
-- `public/figures/lw_*.jpg`: stills from the aftermovie (only `lw_hall` is
-  used now); `nagoya_workshop.jpg`: the workshop's group photo; `scifi.jpg`:
+- `public/figures/lw_*.jpg`: stills from the aftermovie (`lw_hall`, and `lw_president`,
+  `lw_panel`, `lw_mapping` on the programme slide); `nagoya_workshop.jpg`: the workshop's group photo; `scifi.jpg`:
   CERN's photo of a SciFi frame going into the cavern (`assets/photos/photos.toml`).
 - Kit classes added 27 Nov: `.world-nums`, `.world-legend`, `.world-cap` (numbers, a legend and one
   line on a slide whose picture is the world), `.chain` (steps left to right, an arrowhead between
   them), `.credits` (the foot of the last slide); the `html[data-stage]` rules at the file's end.
+- `.chain-who` (1 Dec): a chain whose steps name their people at the foot (slide 13).
 - `bake/lis_module.py`: the module's grains from the CAD's STEP file (FreeCAD).
 - `setup/interiors.js` and `setup/grains.js`: the Tokyo talk's `interior` builder (the molecule,
   the compact particle, the hadroquarkonium, each moving) and the grains' material it needs, copied
@@ -353,6 +366,51 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, the owner, the day before the talk (relayed by the coordinating session), in this
+  order: "in the ldfk, after the cold start, give all information about LHCb week, when we
+  continue with the group picture and the rest"; "make sure photos in hexes are good quality";
+  "In mokslines kryptys include students (meda, neilas, dominykas, in spectroscopy), Dominykas in
+  programine iranga, Eliza, also in detectors"; "LHCb week slide ~300 dalyviu su nuotoliniais";
+  "don't need slide cern ir lietuva"; "SciFi "Scintillating fiber tracker" in italic"; "skaidulu -
+  šviesolaidžių"; "SciFi show real image of SciFi, the next slide show how this 3D rendering with
+  lithuanian flag is possitioned in the LHCb geometry (like in uzsikrauk karjerai)"; "Rework
+  duomenys, programine įranga, too much text, should be more schematic"; "randomness is a lie now
+  5.5 mil view"; "nagoya, Neilas, Dominykas, Meda, Sarunas, Ruta also gave talks"; "Uzsikrauk
+  karjerai reach ~ 20 000 students"; "World of particles not vieša paskaita"; "don't mention
+  "prie knygu""; "Don't mention margarita rengia darba"; "no need for credits on the last slide".
+  Done:
+  - LHCb Week is slides 3 to 5, straight after the film, before the group: the facts slide, a
+    new programme slide (the day-by-day timetable from Indico's public export, fact
+    `lhcb-week-vilnius-programme`, and three of the film's stills that had left the deck on
+    26 Nov), the partners and media slide. Their kicker keeps point 2, so the points run 2, 1, 3…
+    (Claude's call: the number says where the slide belongs in the consortium's plan). The facts
+    slide: ~300 with the remote ones (was VU's forecast of ~600), the venues, the yearly
+    out-of-CERN meeting and the bid of Nov 2024 (from its notes). Not on a slide: the 3 poster
+    prizes (a cost sheet only), the gala dinner's venue, the check-in count.
+  - „Lietuva ir CERN 2026 m.“ is gone (in 2b5f849). The coordinator post stays on slide 13.
+  - SciFi: its slide shows CERN's photo of a SciFi frame going into the cavern (the photo left the
+    light injection slide, whose two panels now stand side by side) and three numbers; its title is
+    „SciFi: *Scintillating fiber tracker*“, and the cover and the directions slide name it the same
+    way (Claude's reading of the owner's "in italic": at the title and at the first mention on a
+    slide, not on every caption). After the module clip, `lis_in_lhcb.mp4` (new, on this talk's
+    release): the first 16 s of Užsikrauk karjerai's close as recorded on the Licejus release.
+  - Fibres are „šviesolaidžiai“ on the slides and in the notes; the term is in the lt-copy
+    glossary.
+  - The data and software slide is a chain of five steps (experiment, software, simulations,
+    preservation, open data) with the people under each, one strip under it; the prose is in its
+    notes. Dominykas is under software on the owner's word only (no source says what he does).
+  - The directions slide picks out Meda, Neilas and Dominykas for spectroscopy, Dominykas for
+    software and Eliza for detectors.
+  - The hexes: 17 portraits re-cut from the originals in the owner's Drive at 720 px (or the
+    original's size), eyes centred alike; Rūta's tile is her portrait now (Talk-owned code; Open
+    questions, 13, for the tiles that could not be improved).
+  - Veritasium: „5,5 mln. peržiūrų“. Užsikrauk karjerai: „~20 000 moksleivių“. World of
+    Particles: „atviro kurso įvadinė paskaita“, apart from the public lectures. „Prie knygų“ and
+    Margarita's thesis line are gone (slide and notes). Nagoya: Rūta, Šarūnas, Meda, Neilas and
+    Dominykas gave talks too (Claude's reading; Open questions, 7).
+  - The last slide has no credits (the owner's call for this talk, against the house rule of tiny
+    print on the last slide); the attributions are in its notes.
 
 - 27 Nov 2026, the owner: "was working on ldfk talk, improve it, and deploy"; then "Can have some
   dynammic background like in tokyo embassy talk, but should also look good on pdf"; "also need to

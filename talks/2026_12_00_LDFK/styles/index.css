@@ -286,6 +286,9 @@ html[data-stage] .chain .st { background: rgba(4, 12, 32, 0.74); backdrop-filter
   border-right: 2px solid var(--blue);
   transform: translateY(-50%) rotate(45deg);
 }
+/* a chain whose steps name their people at the foot (the data and software slide, 1 Dec 2026) */
+.chain-who .st { display: flex; flex-direction: column; }
+.chain-who .st i { display: block; margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.94rem; color: var(--blue); }
 
 /* the credits a licence asks for: tiny print at the foot of the last slide */
 .credits { position: absolute; left: 2.5rem; right: 2.5rem; bottom: 1.2rem; font-size: 0.8rem; line-height: 1.35; color: var(--soft); }

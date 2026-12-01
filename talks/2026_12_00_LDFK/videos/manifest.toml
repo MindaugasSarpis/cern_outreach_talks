@@ -37,3 +37,16 @@ light injection system, and a laser draws the Lithuanian flag on the box (16,4 s
 Užsikrauk karjerai's cut of Innoday's lis_flag.mp4 (its manifest has the source and the ffmpeg \
 line); the web copy on this talk's release is that talk's encode, downloaded from its release \
 videos-2026-10-26-uzsikraukkarjerai on 27 Nov 2026. The raw is not in this machine's raw bank."""
+
+[[videos]]
+name    = "lis_in_lhcb.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+Where the SciFi module with the Lithuanian flag sits in LHCb: the flag's frame breaks into grains \
+and the camera draws back through LHCb's Run 3 geometry as a point cloud, the flag shrinking to its \
+module's place, a 1,83 m person for scale (16 s, 1080p50, silent). The first 16 s of close.mp4 on \
+the release videos-2026-12-02-licejus (recorded on 1 Dec 2026 from Užsikrauk karjerai's slide 16, \
+arriving over lis_flag_50.mp4's last frame), cut before LHCb's beams cross at 18,85 s: \
+ffmpeg -i close.mp4 -t 16 -c:v libx264 -preset slow -crf 17 -maxrate 9.5M -bufsize 19M \
+-pix_fmt yuv420p -movflags +faststart -an lis_in_lhcb.mp4 (1 Dec 2026, the owner's request)."""
