@@ -46,6 +46,13 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, evening: the 2027 finale (Decisions, 1 Dec, evening). 21 slides, 27 PDF pages, 14.8
+  of 15 min. Deployed: commit 2c732a1, `talk ready` passed with nothing skipped, Pages run
+  46688630243 green, the URL and the PDF answer 200, the live walk passed all 21 slides. Two
+  subagent looks at the finale's PDF page, their findings applied. New on the release:
+  `lhcb_to_fcc.mp4` (published 1 Dec). Not looked at: the live slide at the clip's end (the PDF
+  page shows the same composition over the same last frame).
+
 - 1 Dec 2026, the owner's sixteen notes of the day before the talk (Decisions, 1 Dec). 20 slides,
   26 PDF pages, 14.2 of 15 min. Deployed: commit c6553be (talk/ldfk with main merged in), `talk
   ready` passed with nothing skipped, Pages run 46655475758 green, the URL and the PDF answer 200,
