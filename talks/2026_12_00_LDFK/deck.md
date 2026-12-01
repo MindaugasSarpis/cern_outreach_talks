@@ -790,6 +790,45 @@ Dėstymas: dalykas „CERN duomenų analizės metodai“ per metus dėstytas tri
 -->
 
 ---
+bare: true
+class: p-0
+space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.9 }
+---
+
+<!-- 1 Dec 2026, the owner: "ldfk need to finish on an outlook to 2027"; "a strong outlook"; "like a finale slide".
+     The clip is the middle of Licejus' recorded close (LHCb, a collision, the climb to the LHC and FCC rings), silent
+     as the whole deck; the outlook comes in over its last frame. -->
+<VideoPlayer src="lhcb_to_fcc.mp4" muted :controls="false" transition="fade" />
+<AtClipEnd :lead="2.5">
+<div class="finale">
+  <div class="veil"></div>
+  <div class="out">
+    <div class="yr">2027<small>m. perspektyvos</small></div>
+    <div class="tl">
+      <div class="d">3</div><div>straipsniai: ECC metodas ir dvi Run&nbsp;2 analizės</div>
+      <div class="d">Run&nbsp;3</div><div>doktorantų analizių rezultatai konferencijose</div>
+      <div class="d">4&nbsp;mln.&nbsp;EUR</div><div>sprendimai dėl dviejų ERC paraiškų</div>
+      <div class="d">2027 10</div><div>Gustė – trečioji doktorantė; antrasis darbo seminaras su Japonijos teoretikais</div>
+    </div>
+    <div class="ctx">„Penta-Charm“ – iki 2028&nbsp;m. kovo<br>LHC: ilgoji stotelė iki 2030&nbsp;m., HL-LHC fizika nuo 2030&nbsp;m. birželio<br>FCC: CERN Tarybos sprendimas – iki 2028&nbsp;m.</div>
+  </div>
+  <div class="ring-lbl" style="left: 53%; top: 15%">LHC</div>
+  <div class="ring-lbl" style="left: 80%; top: 42%">FCC</div>
+</div>
+</AtClipEnd>
+
+<!-- facts: cern-ls3-hllhc, cern-espp-2026, cern-fcc-council-2025, lt-fcc-unis -->
+
+<!--
+Kalbėtojui. Pabaiga – 2027 metai. Filmukas be garso, 28 s: LHCb detektorius iš taškų, tikras LHCb susidūrimas, tada kamera pakyla iki žemėlapio su LHC žiedu ir siūlomu FCC žiedu. Kalbėti galima per filmuką; 2027 m. planai pasirodo jam baigiantis.
+2027 m. laukiami trys straipsniai: ECC metodo ir dviejų Run 2 analizių (antrasis – metų pradžioje). Doktorantų Run 3 analizių rezultatai – konferencijose. Laukiama sprendimų dėl dviejų ERC paraiškų, iš viso 4 mln. EUR. Spalį pradeda trečioji doktorantė Gustė, ir spalį – antrasis bendras darbo seminaras su Japonijos teoretikais; projektas „Penta-Charm“ tęsiasi iki 2028 m. kovo.
+Fonas: LHC dabar ilgojoje stotelėje (LS3) iki 2030 m.; ją baigus pradės veikti didelio šviesio LHC (HL-LHC), fizikos duomenys – nuo 2030 m. birželio. Ilgosios stotelės metai skirti jau surinktiems Run 3 duomenims analizuoti. FCC: CERN Taryba siekia sprendimo dėl jo statybos iki 2028 m.; VU kartu su KTU ir LSMU 2025 m. prisijungė prie FCC galimybių studijos.
+Šaltiniai: grupės pasitarimo skaidrės (2026 10 14); grupės vadovo žodžiai (2026 11 26: darbo seminaras 2027 m. spalį); LMT ir JSPS projekto sąlygos (2026 04 – 2028 03); home.cern (LS3, 2026 06 29; FCC, 2025 11); CERN Tarybos rezoliucija dėl Europos dalelių fizikos strategijos (2026 05 22); ff.vu.lt (2025 09 22).
+Vaizdas: „Užsikrauk karjerai“ pabaigos įrašas (grupės vizualizacija; LHCb modelis – „HSF Phoenix“, susidūrimas – CERN atvirieji duomenys).
+(~0,3 min)
+-->
+
+---
 space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.12 }
 ---
 

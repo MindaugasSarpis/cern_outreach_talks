@@ -191,7 +191,11 @@ brackets (`public/data/space.json`).
 18. Outreach, one slide: schools, public and business, the year's media items by month (the
     Faculty's list), recognition (the LRT nomination).
 19. Point 6, young researchers: students and teaching. [group]
-20. Thanks; no credits on it (the owner, 1 Dec; they are in its notes). [hero]
+20. The finale, 2027 (the owner, 1 Dec): `lhcb_to_fcc.mp4` (28 s, silent; LHCb, a collision, the
+    climb to the LHC and FCC rings), and over its last frame the outlook: 3 papers, Run 3 results,
+    two ERC proposals (4 M EUR), Gustė from October, the second workshop with Japan in October; the
+    LHC's shutdown to 2030 and the FCC decision by 2028 as context.
+21. Thanks; no credits on it (the owner, 1 Dec; they are in its notes). [hero]
 
 ## Figures
 
@@ -264,6 +268,11 @@ and `pnpm talk ready` runs with its lint step.
     Dominykas' faces fill their photos, so the name still touches the chin (a wider margin, mirrored
     or blurred, looked worse): wider photos of the two would fix it.
 
+14. Slide 20, the 2027 outlook, is thin by design (only dated, sourced items): for a fuller one the
+    owner would give the group's 2027 asks of LDFK (posts, travel, computing), the detector work
+    planned for Long Shutdown 3 (the LIS, Upgrade II roles), when the ERC decisions come, the 2027
+    masterclass date, and the steps of the CERN membership the group takes part in.
+
 ## Talk-owned code
 
 - `setup/team.ts`: the people, their tile's place on the board, the year they
@@ -282,7 +291,11 @@ and `pnpm talk ready` runs with its lint step.
 - `setup/Tex.vue`: inline maths inside HTML blocks, `<Tex v="\pi^0" />`
   (KaTeX; Markdown's `$…$` is not read there). `katex` is a dependency of
   this talk for it.
-- `setup/main.ts`: registers the three and loads KaTeX's stylesheet.
+- `setup/main.ts`: registers the three, and `AtClipEnd` (1 Dec, the Licejus talk's: what it wraps
+  comes in as the slide's clip ends; slide 20), and loads KaTeX's stylesheet.
+- `.finale` in `styles/index.css` (1 Dec): the 2027 outlook over the finale clip's last frame.
+- `public/video-frames/lhcb_to_fcc.mp4.poster.jpg` is the clip's LAST frame, set by hand so print
+  shows the rings under the list; `videos:frames` would write the first one back.
 - `styles/index.css`: the report's kit (panels, key numbers, tags, person
   rows, dated lists, the bar chart). One font size per slide scales
   everything: `class: dense | snug | full | roomy | airy` in a slide's
@@ -375,6 +388,21 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, evening, the owner: "ldfk need to finish on an outlook to 2027"; "a strong outlook.. .";
+  "like a finale slide". Done: slide 20, before the thanks. The picture is a recorded clip, not a live
+  scene (the owner's M2 MacBook): `lhcb_to_fcc.mp4`, 17,0 to 45,3 s of Licejus' close.mp4, cut before
+  that recording's Lithuanian labels for pupils; silent, as the deck. The outlook comes in 2,5 s before
+  the clip ends (`AtClipEnd`, copied from the Licejus talk) over a veil at the left; the print poster
+  is the clip's last frame, so the PDF page shows the rings with the list. On it only what a source
+  dates to 2027: the three papers and the Run 3 results at conferences (the group briefing of
+  14 Oct, as in e3e04c3's 2027 slide), the ERC decisions (the same briefing; their dates are not
+  known), Gustė from October 2027, the second workshop with Japan in October 2027 (the owner,
+  26 Nov), Penta-Charm to March 2028; context from the facts bank: LS3 to 2030 and HL-LHC physics
+  from June 2030 (`cern-ls3-hllhc`), the FCC decision by 2028 (`cern-espp-2026`,
+  `cern-fcc-council-2025`). Left off for want of a source: what the group asks of LDFK for 2027, the
+  detector work in the shutdown (LIS, Upgrade II), the masterclass of 2027, the membership's next
+  steps (Open questions, 14). 21 slides, 14.8 of 15 min: nothing else was cut.
 
 - 1 Dec 2026, the owner, the day before the talk (relayed by the coordinating session), in this
   order: "in the ldfk, after the cold start, give all information about LHCb week, when we
