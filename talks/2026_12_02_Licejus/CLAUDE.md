@@ -24,6 +24,10 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, late night: **Deployed:** commit da3b7b1, Pages run 46741020811 (success), URL 200, the live walk passed;
+  `talk ready` passed with the plates of the current order (22 slides). The close's clips (close6, close_thanks6) at
+  -16 LUFS for preflight, played at volume 0.5 / 0.55 (the offline mix's level). Not heard by anyone: the close's new
+  mix, the bed's 10 s fade on slide 21.
 - 2026-12-01, night: **Deployed:** commit c382aaa, Pages run 46715256761 (success), URL 200, `ready` passed: the
   Lyceum zoom (slide 2), the English names, the group photo hidden, the low hit on both collisions, Starfire even, the
   plates of the new order. Not heard by anyone: the hits and Starfire at 0.3.
