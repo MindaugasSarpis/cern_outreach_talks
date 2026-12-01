@@ -507,7 +507,7 @@ steps: { det: 1, lis: 0 }
 <div class="chain chain-who" style="grid-template-columns: 1fr 1.25fr 0.8fr 1fr 1.1fr">
   <div class="st"><b>Eksperimentas</b><span>budėjimai valdymo centre; darbas VELO grupėje CERN</span><i>Rūta, Margarita</i></div>
   <div class="st"><b>Programinė įranga</b><span>FSR („File Summary Record“) – LHCb programinėje įrangoje; „Snakemake“</span><i>Olegas, Adam, Dominykas</i></div>
-  <div class="st"><b>Simuliacijos</b><span>2 darbo paketų koordinatorius; 3&nbsp;sav. gamybos vadovas; PJAS 01–02</span><i>Adam</i></div>
+  <div class="st"><b>Simuliacijos</b><span>2 darbo paketų koordinatorius · 3&nbsp;sav. simuliacijų koordinatorius · PJAS 01–02</span><i>Adam</i></div>
   <div class="st"><b>Analizių išsaugojimas</b><span>visos kolaboracijos koordinatorius nuo 2026&nbsp;m. rugpjūčio</span><i>Mindaugas</i></div>
   <div class="st"><b>Atvirieji duomenys</b><span>„LHCb Ntupling Service“ (arXiv:2610.28296)</span><i>Mindaugas, Adam</i></div>
 </div>
@@ -515,7 +515,7 @@ steps: { det: 1, lis: 0 }
 <!-- facts: lhcb-open-data-coordinator-2026, lhcb-ntupling-service-arxiv-2026 -->
 
 <!--
-Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės į dešinę: eksperimento darbas, programinė įranga, simuliacijos, analizių išsaugojimas ir atvirieji duomenys. Rūta budi LHCb valdymo centre; Margarita dirba prie VELO detektoriaus CERN. Olegas, Adam ir Dominykas – programinė įranga. Adam – LHCb simuliacijų projekto darbo paketo „Framework & New Technologies“ koordinatorius iki birželio 30 d., nuo liepos 1 d. – „Detailed and Fast Simulation“ (lhcb-simulation.web.cern.ch/WPF, /WPS); tris savaites budėjo simuliacijų gamybos vadovu („MC Production Chief“); sausį–vasarį – CERN projekto asocijuotasis (PJAS) LHCb simuliacijų projekte. Grupės vadovas nuo rugpjūčio 1 d. koordinuoja visos kolaboracijos analizių išsaugojimą ir duomenų atvėrimą; anksčiau vadovavo LHCb Run 1 duomenų atvėrimui. Pirma, duomenų apdorojimas ir analizė (DPA projektas): analizių išsaugojimas reiškia, kad paskelbtą rezultatą po daugelio metų galima pakartoti iš tų pačių duomenų ir programų; atvirieji duomenys – kad LHCb duomenis gali naudoti ir ne kolaboracijos nariai. Olegas vasarį pristatė grupės darbus DPA ir RTA posėdyje; jo FSR („File Summary Record“) darbas įtrauktas į bendrą programinę įrangą. Antra, eksperimento priežiūra: budėjimai valdymo centre, VELO, vidinis straipsnių recenzavimas.
+Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės į dešinę: eksperimento darbas, programinė įranga, simuliacijos, analizių išsaugojimas ir atvirieji duomenys. Rūta budi LHCb valdymo centre; Margarita dirba prie VELO detektoriaus CERN. Olegas, Adam ir Dominykas – programinė įranga. Adam – LHCb simuliacijų projekto darbo paketo „Framework & New Technologies“ koordinatorius iki birželio 30 d., nuo liepos 1 d. – „Detailed and Fast Simulation“ (lhcb-simulation.web.cern.ch/WPF, /WPS); tris savaites budėjo simuliacijų koordinatoriumi („MC Production Chief“); sausį–vasarį – CERN projekto asocijuotasis (PJAS) LHCb simuliacijų projekte. Grupės vadovas nuo rugpjūčio 1 d. koordinuoja visos kolaboracijos analizių išsaugojimą ir duomenų atvėrimą; anksčiau vadovavo LHCb Run 1 duomenų atvėrimui. Pirma, duomenų apdorojimas ir analizė (DPA projektas): analizių išsaugojimas reiškia, kad paskelbtą rezultatą po daugelio metų galima pakartoti iš tų pačių duomenų ir programų; atvirieji duomenys – kad LHCb duomenis gali naudoti ir ne kolaboracijos nariai. Olegas vasarį pristatė grupės darbus DPA ir RTA posėdyje; jo FSR („File Summary Record“) darbas įtrauktas į bendrą programinę įrangą. Antra, eksperimento priežiūra: budėjimai valdymo centre, VELO, vidinis straipsnių recenzavimas.
 Šaltiniai: vu.lt (2026 07 30); indico.cern.ch/event/1635603; grupės vadovo žodžiai (Dominykas – programinė įranga, 2026 12 01); grupės pasitarimų skaidrės (2026 01 13, 2026 02 03, 2026 02 17, 2026 10 14); DPA ataskaita LHCb savaitėje (2026 09).
 (~0,8 min)
 -->
@@ -582,18 +582,18 @@ space: { at: projects, yaw: 20, pitch: 10, dim: 0.5 }
 <div class="panel">
   <table class="people">
     <tbody>
-    <tr><td class="pt">„Penta-Charm“</td><td>LMT ir JSPS · 2026–2028</td><td>Šarūnas – jaunesnysis mokslo darbuotojas nuo gegužės</td></tr>
+    <tr><td class="pt">„Penta-Charm“</td><td>LMT ir JSPS · 2026–2028</td><td>Mindaugas</td></tr>
     <tr><td class="pt">PHANTOM</td><td>„Europos horizontas“ · 2025–2027</td><td></td></tr>
-    <tr><td class="pt">ChipsC²-LT</td><td>„Skaitmeninė Europa“ · 2025–2029</td><td>Adam – dalyvis</td></tr>
-    <tr><td class="pt">HIγS</td><td>eksperimento pasiūlymas: X17</td><td>Adam – dalyvis</td></tr>
-    <tr><td class="pt">ERC</td><td>2 paraiškos · 4&nbsp;mln.&nbsp;EUR</td><td>tarp jų AUGUSTAS</td></tr>
-    <tr><td class="pt">DAINA&nbsp;4</td><td>paraiška su NCBJ (LT–PL)</td><td>Adam – bendravadovis</td></tr>
+    <tr><td class="pt">ChipsC²-LT</td><td>„Skaitmeninė Europa“ · 2025–2029</td><td>Adam</td></tr>
+    <tr><td class="pt">HIγS</td><td>eksperimento pasiūlymas: X17</td><td>Adam</td></tr>
+    <tr><td class="pt">ERC</td><td>2 paraiškos · 4&nbsp;mln.&nbsp;EUR</td><td>Mindaugas, Gediminas</td></tr>
+    <tr><td class="pt">DAINA&nbsp;4</td><td>paraiška su NCBJ (LT–PL)</td><td>Adam</td></tr>
     </tbody>
   </table>
 </div>
 
 <!--
-Kalbėtojui. Grupės projektai ir pateiktos paraiškos, po vieną eilutę. „Penta-Charm“ – LMT ir JSPS dvišalis projektas su Japonijos teoretikais (2026 04 – 2028 03); Šarūnas jame – jaunesnysis mokslo darbuotojas nuo gegužės (S-LJB-26-1). PHANTOM – „Europos horizonto“ projektas (101244743, 2025 08 – 2027 07). Adam dalyvauja projekte „Lithuanian Chips Competence Centre (ChipsC²-LT)“ (programa „Skaitmeninė Europa“, Nr. 101217991, 2025 06 02 – 2029 06 01; koordinatorius FTMC, partneriai – VU, KTU, VILNIUS TECH) ir HIγS (High Intensity Gamma-Ray Source, Duke universitetas / TUNL) eksperimento pasiūlyme HIgS-P-18-26 „Constraining the axial-vector X17 interpretation with precision photo-dissociation measurements of the 17.23 MeV 1− state in 12C“. Paraiškos: dvi ERC, iš viso 4 mln. EUR, viena jų – AUGUSTAS; DAINA 4 (Lietuva–Lenkija) su NCBJ Varšuvoje „Fast Simulation and Efficient Monte Carlo Integration for Amplitude Analysis in Hadron Spectroscopy at LHCb“, Adam – bendravadovis; sprendimų dar nėra.
+Kalbėtojui. Grupės projektai ir pateiktos paraiškos, po vieną eilutę. „Penta-Charm“ – LMT ir JSPS dvišalis projektas su Japonijos teoretikais (2026 04 – 2028 03), vadovas Vilniuje – Mindaugas; Šarūnas jame – jaunesnysis mokslo darbuotojas nuo gegužės (S-LJB-26-1). PHANTOM – „Europos horizonto“ projektas (101244743, 2025 08 – 2027 07). Adam dalyvauja projekte „Lithuanian Chips Competence Centre (ChipsC²-LT)“ (programa „Skaitmeninė Europa“, Nr. 101217991, 2025 06 02 – 2029 06 01; koordinatorius FTMC, partneriai – VU, KTU, VILNIUS TECH) ir HIγS (High Intensity Gamma-Ray Source, Duke universitetas / TUNL) eksperimento pasiūlyme HIgS-P-18-26 „Constraining the axial-vector X17 interpretation with precision photo-dissociation measurements of the 17.23 MeV 1− state in 12C“. Paraiškos: dvi ERC, iš viso 4 mln. EUR – Mindaugo (AUGUSTAS) ir Gedimino; DAINA 4 (Lietuva–Lenkija) su NCBJ Varšuvoje „Fast Simulation and Efficient Monte Carlo Integration for Amplitude Analysis in Hadron Spectroscopy at LHCb“, Adam – bendravadovis; sprendimų dar nėra.
 Šaltiniai: grupės pasitarimų skaidrės (2026 04 14, 2026 10 14); PHANTOM dotacijos sutartis; en.ktu.edu/projects/lithuanian-chips-competence-centre-chipsc2-lt; grupės vadovo žodžiai (2026 12 01).
 (~0,5 min)
 -->
@@ -745,7 +745,7 @@ space: { at: [-18.52, 1.74, -3.48], dist: 26, yaw: 34, pitch: 10, dim: 0.75 }
 <div class="panel">
   <div class="tl">
     <div class="d">04 27</div><div><strong>„Open Readings“, Vilnius</strong> · stendiniai: Meda, Neilas, Šarūnas</div>
-    <div class="d">05</div><div><strong>CHEP 2026, Bankokas</strong> · Mindaugas; 3 santraukos (Adam)</div>
+    <div class="d">05</div><div><strong>CHEP 2026, Bankokas</strong> · Mindaugas</div>
     <div class="d">09 15</div><div><strong>LHCb savaitė, Vilnius</strong> · Mindaugas; stendinis: Šarūnas</div>
     <div class="d">10 13</div><div><strong>„CERN Baltic Conference“, Ryga</strong> · stendinis: Šarūnas</div>
     <div class="d">11 25</div><div><strong>„Exotic Hadrons“, Nagoja</strong> · Mindaugas, Šarūnas, Rūta, Meda, Neilas, Dominykas</div>
@@ -775,7 +775,7 @@ space: { at: [-16.91, 1.85, 5.63], dist: 26, yaw: -32, pitch: 12, dim: 0.75 }
       <ul>
         <li>Antroji LHCb meistriškumo pamoka, vasario 26&nbsp;d.: rengė studentai ir Šarūnas</li>
         <li>„Užsikrauk karjerai“: tiesioginė transliacija 9–12 klasėms, ~20&nbsp;000 moksleivių („Delfi“, „Junior Achievement“)</li>
-        <li>33 Kauno mokyklų vadovai CERN</li>
+        <li>66 Kauno mokyklų vadovai CERN</li>
       </ul>
     </div>
     <div class="panel">
@@ -816,7 +816,7 @@ space: { at: [-16.91, 1.85, 5.63], dist: 26, yaw: -32, pitch: 12, dim: 0.75 }
 <!-- facts: lhcb-masterclass-vilnius-2026 -->
 
 <!--
-Kalbėtojui. Visa sklaida vienoje skaidrėje. Adam vedė ekskursijas CERN: sausį – ekonomikos ir inovacijų ministrui, vasarį – LMT, Finansų ir Ekonomikos ir inovacijų ministerijų mokslo patarėjams, rugsėjį – VU kancleriui ir Senato pirmininkui, lapkritį – VVT (Vilniaus viešojo transporto, LHCb savaitės rėmėjo) vadovui; jo interviu apie Ξcc+ – Fizikos fakulteto pranešime (ff.vu.lt/en/news/3627), kurį perspausdino LRT (lrt.lt/naujienos/mokslas-ir-it/11/2891374). Šarūnas – tarp LHCb savaitės ir meistriškumo pamokos organizatorių. Mokykloms – antroji LHCb meistriškumo pamoka ir „Užsikrauk karjerai“ transliacija, kurią matė apie 20 000 moksleivių (grupės vadovo duomenys, 2026 12 01). Verslui – „Innoday 2026“. Žiniasklaidoje per dešimt mėnesių – 71 įrašas: vasarį – Rūtos Racz interviu, balandį – Adamo ir Mindaugo komentarai apie naują dalelę, liepą – LHCb koordinatoriaus pareigos, rugsėjį – LHCb savaitė, spalį – „Innoday“ ir CERN Tarybos prezidento vizitas. Metų pabaigoje – nominacija LRT apdovanojimams.
+Kalbėtojui. Visa sklaida vienoje skaidrėje. Kauno mokyklų vadovų CERN aplankė 66 (grupės vadovo duomenys, 2026 12 01; anksčiau skaidrėje buvo 33). Adam vedė ekskursijas CERN: sausį – ekonomikos ir inovacijų ministrui, vasarį – LMT, Finansų ir Ekonomikos ir inovacijų ministerijų mokslo patarėjams, rugsėjį – VU kancleriui ir Senato pirmininkui, lapkritį – VVT (Vilniaus viešojo transporto, LHCb savaitės rėmėjo) vadovui; jo interviu apie Ξcc+ – Fizikos fakulteto pranešime (ff.vu.lt/en/news/3627), kurį perspausdino LRT (lrt.lt/naujienos/mokslas-ir-it/11/2891374). Šarūnas – tarp LHCb savaitės ir meistriškumo pamokos organizatorių. Mokykloms – antroji LHCb meistriškumo pamoka ir „Užsikrauk karjerai“ transliacija, kurią matė apie 20 000 moksleivių (grupės vadovo duomenys, 2026 12 01). Verslui – „Innoday 2026“. Žiniasklaidoje per dešimt mėnesių – 71 įrašas: vasarį – Rūtos Racz interviu, balandį – Adamo ir Mindaugo komentarai apie naują dalelę, liepą – LHCb koordinatoriaus pareigos, rugsėjį – LHCb savaitė, spalį – „Innoday“ ir CERN Tarybos prezidento vizitas. Metų pabaigoje – nominacija LRT apdovanojimams.
 Skaičiai suskaičiuoti iš suvestinės eilučių apie LHCb, grupės narius ir narystę CERN; CMS ir kitų grupių eilutės neįtrauktos. Suvestinė baigiasi 2026 10 28.
 Šaltiniai: indico.cern.ch/event/1648092; Fizikos fakulteto žiniasklaidos suvestinė (2026 10 28); lrt.lt/naujienos/tavo-lrt/15/3125037.
 (~0,6 min)
@@ -836,7 +836,7 @@ space: { at: group, dist: 20, yaw: 30, pitch: 16, dim: 0.45 }
     <h3>Studijos</h3>
     <ul>
       <li>Magistro darbai apginti: Sophia, Mikas</li>
-      <li>Magistrantai: Margarita, Dominykas</li>
+      <li>Magistrantai: Dominykas</li>
       <li>Bakalauro darbai: Meda, Neilas, Eliza</li>
       <li>Doktorantų mokyklos: DESY, CERN (Šarūnas)</li>
       <li>CERN vasaros studento vadovas: Adam</li>
@@ -921,7 +921,7 @@ space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.9 }
   <div class="out">
     <div class="yr">2027<small>m. perspektyvos</small></div>
     <div class="tl">
-      <div class="d">4&nbsp;mln.&nbsp;EUR</div><div>sprendimai dėl dviejų ERC paraiškų, tarp jų AUGUSTAS</div>
+      <div class="d">4&nbsp;mln.&nbsp;EUR</div><div>sprendimai dėl dviejų ERC paraiškų (Mindaugas, Gediminas)</div>
       <div class="d">3</div><div>straipsniai: ECC metodo ir du Run&nbsp;2 analizės</div>
       <div class="d">Run&nbsp;3</div><div>doktorantų analizių rezultatai konferencijose</div>
       <div class="d">2027 10</div><div>Gustė – trečioji doktorantė; antrasis darbo seminaras su Japonijos teoretikais</div>
