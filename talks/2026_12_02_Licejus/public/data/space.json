@@ -473,7 +473,7 @@
     },
     {
      "type": "label",
-     "text": "molekulė",
+     "text": "molecule",
      "pos": [
       -5.8,
       -2.9,
@@ -486,7 +486,7 @@
     },
     {
      "type": "label",
-     "text": "kompaktiškas",
+     "text": "compact",
      "pos": [
       0,
       -2.9,
@@ -499,7 +499,7 @@
     },
     {
      "type": "label",
-     "text": "hadrokvarkonis",
+     "text": "hadroquarkonium",
      "pos": [
       5.8,
       -2.9,

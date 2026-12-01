@@ -175,7 +175,7 @@ space: { at: families, dim: 0.97 }   # the world nearly dark: the flat slide car
 The six quarks, then the recipes: mesons (a quark and an antiquark: π⁺ u d̄, K⁺ u s̄, D⁰ c ū, J/ψ c c̄, B⁺ u b̄, Υ b b̄),
 baryons (three quarks: p uud, n udd, Λ uds, Ω⁻ sss, Λc⁺ udc, Ξcc⁺⁺ ucc, Λb⁰ udb), and last five, u u d c c̄, a
 pentaquark, with four slow heartbeats as it comes to the front. The top quark stays dim: it decays before it can bind.
-The Lithuanian quark names: u aukštutinis, d žemutinis, s keistasis, c žavusis, b gražusis, t tikrasis.
+The quark names on screen are in English (the owner, 1 Dec: "english quark names"): up, down, strange, charm, bottom, top.
 Sources: PDG (quark model); LHCb, PRL 119 (2017) 112001 (Ξcc⁺⁺). (~1 min)
 -->
 
@@ -439,6 +439,7 @@ Sources: INSPIRE-HEP author record; M. Šarpis, PhD thesis, University of Bonn, 
 -->
 
 ---
+hide: true   # 1 Dec (the owner: "no need for lhcb vilniaus grupe slide"); remove the line to bring it back
 space: { at: project, dim: 0.6 }
 ---
 
@@ -539,9 +540,11 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      to LHCb, its collision, the cascade, the climb to the LHC and the FCC rings, „LHC – mano greitintuvas“,
      „FCC – jūsų greitintuvas“. „Starfire“ (Scott Buckley, CC BY 4.0) comes in, its 1:37 arrival on the collision. 1 Dec (the owner, of the close: "way way
      too loud"; "innoday had a good sound level"): level 0.22 (0.4), entering at 0.35 of it and opening on the arrival, as
-     Innoday's close (0.3, quiet before its peak). -->
-<VideoPlayer src="close2.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.22" start keys :drop="{ at: 18.85, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 0.35 }" />
+     Innoday's close (0.3, quiet before its peak). Then ("21 bad audio levels, should be even, I meant low pitch collision
+     bang, not low audio level"): Starfire at one even level, 0.3 (≈ the bed's 0.36: the file is 1,6 LU louder), no quiet entry;
+     the clip close3.mp4 carries the low hit on the collision (18,75 s), as the data clip's, and plays unmuted. -->
+<VideoPlayer src="close3.mp4" :controls="false" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
@@ -559,8 +562,8 @@ Sources: home.cern (FCC, 2025-11; LS3); ff.vu.lt (2025-09-22). (~1.5 min)
 space: { at: project, dim: 1, ambient: 0 }
 ---
 
-<VideoPlayer src="close_thanks2.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/starfire_finale.m4a" :level="0.22" keys />
+<VideoPlayer src="close_thanks3.mp4" :controls="false" transition="fade" />
+<StageSoundtrack src="audio/starfire_finale.m4a" :level="0.3" keys />
 <!-- 1 Dec (the owner: "no credits on the last slide"): the licence credits are in the notes below -->
 
 <!--

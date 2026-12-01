@@ -29,13 +29,15 @@ import { heartbeat } from './heartbeat.js'
 // 12 Nov (the owner: "too colorful, need to be a bit more blue, dark blue, see through, photo realistic"): every
 // flavour a dark blue glass ball, the six told apart by a step of hue inside blue (cyan to indigo) and by the
 // letter each carries; no red, amber, green or violet. See makeQuark for the glass.
+// 1 Dec (Licėjus; the owner: "english quark names"): the names in English, as physicists say them (up, charm, …);
+// the headings and the top quark's note in Lithuanian
 const FLAV = {
-  u: { name: 'aukštutinis', col: '#1c50b4', ui: '#8fbcf5', cell: [0, 0] },
-  c: { name: 'žavusis', col: '#12779c', ui: '#86d2ec', cell: [1, 0] },
-  t: { name: 'tikrasis', col: '#3a4660', ui: '#8c9ab3', cell: [2, 0] },
-  d: { name: 'žemutinis', col: '#102a7c', ui: '#7f9fe6', cell: [0, 1] },
-  s: { name: 'keistasis', col: '#17506f', ui: '#7fbbdc', cell: [1, 1] },
-  b: { name: 'gražusis', col: '#282c92', ui: '#9a9ee8', cell: [2, 1] },
+  u: { name: 'up', col: '#1c50b4', ui: '#8fbcf5', cell: [0, 0] },
+  c: { name: 'charm', col: '#12779c', ui: '#86d2ec', cell: [1, 0] },
+  t: { name: 'top', col: '#3a4660', ui: '#8c9ab3', cell: [2, 0] },
+  d: { name: 'down', col: '#102a7c', ui: '#7f9fe6', cell: [0, 1] },
+  s: { name: 'strange', col: '#17506f', ui: '#7fbbdc', cell: [1, 1] },
+  b: { name: 'bottom', col: '#282c92', ui: '#9a9ee8', cell: [2, 1] },
 }
 // the frame: cells 92 px, 10 px apart, from (56, 128), on the 980 × 551 slide
 const W = 980, H = 551.25
@@ -394,7 +396,7 @@ onBeforeUnmount(dispose)
 <template>
   <div ref="root" class="qr" :class="{ still, out: frameOut }">
     <canvas v-show="!still" ref="cv" class="qr-gl" />
-    <img v-if="still" class="qr-still" :src="stillSrc" alt="The six quarks and the hadrons made of them; the pentaquark P_c⁺ (u u d c c̄) in front" />
+    <img v-if="still" class="qr-still" :src="stillSrc" alt="Šeši kvarkai ir iš jų sudaryti hadronai; priekyje pentakvarkas P_c⁺ (u u d c c̄)" />
     <template v-if="!still">
       <!-- the frame: up, charm, top over down, strange, bottom -->
       <div class="qr-frame" :style="{ left: CX - 12 + 'px', top: CY - 12 + 'px', width: 3 * CELL + 2 * GAP + 24 + 'px', height: 2 * CELL + GAP + 24 + 'px' }" />
@@ -404,7 +406,7 @@ onBeforeUnmount(dispose)
           <span class="sym">{{ q }}</span><span class="nm">{{ f.name }}</span>
         </div>
       </template>
-      <div class="qr-topnote" :class="{ on: topDim }" :style="{ left: CX + 'px', top: CY + 2 * CELL + GAP + 22 + 'px' }">top decays before it can bind</div>
+      <div class="qr-topnote" :class="{ on: topDim }" :style="{ left: CX + 'px', top: CY + 2 * CELL + GAP + 22 + 'px' }">t kvarkas suyra nespėjęs sudaryti hadrono</div>
       <div v-for="(l, i) in labels" :key="i" :class="l.cls" :style="l.cls === 'ql'
         ? { transform: `translate(${l.x}px, ${l.y}px) translate(-50%, -50%) scale(${(l.size / 48).toFixed(4)})`, fontSize: '48px', opacity: l.op }
         : { transform: `translate(${l.x}px, ${l.y}px) translate(${l.cls.includes('left') ? '0' : '-50%'}, 0)`, fontSize: l.size + 'px', opacity: l.op }" v-html="l.html" />
