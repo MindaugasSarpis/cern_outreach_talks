@@ -75,7 +75,7 @@ name     = "close_thanks2.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 17, no audio."
+notes    = "Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 18, at most 8 Mbit/s (10.1 at crf 17 failed preflight), no audio."
 [[videos]]
 name     = "data2019e.mp4"
 profile  = "remux"
