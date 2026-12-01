@@ -24,6 +24,12 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, afternoon: **Deployed:** commit 3baa3d2 (the owner's review, Decisions), Pages run 46650634066 (success),
+  URL 200, the live walk passed; `talk ready` passed with nothing skipped but the plates (none: the old ones were of the
+  first order and were dropped) and the pptx. On the release, sizes checked: vilnius_zoom, data2019e, route_0 … route_6,
+  close_thanks2 (the road's and the thanks' clips at crf 18, at most 8 Mbit/s: preflight's 10 Mbit/s ceiling). The
+  clickable road checked on the live deck in headless Chromium: each press plays its leg over the last, a step back
+  shows the earlier leg at its end. Not heard by anyone: the new hit on 14, Starfire at 0.22.
 - 2026-12-01: **Deployed:** commit 79fae95, Pages run 46642563030 (success), URL 200, the live walk passed.
   `talk ready` passed on it with nothing skipped but the plates (none recorded yet) and the pptx. All ten talk clips
   on the release `videos-2026-12-02-licejus` (sizes checked); lhcb.mp4 from the library. 24 slides.
