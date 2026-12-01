@@ -274,9 +274,8 @@ and `pnpm talk ready` runs with its lint step.
 6. Slide 3: the ~200 in Vilnius is still VU's forecast (the owner gave ~300 with the remote ones
    on 1 Dec); a check-in count would settle it. The poster count (21) is from the registration
    list.
-7. Slide 17: the Nagoya line reads the owner's "nagoya, Neilas, Dominykas, Meda, Sarunas, Ruta
-   also gave talks" as talks at the Nagoya workshop (the workshop's Indico needs a login; not
-   confirmed); the students' talk titles; summer talks; Confinement 2026.
+7. Slide 20 (optional): the students' talk titles at Nagoya (the speakers are confirmed, the owner,
+   1 Dec); summer talks; Confinement 2026.
 8. Slide 5: the sponsor list and its tiers; one logo of the grid was not read („VVT“?).
 9. Slide 19 (optional): Mikas' thesis topic; the BSc theses' topics and dates.
 10. Slides 13 and 16: the state of the VELO work and of the three papers on the day of the talk;
@@ -297,14 +296,9 @@ and `pnpm talk ready` runs with its lint step.
     planned for Long Shutdown 3 (the LIS, Upgrade II roles), when the ERC decisions come, the 2027
     masterclass date, and the steps of the CERN membership the group takes part in.
 
-15. Slide 22: is AUGUSTAS one of the two ERC proposals of 2026 (4 M EUR together)? Until known the
-    finale shows both facts apart (its row: „paraiška AUGUSTAS“). Slide 16: a photo of the embassy event of
-    18 Nov (still none).
+15. Slide 17 (the Japan project): a photo of the embassy event of 18 Nov (still none).
 16. The talk runs 18.3 min by the lint against 15 (limit 15.8): `ready` refuses until the owner skips
     the lint step, raises `duration`, or names slides to drop.
-17. Slide 16: the year of Adam's PJAS ("Jan, Feb"): the slide says 01–02 among the 2026 items. The
-    Nagoya line of slide 20: Šarūnas's talk there is confirmed by his own list; Rūta's, Meda's,
-    Neilas' and Dominykas' still rest on the owner's note.
 
 ## Talk-owned code
 
@@ -421,6 +415,12 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, the owner, "total ok, yes, yes, yes", to four questions: the funds total of 472,4 with
+  the students' Erasmus+ and LMT money stays; AUGUSTAS is one of the two ERC proposals of 4 M EUR, so
+  the finale has one ERC row, „4 mln. EUR – sprendimai dėl dviejų ERC paraiškų, tarp jų AUGUSTAS“
+  (the AUGUSTAS slide stays); Adam's PJAS of January–February was in 2026; the Nagoya speakers (Rūta,
+  Šarūnas, Meda, Neilas, Dominykas) are right. Those open questions are closed.
 
 - 1 Dec 2026, the owner: "brown can be removed". The data slide's open-data step says „Run 1 atvėrimas“
   only; the Brown University paper (arXiv:2609.09275) left the slide, its notes and its facts line
