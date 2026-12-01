@@ -1,7 +1,7 @@
 {
-  "name": "talk-2026-12-00-ldfk",
+  "name": "talk-2026-12-02-ldfk",
   "private": true,
-  "description": "LHCb Vilnius 2026 m. ataskaita (2026_12_00)",
+  "description": "LHCb Vilnius 2026 m. ataskaita (2026_12_02)",
   "scripts": {
     "dev": "slidev deck.md",
     "build": "slidev build deck.md",

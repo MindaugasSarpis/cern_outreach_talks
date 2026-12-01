@@ -1,4 +1,4 @@
-# LHCb Vilnius 2026 m. ataskaita (talks/2026_12_00_LDFK)
+# LHCb Vilnius 2026 m. ataskaita (talks/2026_12_02_LDFK)
 
 The notes for this talk. Sessions read this file first, then the root
 CLAUDE.md. Keep it current: Status after each deploy, Decisions as the owner
@@ -23,7 +23,7 @@ makes them, Figures as they are checked. The repo is public: private context
 - Slot: up to 10 min and a few minutes of questions, "a little more" for
   the LHCb group. `duration: 15min`; `pnpm talk map ldfk` gives the minutes,
   the 2:28 film and the 16 s module clip in them (14.7 on 27 Nov).
-- Date: not fixed. The directory carries `2026_12_00` as a placeholder.
+- Date: 2 December 2026, 14:10–14:30 (the owner, 1 Dec 2026); the directory was `2026_12_00_LDFK` until 1 Dec.
 - Delivery: the consortium wants the file in its MS Teams folder „2026 m.
   grupių ataskaitos“ (the owner uploads the PDF).
 - Venue and screen: unknown; 16:9.
@@ -161,8 +161,8 @@ makes them, Figures as they are checked. The repo is public: private context
   again (the open marks stay on the slides). The PDF in `public/` is of this version. What changed is
   under Decisions.
 - Branch `talk/ldfk`, worktree `.claude/worktrees/ldfk` (`pnpm talk open ldfk`)
-- URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_00_LDFK/
-  (the PDF: `…/2026_12_00_LDFK/LHCb_Vilnius_2026_ataskaita.pdf`)
+- URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_LDFK/
+  (the PDF: `…/2026_12_02_LDFK/LHCb_Vilnius_2026_ataskaita.pdf`)
 - The aftermovie `lhcb_week_aftermovie.mp4` (Innoday's web encode, copied
   from its venue bundle on this machine) is published on this talk's release
   `videos-2026-12-00-ldfk` (25 Nov 2026).
@@ -240,7 +240,7 @@ source line in its slide's notes.
 | 100 k EUR | the ministry's funding for LHCb Week | the group briefings of 13 Jan and 14 Apr 2026 | CHECK |
 | 65 k EUR | LHCb Week's funds from the private sector, Go Vilnius' contribution merged into it (20 k EUR in the briefings) | the owner's word (27 Nov 2026) | OK |
 | 197 k EUR, Aug 2025 – Jul 2027 | PHANTOM's maximum grant amount and dates | the grant agreement (project 101244743) | CHECK (show it publicly?) |
-| 472,4 k EUR (462 before 1 Dec) | the sum of the six budget rows (197 + 100 + 100 + 65 + 6,612 + 3,8; Erasmus+ 3 × 2 204 EUR, LMT 2 000 + 1 800 EUR, the owner 1 Dec) | arithmetic on the rows above | OK as a sum |
+| 527,4 k EUR (472,4 earlier on 1 Dec, 462 before) | the sum of the seven budget rows (197 + 100 + 100 + 55 + 65 + 6,612 + 3,8; VU's 55 for LHCb Week the owner's word, 1 Dec; Erasmus+ 3 × 2 204 EUR, LMT 2 000 + 1 800 EUR, the owner 1 Dec) | arithmetic on the rows above | OK as a sum |
 | 100 k EUR, Apr 2026 – Mar 2028 | the Lithuania–Japan project | the group briefing of 14 Apr 2026; the Tokyo talk | OK |
 | 2, 4 M EUR | ERC proposals | the group briefing of 14 Oct 2026 | OK |
 | 140, 16, 1 231, 15 | the course's students, lectures, slides, seminars | VU's educational-initiative report, 28 Oct 2026 | OK |
@@ -283,8 +283,6 @@ and `pnpm talk ready` runs with its lint step.
     on the owner's word only).
 11. Slide 14 (optional): the place and dates of the October 2027 workshop; the project's start
     (1 May in the briefing, April 2026 in the Tokyo talk).
-12. The date is known now (2 Dec 2026, 14:10–14:30): the directory still carries `2026_12_00`,
-    kept so the deployed URL and the PDF link do not change the day before the talk.
 13. The hexes: Adam's tile is still the 360 px selfie (Drive's Adam.png is 128 px); Anni's,
     Karolina's and Margarita's originals are 387, 472 and 480 px wide, so their tiles are their
     native size; Anni's narrow selfie is centred by `zoom`; Venera's original is soft; Šarūnas' and
@@ -296,9 +294,7 @@ and `pnpm talk ready` runs with its lint step.
     planned for Long Shutdown 3 (the LIS, Upgrade II roles), when the ERC decisions come, the 2027
     masterclass date, and the steps of the CERN membership the group takes part in.
 
-15. Slide 17 (the Japan project): a photo of the embassy event of 18 Nov (still none).
-16. The talk runs 18.3 min by the lint against 15 (limit 15.8): `ready` refuses until the owner skips
-    the lint step, raises `duration`, or names slides to drop.
+16. The talk runs 18.3 min by the lint against 15: the owner chose to skip the length check (1 Dec).
 
 ## Talk-owned code
 
@@ -373,7 +369,7 @@ and `pnpm talk ready` runs with its lint step.
     (37) counts articles and programmes, the report every mention.
   - The slide „Doktorantai ir podoktorantė“ (three steps) is gone; what it said of Rūta, Šarūnas
     and Anni is in the notes of the directions slide. It is in 370b103
-    (`git show 370b103:talks/2026_12_00_LDFK/deck.md`).
+    (`git show 370b103:talks/2026_12_02_LDFK/deck.md`).
   - The aftermovie is slide 2, straight after the title, and no longer sits between the LHCb Week
     slides. Claude's call: the title stays slide 1 and not the film, so that the PDF opens on the
     title, the film has a slide before it to buffer, and the press that starts it lets the browser
@@ -406,8 +402,8 @@ and `pnpm talk ready` runs with its lint step.
 - The grains of the module: `bake/lis_module.py` (FreeCAD reads the CAD's STEP file, which is not
   in the repository). Groups: fibre mats, panels, cold box, electronics, cooling, light injection.
 - The PDF and print take `public/stills/NN.jpg`, the world alone at each slide's pose:
-  `node talks/2026_12_00_LDFK/node_modules/slidev-addon-stage/bin/shots.mjs /tmp/talk-ldfk/site
-  talks/2026_12_00_LDFK/public/stills --stills` through `pnpm talk render --`, after a build; make
+  `node talks/2026_12_02_LDFK/node_modules/slidev-addon-stage/bin/shots.mjs /tmp/talk-ldfk/site
+  talks/2026_12_02_LDFK/public/stills --stills` through `pnpm talk render --`, after a build; make
   them again after a pose or the space file changes, then export the PDF.
 - Without WebGL the stage shows the still, drifting (no plates recorded: `pnpm talk record ldfk
   --plates` and a publish would add them).
@@ -415,6 +411,36 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, late night, the owner: "skip the length check, see if the flow is good"; "make sure there
+  are no sloppy or marketing-like phrases"; the embassy photo; "Ramunas in ldfk with detektoriu
+  technologijos"; "With budgets - VU 55k for LHCb week". Done, from an outside reader's flow and copy
+  pass over the PDF (a fresh subagent):
+  - Order: the LHCb Week block's kicker is „2026 LHCb savaitė (2 punktas)“, so the point numbers after
+    it run 1, 3, 4, 5, 6 in order; the table „Adam ir Šarūnas“ (kicker 2–6) moved from between points 3
+    and 4 to after the students' slide, as a summary before the 2027 part.
+  - The embassy photo (the owner's, 18 Nov) beside Nagoya's on slide 16, both whole (Nagoya's at 2:1,
+    cut from the ceiling, not the people); the next workshop's date is left to the finale.
+  - Copy: no quoted superlative (LRT's „didžiausias … susitikimas“ headline left slide 5); „~200 fizikų
+    Vilniuje (VU prognozė)“; „paminėjimų auditorijų suma“ for the 11,9 M; „35 paminėjimai“; Meda and
+    Dominykas no longer listed in the VELO group (only Eliza); „ECC metodo ir du Run 2 analizės“
+    straipsniai on the finale; one name for the Japan project („Penta-Charm“); HIγS as a proposal;
+    „Kolaboracijos tarybos posėdis“; „Europos horizontas“; „dalyvių mokesčiai“; ECC and FSR spelled
+    out, „(DPA)“ dropped; dates with „d.“ and no-break spaces before „m.“; the straight apostrophe in
+    „Lithuania’s“; „1,5; 2,5 ir 4,5“; the Open Readings date 04 27 in the talks list; the media chart's
+    caption „71 įrašas … (Fizikos fakulteto suvestinė)“.
+  - Ramūnas is picked out with the detector direction; VU's 55 k EUR for LHCb Week is its own row, the
+    total 527,4 (it was in no other row).
+  - Left as questions (they would change owner-given content): whether ~200 should go; the LMT-funded
+    3-week stay of Neilas (no sum in the table); „Run 1 atvėrimas“ is past work; „Physics in Advent“
+    and the LRT nomination say no who; Mikas' thesis topic; VTT unexplained; the directions' order
+    (spectroscopy, data, detector) against point 3's (detector, then data).
+
+- 1 Dec 2026, the owner: "ldfk date is also 02-12-2026". The talk is `talks/2026_12_02_LDFK` (was
+  `2026_12_00_LDFK`); its URL is …/cern_outreach_talks/2026_12_02_LDFK/ and the old one stops answering
+  after the deploy. The video release keeps its tag `videos-2026-12-00-ldfk` (deck `videos.release`,
+  `videos.toml`): renaming a release with assets on it the night before was not worth the risk. The
+  private brief keeps its file name.
 
 - 1 Dec 2026, the owner, "total ok, yes, yes, yes", to four questions: the funds total of 472,4 with
   the students' Erasmus+ and LMT money stays; AUGUSTAS is one of the two ERC proposals of 4 M EUR, so
@@ -616,7 +642,7 @@ and `pnpm talk ready` runs with its lint step.
     slides 4 to 7 before slide 3.
   - Report only (Claude's reading of "now only report for 2026"): the 2027 slide, the honeycomb's
     2027 step and „ir 2027 m. perspektyvos“ on the cover are gone. They are in e3e04c3
-    (`git show e3e04c3:talks/2026_12_00_LDFK/deck.md`). Gustė (from October 2027) stays as one
+    (`git show e3e04c3:talks/2026_12_02_LDFK/deck.md`). Gustė (from October 2027) stays as one
     line under the PhD slide and one under new topics.
   - LHCb Week: five slides became three (facts with the programme folded in, the film, partners
     with the media). The programme's three stills and the audience-reach panel are gone.
@@ -687,6 +713,6 @@ and `pnpm talk ready` runs with its lint step.
 pnpm talk check ldfk     # the lockfile, videos:check, a build into /tmp/talk-ldfk/site
 pnpm talk lint ldfk      # 0 errors; CHECK and WORDS warnings are expected
 pnpm talk shots ldfk --sheet
-pnpm -C talks/2026_12_00_LDFK export --with-clicks   # the PDF, one page per click; move it into public/
+pnpm -C talks/2026_12_02_LDFK export --with-clicks   # the PDF, one page per click; move it into public/
 pnpm talk ready ldfk     # before the venue: needs the open marks settled
 ```
