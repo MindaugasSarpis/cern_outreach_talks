@@ -439,8 +439,9 @@ and `pnpm talk ready` runs with its lint step.
     caption „71 įrašas … (Fizikos fakulteto suvestinė)“.
   - Ramūnas is picked out with the detector direction; VU's 55 k EUR for LHCb Week is its own row, the
     total 527,4 (it was in no other row).
-  - Left as questions (they would change owner-given content): whether ~200 should go; the LMT-funded
-    3-week stay of Neilas (no sum in the table); „Run 1 atvėrimas“ is past work; „Physics in Advent“
+  - Left as questions (they would change owner-given content): whether ~200 should go (the owner, 1 Dec:
+    "yes", keep it as „VU prognozė“; closed); the LMT-funded 3-week stay of Neilas (the owner: "can add";
+    no amount in his Drive or mail, so no row until he gives the sum); „Run 1 atvėrimas“ is past work; „Physics in Advent“
     and the LRT nomination say no who; Mikas' thesis topic; VTT unexplained; the directions' order
     (spectroscopy, data, detector) against point 3's (detector, then data).
 
