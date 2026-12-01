@@ -24,6 +24,9 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, night: **Deployed:** commit c382aaa, Pages run 46715256761 (success), URL 200, `ready` passed: the
+  Lyceum zoom (slide 2), the English names, the group photo hidden, the low hit on both collisions, Starfire even, the
+  plates of the new order. Not heard by anyone: the hits and Starfire at 0.3.
 - 2026-12-01, evening: **Deployed:** commit 143b3bb, Pages run 46696317455 (success), URL 200, the live walk passed;
   `ready` passed. close2.mp4 on the release: the close recorded again with the person beside LHCb at weight 0.3 (the
   owner: "don't like the extremities and head glowing on this one"); the plates are unchanged (close is a clip slide).
