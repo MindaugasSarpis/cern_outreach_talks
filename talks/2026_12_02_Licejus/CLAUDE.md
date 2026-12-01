@@ -24,6 +24,9 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, evening: **Deployed:** commit 143b3bb, Pages run 46696317455 (success), URL 200, the live walk passed;
+  `ready` passed. close2.mp4 on the release: the close recorded again with the person beside LHCb at weight 0.3 (the
+  owner: "don't like the extremities and head glowing on this one"); the plates are unchanged (close is a clip slide).
 - 2026-12-01, later: **Deployed:** commit d47edcb, Pages run 46653890357 (success), URL 200, the live walk passed;
   `talk ready` passed with the plates: 12 of the reordered deck on the release (sizes checked), for a machine without
   WebGL (lhcb.mp4's slide has none: a library clip, played as itself).
