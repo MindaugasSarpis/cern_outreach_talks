@@ -52,7 +52,7 @@ equations flying past · 6 the quark recipes, „Kvarkai: šešios rūšys“, t
 2018 · 8 the LHC tunnel: 27 km, 13,6 TeV, −271,3 °C · 9 lhcb.mp4 · 10 the LHCb detector, 5 600 t · 11 the collaboration,
 1 891 · 12 Stumpe's touchscreen, 1972 · 13 the first website, 1990 · 14 data2019e.mp4: the 2019 pentaquarks, the smooth
 low hit · 15 the Dalitz plot · 16 the pentaquark full screen, heartbeats (QuarkRecipes, skip 28,4 s) · 17 molecule,
-kompaktiškas, hadrokvarkonis · 18 the road, one press a leg (route_0 … route_6) · 19 the Vilnius group · (hidden: 13 VU
+compact, hadroquarkonium · 18 the road, one press a leg (route_0 … route_6) · (hidden: the Vilnius group, 13 VU
 summer students; 38,3 TB open data; the SciFi photo) · 20 lis_flag_50.mp4 · 21 close.mp4, Starfire on the collision,
 „LHC – mano greitintuvas“, „FCC – jūsų greitintuvas“ · 22 close_thanks.mp4, „Ačiū už dėmesį“, no credits on screen.
 
@@ -121,7 +121,8 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
 
 - 2026-12-01, evening (the owner: "english quark names"): the six quark names in the recipes' frame in English (up, charm,
   top, down, strange, bottom); the headings stay Lithuanian, and the top quark's note, which was still English, is now
-  „t kvarkas suyra nespėjęs sudaryti hadrono“.
+  „t kvarkas suyra nespėjęs sudaryti hadrono“. Then ("english names") the three pictures' labels too: molecule,
+  compact, hadroquarkonium (space.json). And ("no need for lhcb vilniaus grupe slide"): the group photo hidden.
 
 ## Open (for the owner)
 

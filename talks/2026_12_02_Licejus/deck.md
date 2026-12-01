@@ -439,6 +439,7 @@ Sources: INSPIRE-HEP author record; M. Šarpis, PhD thesis, University of Bonn, 
 -->
 
 ---
+hide: true   # 1 Dec (the owner: "no need for lhcb vilniaus grupe slide"); remove the line to bring it back
 space: { at: project, dim: 0.6 }
 ---
 
