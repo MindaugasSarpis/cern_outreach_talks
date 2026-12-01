@@ -438,7 +438,7 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
-clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"): the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
+clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"; then "just do the quick bounding around (like 5 seconds) and then i zoom in on click"): the route at 5,5× (route_quick.mp4, 5,9 s), the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
 # (clicks: 6 and <ClipSteps> until 1 Dec night; the owner: "on map clicks the particles rerender, can just do the quick one":
 #  each press's leg was its own take, so the background grains stood elsewhere at every join)
 ---
@@ -446,7 +446,7 @@ clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around a
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route_jumps.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="route_quick.mp4" muted :controls="false" transition="fade" />
 <!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_dive.mp4" muted />) -->
 <ClipSteps :srcs="['route_dive.mp4']" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
@@ -571,8 +571,15 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      (6,5) and the bed out over 9 s (4,5); close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py). Then ("fade in audio for longer to slide 22 and
      at the same level as other soundtrack now it blasts at first then quiets donwn"): the clips' riser and hit at volume 0.4 (they
      are -16 LUFS, the bed plays at about 0.3 of that), Starfire in over 16 s and the bed out over 12 s. -->
-<VideoPlayer src="close4.mp4" :controls="false" :volume="0.4" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 12000, xfade: 16000, quiet: 1 }" />
+<VideoPlayer src="close6.mp4" :controls="false" :volume="0.5" transition="fade" />
+<!-- 1 Dec, late night (the owner: "slide 21 still huge jump in audio!!! and then the effect is silent. Please reevaluate this from
+     scratch. The jump is on slide transition not on collision, the colision is then tuned down. Needs to be tidied up"): the
+     toolkit's drop (a cross-fade into Starfire, the clip's speed nudged to the music) is gone. The clip carries the whole sound,
+     mixed offline at measured levels (videos/manifest.toml): Starfire in from silence through its own quiet opening, at the bed's
+     loudness after its arrival (about -24 LUFS, as the bed plays at 0.38), the riser and the low hit about 10 dB over it on the
+     collision; the bed here only fades out, over 10 s, on the slide's own clock. The files are at -16 LUFS (the venue's rule) and play at
+     volume 0.5 / 0.55, which is the mix's level. -->
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.38" keys :drop="{ at: 9999, file: 'audio/wonder_bed.m4a', hit: 0, duck: 0, out: 0, fade: 10000, clock: 'music' }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
@@ -590,12 +597,12 @@ Sources: home.cern (FCC, 2025-11; LS3); ff.vu.lt (2025-09-22). (~1.5 min)
 space: { at: project, dim: 1, ambient: 0 }
 ---
 
-<VideoPlayer src="close_thanks4.mp4" :controls="false" :volume="0.4" transition="fade" />
+<VideoPlayer src="close_thanks6.mp4" :controls="false" :volume="0.55" transition="fade" />
 <!-- 1 Dec night (the owner: "on 23 particles keep flying, some orbiting so it doesn't end up just stuck"): the word's grains drift,
      a fifth orbit it, a sixth stream out as sparks (that deck's accel.js word shader, for this take); 43 s, then its loop
      (for videos:check: <VideoPlayer src="close_thanks4_loop.mp4" muted loop />) -->
 <ClipLoop src="close_thanks4_loop.mp4" />
-<StageSoundtrack src="audio/starfire_finale.m4a" :level="0.3" keys />
+<!-- (no toolkit music here since 1 Dec late night: the clip carries Starfire from its downbeat, on the collision, with the hit) -->
 <!-- 1 Dec (the owner: "no credits on the last slide"): the licence credits are in the notes below -->
 
 <!--

@@ -1,0 +1,57 @@
+{
+  "fingerprint": "da5ba99e6055e99eab53a165285defed34ecbd94",
+  "fps": 25,
+  "hold": 20,
+  "slides": [
+    1,
+    5,
+    6,
+    7,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+  ],
+  "bytes": {
+    "01-plate.mp4": 9845728,
+    "05-plate.mp4": 11274204,
+    "06-plate.mp4": 7768364,
+    "07-plate.mp4": 4397175,
+    "11-plate.mp4": 5238411,
+    "12-plate.mp4": 5377433,
+    "13-plate.mp4": 3302619,
+    "14-plate.mp4": 3097341,
+    "16-plate.mp4": 79038,
+    "17-plate.mp4": 5038738,
+    "18-plate.mp4": 54265964
+  },
+  "settle": {
+    "01-plate.mp4": 1.92,
+    "05-plate.mp4": 7.56,
+    "06-plate.mp4": 4.52,
+    "07-plate.mp4": 4.52,
+    "11-plate.mp4": 2.4,
+    "12-plate.mp4": 2.4,
+    "13-plate.mp4": 4.52,
+    "14-plate.mp4": 2.4,
+    "16-plate.mp4": 1.8,
+    "17-plate.mp4": 4.52,
+    "18-plate.mp4": 96
+  },
+  "capped": {
+    "01-plate.mp4": false,
+    "05-plate.mp4": false,
+    "06-plate.mp4": false,
+    "07-plate.mp4": false,
+    "11-plate.mp4": false,
+    "12-plate.mp4": false,
+    "13-plate.mp4": false,
+    "14-plate.mp4": false,
+    "16-plate.mp4": false,
+    "17-plate.mp4": false,
+    "18-plate.mp4": false
+  }
+}
