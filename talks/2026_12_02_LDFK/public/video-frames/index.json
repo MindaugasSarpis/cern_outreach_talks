@@ -1,8 +1,26 @@
 {
   "version": 1,
   "clips": {
-    "lhcb_to_fcc.mp4": {
-      "file": "lhcb_to_fcc.mp4.jpg",
+    "labas_rytas_lhcb.mp4": {
+      "file": "labas_rytas_lhcb.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 14,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 55.0,
+      "poster": "labas_rytas_lhcb.mp4.poster.jpg",
+      "lit": 8.0,
+      "poster_at": "0:08"
+    },
+    "lhcb_to_fcc2.mp4": {
+      "file": "lhcb_to_fcc2.mp4.jpg",
       "tile": [
         320,
         180
@@ -15,7 +33,7 @@
         1080
       ],
       "duration": 28.3,
-      "poster": "lhcb_to_fcc.mp4.poster.jpg",
+      "poster": "lhcb_to_fcc2.mp4.poster.jpg",
       "lit": 0.0
     },
     "lhcb_week_aftermovie.mp4": {
@@ -52,8 +70,8 @@
       "poster": "lis_flag_50.mp4.poster.jpg",
       "lit": 0.0
     },
-    "lis_in_lhcb.mp4": {
-      "file": "lis_in_lhcb.mp4.jpg",
+    "lis_in_lhcb2.mp4": {
+      "file": "lis_in_lhcb2.mp4.jpg",
       "tile": [
         320,
         180
@@ -66,8 +84,26 @@
         1080
       ],
       "duration": 16.0,
-      "poster": "lis_in_lhcb.mp4.poster.jpg",
+      "poster": "lis_in_lhcb2.mp4.poster.jpg",
       "lit": 0.0
+    },
+    "panorama_lhcb.mp4": {
+      "file": "panorama_lhcb.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 11,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 41.8,
+      "poster": "panorama_lhcb.mp4.poster.jpg",
+      "lit": 30.0,
+      "poster_at": "0:30"
     }
   }
 }

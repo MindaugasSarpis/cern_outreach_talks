@@ -1,0 +1,87 @@
+# Talk-OWNED clips only. Clips from the slidev-videos library
+# (https://github.com/MindaugasSarpis/slidev-videos, src/slidev_videos/shared.toml)
+# are inherited by name — reference them in the deck, never list them here.
+#
+# POLICY (since 2026-07-18): venues play the 1080p H.264 web tier, loudness
+# -16 LUFS. No HQ tier. Run `pnpm videos:preflight` before the talk.
+# Profiles: remux | standard | standard-tight | silent-loop | high-motion
+
+[defaults]
+# release_tag comes from videos.toml (videos-2026-12-00-ldfk).
+
+# [[videos]]
+# name    = "example_clip.mp4"
+# profile = "standard"
+# used_in = ["deck"]
+# notes   = "What this clip is and where it came from."
+
+[[videos]]
+name    = "lhcb_week_aftermovie.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+The LHCb Week Vilnius aftermovie, whole (2:28, its own music), film by Nebula \
+Moments (Rimantas Unkevičius). The same clip as Innoday's (its manifest has the \
+source and the cue points). Source: the owner's Drive, \
+2026-09-14_LHCb_Week_Vilnius/CERN Aftermovie_4K_HQ_final.mp4. The web copy on this talk's release \
+(1920x1080 H.264, AAC) is Innoday's encode, taken from its venue bundle and \
+published on 25 Nov 2026; the raw is not in this machine's raw bank."""
+
+[[videos]]
+name    = "lis_flag_50.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+A Blender render of one SciFi module: the camera pans down it to the cold box that holds the \
+light injection system, and a laser draws the Lithuanian flag on the box (16,4 s, silent, 50 fps). \
+Užsikrauk karjerai's cut of Innoday's lis_flag.mp4 (its manifest has the source and the ffmpeg \
+line); the web copy on this talk's release is that talk's encode, downloaded from its release \
+videos-2026-10-26-uzsikraukkarjerai on 27 Nov 2026. The raw is not in this machine's raw bank."""
+
+[[videos]]
+name    = "lis_in_lhcb2.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+lis_in_lhcb.mp4 re-cut (a re-cut never reuses a release name) from close2.mp4 on the release \
+videos-2026-12-02-licejus, the close re-recorded on 1 Dec 2026 with the person's grains at weight \
+0,3 (the owner: "don't like the extremities and head glowing on this one"): its first 16 s; \
+ffmpeg -i close2.mp4 -t 16 -c:v libx264 -preset slow -crf 18 -maxrate 8M -bufsize 8M -pix_fmt yuv420p \
+-movflags +faststart -an lis_in_lhcb2.mp4."""
+
+[[videos]]
+name    = "lhcb_to_fcc2.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+lhcb_to_fcc.mp4 re-cut from close2.mp4 (as lis_in_lhcb2.mp4 above), the same 17,0 to 45,3 s; crf 18, \
+-maxrate 8M -bufsize 8M, -an. Its print poster (public/video-frames/lhcb_to_fcc2.mp4.poster.jpg) is \
+set by hand to the clip's last frame, the LHC and FCC rings, under the 2027 outlook."""
+
+[[videos]]
+name    = "labas_rytas_lhcb.mp4"
+profile = "remux"
+poster  = "0:08"
+used_in = ["deck"]
+notes   = """\
+LRT „Labas rytas, Lietuva“, 14 Sep 2026 (the item „Pirmąkart Lietuvoje – CERN mokslininkų susitikimas: \
+kas ta tamsioji materija?“, https://www.lrt.lt/mediateka/irasas/2000863035/), Prof. Tim Gershon (LHCb \
+spokesperson) and Dr Mindaugas Šarpis in the studio. Two pieces of the item's video (LAB09826), 55 s: \
+0:29,55–0:51,85 (the host introduces both) and 10:40,2–11:12,8 (Gershon, in Lithuanian voice-over: \
+he hopes LHCb Week inspires young Lithuanians to do a PhD with Mindaugas and his colleagues). \
+Downloaded with yt-dlp on 1 Dec 2026; cut with ffmpeg (trim, 0,15–0,4 s fades, concat), \
+loudnorm I=-16 TP=-1.5, libx264 crf 20 maxrate 7.5M, AAC 160k. © LRT; shown with credit in the notes \
+(the owner's request, 1 Dec 2026)."""
+
+[[videos]]
+name    = "panorama_lhcb.mp4"
+profile = "remux"
+poster  = "0:30"
+used_in = ["deck"]
+notes   = """\
+LRT „Panorama“, 14 Sep 2026, 21:18 (https://www.lrt.lt/mediateka/irasas/2000863225/panorama), the item \
+„Lietuviai tyrinėja visatą“ on LHCb Week. Two pieces, 41,8 s: 30:39,9–30:55,45 (Tim Gershon: matter and \
+antimatter, a question still not understood) and 31:12,7–31:38,9 (the reporter: VU is one of the \
+experiment's institutes beside MIT, Oxford and Cambridge; Mindaugas Šarpis: an equal member, 55 PB of \
+data, quadrillions of collisions). Downloaded with yt-dlp on 1 Dec 2026; cut and normalised as \
+labas_rytas_lhcb.mp4. © LRT; credit in the notes (the owner's request, 1 Dec 2026)."""
