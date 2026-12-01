@@ -62,7 +62,7 @@ Who is speaking, a Lyceum graduate; what the next half hour shows: CERN, the par
 space: { at: lhc, dist: 22, yaw: 15, pitch: 22 }
 ---
 
-<VideoPlayer src="licejus_zoom3.mp4" muted :controls="false" />
+<VideoPlayer src="licejus_web.mp4" muted :controls="false" transition="fade" />
 <!-- „Age of Wonder“ (Scott Buckley, CC BY 4.0), the Tokyo talk's bed, from here to the close; `+` / `-` set the level -->
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
@@ -75,26 +75,9 @@ with this? and make like a full length version? With these warp effects, they lo
 land of Lithuania (its 30 s on one smooth speed ramp, 0,85× to about 1,6×), a warp building into the join (24,9 s, on the
 music's phrase turn), then Užsikrauk karjerai's zoom from its climb into the clouds: the Earth from space, the galaxy
 with its warp past the stars (on the music's swell, 36–41 s), the cosmic web from about 54 s, opening slowly. It ends on the web
-and waits for the press; the next slide breaks that picture into grains. No caption. Made by videos/clips/licejus_zoom.py. (~1 min)
--->
-
----
-space: { at: proton, dim: 1, ambient: 0 }   # the world dark under the clip
----
-
-<!-- 1 Dec night (the owner: "we also need the expansion funnel slide like uzsikrauk karjerai", "with that transition from
-     frame to 3d rendering"): Užsikrauk karjerai's slide 3 recorded as a clip: the zoom's last picture of the cosmic web
-     holds, breaks into grains and stands up as the 3D web, the camera flies through it and comes back to the picture's
-     viewpoint -->
-<VideoPlayer src="web_grains.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
-
-<!-- facts: cosmic-web-simulation-filaments-voids -->
-
-<!--
-web_grains.mp4 (32 s, recorded from Užsikrauk karjerai's slide 3, its own pin): the cosmic web at its largest scale,
-galaxy filaments and the voids between them (a cosmological simulation's visualisation: NCSA Advanced Visualization Lab,
-„Cosmic Bubble Bath“), as a picture that breaks into grains; a flight through it in depth. (~0.5 min)
+and, with no press and no particle transition (the owner, 1 Dec night: "transition to slide 3 3d space should be automatic and
+without this pixelation effect"), Užsikrauk karjerai's web slide follows in the same clip (licejus_web.mp4 = licejus_zoom3.mp4
++ web_grains.mp4, 118,3 s): the picture breaks into grains and the camera flies through the 3D web; it waits on the web. No caption. Made by videos/clips/licejus_zoom.py. (~1 min)
 -->
 
 ---
@@ -207,7 +190,7 @@ Politzer, PRL 30 (1973) 1346. (~0.75 min)
 space: { at: families, dim: 0.97 }   # the world nearly dark: the flat slide carries it
 ---
 
-<QuarkRecipes />
+<QuarkRecipes nopenta />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.22" start keys />
 
 <!-- facts: kaon-quark-content, lambda-b-contains-b, gellmann-1964-five-quark-sentence, exotic-hadrons-particle-zoo -->
@@ -455,6 +438,7 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
+clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"): the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
 # (clicks: 6 and <ClipSteps> until 1 Dec night; the owner: "on map clicks the particles rerender, can just do the quick one":
 #  each press's leg was its own take, so the background grains stood elsewhere at every join)
 ---
@@ -462,7 +446,9 @@ space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="route_jumps.mp4" muted :controls="false" transition="fade" />
+<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_dive.mp4" muted />) -->
+<ClipSteps :srcs="['route_dive.mp4']" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn, sarpis-phd-bonn-2023, lhcb-run1-release-sarpis-lrt-2025, lhcb-vilnius-joined -->
@@ -582,9 +568,11 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      bang, not low audio level"): Starfire at one even level, 0.3 (≈ the bed's 0.36: the file is 1,6 LU louder), no quiet entry;
      the clip close3.mp4 carries the low hit on the collision (18,75 s), as the data clip's, and plays unmuted. Then ("the slide 20 audio
      transition is still too sharp, could be slower fade in"; "maybe some ramping up sound for the beam"): Starfire fades in over 12 s
-     (6,5) and the bed out over 9 s (4,5); close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py). -->
-<VideoPlayer src="close4.mp4" :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 9000, xfade: 12000, quiet: 1 }" />
+     (6,5) and the bed out over 9 s (4,5); close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py). Then ("fade in audio for longer to slide 22 and
+     at the same level as other soundtrack now it blasts at first then quiets donwn"): the clips' riser and hit at volume 0.4 (they
+     are -16 LUFS, the bed plays at about 0.3 of that), Starfire in over 16 s and the bed out over 12 s. -->
+<VideoPlayer src="close4.mp4" :controls="false" :volume="0.4" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 12000, xfade: 16000, quiet: 1 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
@@ -602,7 +590,11 @@ Sources: home.cern (FCC, 2025-11; LS3); ff.vu.lt (2025-09-22). (~1.5 min)
 space: { at: project, dim: 1, ambient: 0 }
 ---
 
-<VideoPlayer src="close_thanks3.mp4" :controls="false" transition="fade" />
+<VideoPlayer src="close_thanks4.mp4" :controls="false" :volume="0.4" transition="fade" />
+<!-- 1 Dec night (the owner: "on 23 particles keep flying, some orbiting so it doesn't end up just stuck"): the word's grains drift,
+     a fifth orbit it, a sixth stream out as sparks (that deck's accel.js word shader, for this take); 43 s, then its loop
+     (for videos:check: <VideoPlayer src="close_thanks4_loop.mp4" muted loop />) -->
+<ClipLoop src="close_thanks4_loop.mp4" />
 <StageSoundtrack src="audio/starfire_finale.m4a" :level="0.3" keys />
 <!-- 1 Dec (the owner: "no credits on the last slide"): the licence credits are in the notes below -->
 

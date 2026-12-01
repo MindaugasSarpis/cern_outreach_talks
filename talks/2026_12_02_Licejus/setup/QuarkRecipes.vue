@@ -81,7 +81,9 @@ let renderer, scene, camera, world, raf = 0, t0 = 0, timers = [], hadrons = [], 
 // 1 Dec (Licėjus; the owner: "after slide 15 show big image of tighty bound pentaquark (the good looking one with
 // heartbeat)"): `skip` starts the timeline that many seconds in, so a second copy opens on the pentaquark at the front
 // (skip 28.4: the move forward done) and its heartbeats come a few seconds later.
-const props = defineProps({ skip: { type: Number, default: 0 } })
+const props = defineProps({ skip: { type: Number, default: 0 }, nopenta: { type: Boolean, default: false } })
+// 1 Dec night (Licėjus; the owner: "on slide 8 don't show pentaquark yet"): `nopenta` stops the story at the baryons: no
+// pentaquark, no move to the front, no heartbeats; the mesons and baryons stay and drift (its own slide shows it later)
 
 // ---- the balls --------------------------------------------------------------------------------------------
 let glowTex = null
@@ -200,15 +202,16 @@ function schedule() {
     if (h.kind === 'meson') h.born = T_MES + 0.6 + (i) * 0.95
     else if (h.kind === 'baryon') h.born = T_BAR + 0.6 + (i - MESONS.length) * 0.95
   })
-  pq.born = T_PENTA + 0.4
+  pq.born = props.nopenta ? 1e9 : T_PENTA + 0.4
 }
 
 function update(t) {
-  const camYaw = 0.07 * Math.sin(t * 0.12) + (t > T_PENTA ? -0.05 * ease((t - T_PENTA) / 3) : 0)
+  const tp = props.nopenta ? Math.min(t, T_PENTA - 0.05) : t   // the clock of the pentaquark's arrival and move
+  const camYaw = 0.07 * Math.sin(t * 0.12) + (tp > T_PENTA ? -0.05 * ease((tp - T_PENTA) / 3) : 0)
   world.rotation.y = camYaw
   world.rotation.x = 0.03 * Math.sin(t * 0.09)
-  const back = ease((t - T_PENTA) / 2.5)                       // the set falls back as the pentaquark comes
-  const front = easeIO((t - T_FRONT) / 4.2)                    // the pentaquark comes to the front
+  const back = ease((tp - T_PENTA) / 2.5)                       // the set falls back as the pentaquark comes
+  const front = easeIO((tp - T_FRONT) / 4.2)                    // the pentaquark comes to the front
   labels.length = 0
   for (const h of hadrons) {
     const age = h.born < 0 ? -1 : t - h.born
@@ -266,7 +269,7 @@ function update(t) {
   // glass is see-through: the far balls are drawn first, the near ones over them
   // the pentaquark in grains, in front
   if (pin) {
-    const fr = easeIO((t - T_FRONT) / 4.2), k = ease((fr - 0.25) / 0.5)
+    const fr = easeIO((tp - T_FRONT) / 4.2), k = props.nopenta ? 0 : ease((fr - 0.25) / 0.5)
     pin.points.position.copy(pq.g.position)
     pin.points.visible = k > 0.001
     pin.uniforms.uAlpha.value = 0.8 * k
@@ -349,11 +352,11 @@ function start() {
   later(2.6, () => { topDim.value = true })
   later(T_MES, () => { phase.value = 'Mezonai: kvarkas ir antikvarkas' })
   later(T_BAR, () => { phase.value = 'Barionai: trys kvarkai' })
-  later(T_PENTA, () => { phase.value = 'Pentakvarkas: penki kvarkai' })
-  later(T_FRONT + 0.6, () => { frameOut.value = true })
+  if (!props.nopenta) later(T_PENTA, () => { phase.value = 'Pentakvarkas: penki kvarkai' })
+  if (!props.nopenta) later(T_FRONT + 0.6, () => { frameOut.value = true })
   // 13 Nov: a heartbeat as the pentaquark fills the screen; 14 Nov (the owner: "delay to hearbear 5s, also do 4 slow (ar
   // slightly slowing) hearbeats"): 8 s after it starts forward, four of them, 1.3 s apart at first and each gap an eighth longer
-  later(T_FRONT + 8.0, () => { if ($renderContext?.value === 'slide') heartbeat(0.9, 4, 1.3, 1.12) })
+  if (!props.nopenta) later(T_FRONT + 8.0, () => { if ($renderContext?.value === 'slide') heartbeat(0.9, 4, 1.3, 1.12) })
   t0 = performance.now() - props.skip * 1000; running = true
   raf = requestAnimationFrame(frame)
 }

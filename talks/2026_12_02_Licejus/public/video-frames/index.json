@@ -52,6 +52,23 @@
       "poster": "cern_overview_swoosh.mp4.poster.jpg",
       "lit": 0.0
     },
+    "close_thanks4_loop.mp4": {
+      "file": "close_thanks4_loop.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 6,
+      "count": 6,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 23.0,
+      "poster": "close_thanks4_loop.mp4.poster.jpg",
+      "lit": 0.0
+    },
     "data_loopb.mp4": {
       "file": "data_loopb.mp4.jpg",
       "tile": [
@@ -86,21 +103,21 @@
       "poster": "lhcb.mp4.poster.jpg",
       "lit": 7.32
     },
-    "licejus_zoom3.mp4": {
-      "file": "licejus_zoom3.mp4.jpg",
+    "route_dive.mp4": {
+      "file": "route_dive.mp4.jpg",
       "tile": [
         320,
         180
       ],
-      "cols": 8,
-      "count": 22,
+      "cols": 2,
+      "count": 2,
       "interval": 4.0,
       "size": [
         1920,
         1080
       ],
-      "duration": 86.34,
-      "poster": "licejus_zoom3.mp4.poster.jpg",
+      "duration": 7.72,
+      "poster": "route_dive.mp4.poster.jpg",
       "lit": 0.0
     }
   }
