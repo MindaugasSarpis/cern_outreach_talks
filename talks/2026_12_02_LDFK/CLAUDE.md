@@ -46,6 +46,11 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, night: moving forms, the split by kind, Neilas' 4,7, „sustabdytas“ (Decisions). 26 slides,
+  32 PDF pages, 18.6 min by the lint. Deployed on the owner's "deploy, I will review again", only the
+  length check skipped: commit 797c1a1, Pages run 46723277295 green, the URL and the PDF answer 200, the
+  live walk passed all 26 slides.
+
 - 1 Dec 2026, night: the owner's answers 3–7 and the VVT trolleybus (Decisions). Deployed with only the
   length check skipped: commit 54b82ce, Pages run 46718658723 green, the URL and the PDF answer 200, the
   live walk passed all 25 slides. 18.3 min by the lint.
@@ -423,6 +428,19 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, late night, the owner's review notes (simuliacijų koordinatorius; ERC rows „Mindaugas,
+  Gediminas“; plain names in the projects table; no „3 santraukos (Adam)“; „66 Kauno mokyklų vadovai“;
+  „Magistrantai: Dominykas“), then "on ldfk just see if the slides are not sloppy / too wordy / flow is
+  good, improve if needed and deploy". From a fresh outside reader's pass: slides 3, 14 and 19 in short
+  lines (no sentences), the directions' one-line leads, the group slide's lines in one „Name: role“ form,
+  the data chain's columns evened, the LHCb Week kicker back to „2 Organizacinė veikla: LHCb savaitė“,
+  LIS named on its first slide, SiPM named one way, „Kiti leidiniai“ under the papers, Olegas' February
+  DPA/RTA talk on the talks slide, one row per item on the finale („ERC sprendimai: Mindaugas,
+  Gediminas“), „ECC metodo ir dviejų Run 2 analizių“, the cover's direction line in short items.
+  Not changed (owner content or unknown): Run 3's „Pirmieji rezultatai: metų pabaigoje“; dates of the
+  CHEP talk and the ML workshop; the media chart's caption; the LHCb Week title; PHANTOM's person
+  („–“).
 
 - 1 Dec 2026, night, the owner: "these should be moving and not in squares" (the pentaquark pictures);
   "Neilas 4700 EUR"; "this needs to be compacted - papers with papers, projects with projects
