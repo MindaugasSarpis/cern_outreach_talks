@@ -86,123 +86,21 @@
       "poster": "lhcb.mp4.poster.jpg",
       "lit": 7.32
     },
-    "route_1.mp4": {
-      "file": "route_1.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 2,
-      "count": 2,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 4.32,
-      "poster": "route_1.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "route_2.mp4": {
-      "file": "route_2.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 2,
-      "count": 2,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 4.32,
-      "poster": "route_2.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "route_3.mp4": {
-      "file": "route_3.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 2,
-      "count": 2,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 4.32,
-      "poster": "route_3.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "route_4.mp4": {
-      "file": "route_4.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 2,
-      "count": 2,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 4.32,
-      "poster": "route_4.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "route_5.mp4": {
-      "file": "route_5.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 2,
-      "count": 2,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 4.32,
-      "poster": "route_5.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "route_6.mp4": {
-      "file": "route_6.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 3,
-      "count": 3,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 11.6,
-      "poster": "route_6.mp4.poster.jpg",
-      "lit": 0.0
-    },
-    "vilnius_zoom.mp4": {
-      "file": "vilnius_zoom.mp4.jpg",
+    "licejus_zoom3.mp4": {
+      "file": "licejus_zoom3.mp4.jpg",
       "tile": [
         320,
         180
       ],
       "cols": 8,
-      "count": 13,
+      "count": 22,
       "interval": 4.0,
       "size": [
         1920,
         1080
       ],
-      "duration": 49.002,
-      "poster": "vilnius_zoom.mp4.poster.jpg",
+      "duration": 86.34,
+      "poster": "licejus_zoom3.mp4.poster.jpg",
       "lit": 0.0
     }
   }

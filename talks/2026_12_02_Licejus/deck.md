@@ -62,20 +62,58 @@ Who is speaking, a Lyceum graduate; what the next half hour shows: CERN, the par
 space: { at: lhc, dist: 22, yaw: 15, pitch: 22 }
 ---
 
-<VideoPlayer src="licejus_zoom.mp4" muted :controls="false" />
+<VideoPlayer src="licejus_zoom3.mp4" muted :controls="false" />
 <!-- „Age of Wonder“ (Scott Buckley, CC BY 4.0), the Tokyo talk's bed, from here to the close; `+` / `-` set the level -->
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: lhcb-vilnius-joined, nftmc-opened-2016 -->
 
 <!--
-licejus_zoom.mp4 (62,9 s, no sound of its own; the owner, 1 Dec: "this is for licejus zoomout - can you replace the nftmc one
+licejus_zoom3.mp4 (86,3 s since 1 Dec night: "panning out to cosmic web should be slow and dramatic": from the galaxy on at 0,42 speed, the web landing at 54,2 s; no sound of its own; the owner, 1 Dec: "this is for licejus zoomout - can you replace the nftmc one
 with this? and make like a full length version? With these warp effects, they look really cool. Match the soundtrack";
 "can also improve on uzsikrauk karjerai one"): his Google Earth flight out from the Lyceum building over Vilnius to the
 land of Lithuania (its 30 s on one smooth speed ramp, 0,85× to about 1,6×), a warp building into the join (24,9 s, on the
 music's phrase turn), then Užsikrauk karjerai's zoom from its climb into the clouds: the Earth from space, the galaxy
-with its warp past the stars (on the music's swell, 36–41 s), the cosmic web from about 49 s, held. It ends on the web
-and waits for the press. No caption. Made by videos/clips/licejus_zoom.py. (~1 min)
+with its warp past the stars (on the music's swell, 36–41 s), the cosmic web from about 54 s, opening slowly. It ends on the web
+and waits for the press; the next slide breaks that picture into grains. No caption. Made by videos/clips/licejus_zoom.py. (~1 min)
+-->
+
+---
+space: { at: proton, dim: 1, ambient: 0 }   # the world dark under the clip
+---
+
+<!-- 1 Dec night (the owner: "we also need the expansion funnel slide like uzsikrauk karjerai", "with that transition from
+     frame to 3d rendering"): Užsikrauk karjerai's slide 3 recorded as a clip: the zoom's last picture of the cosmic web
+     holds, breaks into grains and stands up as the 3D web, the camera flies through it and comes back to the picture's
+     viewpoint -->
+<VideoPlayer src="web_grains.mp4" muted :controls="false" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
+
+<!-- facts: cosmic-web-simulation-filaments-voids -->
+
+<!--
+web_grains.mp4 (32 s, recorded from Užsikrauk karjerai's slide 3, its own pin): the cosmic web at its largest scale,
+galaxy filaments and the voids between them (a cosmological simulation's visualisation: NCSA Advanced Visualization Lab,
+„Cosmic Bubble Bath“), as a picture that breaks into grains; a flight through it in depth. (~0.5 min)
+-->
+
+---
+space: { at: proton, dim: 1, ambient: 0 }
+---
+
+<!-- Užsikrauk karjerai's slide 4 (Innoday's funnel) recorded as a clip: the web's grains pour into the funnel, the
+     Universe's history from the Big Bang's narrow end to today; the oldest light (the CMB disk); „13,8 mlrd. metų“ -->
+<VideoPlayer src="funnel.mp4" muted :controls="false" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
+
+<!-- facts: universe-age-planck-2018, cmb-oldest-light-planck-2018, cmb-formed-380000-years-esa -->
+
+<!--
+funnel.mp4 (21 s): the web's grains fly into the funnel's shape; the narrow end is the Big Bang 13,8 billion years ago,
+the wide end today; the disk is the oldest light we can see, the cosmic microwave background (Planck 2018), released
+when the Universe was about 380 000 years old. Then into the smallest scale: the next slide.
+Sources: Planck 2018 results VI, A&A 641, A6 (13,787 ± 0,020 billion years); ESA (the CMB). CMB map: ESA and the Planck
+Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured). (~0.75 min)
 -->
 
 ---
@@ -245,7 +283,7 @@ space: { at: lhc, dist: 22, yaw: 15, pitch: 22, dim: 0.6 }
 ---
 
 <StagePhoto src="figures/lhcb_detector.jpg" alt="LHCb detektorius savo kaverne po LHCb vėliava, 2024 m. kovas" focus="50% 50%">
-<PanCanvas src="figures/lhcb_detector.jpg" :from="1.14" :to="1" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
+<PanCanvas src="figures/lhcb_detector.jpg" :from="1" :to="1.12" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
 <div class="shade tl strong"></div>
 <div class="num tl">5&nbsp;600 t<span class="name">LHCb detektorius</span></div>
 <div class="cap">21 m ilgio, 10 m aukščio, 100 m po žeme</div>
@@ -266,7 +304,7 @@ space: { at: lhc, dist: 22, yaw: 15, pitch: 22, dim: 0.6 }
 ---
 
 <StagePhoto src="figures/collaboration.jpg" alt="LHCb kolaboracijos nuotrauka prie detektoriaus, 2022 m. birželis" focus="50% 100%">
-<PanCanvas src="figures/collaboration.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 80]" :delay="0.5" :seconds="40" />
+<PanCanvas src="figures/collaboration.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 100]" :delay="0.5" :seconds="40" />
 <div class="shade tl strong"></div>
 <div class="num tl">1&nbsp;891<span class="name">LHCb narys</span></div>
 <div class="cap">112 institutų iš 28 šalių, tarp jų Vilniaus universitetas</div>
@@ -286,7 +324,7 @@ space: { at: project, dim: 0.6 }
 ---
 
 <StagePhoto src="figures/hero_stumpe.jpg" alt="Bentas Stumpe laiko savo CERN jutiklinio ekrano stiklinę plokštę šalia išmaniojo telefono" focus="50% 30%">
-<PanCanvas src="figures/hero_stumpe.jpg" :from="1.12" :to="1" :drift="[0, 0]" :focus="[50, 30]" :delay="0.5" :seconds="40" />
+<PanCanvas src="figures/hero_stumpe.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 30]" :delay="0.5" :seconds="40" />
 <div class="shade tr strong"></div>
 <div class="num tr">1972<span class="name">jutiklinis ekranas</span></div>
 <div class="cap">Bentas Stumpe su CERN valdymo pulto jutikliniu ekranu</div>
@@ -308,7 +346,7 @@ space: { at: project, dim: 0.6 }
 ---
 
 <StagePhoto src="figures/first_website_crt.jpg" alt="Pirmosios svetainės puslapis „World Wide Web“ žaliomis raidėmis terminalo ekrane" focus="50% 50%">
-<PanCanvas src="figures/first_website_crt.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 40]" :delay="0.5" :seconds="40" />
+<PanCanvas src="figures/first_website_crt.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
 <div class="shade tr strong"></div>
 <div class="num tr">1990<span class="name">pirmoji svetainė</span></div>
 <div class="cap">Pasaulinis žiniatinklis (WWW) gimė CERN</div>
@@ -417,23 +455,20 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
-clicks: 6   # 1 Dec (the owner: "the map on 17 should be clickable"): one leg a press, <ClipSteps>
+# (clicks: 6 and <ClipSteps> until 1 Dec night; the owner: "on map clicks the particles rerender, can just do the quick one":
+#  each press's leg was its own take, so the background grains stood elsewhere at every join)
 ---
 
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route_0.mp4" muted :controls="false" transition="fade" />
-<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_1.mp4" muted /> <VideoPlayer src="route_2.mp4" muted />
-     <VideoPlayer src="route_3.mp4" muted /> <VideoPlayer src="route_4.mp4" muted /> <VideoPlayer src="route_5.mp4" muted />
-     <VideoPlayer src="route_6.mp4" muted />) -->
-<ClipSteps :srcs="['route_1.mp4', 'route_2.mp4', 'route_3.mp4', 'route_4.mp4', 'route_5.mp4', 'route_6.mp4']" />
+<VideoPlayer src="route.mp4" muted :controls="false" transition="fade" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn, sarpis-phd-bonn-2023, lhcb-run1-release-sarpis-lrt-2025, lhcb-vilnius-joined -->
 
 <!--
-The road, one press a leg (1 Dec; Užsikrauk karjerai's clicks, each recorded as its own clip): on arrival Vilnius → CERN; press 1 → Glasgow → CERN; 2 → Ireland → Vilnius; 3 → Heidelberg → CERN; 4 → Bonn → CERN; 5 → home to Vilnius; 6 → CERN → Manchester → CERN → Vilnius and the dive to Vilnius. Each leg draws in about 2 s and holds. Glasgow (study,
+The road as one clip (route.mp4, 40 s; the owner, 1 Dec night: "can just do the quick one"): Vilnius → CERN; → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; → CERN → Manchester → CERN → Vilnius and the dive to Vilnius, about 3 s at each stop; it waits on Vilnius. Talk over it. Glasgow (study,
 2011–2015); Ireland; back to Vilnius; the doctorate begun in Heidelberg (2019–2020) and finished in Bonn (2020–2023: a
 pentaquark search and the preparation of LHCb's open data); back to Lithuania; Manchester; the dive home to Vilnius.
 CERN is the place the road kept coming back to. Yours to tell: the Lyceum years, a first visit to CERN, what you thought
@@ -501,7 +536,7 @@ space: { at: project, dim: 0.6 }
 ---
 
 <StagePhoto src="figures/scifi.jpg" alt="SciFi detektoriaus rėmas su šviesolaidžių moduliais leidžiamas į LHCb kaverną, 2021 m. gegužė" focus="50% 50%">
-<PanCanvas src="figures/scifi.jpg" :from="1.12" :to="1" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
+<PanCanvas src="figures/scifi.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 50]" :delay="0.5" :seconds="40" />
 <div class="shade tl strong"></div>
 <div class="num tl">SciFi<span class="name"><em>Scintillating fiber tracker</em></span></div>
 <div class="cap">SciFi rėmas su šviesolaidžių moduliais leidžiamas į LHCb kaverną</div>
@@ -545,9 +580,11 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
      too loud"; "innoday had a good sound level"): level 0.22 (0.4), entering at 0.35 of it and opening on the arrival, as
      Innoday's close (0.3, quiet before its peak). Then ("21 bad audio levels, should be even, I meant low pitch collision
      bang, not low audio level"): Starfire at one even level, 0.3 (≈ the bed's 0.36: the file is 1,6 LU louder), no quiet entry;
-     the clip close3.mp4 carries the low hit on the collision (18,75 s), as the data clip's, and plays unmuted. -->
-<VideoPlayer src="close3.mp4" :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
+     the clip close3.mp4 carries the low hit on the collision (18,75 s), as the data clip's, and plays unmuted. Then ("the slide 20 audio
+     transition is still too sharp, could be slower fade in"; "maybe some ramping up sound for the beam"): Starfire fades in over 12 s
+     (6,5) and the bed out over 9 s (4,5); close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py). -->
+<VideoPlayer src="close4.mp4" :controls="false" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys :drop="{ at: 18.75, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 9000, xfade: 12000, quiet: 1 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
