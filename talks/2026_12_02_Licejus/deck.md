@@ -62,17 +62,20 @@ Who is speaking, a Lyceum graduate; what the next half hour shows: CERN, the par
 space: { at: lhc, dist: 22, yaw: 15, pitch: 22 }
 ---
 
-<VideoPlayer src="vilnius_zoom.mp4" muted :controls="false" />
+<VideoPlayer src="licejus_zoom.mp4" muted :controls="false" />
 <!-- „Age of Wonder“ (Scott Buckley, CC BY 4.0), the Tokyo talk's bed, from here to the close; `+` / `-` set the level -->
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: lhcb-vilnius-joined, nftmc-opened-2016 -->
 
 <!--
-vilnius_zoom.mp4 (49 s, no sound of its own; the owner, 1 Dec: "can show the full zoomout, without the caption"): the
-owner's SpaceEngine edit as Užsikrauk karjerai showed it: the NFTMC building in Saulėtekis, where the VU physicists work,
-out over Vilnius (Google Earth) to the clouds, the Earth from space, our galaxy whole (the flight past its stars), and
-the cosmic web. It ends on the web and waits for the press. No caption. (~1 min)
+licejus_zoom.mp4 (62,9 s, no sound of its own; the owner, 1 Dec: "this is for licejus zoomout - can you replace the nftmc one
+with this? and make like a full length version? With these warp effects, they look really cool. Match the soundtrack";
+"can also improve on uzsikrauk karjerai one"): his Google Earth flight out from the Lyceum building over Vilnius to the
+land of Lithuania (its 30 s on one smooth speed ramp, 0,85× to about 1,6×), a warp building into the join (24,9 s, on the
+music's phrase turn), then Užsikrauk karjerai's zoom from its climb into the clouds: the Earth from space, the galaxy
+with its warp past the stars (on the music's swell, 36–41 s), the cosmic web from about 49 s, held. It ends on the web
+and waits for the press. No caption. Made by videos/clips/licejus_zoom.py. (~1 min)
 -->
 
 ---
