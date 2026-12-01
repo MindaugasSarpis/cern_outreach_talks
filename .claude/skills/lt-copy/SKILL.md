@@ -43,6 +43,7 @@ term here once it is settled, and check new ones in the state term bank
 | collaboration (an experiment's) | kolaboracija |
 | open data | atvirieji duomenys |
 | fibre (SciFi's, optical); fibre mat | šviesolaidis (not skaidula): scintiliaciniai šviesolaidžiai; šviesolaidžių kilimėlis (the owner, 1 Dec 2026) |
+| Long Shutdown (LHC) | sustabdymas; LHC „sustabdytas“, not „ilgoji stotelė“ (the owner, 1 Dec 2026) |
 | SciFi | SciFi (*Scintillating fiber tracker*, the English name in italics; the owner, 1 Dec 2026) |
 
 ## Typography

@@ -424,6 +424,29 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 1 Dec 2026, night, the owner: "these should be moving and not in squares" (the pentaquark pictures);
+  "Neilas 4700 EUR"; "this needs to be compacted - papers with papers, projects with projects
+  (applications), talks with talks"; "so to separate slides, slides shouldn't be so wordy"; "not
+  ilgoji stotelė "sustabdytas""; "deploy, I will review again". Done:
+  - Slide 16: `pc_forms_loop.mp4` (new on the release): the cover's world recorded alone
+    (slidev-stage-record --plate-only), the three forms cropped side by side, the ground crushed to
+    black, played forward then back (15 s), muted and looped, shown with `mix-blend-mode: screen` so
+    no box shows; the labels under it. Print shows its poster (crushed to black and feathered by hand). The three still crops are gone. The first cut
+    (`pc_forms_loop.mp4`) left a navy box; `pc_forms_loop2.mp4` is on true black, with feathered edges.
+    In the PDF a faint darker patch remains behind the forms (print does not blend).
+  - The table „Adam ir Šarūnas“ is gone; its items went by kind: Adam's simulation roles into the data
+    chain's „Simuliacijos“ step; a new slide „Projektai ir paraiškos“ (Penta-Charm with Šarūnas' post,
+    PHANTOM, ChipsC²-LT, HIγS, ERC with AUGUSTAS, DAINA 4), one row each, the funds slide keeping the
+    money only („Pritrauktos lėšos“); the publications slide keeps the papers („Straipsniai“) and a
+    new slide „Pranešimai“ holds every talk (Šarūnas' posters and Nagoya, Adam's ML talk and CHEP
+    abstracts with the others); the CERN tours and the Ξcc+ interview on the outreach slide, Šarūnas
+    with the masterclass; the summer student and the PhD schools on the students' slide, which is now
+    short lines only. Full titles and links are in the notes.
+  - Funds: „LMT – studento stažuotė CERN – 4,7“, total 532,1 (197 + 100 + 100 + 55 + 65 + 6,612 + 3,8
+    + 4,7 = 532,112); Neilas' 4 700 EUR on the students' slide.
+  - „LHC: sustabdytas iki 2030 m.“ on the finale (and „sustabdymas“ in its notes); the term is in the
+    lt-copy glossary.
+
 - 1 Dec 2026, the owner's answers 3–7: "take out" (Run 1: the open-data step of the data slide shows
   „LHCb Ntupling Service“ (arXiv:2610.28296), Mindaugas and Adam, in its place); "Physics in Advent take
   out" (gone; the LRT nomination stays); "don't need" (Mikas' topic, closed); "it's ok" (VTT, see

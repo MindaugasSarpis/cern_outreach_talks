@@ -331,3 +331,10 @@ html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0
 .people td:nth-child(2) { width: 58%; }
 .nums-line b { font-size: 1.35em; color: #fff; margin-right: 0.15em; }
 .money td { font-variant-numeric: tabular-nums; }
+/* slide 16 (1 Dec, the owner: "these should be moving and not in squares"): the cover's three forms as a
+   recorded loop, its black ground screened away, so they float on the panel with no frame */
+.pc3v { position: relative; aspect-ratio: 3 / 1; margin-top: 0.4rem; mix-blend-mode: screen; }
+.pc3v .video-player, .pc3v .video-player video, .pc3v .video-poster { background: transparent !important; }
+.pc3l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 0.9rem; color: var(--soft); margin-top: 0.05rem; }
+.pc3v { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; }
+.people td.pt { white-space: nowrap; }
