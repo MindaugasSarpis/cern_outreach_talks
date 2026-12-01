@@ -26,6 +26,7 @@ import { installLook } from './look.js'
 import { installInteriors } from './interiors.js'
 import QcdStorm from './QcdStorm.vue'
 import ClipLoop from './ClipLoop.vue'
+import ClipSteps from './ClipSteps.vue'
 import ZoomOn from './ZoomOn.vue'
 import EndDrift from './EndDrift.vue'
 import AtLoopRest from './AtLoopRest.vue'
@@ -60,6 +61,7 @@ export default async ({ app, router }) => {
   app.component('Dalitz3D', Dalitz3D)         // the 2019 Dalitz plot built up in 3D
   app.component('AtClipEnd', AtClipEnd)     // what it wraps comes in as the slide's clip ends
   app.component('QcdStorm', QcdStorm)         // QCD's equations and diagrams floating at different depths (slide 6)
+  app.component('ClipSteps', ClipSteps)       // a recorded scene in steps, one press a step (the road)
   app.component('ClipLoop', ClipLoop)         // a looping clip that takes over as the slide's clip ends (the finale)
   app.component('BehindFlags', BehindFlags)   // Lithuania's and Japan's flags behind the finale's pentaquark
   app.component('ZoomOn', ZoomOn)             // after the slide's clip ends, its picture goes on in towards a point (the globe)
