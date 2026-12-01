@@ -46,6 +46,14 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, late night: the rename to 2026_12_02_LDFK, the flow and copy pass, the embassy photo,
+  Ramūnas, VU's 55 k EUR (Decisions, 1 Dec, late night). 25 slides, 31 PDF pages, 18.3 min by the lint.
+  Deployed on the owner's word with only the length check skipped (`talk deploy --ready-skip lint`;
+  lint's only error was TIME-OVER): commit f776936, `ready`'s other steps passed (check, shots, pages,
+  preflight, venue), Pages run 46713917715 green, https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_LDFK/
+  and its PDF answer 200, the live walk passed all 25 slides. The old /2026_12_00_LDFK/ URL no longer
+  answers.
+
 - 1 Dec 2026, night: the owner's lists of the group's 2026 items (Decisions, 1 Dec, night). 25 slides,
   31 PDF pages, 18.3 min by the lint (limit 15.8 for 15 min). Committed and pushed, NOT deployed (the
   coordinator: wait for the owner's choice on the length). `talk check` ok; shots of all 25 slides
