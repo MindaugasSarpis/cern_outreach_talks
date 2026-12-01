@@ -1,0 +1,95 @@
+# Talk-OWNED clips only. Clips from the slidev-videos library
+# (https://github.com/MindaugasSarpis/slidev-videos, src/slidev_videos/shared.toml)
+# are inherited by name — reference them in the deck, never list them here.
+#
+# POLICY (since 2026-07-18): venues play the 1080p H.264 web tier, loudness
+# -16 LUFS. No HQ tier. Run `pnpm videos:preflight` before the talk.
+# Profiles: remux | standard | standard-tight | silent-loop | high-motion
+
+[defaults]
+# release_tag comes from videos.toml (videos-2026-12-02-licejus).
+
+# [[videos]]
+# name    = "example_clip.mp4"
+# profile = "standard"
+# used_in = ["deck"]
+# notes   = "What this clip is and where it came from."
+
+# Every clip below is a web encode copied as it is (profile remux) from another talk's release or recorded here on
+# 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
+
+[[videos]]
+name     = "vilnius_out.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 2: the Tokyo talk's cut (videos-2026-11-18-tokyo): NFTMC in Saulėtekis out over Vilnius (Google Earth) to the Earth's limb (SpaceEngine), 17.8 s, no audio."
+
+[[videos]]
+name     = "atoms_fast.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 3: the Tokyo talk's atoms.mp4 sped up (videos-2026-11-18-tokyo), 47 s, played muted."
+
+[[videos]]
+name     = "cern_overview_swoosh.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 7: the Tokyo talk's copy of the library's cern_overview_short.mp4 with its swoosh (videos-2026-11-18-tokyo)."
+
+[[videos]]
+name     = "cern_footage_2022_013_001_tunnel_cut.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 8: CERN-FOOTAGE-2022-013-001, the 18 s cut of the LHC tunnel (the Tokyo talk's copy of the library encode). Played muted."
+
+[[videos]]
+name     = "data2019d.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 14: the Tokyo talk's data clip (videos-2026-11-18-tokyo; its takes/README.md): LHCb, a collision, the 2019 J/psi p histogram, the fit, three peaks; its own sound."
+
+[[videos]]
+name     = "data_loopb.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 14: the data clip's 12 s loop (the Tokyo talk's), started by <ClipLoop> as the clip ends."
+
+[[videos]]
+name     = "route.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Slide 17: the speaker's road across Europe, Užsikrauk karjerai's slides 13 (all five clicks) and 14 recorded on 1 Dec \
+2026 with slidev-stage-record (its v0.8.3 pin; --slides 13-14 --clicks all --hold 3), the seven files concatenated, the \
+first 1.1 s (the flight in) cut, x264 slow crf 17 at most 9.5 Mbit/s, no audio. 40.0 s."""
+
+[[videos]]
+name     = "lis_flag_50.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 21: Užsikrauk karjerai's SciFi clip (videos-2026-10-26-uzsikraukkarjerai): the module, its cold box, the flag. 16.4 s."
+
+[[videos]]
+name     = "close.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
+lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recording, as they crossed the two ring labels). \
+No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision)."""
+
+[[videos]]
+name     = "close_thanks.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 23: the same recording after its click: a collision over the FCC's middle whose debris gathers into „Ačiū už dėmesį“."
