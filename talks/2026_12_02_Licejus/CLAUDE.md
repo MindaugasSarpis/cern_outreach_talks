@@ -151,6 +151,18 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   leg was its own take, so the background grains were re-placed at every join); Starfire fades in over 12 s and the bed
   out over 9 s; close4.mp4 adds a 6,5 s riser into the collision (videos/clips/riser.py).
 
+- 2026-12-01, late night (the owner: "transition to slide 3 3d space should be automatic and without this pixelation
+  effect"; "on slide 8 don't show pentaquark yet"; "slide 20 show this quick jumping around and then on click zoom in to
+  vilnius"; "fade in audio for longer to slide 22 and at the same level as other soundtrack now it blasts at first then
+  quiets donwn"; "on 23 particles keep flying, some orbiting so it doesn't end up just stuck"): slide 2 is one clip,
+  licejus_web.mp4 (the zoom and the web breaking into grains, 118,3 s, a fade in, no particles), the web slide gone;
+  the recipes stop at the baryons (`<QuarkRecipes nopenta>`); the road is route_jumps.mp4 and, on the press,
+  route_dive.mp4 (one take cut at 32,3 s); the close's riser and hit at volume 0.4 (the bed plays at about 0.3, the
+  clips are -16 LUFS: the hit was some 10 dB over the music), Starfire in over 16 s and the bed out over 12 s; the last
+  slide close_thanks4.mp4 (the word's grains drift, a fifth orbit, a sixth stream out as sparks) and its 23 s loop.
+  The pentaquarks for the owner as a GIF and an MP4 (4K take of the LDFK cover's three forms, 2700×800, 60 fps MP4 and
+  50 fps GIFs) went to his Downloads, not into the repo.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.

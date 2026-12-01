@@ -19,12 +19,12 @@
 # 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
 
 [[videos]]
-name     = "licejus_zoom3.mp4"
+name     = "licejus_web.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-Slide 2: from Vilnius Lyceum to the cosmic web, 86.3 s, no audio (licejus_zoom.mp4, 62.9 s, until the owner asked for a slow pull-out: from VZ 31 s at 0.42 speed, to VZ 49 s, the frame web_grains.mp4 starts on) (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
+Slide 2: licejus_zoom3.mp4 (86.3 s) + web_grains.mp4 (32 s, Užsikrauk karjerai's slide 3: the web picture breaking into grains, the flight through the 3D web, recorded 1 Dec on its pin), concatenated (x264 crf 18, at most 8 Mbit/s), 118.3 s; the owner, 1 Dec night: "transition to slide 3 3d space should be automatic and without this pixelation effect". The zoom part: from Vilnius Lyceum to the cosmic web, 86.3 s, no audio (licejus_zoom.mp4, 62.9 s, until the owner asked for a slow pull-out: from VZ 31 s at 0.42 speed, to VZ 49 s, the frame web_grains.mp4 starts on) (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
 ../../videos/raw/licejus/zoomout_licejus_src.mp4 (the owner's Google Earth flight, Zoomout_Licejus.mp4, 30 s 1080p60) \
 ../../videos/raw/vilnius_zoom.mp4 (Užsikrauk karjerai's raw) OUT: the flight on one speed ramp, a warp into the join at \
 24.9 s, then vilnius_zoom from 11.0 s; x264 slow crf 18, at most 8 Mbit/s. Google Earth's attribution is in the footage."""
@@ -78,12 +78,6 @@ deck's scratch copy the person's grains (part 10) at weight 0.3 (1.4, the muon w
 at most 8 Mbit/s; the collision's timing unchanged (the flash 18.6-19.1 s)."""
 
 [[videos]]
-name     = "close_thanks3.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "close_thanks2.mp4's picture (copied) with the same low hit on its collision's crossing, 0.70 s (lowbang.py OUT.wav 6.42 0.70:60.7:1 --boom), -16 LUFS (the owner, 1 Dec: \"also on the final slide low pitch colision bang\"). Before it, Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 18, at most 8 Mbit/s (10.1 at crf 17 failed preflight), no audio."
-[[videos]]
 name     = "data2019e.mp4"
 profile  = "remux"
 used_in  = ["deck"]
@@ -96,22 +90,35 @@ smooth hit: a glide from 92 Hz to 36 Hz with exact harmonics and a soft low rush
 data2019d's own sound from 16 s on (the grains, the swoosh, the landing; faded in over 2 s, at half), set to -16 LUFS \
 (alimiter at 0.85, peak -1.4 dBFS), AAC 192k."""
 [[videos]]
-name     = "route.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "The road, one clip (40 s): Užsikrauk karjerai's slides 13 (all five clicks) and 14 recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3), the seven files concatenated, the first 1.1 s cut, x264 slow crf 17, at most 9.5 Mbit/s (9.2), no audio. The owner, 1 Dec night: \"can just do the quick one\" (the clickable seven clips' joins showed the background grains re-placed)."
-
-[[videos]]
-name     = "web_grains.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 3: Užsikrauk karjerai's slide 3 (WebTakeover: the zoom's last picture of the cosmic web breaks into grains, the flight through the 3D web) recorded 1 Dec 2026 on its own pin (slidev-stage-record --slides 3-4 --clicks none --hold 5 --max 32, arriving over its vilnius_zoom.mp4's last frame), x264 slow crf 18, at most 8 Mbit/s, no audio. 32 s."
-
-[[videos]]
 name     = "funnel.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = "Slide 4: Užsikrauk karjerai's slide 4 (Innoday's funnel: the web's grains pour into the Universe's history, the CMB disk, „13,8 mlrd. metų“) from the same recording, 21 s, x264 slow crf 18, no audio."
+[[videos]]
+name     = "route_jumps.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The road (the owner, 1 Dec night: \"show this quick jumping around and then on click zoom in to vilnius\"): route.mp4 (Užsikrauk karjerai's slides 13-14 recorded 1 Dec, 40 s) to 32.3 s, every leg drawn and every name up; x264 crf 18, at most 8 Mbit/s."
+
+[[videos]]
+name     = "route_dive.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The same take from 32.3 s (7.7 s): the names go and the camera dives to Vilnius with Lithuania's outline; <ClipSteps> plays it on the press. One take cut in two, so nothing is re-placed at the join."
+
+[[videos]]
+name     = "close_thanks4.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Last slide (the owner, 1 Dec night: \"particles keep flying, some orbiting\"): Užsikrauk karjerai's close after its click recorded again (its accel.js word shader, in a scratch copy: after the gather every grain drifts about its letter, a fifth orbit the word in tilted ellipses, a sixth stream out as sparks that fade and return; the collision at 4.0, the ClickPose at dist 14; --hold 45 --max 50), cut from 1.8 s for 43 s; its sound the low hit on the crossing at 0.70 s (lowbang.py --boom), -16 LUFS; played at volume 0.4."
+
+[[videos]]
+name     = "close_thanks4_loop.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The thanks clip's loop (23 s, no audio): the take's 21.8-46.8 s, its last 2 s cross-faded into its first 2 s, starting on the frame after close_thanks4.mp4's last; <ClipLoop> starts it as the clip ends."
