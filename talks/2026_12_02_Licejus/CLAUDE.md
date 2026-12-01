@@ -124,6 +124,12 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   „t kvarkas suyra nespėjęs sudaryti hadrono“. Then ("english names") the three pictures' labels too: molecule,
   compact, hadroquarkonium (space.json). And ("no need for lhcb vilniaus grupe slide"): the group photo hidden.
 
+- 2026-12-01, night (the owner: "21 bad audio levels, should be even, I meant low pitch collision bang, not low audio level";
+  "also on the final slide low pitch colision bang"; "in one of uzsikrauk karjerai renditions the collision was nicely timed
+  and good effect"): close3.mp4 and close_thanks3.mp4 carry the data clip's smooth low hit on their collisions (18,75 s and
+  0,70 s, the crossings read frame by frame), -16 LUFS, played unmuted; Starfire at one even level, 0.3 (≈ the bed's 0.36,
+  the file 1,6 LU louder), no quiet entry, its arrival still on the collision. Not heard by anyone.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.

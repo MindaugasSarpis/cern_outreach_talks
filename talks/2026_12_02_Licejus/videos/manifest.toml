@@ -61,12 +61,12 @@ loudnorm = false
 notes    = "Slide 21: Užsikrauk karjerai's SciFi clip (videos-2026-10-26-uzsikraukkarjerai): the module, its cold box, the flag. 16.4 s."
 
 [[videos]]
-name     = "close2.mp4"
+name     = "close3.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
+close2.mp4's picture (copied) with a sound: videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
 lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recording, as they crossed the two ring labels). \
 No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision). Recorded again the same evening\
 as close2.mp4 (the owner, of the person beside LHCb: "don't like the extremities and head glowing on this one"): in that\
@@ -74,11 +74,11 @@ deck's scratch copy the person's grains (part 10) at weight 0.3 (1.4, the muon w
 at most 8 Mbit/s; the collision's timing unchanged (the flash 18.6-19.1 s)."""
 
 [[videos]]
-name     = "close_thanks2.mp4"
+name     = "close_thanks3.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 18, at most 8 Mbit/s (10.1 at crf 17 failed preflight), no audio."
+notes    = "close_thanks2.mp4's picture (copied) with the same low hit on its collision's crossing, 0.70 s (lowbang.py OUT.wav 6.42 0.70:60.7:1 --boom), -16 LUFS (the owner, 1 Dec: \"also on the final slide low pitch colision bang\"). Before it, Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 18, at most 8 Mbit/s (10.1 at crf 17 failed preflight), no audio."
 [[videos]]
 name     = "data2019e.mp4"
 profile  = "remux"
@@ -219,11 +219,4 @@ profile   = "remux"
 used_in   = ["slide 17"]
 generated = true
 notes     = "the world of slide 17 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
-
-[[videos]]
-name      = "19-plate.mp4"
-profile   = "remux"
-used_in   = ["slide 19"]
-generated = true
-notes     = "the world of slide 19 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 # <<< plates
