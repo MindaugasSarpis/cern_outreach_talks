@@ -338,3 +338,6 @@ html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0
 .pc3l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 0.9rem; color: var(--soft); margin-top: 0.05rem; }
 .pc3v { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; }
 .people td.pt { white-space: nowrap; }
+/* the talks slide (1 Dec, the owner: bullets and sub-bullets, no dates) */
+.talks2 ul ul { margin: 0.1rem 0 0.45rem 1.1rem; list-style: none; padding-left: 0; color: var(--soft); }
+.talks2 ul ul li::before { content: '– '; }
