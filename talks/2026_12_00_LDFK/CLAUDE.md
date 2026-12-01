@@ -46,6 +46,16 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 1 Dec 2026, late: the LRT clips, AUGUSTAS, slide 16's pictures, the dimmer close (Decisions, 1 Dec,
+  late). 24 slides, 30 PDF pages. NOT deployed: `talk lint` stops on TIME-OVER, 17.6 min of notes and
+  clips (5.1 min of clips) against the limit of 15.8 for `duration: 15min`, so `talk ready` and
+  `talk deploy` refuse; skipping the lint step or raising `duration` is the owner's call, and cutting
+  slides was not asked for. The live site is still 2c732a1. Checked: `talk check` ok, preflight ok
+  (the LRT clips -16.1 and -16.3 LUFS, 4.3 and 5.3 Mbit/s), shots of all 24 slides without overflow
+  or page or HTTP errors, three subagent looks at the changed PDF pages, their findings applied.
+  Published on the release: `labas_rytas_lhcb.mp4`, `panorama_lhcb.mp4`, `lis_in_lhcb2.mp4`,
+  `lhcb_to_fcc2.mp4`.
+
 - 1 Dec 2026, evening: the 2027 finale (Decisions, 1 Dec, evening). 21 slides, 27 PDF pages, 14.8
   of 15 min. Deployed: commit 2c732a1, `talk ready` passed with nothing skipped, Pages run
   46688630243 green, the URL and the PDF answer 200, the live walk passed all 21 slides. Two
@@ -198,7 +208,8 @@ brackets (`public/data/space.json`).
 18. Outreach, one slide: schools, public and business, the year's media items by month (the
     Faculty's list), recognition (the LRT nomination).
 19. Point 6, young researchers: students and teaching. [group]
-20. The finale, 2027 (the owner, 1 Dec): `lhcb_to_fcc.mp4` (28 s, silent; LHCb, a collision, the
+20. (Since the late round of 1 Dec the slides from 6 on shift: 6 and 7 the LRT clips, 22 AUGUSTAS,
+    23 the finale, 24 thanks.) The finale, 2027 (the owner, 1 Dec): `lhcb_to_fcc.mp4` (28 s, silent; LHCb, a collision, the
     climb to the LHC and FCC rings), and over its last frame the outlook: 3 papers, Run 3 results,
     two ERC proposals (4 M EUR), Gustė from October, the second workshop with Japan in October; the
     LHC's shutdown to 2030 and the FCC decision by 2028 as context.
@@ -279,6 +290,11 @@ and `pnpm talk ready` runs with its lint step.
     owner would give the group's 2027 asks of LDFK (posts, travel, computing), the detector work
     planned for Long Shutdown 3 (the LIS, Upgrade II roles), when the ERC decisions come, the 2027
     masterclass date, and the steps of the CERN membership the group takes part in.
+
+15. Slide 22: is AUGUSTAS one of the two ERC proposals of 2026 (4 M EUR together)? Until known the
+    finale shows both facts apart (its row: „paraiška AUGUSTAS“). Slide 16: a photo of the embassy event of
+    18 Nov (still none).
+16. The talk runs 16.8 min by the map against 15: which slide to drop if the council keeps time.
 
 ## Talk-owned code
 
@@ -395,6 +411,40 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 1 Dec 2026, late, the owner: "for ldfk can we have a cut from labas rytas of me and Tim?"; "and from
+  panorama"; "don't need this:" (the strip „Taip pat: Neilas …“ of the data slide); "On slide 14 also
+  need photo from the embassy"; "on 14, show the 3 possible Pc configurations (like in the cover)";
+  "add" and "also this" / "to erc" (his ERC Starting Grant 2027 proposal AUGUSTAS, its B1 cover page
+  and its architecture figure); "with 2027 perpectives - hep studijų dalykų peržiūrėjimas ir
+  struktūrizavimas"; of the person in the close: "don't like the extremities and head glowing on this
+  one". Done:
+  - Slides 6 and 7, after the media slide: `labas_rytas_lhcb.mp4` (LRT „Labas rytas, Lietuva“,
+    14 Sep 2026, 55 s: the host introduces Gershon and Šarpis; Gershon hopes young Lithuanians will do
+    a PhD "su mano nuostabiu kolega Mindaugu") and `panorama_lhcb.mp4` (LRT „Panorama“, 14 Sep 2026,
+    42 s: Gershon on matter and antimatter; the reporter on VU beside MIT, Oxford, Cambridge; Šarpis:
+    an equal member, 55 PB). With their own sound at -16 LUFS, a one-line caption each, credit in the
+    notes; the manifest has the URLs and the cut times. Found through LRT's own search API.
+  - The data slide's strip is gone.
+  - Slide 16 (the owner's 14): the cover's three pictures of the pentaquark, cut from the cover's
+    world still, in the project panel („molekulė“, „kompaktiškas“, *hadroquarkonium*). The embassy
+    photo: none in Drive (the only November photos are Nagoya's) or Gmail, and the embassy's site
+    refused the request (403); still open.
+  - Slide 22, new: „ERC Starting Grant 2027: AUGUSTAS“: the full English title, the PI and host, 60
+    mėn., ≥20 neištirtų kanalų, one line of aim, and the owner's architecture figure (PDF rendered at
+    3×, `public/figures/augustas_architecture.png`, in English as he drew it). The rest of the
+    proposal is in the notes only (the deck is public). The finale lists AUGUSTAS first and keeps „4
+    mln. EUR – sprendimai dėl dviejų ERC paraiškų“ apart: whether AUGUSTAS is one of the two is not
+    known (Open questions, 15).
+  - The finale has the row „Studijos – HEP studijų dalykų peržiūrėjimas ir struktūrizavimas“.
+  - The close re-recorded with the person dimmer (close2.mp4 on the Licejus release): both clips cut
+    again under new names, `lis_in_lhcb2.mp4` and `lhcb_to_fcc2.mp4` (crf 18, maxrate 8M); the old
+    two left the manifest (their assets stay on the release); the finale's poster is again the last
+    frame, set by hand.
+  - The stills were renumbered for the 24 slides by copying (the new slides share their neighbours'
+    poses), not rendered again.
+  - Length: 24 slides, 16.8 min by the map, 1.8 over the 15: the two LRT clips (1.6 min) and the
+    AUGUSTAS slide (0.6). Nothing else was cut (the coordinator: report, do not cut).
 
 - 1 Dec 2026, evening, the owner: "ldfk need to finish on an outlook to 2027"; "a strong outlook.. .";
   "like a finale slide". Done: slide 20, before the thanks. The picture is a recorded clip, not a live

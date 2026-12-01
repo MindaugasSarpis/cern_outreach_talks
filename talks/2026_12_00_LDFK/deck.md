@@ -199,6 +199,40 @@ Fizikos fakulteto suvestinėje (rugsėjo 8–20 d.) – 37 įrašai; ji skaičiu
 -->
 
 ---
+bare: true
+class: p-0
+space: { at: lhc, dist: 22, yaw: 12, pitch: 38, dim: 0.6 }
+---
+
+<!-- 1 Dec 2026, the owner: "for ldfk can we have a cut from labas rytas of me and Tim?" -->
+<VideoPlayer src="labas_rytas_lhcb.mp4" :controls="false" />
+<div class="clip-cap">LRT „Labas rytas, Lietuva“, 2026&nbsp;m. rugsėjo 14&nbsp;d.</div>
+
+<!--
+Kalbėtojui. LRT „Labas rytas, Lietuva“, atidarymo rytą, rugsėjo 14 d.: studijoje LHCb atstovas spaudai prof. Timas Gershonas ir grupės vadovas. 55 s, su garsu. Pirmoje dalyje laidos vedėjas mus pristato; antroje T. Gershonas (lietuvišku įgarsinimu) linki, kad LHCb savaitė įkvėptų jaunus Lietuvos žmones studijuoti doktorantūroje „su mano nuostabiu kolega Mindaugu ir jo kolegomis“. Filmukas pasibaigęs laukia paspaudimo.
+Šaltiniai: lrt.lt/mediateka/irasas/2000863035 (2026 09 14).
+Vaizdas: LRT, „Labas rytas, Lietuva“ (© LRT), dvi ištraukos: 0:29–0:52 ir 10:40–11:13.
+(~0,05 min; 55 s filmukas skaičiuojamas atskirai)
+-->
+
+---
+bare: true
+class: p-0
+space: { at: lhc, dist: 22, yaw: 12, pitch: 38, dim: 0.6 }
+---
+
+<!-- 1 Dec 2026, the owner: "and from panorama" -->
+<VideoPlayer src="panorama_lhcb.mp4" :controls="false" transition="fade" />
+<div class="clip-cap">LRT „Panorama“, 2026&nbsp;m. rugsėjo 14&nbsp;d.</div>
+
+<!--
+Kalbėtojui. Tos pačios dienos LRT „Panorama“, reportažas „Lietuviai tyrinėja visatą“, 42 s, su garsu. T. Gershonas: Visatos pradžioje materijos ir antimaterijos buvo po lygiai, o dabar ji sudaryta tik iš materijos, ir kaip tai nutiko, vis dar nesuprantame. Žurnalistė: VU – vienas iš eksperimento institutų greta MIT, Oksfordo ir Kembridžo. Grupės vadovas: VU – lygiavertis narys; LHCb surinkti duomenys – 55 petabaitai, kvadrilijonai susidūrimų. Filmukas pasibaigęs laukia paspaudimo.
+Šaltiniai: lrt.lt/mediateka/irasas/2000863225 (2026 09 14).
+Vaizdas: LRT, „Panorama“ (© LRT), dvi ištraukos: 30:40–30:55 ir 31:13–31:39.
+(~0,05 min; 42 s filmukas skaičiuojamas atskirai)
+-->
+
+---
 clicks: 3
 class: roomy
 space: { at: group, dim: 0.5 }
@@ -374,7 +408,7 @@ space: { at: [173.24, -0.1, 0], dist: 7, yaw: 5.4, pitch: 8, sway: 0.5 }
 steps: { det: 1 }
 ---
 
-<VideoPlayer src="lis_in_lhcb.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="lis_in_lhcb2.mp4" muted :controls="false" transition="fade" />
 
 <!-- facts: lhcb-scifi-layout -->
 
@@ -473,10 +507,6 @@ steps: { det: 1, lis: 0 }
   <div class="st"><b>Atvirieji duomenys</b><span>Run&nbsp;1 atvėrimas; Brauno universiteto darbas su jais (2026&nbsp;m. rugsėjis)</span><i>Mindaugas</i></div>
 </div>
 
-<div class="panel" style="margin-top: 1.1em">
-  Taip pat: <strong>Neilas</strong> – LHCb meistriškumo pamokos programa · kolaboracijos straipsnių vidinis recenzavimas
-</div>
-
 <!-- facts: lhcb-open-data-coordinator-2026, lhcb-opendata-brown-2026 -->
 
 <!--
@@ -486,7 +516,7 @@ Kalbėtojui. Kiti grupės darbai eksperimentui, kaip duomenų kelias iš kairės
 -->
 
 ---
-class: full
+class: snug
 space: { at: projects, dim: 0.45 }
 steps: { det: 0, lis: 0 }
 ---
@@ -505,11 +535,16 @@ steps: { det: 0, lis: 0 }
         <li>Tikslas: nustatyti <Tex v="P_c" /> pentakvarkų sandarą</li>
         <li>Iš Vilniaus: Mindaugas, Adam, Olegas, Rūta, Šarūnas ir magistrantai</li>
       </ul>
+      <div class="pc3">
+        <figure><img src="/figures/pc_molecule.jpg" alt="Bariono ir mezono molekulė"><figcaption>molekulė</figcaption></figure>
+        <figure><img src="/figures/pc_compact.jpg" alt="Kompaktiškas penkių kvarkų darinys"><figcaption>kompaktiškas</figcaption></figure>
+        <figure><img src="/figures/pc_hadroquarkonium.jpg" alt="Hadroquarkonium: c ir anti-c pora viduje"><figcaption><em>hadroquarkonium</em></figcaption></figure>
+      </div>
     </div>
     <div class="panel">
       <h3>Lietuvos ambasada Tokijuje, lapkričio 18 d.</h3>
       <ul>
-        <li>Ambasadoriaus sveikinimas, projekto vadovų M. Šarpio ir Y. Yamaguchi pranešimai, RIKEN tyrėjų pranešimai</li>
+        <li>Ambasadoriaus sveikinimas, projekto vadovų M.&nbsp;Šarpio ir Y.&nbsp;Yamaguchi pranešimai, RIKEN tyrėjų pranešimai</li>
         <li>Klausytojai: abiejų šalių mokslininkai ir ambasados svečiai</li>
       </ul>
     </div>
@@ -524,7 +559,7 @@ steps: { det: 0, lis: 0 }
 </div>
 
 <!--
-Kalbėtojui. Ketvirtas punktas: projektai. Šiemet prasidėjo dvišalis projektas su Japonijos teoretikais; jo vadovas Japonijoje – Yasuhiro Yamaguchi iš Nagojos universiteto. Mes teikiame LHCb matavimus, jie – sąveikų modelius (Nagojos universitetas, RIKEN, „HAL QCD“ kolaboracija); kartu tikrinama, kaip sudaryti pentakvarkai.
+Kalbėtojui. Ketvirtas punktas: projektai. Šiemet prasidėjo dvišalis projektas su Japonijos teoretikais; jo klausimas – kuri iš trijų sandarų teisinga: bariono ir mezono molekulė, kompaktiškas penkių kvarkų darinys ar „hadroquarkonium“ (c ir anti-c kvarkų pora viduje, trys lengvieji kvarkai aplink); paveikslėliai – tie patys kaip titulinėje skaidrėje. jo vadovas Japonijoje – Yasuhiro Yamaguchi iš Nagojos universiteto. Mes teikiame LHCb matavimus, jie – sąveikų modelius (Nagojos universitetas, RIKEN, „HAL QCD“ kolaboracija); kartu tikrinama, kaip sudaryti pentakvarkai.
 Lapkritį projektas du kartus pristatytas Japonijoje. Lapkričio 18 d. – Lietuvos ambasadoje Tokijuje: po ambasadoriaus sveikinimo kalbėjo abu projekto vadovai, po 15 minučių, paskui RIKEN tyrėjai; klausėsi Japonijos ir Lietuvos mokslininkai iš Nagojos, Tokijo ir RIKEN bei ambasados svečiai. Lapkričio 24–27 d. Nagojoje vyko bendras darbo seminaras. Kitas darbo seminaras su Japonijos kolegomis numatytas spalį.
 Šaltiniai: grupės pasitarimo skaidrės (2026 04 14); pranešimas Lietuvos ambasadoje Tokijuje ir renginio programa (2026 11 18); indico.rcnp.osaka-u.ac.jp/event/2981.
 Vaizdas: darbo seminaro dalyvių nuotrauka (organizatorių).
@@ -790,6 +825,35 @@ Dėstymas: dalykas „CERN duomenų analizės metodai“ per metus dėstytas tri
 -->
 
 ---
+class: snug
+space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.8 }
+---
+
+<div class="kick"><b>2027</b>Perspektyvos</div>
+
+# ERC Starting Grant paraiška: AUGUSTAS
+
+<p class="muted" style="margin: -0.2rem 0 0.8rem"><em>Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches</em> · vadovas – dr.&nbsp;M.&nbsp;Šarpis (VU)</p>
+
+<div class="g3 stretch" style="margin-bottom: 0.8rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr)">
+  <div class="panel kpi"><div class="n">60<small>mėn.</small></div><div class="l">trukmė</div></div>
+  <div class="panel kpi"><div class="n">≥20</div><div class="l">neištirtų kanalų</div></div>
+  <div class="panel" style="display: grid; align-content: center"><div>Autonominė pentakvarkų paieška LHCb duomenyse: pradžioje – žinomų <Tex v="P_c" /> atradimas iš naujo „aklai“</div></div>
+</div>
+
+<div class="arch"><img src="/figures/augustas_architecture.png" alt="AUGUSTAS sandara: žmonių priežiūra keturiuose patikros taškuose, agentų orkestravimas ir deterministiniai fizikos įrankiai su nekeičiamu veiksmų žurnalu"></div>
+
+<!--
+Kalbėtojui. Viena iš 2027 m. krypčių – ERC pradedančiųjų tyrėjų dotacijos paraiška AUGUSTAS, 60 mėnesių, vadovas – grupės vadovas, institucija – Vilniaus universitetas. Klausimas: kaip kvarkai jungiasi į pentakvarkus; jei tai hadronų molekulės, sunkiųjų kvarkų simetrija numato septynių būsenų šeimą, iš kurios keturios dar nepatvirtintos. LHCb duomenų jau yra (daugiau nei 600 PB, Run 1–3), bet vienos amplitudžių analizės komandai reikia metų, todėl ištirta tik keletas kanalų.
+Schema (anglų k., paraiškos paveikslas): apačioje – deterministiniai fizikos įrankiai (duomenų rinkiniai, kalibravimas, amplitudžių modelio generatorius ir GPU pritaikymas, anomalijų statistika); fizikos neskaičiuoja kalbos modelis. Viduryje – agentas, kuris planuoja, kviečia įrankius, tikrina ir dokumentuoja. Viršuje – fizikai, kurie keturiuose patikros taškuose (analizės strategija, akli rezultatai, atakinimas, publikacija) išleidžia rezultatą arba grąžina. Kiekvienas veiksmas įrašomas į nekeičiamą žurnalą, bet kurį žingsnį galima pakartoti.
+Programa: pradžioje „aklai“ iš naujo atrasti žinomus P_c, toliau – bent 20 neištirtų kanalų.
+Ar AUGUSTAS – viena iš dviejų 2026 m. pateiktų ERC paraiškų (4 mln. EUR), šaltiniai nesako; finale abu faktai stovi atskirai.
+Šaltiniai: grupės vadovo ERC paraiškos B1 dalies titulinis puslapis ir sandaros paveikslas (2026 12 01).
+Vaizdas: paraiškos sandaros paveikslas (grupės vadovo).
+(~0,6 min)
+-->
+
+---
 bare: true
 class: p-0
 space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.9 }
@@ -798,17 +862,19 @@ space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.9 }
 <!-- 1 Dec 2026, the owner: "ldfk need to finish on an outlook to 2027"; "a strong outlook"; "like a finale slide".
      The clip is the middle of Licejus' recorded close (LHCb, a collision, the climb to the LHC and FCC rings), silent
      as the whole deck; the outlook comes in over its last frame. -->
-<VideoPlayer src="lhcb_to_fcc.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
 <AtClipEnd :lead="2.5">
 <div class="finale">
   <div class="veil"></div>
   <div class="out">
     <div class="yr">2027<small>m. perspektyvos</small></div>
     <div class="tl">
+      <div class="d">ERC StG</div><div>paraiška AUGUSTAS: pentakvarkų paieška</div>
       <div class="d">3</div><div>straipsniai: ECC metodas ir dvi Run&nbsp;2 analizės</div>
       <div class="d">Run&nbsp;3</div><div>doktorantų analizių rezultatai konferencijose</div>
       <div class="d">4&nbsp;mln.&nbsp;EUR</div><div>sprendimai dėl dviejų ERC paraiškų</div>
       <div class="d">2027 10</div><div>Gustė – trečioji doktorantė; antrasis darbo seminaras su Japonijos teoretikais</div>
+      <div class="d">Studijos</div><div>didelių energijų fizikos dalykų peržiūra ir struktūrizavimas</div>
     </div>
     <div class="ctx">„Penta-Charm“ – iki 2028&nbsp;m. kovo<br>LHC: ilgoji stotelė iki 2030&nbsp;m., HL-LHC fizika nuo 2030&nbsp;m. birželio<br>FCC: CERN Tarybos sprendimas – iki 2028&nbsp;m.</div>
   </div>
@@ -821,9 +887,9 @@ space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.9 }
 
 <!--
 Kalbėtojui. Pabaiga – 2027 metai. Filmukas be garso, 28 s: LHCb detektorius iš taškų, tikras LHCb susidūrimas, tada kamera pakyla iki žemėlapio su LHC žiedu ir siūlomu FCC žiedu. Kalbėti galima per filmuką; 2027 m. planai pasirodo jam baigiantis.
-2027 m. laukiami trys straipsniai: ECC metodo ir dviejų Run 2 analizių (antrasis – metų pradžioje). Doktorantų Run 3 analizių rezultatai – konferencijose. Laukiama sprendimų dėl dviejų ERC paraiškų, iš viso 4 mln. EUR. Spalį pradeda trečioji doktorantė Gustė, ir spalį – antrasis bendras darbo seminaras su Japonijos teoretikais; projektas „Penta-Charm“ tęsiasi iki 2028 m. kovo.
+Pirmiausia – ERC paraiška AUGUSTAS (ankstesnė skaidrė). Toliau 2027 m. laukiami trys straipsniai: ECC metodo ir dviejų Run 2 analizių (antrasis – metų pradžioje). Doktorantų Run 3 analizių rezultatai – konferencijose. Laukiama sprendimų dėl dviejų ERC paraiškų, iš viso 4 mln. EUR. Spalį pradeda trečioji doktorantė Gustė, ir spalį – antrasis bendras darbo seminaras su Japonijos teoretikais; projektas „Penta-Charm“ tęsiasi iki 2028 m. kovo. Studijose – didelių energijų fizikos (HEP) dalykų peržiūrėjimas ir struktūrizavimas Vilniaus universitete.
 Fonas: LHC dabar ilgojoje stotelėje (LS3) iki 2030 m.; ją baigus pradės veikti didelio šviesio LHC (HL-LHC), fizikos duomenys – nuo 2030 m. birželio. Ilgosios stotelės metai skirti jau surinktiems Run 3 duomenims analizuoti. FCC: CERN Taryba siekia sprendimo dėl jo statybos iki 2028 m.; VU kartu su KTU ir LSMU 2025 m. prisijungė prie FCC galimybių studijos.
-Šaltiniai: grupės pasitarimo skaidrės (2026 10 14); grupės vadovo žodžiai (2026 11 26: darbo seminaras 2027 m. spalį); LMT ir JSPS projekto sąlygos (2026 04 – 2028 03); home.cern (LS3, 2026 06 29; FCC, 2025 11); CERN Tarybos rezoliucija dėl Europos dalelių fizikos strategijos (2026 05 22); ff.vu.lt (2025 09 22).
+Šaltiniai: grupės pasitarimo skaidrės (2026 10 14); grupės vadovo žodžiai (2026 11 26: darbo seminaras 2027 m. spalį; 2026 12 01: AUGUSTAS, HEP studijų dalykai); LMT ir JSPS projekto sąlygos (2026 04 – 2028 03); home.cern (LS3, 2026 06 29; FCC, 2025 11); CERN Tarybos rezoliucija dėl Europos dalelių fizikos strategijos (2026 05 22); ff.vu.lt (2025 09 22).
 Vaizdas: „Užsikrauk karjerai“ pabaigos įrašas (grupės vizualizacija; LHCb modelis – „HSF Phoenix“, susidūrimas – CERN atvirieji duomenys).
 (~0,3 min)
 -->

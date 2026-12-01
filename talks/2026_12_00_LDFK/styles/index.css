@@ -313,3 +313,13 @@ html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0
 .finale .tl .d { font-weight: 700; }
 .finale .ctx { margin-top: 1.2rem; font-size: 0.95rem; color: var(--soft); line-height: 1.35; }
 .finale .ring-lbl { position: absolute; font-size: 1rem; letter-spacing: 0.08em; color: #cfe3ff; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }
+/* slide 14 (1 Dec): the cover's three pictures of the pentaquark, cut from its world still */
+.pc3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.55rem; }
+.pc3 figure { margin: 0; }
+.pc3 img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.pc3 figcaption { font-size: 0.9rem; color: var(--soft); text-align: center; margin-top: 0.15rem; }
+/* the LRT clips (1 Dec): one plain line naming the programme, over the clip's lower left */
+.clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
+/* the AUGUSTAS slide (1 Dec): the owner's architecture figure on a light card */
+.arch { background: #fff; border-radius: 12px; padding: 0.35rem 0.5rem; }
+.arch img { display: block; width: 100%; height: auto; }
