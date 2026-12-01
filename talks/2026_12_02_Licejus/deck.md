@@ -225,48 +225,6 @@ Sources: home.cern (LHC facts; Long Shutdown 3). (~1 min)
 -->
 
 ---
-space: { at: project, dim: 0.6 }
----
-
-<StagePhoto src="figures/hero_stumpe.jpg" alt="Bentas Stumpe laiko savo CERN jutiklinio ekrano stiklinę plokštę šalia išmaniojo telefono" focus="50% 30%">
-<PanCanvas src="figures/hero_stumpe.jpg" :from="1.12" :to="1" :drift="[0, 0]" :focus="[50, 30]" :delay="0.5" :seconds="40" />
-<div class="shade tr strong"></div>
-<div class="num tr">1972<span class="name">jutiklinis ekranas</span></div>
-<div class="cap">Bentas Stumpe su CERN valdymo pulto jutikliniu ekranu</div>
-</StagePhoto>
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.26" start keys />
-
-<!-- facts: gave-touch-stumpe-1972, gave-touch-sps-1976, gave-touch-johnson-1965 -->
-
-<!--
-Bent Stumpe in 2016 with one of his CERN touchscreen panels beside a smartphone. In 1972 the CERN engineer proposed
-controlling an accelerator by touching a screen: one of the first touchscreens. Never "CERN invented the touchscreen":
-E. A. Johnson described one in 1965 (UK). The SPS control room used them from its start in 1976.
-Photo: Sophia Elizabeth Bennett / CERN, CC BY 4.0.
-Source: cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/. (~0.5 min)
--->
-
----
-space: { at: project, dim: 0.6 }
----
-
-<StagePhoto src="figures/first_website_crt.jpg" alt="Pirmosios svetainės puslapis „World Wide Web“ žaliomis raidėmis terminalo ekrane" focus="50% 50%">
-<PanCanvas src="figures/first_website_crt.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 40]" :delay="0.5" :seconds="40" />
-<div class="shade tr strong"></div>
-<div class="num tr">1990<span class="name">pirmoji svetainė</span></div>
-<div class="cap">Pasaulinis žiniatinklis (WWW) gimė CERN</div>
-</StagePhoto>
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.26" start keys />
-
-<!-- facts: gave-www-proposal-lhc, gave-www-next-server, gave-www-first-site-date, gave-www-first-site-text -->
-
-<!--
-The first website's page as CERN restored it at info.cern.ch. In 1989 Tim Berners-Lee at CERN proposed a way for
-physicists to share information; the first website ran at CERN by the end of 1990.
-Source: home.cern (the birth of the web; info.cern.ch). (~0.5 min)
--->
-
----
 space: { at: lhc, dist: 22, yaw: 15, pitch: 22 }
 ---
 
@@ -321,13 +279,55 @@ Sources: T. Gershon, LHCb report to the CERN SPC, 22 September 2026; Vilnius Uni
 -->
 
 ---
+space: { at: project, dim: 0.6 }
+---
+
+<StagePhoto src="figures/hero_stumpe.jpg" alt="Bentas Stumpe laiko savo CERN jutiklinio ekrano stiklinę plokštę šalia išmaniojo telefono" focus="50% 30%">
+<PanCanvas src="figures/hero_stumpe.jpg" :from="1.12" :to="1" :drift="[0, 0]" :focus="[50, 30]" :delay="0.5" :seconds="40" />
+<div class="shade tr strong"></div>
+<div class="num tr">1972<span class="name">jutiklinis ekranas</span></div>
+<div class="cap">Bentas Stumpe su CERN valdymo pulto jutikliniu ekranu</div>
+</StagePhoto>
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.26" start keys />
+
+<!-- facts: gave-touch-stumpe-1972, gave-touch-sps-1976, gave-touch-johnson-1965 -->
+
+<!--
+Bent Stumpe in 2016 with one of his CERN touchscreen panels beside a smartphone. In 1972 the CERN engineer proposed
+controlling an accelerator by touching a screen: one of the first touchscreens. Never "CERN invented the touchscreen":
+E. A. Johnson described one in 1965 (UK). The SPS control room used them from its start in 1976.
+Photo: Sophia Elizabeth Bennett / CERN, CC BY 4.0.
+Source: cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/. (~0.5 min)
+-->
+
+---
+space: { at: project, dim: 0.6 }
+---
+
+<StagePhoto src="figures/first_website_crt.jpg" alt="Pirmosios svetainės puslapis „World Wide Web“ žaliomis raidėmis terminalo ekrane" focus="50% 50%">
+<PanCanvas src="figures/first_website_crt.jpg" :from="1" :to="1.1" :drift="[0, 0]" :focus="[50, 40]" :delay="0.5" :seconds="40" />
+<div class="shade tr strong"></div>
+<div class="num tr">1990<span class="name">pirmoji svetainė</span></div>
+<div class="cap">Pasaulinis žiniatinklis (WWW) gimė CERN</div>
+</StagePhoto>
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.26" start keys />
+
+<!-- facts: gave-www-proposal-lhc, gave-www-next-server, gave-www-first-site-date, gave-www-first-site-text -->
+
+<!--
+The first website's page as CERN restored it at info.cern.ch. In 1989 Tim Berners-Lee at CERN proposed a way for
+physicists to share information; the first website ran at CERN by the end of 1990.
+Source: home.cern (the birth of the web; info.cern.ch). (~0.5 min)
+-->
+
+---
 space: { at: lhcb, dim: 1, ambient: 0, recorded: clip }   # the world dark under the clip; a back-step or a jump holds the clip's end
 ---
 
 <!-- the Tokyo talk's data clip: LHCb close at eye level, the person for scale, a collision, its grains landing as the
      2019 histogram, the fit, three peaks; its own sound (the swell, the crossing's hit, the landing) over the music.
      As it ends its loop takes over and drifts. The axis and names are HTML over the clip's settled end. -->
-<VideoPlayer src="data2019d.mp4" :controls="false" transition="fade" />
+<VideoPlayer src="data2019e.mp4" :controls="false" transition="fade" />
 <!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="data_loopb.mp4" muted loop />) -->
 <ClipLoop src="data_loopb.mp4" />
 <EndDrift :at="[50, 42]" :zoom="1.3" :sway="4.5" :period="20" :seconds="100" />
@@ -339,7 +339,7 @@ space: { at: lhcb, dim: 1, ambient: 0, recorded: clip }   # the world dark under
 <!-- facts: lambda-b-contains-b, lhcb-pentaquark-2015, lhcb-pentaquark-2019, pentaquark-idea-to-discovery-51-years -->
 
 <!--
-data2019d.mp4 (34 s, its own sound): LHCb close at eye level, drawing back past a person for scale; a collision at the
+data2019e.mp4 (34 s, its own sound: since 1 Dec the Tokyo finale's smooth low hit on the crossing, 10.65 s, the owner: "the low bang on 14 should be more clear, not with this jitter like sound"; "substantial, low sound, high fidelity"): LHCb close at eye level, drawing back past a person for scale; a collision at the
 middle (the hit on the crossing); its grains land as the histogram of the J/ψ p mass; the fit is drawn in white and
 three narrow peaks light. Then the loop, slowly turning.
 Many experiments looked for five-quark particles and several claims did not survive. In July 2015 LHCb reported the first
@@ -364,6 +364,23 @@ The same 2019 decays, each a point placed by two masses: across, the kaon with t
 The candidates fill the plot in 3D; the band across is the pentaquarks (Pc(4440)⁺ and Pc(4457)⁺, the Pc(4312)⁺ a fainter
 band below); the tall ridge is a known particle, the Λ(1520). Digitised from the paper's figure (counts approximate).
 Source: LHCb, PRL 122 (2019) 222001 (CC BY 4.0). (~1 min)
+-->
+
+---
+space: { at: families, dim: 0.97 }   # the world nearly dark: the flat slide carries it
+---
+
+<!-- 1 Dec (the owner: "after slide 15 show big image of tighty bound pentaquark (the good looking one with heartbeat)"):
+     the quark recipes' pentaquark, its scene started 28,4 s in (`skip`): at the front, full screen, turning, its four
+     heartbeats from about 4 s -->
+<QuarkRecipes :skip="28.4" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.34" start keys />
+
+<!-- facts: lhcb-pentaquark-2019 -->
+
+<!--
+The pentaquark u u d c̄ c up close, as at the end of the recipes: five quarks in one tight form, turning, with four slow
+heartbeats. The next slide asks how the five are bound. (~0.5 min)
 -->
 
 ---
@@ -397,22 +414,27 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
+clicks: 6   # 1 Dec (the owner: "the map on 17 should be clickable"): one leg a press, <ClipSteps>
 ---
 
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="route_0.mp4" muted :controls="false" transition="fade" />
+<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_1.mp4" muted /> <VideoPlayer src="route_2.mp4" muted />
+     <VideoPlayer src="route_3.mp4" muted /> <VideoPlayer src="route_4.mp4" muted /> <VideoPlayer src="route_5.mp4" muted />
+     <VideoPlayer src="route_6.mp4" muted />) -->
+<ClipSteps :srcs="['route_1.mp4', 'route_2.mp4', 'route_3.mp4', 'route_4.mp4', 'route_5.mp4', 'route_6.mp4']" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn, sarpis-phd-bonn-2023, lhcb-run1-release-sarpis-lrt-2025, lhcb-vilnius-joined -->
 
 <!--
-The road, leg by leg, a stop of about 3 s at each (the clip runs 40 s and waits on Vilnius): Glasgow (study,
+The road, one press a leg (1 Dec; Užsikrauk karjerai's clicks, each recorded as its own clip): on arrival Vilnius → CERN; press 1 → Glasgow → CERN; 2 → Ireland → Vilnius; 3 → Heidelberg → CERN; 4 → Bonn → CERN; 5 → home to Vilnius; 6 → CERN → Manchester → CERN → Vilnius and the dive to Vilnius. Each leg draws in about 2 s and holds. Glasgow (study,
 2011–2015); Ireland; back to Vilnius; the doctorate begun in Heidelberg (2019–2020) and finished in Bonn (2020–2023: a
 pentaquark search and the preparation of LHCb's open data); back to Lithuania; Manchester; the dive home to Vilnius.
 CERN is the place the road kept coming back to. Yours to tell: the Lyceum years, a first visit to CERN, what you thought
-you would be. The clip does not stop at each stop: talk over it, or go on after it waits on Vilnius.
+you would be. 
 Sources: INSPIRE-HEP author record; M. Šarpis, PhD thesis, University of Bonn, 2023; LRT.lt, 2025-01-08. (~3 min)
 -->
 
@@ -435,6 +457,7 @@ Source: Vilnius University news. (~1 min)
 -->
 
 ---
+hide: true   # 1 Dec (the owner: "slide 19-20 don't need", "21 no need"); remove the line to bring it back
 space: { at: proton, dim: 0.4 }
 ---
 
@@ -451,6 +474,7 @@ Sources: vu.lt (2026-08-20); home.cern. (~0.75 min)
 -->
 
 ---
+hide: true   # 1 Dec (the owner: "slide 19-20 don't need", "21 no need"); remove the line to bring it back
 space: { at: families, dim: 0.4 }
 ---
 
@@ -468,6 +492,7 @@ Source: D. Stonkus, BSc thesis, Vilnius University (2026), epublications.vu.lt. 
 -->
 
 ---
+hide: true   # 1 Dec (the owner: "slide 19-20 don't need", "21 no need"); remove the line to bring it back
 space: { at: project, dim: 0.6 }
 ---
 
@@ -512,9 +537,11 @@ space: { at: project, dim: 1, ambient: 0, recorded: clip }
 
 <!-- the close (Užsikrauk karjerai's slide 16, recorded 1 Dec on its own pin, so it runs on any laptop): from the flag out
      to LHCb, its collision, the cascade, the climb to the LHC and the FCC rings, „LHC – mano greitintuvas“,
-     „FCC – jūsų greitintuvas“. „Starfire“ (Scott Buckley, CC BY 4.0) comes in, its 1:37 arrival on the collision. -->
+     „FCC – jūsų greitintuvas“. „Starfire“ (Scott Buckley, CC BY 4.0) comes in, its 1:37 arrival on the collision. 1 Dec (the owner, of the close: "way way
+     too loud"; "innoday had a good sound level"): level 0.22 (0.4), entering at 0.35 of it and opening on the arrival, as
+     Innoday's close (0.3, quiet before its peak). -->
 <VideoPlayer src="close.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.4" start keys :drop="{ at: 18.85, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.22" start keys :drop="{ at: 18.85, file: 'audio/starfire_finale.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 0.35 }" />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc -->
 
@@ -532,11 +559,13 @@ Sources: home.cern (FCC, 2025-11; LS3); ff.vu.lt (2025-09-22). (~1.5 min)
 space: { at: project, dim: 1, ambient: 0 }
 ---
 
-<VideoPlayer src="close_thanks.mp4" muted :controls="false" transition="fade" />
-<StageSoundtrack src="audio/starfire_finale.m4a" :level="0.4" keys />
-<AtClipEnd :lead="2"><div class="credits credit">Muzika: „Age of Wonder“ ir „Starfire“, Scott Buckley, CC BY 4.0, www.scottbuckley.com.au. Nuotraukos: B. Stumpe, S. E. Bennett / CERN, CC BY 4.0; pirmoji svetainė, CERN. LHCb modelis: © CERN LHCb kolaboracijos naudai (GPL-3.0), HSF Phoenix (Apache-2.0); žmogaus modelis: Blender Human Base Meshes (CC0); LHCb ir CMS susidūrimai: CERN atvirieji duomenys. LHC tunelis: CERN-FOOTAGE-2022-013-001. J/ψ p spektras ir Dalitz diagrama: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0 (HEPData ins1728691). Žemė: Google Earth (Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies); SpaceEngine. Žemėlapiai: Natural Earth; © OpenStreetMap bendraautoriai (ODbL).</div></AtClipEnd>
+<VideoPlayer src="close_thanks2.mp4" muted :controls="false" transition="fade" />
+<StageSoundtrack src="audio/starfire_finale.m4a" :level="0.22" keys />
+<!-- 1 Dec (the owner: "no credits on the last slide"): the licence credits are in the notes below -->
 
 <!--
 On the press: a collision over the FCC's middle whose debris gathers into „Ačiū už dėmesį“. It ends and holds; the
-licence credits in tiny print under it. Questions. (~0 min)
+licence credits (not on screen, the owner, 1 Dec):
+Muzika: „Age of Wonder“ ir „Starfire“, Scott Buckley, CC BY 4.0, www.scottbuckley.com.au. Nuotraukos: B. Stumpe, S. E. Bennett / CERN, CC BY 4.0; pirmoji svetainė, CERN. LHCb modelis: © CERN LHCb kolaboracijos naudai (GPL-3.0), HSF Phoenix (Apache-2.0); žmogaus modelis: Blender Human Base Meshes (CC0); LHCb ir CMS susidūrimai: CERN atvirieji duomenys. LHC tunelis: CERN-FOOTAGE-2022-013-001. J/ψ p spektras ir Dalitz diagrama: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0 (HEPData ins1728691). Žemė: Google Earth (Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies); SpaceEngine. Žemėlapiai: Natural Earth; © OpenStreetMap bendraautoriai (ODbL).
+Questions. (~0 min)
 -->

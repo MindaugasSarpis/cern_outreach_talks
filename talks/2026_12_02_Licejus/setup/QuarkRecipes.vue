@@ -76,6 +76,10 @@ const labels = reactive([])               // { html, x, y, size, op, cls }
 
 const root = ref(null), cv = ref(null)
 let renderer, scene, camera, world, raf = 0, t0 = 0, timers = [], hadrons = [], running = false
+// 1 Dec (Licėjus; the owner: "after slide 15 show big image of tighty bound pentaquark (the good looking one with
+// heartbeat)"): `skip` starts the timeline that many seconds in, so a second copy opens on the pentaquark at the front
+// (skip 28.4: the move forward done) and its heartbeats come a few seconds later.
+const props = defineProps({ skip: { type: Number, default: 0 } })
 
 // ---- the balls --------------------------------------------------------------------------------------------
 let glowTex = null
@@ -334,7 +338,7 @@ function frame(now) {
   renderer.render(scene, camera)
   raf = requestAnimationFrame(frame)
 }
-const later = (s, fn) => timers.push(setTimeout(fn, s * 1000))
+const later = (s, fn) => { const d = s - props.skip; if (d <= 0) fn(); else timers.push(setTimeout(fn, d * 1000)) }
 function start() {
   stop()
   if (!build()) return
@@ -348,7 +352,7 @@ function start() {
   // 13 Nov: a heartbeat as the pentaquark fills the screen; 14 Nov (the owner: "delay to hearbear 5s, also do 4 slow (ar
   // slightly slowing) hearbeats"): 8 s after it starts forward, four of them, 1.3 s apart at first and each gap an eighth longer
   later(T_FRONT + 8.0, () => { if ($renderContext?.value === 'slide') heartbeat(0.9, 4, 1.3, 1.12) })
-  t0 = performance.now(); running = true
+  t0 = performance.now() - props.skip * 1000; running = true
   raf = requestAnimationFrame(frame)
 }
 function stop() {

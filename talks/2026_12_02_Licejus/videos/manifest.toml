@@ -47,28 +47,11 @@ loudnorm = false
 notes    = "Slide 8: CERN-FOOTAGE-2022-013-001, the 18 s cut of the LHC tunnel (the Tokyo talk's copy of the library encode). Played muted."
 
 [[videos]]
-name     = "data2019d.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "Slide 14: the Tokyo talk's data clip (videos-2026-11-18-tokyo; its takes/README.md): LHCb, a collision, the 2019 J/psi p histogram, the fit, three peaks; its own sound."
-
-[[videos]]
 name     = "data_loopb.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
 notes    = "Slide 14: the data clip's 12 s loop (the Tokyo talk's), started by <ClipLoop> as the clip ends."
-
-[[videos]]
-name     = "route.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = """\
-Slide 17: the speaker's road across Europe, Užsikrauk karjerai's slides 13 (all five clicks) and 14 recorded on 1 Dec \
-2026 with slidev-stage-record (its v0.8.3 pin; --slides 13-14 --clicks all --hold 3), the seven files concatenated, the \
-first 1.1 s (the flight in) cut, x264 slow crf 17 at most 9.5 Mbit/s, no audio. 40.0 s."""
 
 [[videos]]
 name     = "lis_flag_50.mp4"
@@ -88,8 +71,69 @@ lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recor
 No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision)."""
 
 [[videos]]
-name     = "close_thanks.mp4"
+name     = "close_thanks2.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "Slide 23: the same recording after its click: a collision over the FCC's middle whose debris gathers into „Ačiū už dėmesį“."
+notes    = "Last slide: Užsikrauk karjerai's close after its click, recorded again on 1 Dec 2026 (the owner: \"the collision on last slide should fill up the screen\"): in that deck's scratch copy the CMS collision `bang` at scale 4.0 (1.0) and 1 unit lower (y 12.4), the word's burstY 3.2 (4.2), the ClickPose at dist 14 (22); recorded with --slides 16 --clicks all --max 40, the click's take cut from 1.8 s (the camera's flight in from the 40 s pose), x264 slow crf 17, no audio."
+[[videos]]
+name     = "data2019e.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Slide 14: the Tokyo talk's data2019d.mp4 (its picture, copied) with a new sound (1 Dec; the owner: "the low bang on 14 \
+should be more clear, not with this jitter like sound"; "innoday had a good sound level, the bang just has to be \
+substantial, low sound, high fidelity"): videos/clips/lowbang.py OUT.wav 34.2 10.65:30:1 --boom (the Tokyo finale's \
+smooth hit: a glide from 92 Hz to 36 Hz with exact harmonics and a soft low rush, on the crossing at 10.65 s), with \
+data2019d's own sound from 16 s on (the grains, the swoosh, the landing; faded in over 2 s, at half), set to -16 LUFS \
+(alimiter at 0.85, peak -1.4 dBFS), AAC 192k."""
+
+[[videos]]
+name     = "route_0.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (on arrival: Vilnius → CERN): Užsikrauk karjerai's 13.mp4 from 1.1 s, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_1.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 1: → Glasgow → CERN): Užsikrauk karjerai's 13-c1.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_2.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 2: → Ireland → Vilnius): Užsikrauk karjerai's 13-c2.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_3.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 3: → Heidelberg → CERN): Užsikrauk karjerai's 13-c3.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_4.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 4: → Bonn → CERN): Užsikrauk karjerai's 13-c4.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_5.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 5: → Vilnius): Užsikrauk karjerai's 13-c5.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
+
+[[videos]]
+name     = "route_6.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 18, the road (press 6: → CERN → Manchester → CERN → Vilnius, the dive to Vilnius): Užsikrauk karjerai's 14.mp4, recorded 1 Dec 2026 (slidev-stage-record --slides 13-14 --clicks all --hold 3, its v0.8.3 pin), x264 slow crf 17, at most 9.5 Mbit/s, no audio. <ClipSteps> plays one a press."
