@@ -47,6 +47,40 @@ function holdOnOverlap() {
   }
 }
 
+// 2 Dec (the owner, after the talk at Vilnius Lyceum: "the entire soundtrack didn't work just the way effect", "From zip using
+// hdmi, from mac", "Can we somehow avoid this behavior on mac?"): the clips sounded, the music did not. The clips are <video>
+// elements, which play to whatever output the Mac uses now; the music went through Web Audio (createMediaElementSource), whose
+// context keeps the output it opened on (the MacBook's speakers, when the HDMI came after the page) and, in Safari, starts only
+// when resumed inside a key or pointer handler. So:
+// - the music plays as a plain <audio> element: createMediaElementSource refuses an <audio> element, and the toolkit falls back
+//   to the element's volume, stepped for its fades (stage/soundtrack.js: "no Web Audio: the element's volume"); <video> is left
+//   alone, so the clips' path is unchanged;
+// - every AudioContext (the stage's synthesized sounds: the cover's collision, the heartbeats) is resumed inside each key and
+//   pointer press, and on a change of the Mac's outputs it is moved to the new default output (setSinkId, where the browser has it).
+function musicFollowsTheOutput() {
+  const w = globalThis as any
+  const AC = w.AudioContext || w.webkitAudioContext
+  if (!AC || AC.__licejus) return
+  const make = AC.prototype.createMediaElementSource
+  AC.prototype.createMediaElementSource = function (el: any) {
+    if (el && el.tagName === 'AUDIO') throw new DOMException('music plays on its own element (Licėjus, 2 Dec)', 'NotSupportedError')
+    return make.call(this, el)
+  }
+  const live = new Set<any>()
+  const Wrapped: any = function (...a: any[]) { const c = new AC(...a); live.add(c); return c }
+  Wrapped.prototype = AC.prototype
+  Object.setPrototypeOf(Wrapped, AC)
+  Wrapped.__licejus = true
+  w.AudioContext = Wrapped
+  if (w.webkitAudioContext) w.webkitAudioContext = Wrapped
+  const kick = () => { for (const c of live) if (c.state !== 'running' && c.state !== 'closed') { try { c.resume() } catch { /* gone */ } } }
+  for (const ev of ['keydown', 'pointerdown', 'touchend']) w.addEventListener?.(ev, kick, true)
+  w.navigator?.mediaDevices?.addEventListener?.('devicechange', () => {
+    for (const c of live) { if (typeof c.setSinkId === 'function') c.setSinkId('').catch(() => {}); kick() }
+  })
+}
+musicFollowsTheOutput()
+
 export default async ({ app, router }) => {
   holdOnOverlap()
   armAfterCover(router)                     // the globe's data loads once the cover is behind

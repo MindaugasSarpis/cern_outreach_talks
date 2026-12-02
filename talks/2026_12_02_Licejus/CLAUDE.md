@@ -186,6 +186,13 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   view held 64 s: the fast legs, then the held map with the grains drifting, 32 s) and its 18 s loop; slide 20 is the
   dive, route_dive2.mp4, as a plain clip on the next press. Every slide after 19 is a clip, so the plates still match.
 
+- 2026-12-02, after the talk (the owner: "the entire soundtrack didn't work just the way effect", "From zip using hdmi, from
+  mac", "Can we somehow avoid this behavior on mac?"): the music now plays as a plain <audio> element (setup/main.ts,
+  `musicFollowsTheOutput`: Web Audio refuses an <audio> element, so the toolkit falls back to the element's volume), the way
+  the clips play, which follow the Mac's current output; the stage's synthesized sounds' AudioContext is resumed inside each
+  press and moved to the new default output on a device change. Tested in Chromium only (the music plays at 0.30 on slides 2
+  and 3); the cause on the Mac (a context opened before the HDMI, or Safari) is not confirmed.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
