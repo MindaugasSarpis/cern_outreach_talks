@@ -96,20 +96,6 @@ used_in  = ["deck"]
 loudnorm = false
 notes    = "Slide 4: Užsikrauk karjerai's slide 4 (Innoday's funnel: the web's grains pour into the Universe's history, the CMB disk, „13,8 mlrd. metų“) from the same recording, 21 s, x264 slow crf 18, no audio."
 [[videos]]
-name     = "route_quick.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "route_quick (the owner, 1 Dec night: \"just do the quick bounding around (like 5 seconds)\"): the same 0-32.3 s at 5.5x speed (setpts, 50 fps), 5.9 s. Before: the road (the owner, 1 Dec night: \"show this quick jumping around and then on click zoom in to vilnius\"): route.mp4 (Užsikrauk karjerai's slides 13-14 recorded 1 Dec, 40 s) to 32.3 s, every leg drawn and every name up; x264 crf 18, at most 8 Mbit/s."
-
-[[videos]]
-name     = "route_dive.mp4"
-profile  = "remux"
-used_in  = ["deck"]
-loudnorm = false
-notes    = "The same take from 32.3 s (7.7 s): the names go and the camera dives to Vilnius with Lithuania's outline; <ClipSteps> plays it on the press. One take cut in two, so nothing is re-placed at the join."
-
-[[videos]]
 name     = "close_thanks6.mp4"
 profile  = "remux"
 used_in  = ["deck"]
@@ -202,3 +188,24 @@ used_in   = ["slide 18"]
 generated = true
 notes     = "the world of slide 18 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 # <<< plates
+
+[[videos]]
+name     = "route_map.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The map (the owner, 2 Dec: \"The particles shouldn't just stop in the map\"): Užsikrauk karjerai's slide 14 recorded again on 2 Dec 2026 in a scratch copy whose path holds the Europe view for 64 s before the dive (the names' animations stretched to match: kk-held 64 s, Manchester at 1.9-2.4 s, the dive's „Vilnius“ at 67.4 s); its first 32 s: the dot races CERN → Manchester → CERN → Vilnius, then the held map, the grains drifting. crf 18, at most 8 Mbit/s."
+
+[[videos]]
+name     = "route_map_loop.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The map's loop (18 s): the same take's 14-34 s, its last 2 s cross-faded into its first 2 s, starting on the frame after route_map.mp4's last; <ClipLoop> starts it."
+
+[[videos]]
+name     = "route_dive2.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The dive (its own slide since 2 Dec: \"zoomin to vilnius doesn't work\"): the same take from 63.2 s: the names go, the camera dives to Vilnius, Lithuania's outline, „Vilnius“; 9 s."

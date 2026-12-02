@@ -24,6 +24,10 @@ Private context: `~/.local/share/outreach_talks/briefs/licejus.md`.
 
 - Branch `talk/licejus`, worktree `.claude/worktrees/licejus` (`pnpm talk open licejus`)
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_02_Licejus/
+- 2026-12-01, late night: **Deployed:** commit da3b7b1, Pages run 46741020811 (success), URL 200, the live walk passed;
+  `talk ready` passed with the plates of the current order (22 slides). The close's clips (close6, close_thanks6) at
+  -16 LUFS for preflight, played at volume 0.5 / 0.55 (the offline mix's level). Not heard by anyone: the close's new
+  mix, the bed's 10 s fade on slide 21.
 - 2026-12-01, night: **Deployed:** commit c382aaa, Pages run 46715256761 (success), URL 200, `ready` passed: the
   Lyceum zoom (slide 2), the English names, the group photo hidden, the low hit on both collisions, Starfire even, the
   plates of the new order. Not heard by anyone: the hits and Starfire at 0.3.
@@ -171,6 +175,16 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   levels (music about -24 LUFS short-term, as the bed plays; the hit about 10 dB over it), played at full volume; the bed
   fades out over 10 s on slide 21 (a drop whose file never comes: at 9999 s), and slide 22 has no toolkit music.
   Plates of the current order on the release. Not heard by anyone.
+
+- 2026-12-02 (the owner: "the licejus map of my travels is just sped up with all the particle effects I wanted the
+  previous version but just the end of it where the point travels fast all around"): the map slide plays route_end.mp4, the
+  original take's last 3,9 s at its own speed, then the press dives (route_dive.mp4). The venue zips of both talks made.
+
+- 2026-12-02, morning (the owner: "The particles shouldn't just stop in the map in licejus, and zoomin to vilnius doesn't
+  work"): the press-to-dive (`<ClipSteps>`, which started the dive's video from a timer: Chromium headless played it, the
+  owner's browser did not) is gone. Slide 19 plays route_map.mp4 (Užsikrauk karjerai's slide 14 recorded with the Europe
+  view held 64 s: the fast legs, then the held map with the grains drifting, 32 s) and its 18 s loop; slide 20 is the
+  dive, route_dive2.mp4, as a plain clip on the next press. Every slide after 19 is a clip, so the plates still match.
 
 ## Open (for the owner)
 

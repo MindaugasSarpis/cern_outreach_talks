@@ -438,7 +438,8 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
-clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"; then "just do the quick bounding around (like 5 seconds) and then i zoom in on click"): the route at 5,5× (route_quick.mp4, 5,9 s), the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
+# 2 Dec (the owner: "The particles shouldn't just stop in the map in licejus, and zoomin to vilnius doesn't work"): no clicks and no
+# <ClipSteps> (its press started the dive from a timer, which a browser may refuse); the map holds and keeps moving, the dive is the next slide
 # (clicks: 6 and <ClipSteps> until 1 Dec night; the owner: "on map clicks the particles rerender, can just do the quick one":
 #  each press's leg was its own take, so the background grains stood elsewhere at every join)
 ---
@@ -446,9 +447,11 @@ clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around a
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route_quick.mp4" muted :controls="false" transition="fade" />
-<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_dive.mp4" muted />) -->
-<ClipSteps :srcs="['route_dive.mp4']" />
+<VideoPlayer src="route_map.mp4" muted :controls="false" transition="fade" />
+<!-- route_map.mp4 (32 s): the dot races CERN → Manchester → CERN → Vilnius over the full map (4 s), then the map holds, every
+     name up, Lithuania lit, the grains drifting along the trails; as it ends its 18 s loop takes over, so it never stops
+     (for videos:check: <VideoPlayer src="route_map_loop.mp4" muted loop />) -->
+<ClipLoop src="route_map_loop.mp4" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
 
 <!-- facts: sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn, sarpis-phd-bonn-2023, lhcb-run1-release-sarpis-lrt-2025, lhcb-vilnius-joined -->
@@ -460,6 +463,19 @@ pentaquark search and the preparation of LHCb's open data); back to Lithuania; M
 CERN is the place the road kept coming back to. Yours to tell: the Lyceum years, a first visit to CERN, what you thought
 you would be. 
 Sources: INSPIRE-HEP author record; M. Šarpis, PhD thesis, University of Bonn, 2023; LRT.lt, 2025-01-08. (~3 min)
+-->
+
+---
+space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
+---
+
+<!-- 2 Dec: the dive to Vilnius as its own slide (the next press): the names go, the camera dives, Lithuania's outline, „Vilnius“ -->
+<VideoPlayer src="route_dive2.mp4" muted :controls="false" transition="fade" />
+<StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />
+
+<!--
+route_dive2.mp4 (9 s): from the held map the names fade, the camera dives to Vilnius, Lithuania's outline lights, „Vilnius“.
+(~0.3 min)
 -->
 
 ---
