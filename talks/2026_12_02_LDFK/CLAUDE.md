@@ -46,11 +46,18 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 2 Dec 2026, 02:50: PHANTOM's „Mindaugas“, the new slide 19 (the 3D Dalitz plot, PRL 122 (2019)
+  222001), slide 20's two decay trees with short panels, the AUGUSTAS diagram redrawn (Decisions, 1 Dec,
+  night). 27 slides, 33 PDF pages, 19.2 min by the lint (its only error TIME-OVER). Deployed with only
+  the length check skipped: commit 4ea47f9 (after 958cae2), `ready`'s other steps passed (check, shots,
+  pages, preflight, venue), Pages run 46782186333 green, the URL and the PDF answer 200 (the live PDF
+  has 33 pages with the new slides' text), the live walk passed all 27 slides. Known: the faint patch
+  behind the moving forms in the PDF; Run 3's „metų pabaigoje“ as the owner had it.
+
 - 1 Dec 2026, late night: the final pass and the five notes after it are live: commit 0060fed (after
   37f0733), Pages run 46736342334 green, the URL and the PDF answer 200, the live walk passed all 26
-  slides; only the length check skipped (18.6 min by the lint). Open from the owner, not yet done:
-  PHANTOM's person „Mindaugas“; slide 19 reworked with the two decay topologies and the 3D Dalitz plot;
-  the AUGUSTAS diagram redrawn in the deck's style.
+  slides; only the length check skipped (18.6 min by the lint). The three items then open are done in
+  the entry above.
 
 - 1 Dec 2026, night: moving forms, the split by kind, Neilas' 4,7, „sustabdytas“ (Decisions). 26 slides,
   32 PDF pages, 18.6 min by the lint. Deployed on the owner's "deploy, I will review again", only the
