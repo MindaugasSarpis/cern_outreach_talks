@@ -46,6 +46,12 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 2 Dec 2026, 05:00: slide 20's decay diagrams redrawn (Decisions, 2 Dec, morning). Deployed with only
+  the length check skipped: commit 0303ca4, `ready`'s other steps passed, Pages run 46798897901 green,
+  the URL and the PDF answer 200 (the live PDF is the committed one, 33 pages), the live walk passed all
+  27 slides. A fresh subagent's look at the shot and the PDF page: physics and labels right, screen and
+  PDF alike, nothing to change.
+
 - 2 Dec 2026, 02:50: PHANTOM's „Mindaugas“, the new slide 19 (the 3D Dalitz plot, PRL 122 (2019)
   222001), slide 20's two decay trees with short panels, the AUGUSTAS diagram redrawn (Decisions, 1 Dec,
   night). 27 slides, 33 PDF pages, 19.2 min by the lint (its only error TIME-OVER). Deployed with only
