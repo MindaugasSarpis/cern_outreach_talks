@@ -103,21 +103,21 @@
       "poster": "lhcb.mp4.poster.jpg",
       "lit": 7.32
     },
-    "route_dive.mp4": {
-      "file": "route_dive.mp4.jpg",
+    "route_map_loop.mp4": {
+      "file": "route_map_loop.mp4.jpg",
       "tile": [
         320,
         180
       ],
-      "cols": 2,
-      "count": 2,
+      "cols": 5,
+      "count": 5,
       "interval": 4.0,
       "size": [
         1920,
         1080
       ],
-      "duration": 7.72,
-      "poster": "route_dive.mp4.poster.jpg",
+      "duration": 18.0,
+      "poster": "route_map_loop.mp4.poster.jpg",
       "lit": 0.0
     }
   }

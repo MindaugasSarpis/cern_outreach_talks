@@ -180,6 +180,12 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   previous version but just the end of it where the point travels fast all around"): the map slide plays route_end.mp4, the
   original take's last 3,9 s at its own speed, then the press dives (route_dive.mp4). The venue zips of both talks made.
 
+- 2026-12-02, morning (the owner: "The particles shouldn't just stop in the map in licejus, and zoomin to vilnius doesn't
+  work"): the press-to-dive (`<ClipSteps>`, which started the dive's video from a timer: Chromium headless played it, the
+  owner's browser did not) is gone. Slide 19 plays route_map.mp4 (Užsikrauk karjerai's slide 14 recorded with the Europe
+  view held 64 s: the fast legs, then the held map with the grains drifting, 32 s) and its 18 s loop; slide 20 is the
+  dive, route_dive2.mp4, as a plain clip on the next press. Every slide after 19 is a clip, so the plates still match.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
