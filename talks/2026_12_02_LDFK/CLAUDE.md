@@ -448,6 +448,10 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 2 Dec 2026, morning, the owner: "ldfk slide 25 need english name not only acronym". The full title,
+  *Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches*, is back under the
+  heading, in italics on one line (muted); nothing else on the slide changed (it still fits, 11 px spare).
+
 - 2 Dec 2026, morning, the owner: "Don't like decay diagrams in slide 20, please rework". `setup/DecayTree.vue`
   redrawn as an LHCb paper's decay topology, both channels on one layout: a panel each (navy, nearly
   opaque), titled with the channel (Λb0 → Λc+ D̄*0 K−; Λb0 → Σc+ D̄0 K−); left to right with aligned

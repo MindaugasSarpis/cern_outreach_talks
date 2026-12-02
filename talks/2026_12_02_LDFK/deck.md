@@ -924,7 +924,7 @@ space: { at: [-34, -1, 0], dist: 22.5, yaw: 10, pitch: 4, sway: 2, dim: 0.8 }
 
 # ERC Starting Grant paraiška: AUGUSTAS
 
-
+<p class="muted" style="margin: -0.2rem 0 0.5rem"><em>Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches</em></p>
 
 <div class="panel nums-line" style="margin-bottom: 0.5rem">Dr.&nbsp;M.&nbsp;Šarpis (VU) · <b>60</b> mėn. · <b>≥20</b> neištirtų kanalų<br>Autonominė pentakvarkų paieška LHCb duomenyse; 1 etapas: žinomi <Tex v="P_c" /> iš naujo, „aklai“</div>
 
