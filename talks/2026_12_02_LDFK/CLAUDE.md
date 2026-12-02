@@ -442,6 +442,13 @@ and `pnpm talk ready` runs with its lint step.
 
 ## Decisions
 
+- 2 Dec 2026, morning, the owner: "Don't like decay diagrams in slide 20, please rework". `setup/DecayTree.vue`
+  redrawn as an LHCb paper's decay topology, both channels on one layout: a panel each (navy, nearly
+  opaque), titled with the channel (Λb0 → Λc+ D̄*0 K−; Λb0 → Σc+ D̄0 K−); left to right with aligned
+  levels Λb0 → Pc+ K−, Pc+ (a double line, „Pc+ ?“) → the stable charm hadron and the one that decays
+  (D̄*0 → D̄0 π0/γ; Σc+ → Λc+ π0), the neutral dashed and grey with „neatkurta“ under its name; no
+  Λc+ or D̄0 decays. The world's scrim on slide 20 is 0.95 (was 0.75). The panels below unchanged.
+
 - 1 Dec 2026, night (the owner went to sleep: "finish to completion"): "Mindaugas" for PHANTOM's
   person; of the pentaquark slide "I would totally rework this... give the decay topology of these two
   channels, can show the 3D dalitz plot from other talks"; of the AUGUSTAS figure "can this be redrawn

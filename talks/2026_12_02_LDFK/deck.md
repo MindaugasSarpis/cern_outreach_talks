@@ -666,14 +666,14 @@ Vaizdas: LHCb, PRL 122 (2019) 222001 (CC BY 4.0), paveikslas suskaitmenintas Tok
 
 ---
 class: snug
-space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.75 }
+space: { at: [-25.59, 1.85, 0.41], dist: 30, yaw: -24, pitch: 6, dim: 0.95 }
 ---
 
 <div class="kick"><b>5</b>Mokslinė veikla</div>
 
 # Pentakvarkų paieškos <em>open charm</em> kanaluose
 
-<div class="g2" style="gap: 0.6rem; margin-bottom: 0.4rem">
+<div class="g2" style="gap: 0.75em; margin-bottom: 0.5rem">
   <div><DecayTree kind="lc" /></div>
   <div><DecayTree kind="sc" /></div>
 </div>
