@@ -46,6 +46,25 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 2 Dec 2026, 05:00: slide 20's decay diagrams redrawn (Decisions, 2 Dec, morning). Deployed with only
+  the length check skipped: commit 0303ca4, `ready`'s other steps passed, Pages run 46798897901 green,
+  the URL and the PDF answer 200 (the live PDF is the committed one, 33 pages), the live walk passed all
+  27 slides. A fresh subagent's look at the shot and the PDF page: physics and labels right, screen and
+  PDF alike, nothing to change.
+
+- 2 Dec 2026, 02:50: PHANTOM's „Mindaugas“, the new slide 19 (the 3D Dalitz plot, PRL 122 (2019)
+  222001), slide 20's two decay trees with short panels, the AUGUSTAS diagram redrawn (Decisions, 1 Dec,
+  night). 27 slides, 33 PDF pages, 19.2 min by the lint (its only error TIME-OVER). Deployed with only
+  the length check skipped: commit 4ea47f9 (after 958cae2), `ready`'s other steps passed (check, shots,
+  pages, preflight, venue), Pages run 46782186333 green, the URL and the PDF answer 200 (the live PDF
+  has 33 pages with the new slides' text), the live walk passed all 27 slides. Known: the faint patch
+  behind the moving forms in the PDF; Run 3's „metų pabaigoje“ as the owner had it.
+
+- 1 Dec 2026, late night: the final pass and the five notes after it are live: commit 0060fed (after
+  37f0733), Pages run 46736342334 green, the URL and the PDF answer 200, the live walk passed all 26
+  slides; only the length check skipped (18.6 min by the lint). The three items then open are done in
+  the entry above.
+
 - 1 Dec 2026, night: moving forms, the split by kind, Neilas' 4,7, „sustabdytas“ (Decisions). 26 slides,
   32 PDF pages, 18.6 min by the lint. Deployed on the owner's "deploy, I will review again", only the
   length check skipped: commit 797c1a1, Pages run 46723277295 green, the URL and the PDF answer 200, the
@@ -428,6 +447,37 @@ and `pnpm talk ready` runs with its lint step.
   `styles/index.css` puts the deck's back and drops the veil the theme's photograph needed.
 
 ## Decisions
+
+- 2 Dec 2026, morning, the owner: "ldfk slide 25 need english name not only acronym". The full title,
+  *Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches*, is back under the
+  heading, in italics on one line (muted); nothing else on the slide changed (it still fits, 11 px spare).
+
+- 2 Dec 2026, morning, the owner: "Don't like decay diagrams in slide 20, please rework". `setup/DecayTree.vue`
+  redrawn as an LHCb paper's decay topology, both channels on one layout: a panel each (navy, nearly
+  opaque), titled with the channel (Λb0 → Λc+ D̄*0 K−; Λb0 → Σc+ D̄0 K−); left to right with aligned
+  levels Λb0 → Pc+ K−, Pc+ (a double line, „Pc+ ?“) → the stable charm hadron and the one that decays
+  (D̄*0 → D̄0 π0/γ; Σc+ → Λc+ π0), the neutral dashed and grey with „neatkurta“ under its name; no
+  Λc+ or D̄0 decays. The world's scrim on slide 20 is 0.95 (was 0.75). The panels below unchanged.
+
+- 1 Dec 2026, night (the owner went to sleep: "finish to completion"): "Mindaugas" for PHANTOM's
+  person; of the pentaquark slide "I would totally rework this... give the decay topology of these two
+  channels, can show the 3D dalitz plot from other talks"; of the AUGUSTAS figure "can this be redrawn
+  to fit the style of these slides?". Done:
+  - Slide 19, new: the Tokyo/Licėjus talks' `Dalitz3D` (copied with `public/data/dalitz-2019.json` and
+    `public/figures/dalitz_end.jpg`; its own WebGL, about 16 s, then holds; without WebGL and in print
+    its end as a picture), captioned „LHCb, 2019: Λb0 → J/ψ p K−, PRL 122 (2019) 222001 · pentakvarkai
+    atrasti 2015 m.“ (CC BY 4.0; the plot the open-charm channels are compared against, not the
+    group's data).
+  - Slide 20: `setup/DecayTree.vue`, the two channels as trees (Λb0 → Λc+ D̄*0 K− with D̄*0 → D̄0 π0/γ;
+    Λb0 → Σc+ D̄0 K− with Σc+ → Λc+ π0), the baryon–meson pair in a band „Pc+ ?“, the neutral dashed,
+    „neatkurta“; under them the three panels in short lines (ECC, „Run 2: du straipsniai (rengiami)“,
+    „Run 3: abu kanalai“) and the strip of new topics; the prose is in the notes.
+  - Slide 25: `setup/AugustasDiagram.vue`, the owner's figure redrawn in the deck's panels (English as
+    his): the three layers, G1–G4 as bars through layers 3 and 2, input and outputs, the tool calls,
+    the route back, the dashed provenance log; the PNG is gone. For room the KPI boxes became one line
+    („Dr. M. Šarpis (VU) · 60 mėn. · ≥20 neištirtų kanalų“ and the aim) and the long English title went
+    to the notes.
+  - 27 slides; 19.2 min by the lint.
 
 - 1 Dec 2026, late night, the owner: "not published yet" (Run 2: „du straipsniai (rengiami)“, „I – rengiamas
   pirmas …“, „II – planuojamas 2027 m. pradžioje“); "just modeliai" („modeliai su Japonijos teoretikais“);
