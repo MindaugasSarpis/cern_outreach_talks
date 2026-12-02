@@ -6,7 +6,8 @@
 A talk's line is its web link; when the checkout has its videos/pptx.json (written by `pnpm talk
 pptx NAME`, committed with the upload), a "PPTX · <size>" download sits on the right of the line,
 and with its videos/venue.json ({"url", "bytes"}: the offline venue zip, `pnpm venue`, uploaded to
-the talk's release) a "ZIP · <size>" one.
+the talk's release) a "ZIP · <size>" one; with its videos/pdf.json ({"file"}: a PDF the talk's build serves
+beside the deck, e.g. its public/ export) a "PDF · <size>", the size read from the built file.
 The committed file, never the API: the assemble job has no token, a pull request's build stays
 offline, and the file says the asset was uploaded by the run that wrote it. Stdlib only.
 """
@@ -30,7 +31,8 @@ STYLE = (":root{color-scheme:light dark;--fg:#1d1f24;--line:#e5e7eb;--link:#1d4e
 PPTX_STYLE = ("li{display:flex;align-items:baseline;gap:1rem}"
               ".pptx{margin-left:auto;flex:none;font-size:.85rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}"
               ".zip{flex:none;font-size:.85rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}"
-              "li>a:first-child+.zip{margin-left:auto}")
+              ".pdf{flex:none;font-size:.85rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}"
+              "li>a:first-child+.zip,li>a:first-child+.pdf{margin-left:auto}")
 RELEASE_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases/download/[^\s\"'<>]+\.pptx")
 ZIP_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases/download/[^\s\"'<>]+\.zip")
 MB = 1024 * 1024
@@ -75,6 +77,26 @@ def zip_link(root: Path, talk: str) -> str:
     return asset_link(root, talk, "venue.json", "zip", ZIP_URL)
 
 
+def pdf_link(site: Path, root: Path, talk: str) -> str:
+    """The row's PDF link from talks/<talk>/videos/pdf.json ({"file": a path inside the talk's built site}), or ""."""
+    p = root / "talks" / talk / "videos" / "pdf.json"
+    if not p.is_file():
+        return ""
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = None
+    file = data.get("file") if isinstance(data, dict) else None
+    if not (isinstance(file, str) and re.fullmatch(r"[\w.-]+(/[\w.-]+)*\.pdf", file) and ".." not in file):
+        print(f"::warning::{talk}: videos/pdf.json has no usable file; no PDF link")
+        return ""
+    built = site / talk / file
+    if not built.is_file():
+        print(f"::warning::{talk}: videos/pdf.json names {file}, which the build does not serve; no PDF link")
+        return ""
+    return f'<a class=pdf href="./{html.escape(talk)}/{html.escape(file)}" download>PDF · {human(built.stat().st_size)}</a>'
+
+
 def write_index(site: Path, root: Path) -> None:
     f = root / "talk-labels.toml"
     conf = tomllib.loads(f.read_text()) if f.is_file() else {}
@@ -83,7 +105,7 @@ def write_index(site: Path, root: Path) -> None:
     labels = conf.get("labels", {})
     talks = [d.name for d in (root / "talks").iterdir() if (site / d.name / "index.html").is_file()]
     rows = sorted(((str(labels.get(slug(n)) or n), n) for n in talks), reverse=True)
-    links = {n: pptx_link(root, n) + zip_link(root, n) for _, n in rows}
+    links = {n: pptx_link(root, n) + pdf_link(site, root, n) + zip_link(root, n) for _, n in rows}
     items = [f'<li><a href="./{n}/">{html.escape(label)}</a>{links[n]}</li>' for label, n in rows]
     page = ("<!doctype html><html lang=lt><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
