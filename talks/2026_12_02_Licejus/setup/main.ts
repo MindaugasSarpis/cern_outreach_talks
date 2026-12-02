@@ -11,7 +11,7 @@
 // finale, recorded from takes.md (takes/README.md); their code is setup/takes/, loaded only in a takes build.
 // globe.js, CollabGlobe.vue, view.js and afterCover.js's `places` latch came from Innoday (27 Oct); CloseStill.vue
 // too (26 Oct); grains.js, pentaquark.js and the cover from Užsikrauk karjerai (10 Nov).
-import { registerBuilder } from 'slidev-addon-stage'
+import { registerBuilder, soundLevel, onSoundLevel, music } from 'slidev-addon-stage'
 import CloseStill from './CloseStill.vue'
 import AtClipEnd from './AtClipEnd.vue'
 import QuarkRecipes from './QuarkRecipes.vue'
@@ -80,6 +80,52 @@ function musicFollowsTheOutput() {
   })
 }
 musicFollowsTheOutput()
+
+// 2 Dec (the owner: "Or have some control over it", "+- also didn't work", "Even for effects"): one master control in every
+// window. Every slide here gives `+` / `-` to the music (`keys`), so the clips never heard them; the music's level changed, but
+// the music was not reaching the HDMI. Now:
+// - `+` (or `=`) / `-`: the toolkit's level (0 to 2×, in tenths) for the music, and the same factor on every clip's volume
+//   (a <video>'s volume is what its player asks for times the factor, at most 1);
+// - `0`: silence everything, and again to bring it back;
+// - a small badge, bottom right, in the window being presented too (the toolkit shows its own only in the presenter's).
+function masterSound() {
+  const w = globalThis as any
+  const M = w.HTMLMediaElement?.prototype
+  if (!M || M.__licejusVol) return
+  M.__licejusVol = true
+  const d = Object.getOwnPropertyDescriptor(M, 'volume')!
+  let muted = false
+  const factor = (el: any) => (muted ? 0 : (el.tagName === 'VIDEO' ? soundLevel() : 1))
+  Object.defineProperty(M, 'volume', {
+    configurable: true,
+    get() { return this.__base ?? d.get!.call(this) },
+    set(v: number) { this.__base = v; d.set!.call(this, Math.max(0, Math.min(1, v * factor(this)))) },
+  })
+  const reapply = () => {
+    for (const el of w.document.querySelectorAll('video')) el.volume = el.__base ?? d.get!.call(el)
+    for (const t of music.tracks?.() || []) { const e = t.e; if (e) e.volume = e.__base ?? d.get!.call(e) }
+  }
+  onSoundLevel(() => reapply())
+  let badge: any = null, timer = 0
+  const show = (text: string) => {
+    if (!badge) {
+      badge = w.document.createElement('div')
+      Object.assign(badge.style, { position: 'fixed', right: '16px', bottom: '16px', zIndex: 2147483000, padding: '6px 12px', borderRadius: '6px',
+        font: '600 15px/1.2 system-ui, sans-serif', color: '#fff', background: 'rgba(0,0,0,0.72)', transition: 'opacity 0.3s', opacity: '0', pointerEvents: 'none' })
+      w.document.body.appendChild(badge)
+    }
+    badge.textContent = text; badge.style.opacity = '1'
+    clearTimeout(timer); timer = setTimeout(() => { badge.style.opacity = '0' }, 1400)
+  }
+  w.addEventListener('keydown', (e: any) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const t = e.target
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+    if (e.key === '0') { muted = !muted; reapply(); show(muted ? 'Garsas išjungtas' : `Garsas ${Math.round(soundLevel() * 100)} %`); return }
+    if (['+', '=', '-', '_'].includes(e.key)) setTimeout(() => { reapply(); show(muted ? 'Garsas išjungtas' : `Garsas ${Math.round(soundLevel() * 100)} %`) }, 30)
+  }, true)   // capture: the toolkit's music keys stop the press before a bubbling listener sees it
+}
+masterSound()
 
 export default async ({ app, router }) => {
   holdOnOverlap()

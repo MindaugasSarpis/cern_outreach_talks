@@ -193,6 +193,12 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   press and moved to the new default output on a device change. Tested in Chromium only (the music plays at 0.30 on slides 2
   and 3); the cause on the Mac (a context opened before the HDMI, or Safari) is not confirmed.
 
+- 2026-12-02, after the talk (the owner: "Or have some control over it", "+- also didn't work", "Even for effects"): a master
+  control in setup/main.ts (`masterSound`): `+`/`=` and `-`/`_` step the toolkit's level (0–2×, tenths) for the music and the
+  same factor on every clip (a <video>'s volume is what its player asks for times it, at most 1); `0` silences everything
+  and brings it back; a badge („Garsas 80 %“, „Garsas išjungtas“) bottom right in the presented window. The keys did nothing
+  to the clips before because every slide gave them to the music (`keys`). Tested in Chromium.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
