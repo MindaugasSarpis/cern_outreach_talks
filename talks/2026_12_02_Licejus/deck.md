@@ -438,7 +438,7 @@ Hadroquarkonium: Dubynskiy and Voloshin, PLB 666 (2008) 344; Eides, Petrov and P
 
 ---
 space: { at: project, dim: 1, ambient: 0 }   # the world dark under the clip
-clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"; then "just do the quick bounding around (like 5 seconds) and then i zoom in on click"): the route at 5,5× (route_quick.mp4, 5,9 s), the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
+clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around and then on click zoom in to vilnius"; then "just do the quick bounding around (like 5 seconds) and then i zoom in on click"; then, 2 Dec: "I wanted the previous version but just the end of it where the point travels fast all around"): route_end.mp4, the original take's last 3,9 s at its own speed (the full map, every name up, the dot racing CERN → Manchester → CERN → Vilnius), the press dives to Vilnius; one take cut in two (route.mp4 at 32,3 s), so nothing re-renders at the join
 # (clicks: 6 and <ClipSteps> until 1 Dec night; the owner: "on map clicks the particles rerender, can just do the quick one":
 #  each press's leg was its own take, so the background grains stood elsewhere at every join)
 ---
@@ -446,7 +446,7 @@ clicks: 1   # 1 Dec night (the owner: "slide 20 show this quick jumping around a
 <!-- the speaker's road (Užsikrauk karjerai's slides 13 and 14, recorded 1 Dec as one clip, its names in it): Vilnius → CERN;
      → Glasgow → CERN; → Ireland → Vilnius; → Heidelberg → CERN; → Bonn → CERN; → Vilnius; then → CERN → Manchester → CERN →
      Vilnius and the dive to Vilnius with Lithuania's outline. It ends there and waits. -->
-<VideoPlayer src="route_quick.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="route_end.mp4" muted :controls="false" transition="fade" />
 <!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="route_dive.mp4" muted />) -->
 <ClipSteps :srcs="['route_dive.mp4']" />
 <StageSoundtrack src="audio/wonder_bed.m4a" :level="0.3" start keys />

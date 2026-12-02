@@ -96,11 +96,11 @@ used_in  = ["deck"]
 loudnorm = false
 notes    = "Slide 4: Užsikrauk karjerai's slide 4 (Innoday's funnel: the web's grains pour into the Universe's history, the CMB disk, „13,8 mlrd. metų“) from the same recording, 21 s, x264 slow crf 18, no audio."
 [[videos]]
-name     = "route_quick.mp4"
+name     = "route_end.mp4"
 profile  = "remux"
 used_in  = ["deck"]
 loudnorm = false
-notes    = "route_quick (the owner, 1 Dec night: \"just do the quick bounding around (like 5 seconds)\"): the same 0-32.3 s at 5.5x speed (setpts, 50 fps), 5.9 s. Before: the road (the owner, 1 Dec night: \"show this quick jumping around and then on click zoom in to vilnius\"): route.mp4 (Užsikrauk karjerai's slides 13-14 recorded 1 Dec, 40 s) to 32.3 s, every leg drawn and every name up; x264 crf 18, at most 8 Mbit/s."
+notes    = "route_end (the owner, 2 Dec: \"I wanted the previous version but just the end of it where the point travels fast all around\"): route.mp4 28.42-32.30 s (the take of slide 14: Vilnius → CERN → Manchester → CERN → Vilnius over the full map, before the names go), 3.9 s, crf 18 at most 8 Mbit/s. Before: route_quick (the owner, 1 Dec night: \"just do the quick bounding around (like 5 seconds)\"): the same 0-32.3 s at 5.5x speed (setpts, 50 fps), 5.9 s. Before: the road (the owner, 1 Dec night: \"show this quick jumping around and then on click zoom in to vilnius\"): route.mp4 (Užsikrauk karjerai's slides 13-14 recorded 1 Dec, 40 s) to 32.3 s, every leg drawn and every name up; x264 crf 18, at most 8 Mbit/s."
 
 [[videos]]
 name     = "route_dive.mp4"

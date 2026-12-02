@@ -176,6 +176,10 @@ public/videos, then `slidev-stage-record <dist> <out> --slides 13-14 --clicks al
   fades out over 10 s on slide 21 (a drop whose file never comes: at 9999 s), and slide 22 has no toolkit music.
   Plates of the current order on the release. Not heard by anyone.
 
+- 2026-12-02 (the owner: "the licejus map of my travels is just sped up with all the particle effects I wanted the
+  previous version but just the end of it where the point travels fast all around"): the map slide plays route_end.mp4, the
+  original take's last 3,9 s at its own speed, then the press dives (route_dive.mp4). The venue zips of both talks made.
+
 ## Open (for the owner)
 
 1. The room's screen and sound (projector? speakers for the music?). Default: 16:9, the laptop's sound into the room.
