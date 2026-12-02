@@ -46,6 +46,11 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Status
 
+- 2 Dec 2026, 07:00: AUGUSTAS' full English title back on slide 25 (Decisions, 2 Dec, morning). Deployed
+  with only the length check skipped: commit 8835296, `ready`'s other steps passed, Pages run 46813646776
+  green, the URL and the PDF answer 200 (the live PDF is the committed one, 33 pages), the live walk
+  passed all 27 slides. The slide's shot and PDF page looked at: the title on one line, no overflow.
+
 - 2 Dec 2026, 05:00: slide 20's decay diagrams redrawn (Decisions, 2 Dec, morning). Deployed with only
   the length check skipped: commit 0303ca4, `ready`'s other steps passed, Pages run 46798897901 green,
   the URL and the PDF answer 200 (the live PDF is the committed one, 33 pages), the live walk passed all

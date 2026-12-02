@@ -148,3 +148,21 @@ def test_a_talk_with_a_venue_zip_gets_the_zip_download(tmp_path):
     r = run([SCRIPT, "site"], root)
     assert "class=zip" not in (root / "site" / "index.html").read_text()
     assert "videos/venue.json url is not a GitHub release download" in r.stdout
+
+
+def test_a_talk_with_a_pdf_gets_the_pdf_download_from_its_build(tmp_path):
+    root = tree(tmp_path)
+    t = "2026_10_23_Innoday"
+    (root / "talks" / t / "videos").mkdir(parents=True, exist_ok=True)
+    (root / "talks" / t / "videos" / "pdf.json").write_text(json.dumps({"file": "report.pdf"}))
+    (root / "site" / t / "report.pdf").write_bytes(b"%PDF" + b"0" * (3 * 1024 * 1024))
+    run([SCRIPT, "site"], root)
+    page = (root / "site" / "index.html").read_text()
+    assert f'<a class=pdf href="./{t}/report.pdf" download>PDF · 3 MB</a></li>' in page
+    (root / "site" / t / "report.pdf").unlink()
+    r = run([SCRIPT, "site"], root)
+    assert "class=pdf" not in (root / "site" / "index.html").read_text()
+    assert "which the build does not serve" in r.stdout
+    (root / "talks" / t / "videos" / "pdf.json").write_text(json.dumps({"file": "../x.pdf"}))
+    r = run([SCRIPT, "site"], root)
+    assert "no usable file" in r.stdout
