@@ -1,6 +1,6 @@
 # MasterTalk: the 90-minute seminar, built act by act on engine v1
 
-Date: 2026-12-03. Status: draft for the owner's approval.
+Date: 2026-12-03. Status: approved by the owner, 3 Dec 2026 (relayed by the Home session).
 Talk: `talks/2026_00_00_MasterTalk` on `talk/mastertalk` (worktree `.claude/worktrees/mastertalk`).
 Engine: `MindaugasSarpis/presentation_tools` (renamed from slidev-videos), branch `feat/engine-v1`,
 tag `v1.0.0-rc.1`; its design is `docs/superpowers/specs/2026-12-02-engine-v1-design.md` there.

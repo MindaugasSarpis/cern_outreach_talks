@@ -8,7 +8,7 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Brief
 
-Design of 3 Dec 2026 (approved by the owner): `docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`.
+Design of 3 Dec 2026 (approved by the owner, 3 Dec, relayed by the Home session): `docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`.
 The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
 
 - What: a 90-minute seminar. The owner, 2 Dec: "mastertalk, which should be
@@ -156,7 +156,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   `space.steady` and the grain-budget warning come with it. Bump only when
   the Scheduler relays the tag.
 
-- 3 Dec: the 90-minute seminar design approved by the owner
+- 3 Dec: the 90-minute seminar design approved by the owner (3 Dec, relayed by the Home session)
   (`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`); Act 1 plan
   in `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`; main merged, both
   addons pinned v1.0.0-rc.1, `pnpm talk check` ok.
@@ -322,13 +322,12 @@ The owner's decisions, dated, newest last.
   engine-s in unless the deck stepped forward from the slide before (slide 10
   was black opened directly); `setup/slideNav.js` keeps the slide the deck came
   from.
-
-- 2026-12-03: the 26-27 Oct provisional entries above, the spine and the length
-  (40 min), are superseded by the 3 Dec design: 90 minutes, the spine below.
-  They stay as history.
 - 2026-12-02 (owner): a ~1.5 h seminar, from the zoom out to the edge of the
   universe (full length), then CERN, particle physics and its knowledge
   transfer; MasterTalk is the test bench for the engine.
+- 2026-12-03: the 26-27 Oct provisional entries above, the spine and the length
+  (40 min), are superseded by the 3 Dec design: 90 minutes, the spine below.
+  They stay as history.
 - 2026-12-03 (owner): audience general public, English; success is "mind
   blown"; no date, maybe the Vilnius Lyceum in weeks or early 2027; built act
   by act (approach C), the owner reacting after each act.
