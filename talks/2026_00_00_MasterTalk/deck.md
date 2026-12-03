@@ -20,6 +20,7 @@ stage:
   sound: { hum: false, flight: false, clip: false }   # no hum, no transition sounds (house rule); the collision's own sound plays
   options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42 }
   check: { lang: en }       # the Shift+C check in English; stage.sound.labels left at the engine's English default
+  motion: floor             # under reduced motion the world runs, floored; without WebGL2 the slides' recorded plates play (root CLAUDE.md)
 title: MasterTalk
 info: |
   A 90-minute seminar for the general public, in English, built act by act

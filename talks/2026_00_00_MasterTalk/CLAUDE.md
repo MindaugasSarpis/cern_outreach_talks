@@ -180,6 +180,10 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   under Act 3; the cover peak, the dive, the stations, the data, Europe, the trial and the peak
   under Act 4; the two inventions' prototypes under Act 5; the flag under the close. Undo: drop
   `hide: true` and move them back (git log of deck.md, 3 Dec).
+- 3 Dec: `stage.motion: floor` in the headmatter; plates recorded (`pnpm talk record mastertalk
+  --plates`, the take in `videos/plates.json`) and the venue zip built (`pnpm venue`). The publish,
+  the no-WebGL2 shots and the file:// walk of the zip: `.superpowers/sdd/2026-12-03-mastertalk-act1/task-6-report.md`.
+  Not deployed.
 
 ## Arc
 
