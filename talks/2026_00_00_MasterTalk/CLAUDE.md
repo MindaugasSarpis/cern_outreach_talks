@@ -278,7 +278,9 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `styles/index.css`: `.nums` (numbers low left, white with light-blue
   words, staggered by `--d1…--d3`) and the clock; `.act-still` (3 Dec), a still that fills the
   slide (Act 1's first frame, the placeholder acts); `.act-frame` (3 Dec), a picture shown whole,
-  centred on black at the slide's height, never cropped (Opportunity's last frame, deck slide 4).
+  centred on black at the slide's height, never cropped (Opportunity's last frame, deck slide 4), in
+  `.act-frame-box` with `.act-frame-edge`: a 1 px light-blue hairline at 0.45 alpha drawn inside the
+  picture's square, so its unfinished black band reads as part of it.
 - `setup/AtClip.vue` (3 Dec): `<AtClip :at="56">…</AtClip>` shows what it holds once the slide's
   clip reaches that second of its own time, and keeps it (a paused or moved clip keeps its
   number with its picture); outside the live slide, or with no clip after 3 s, at once.

@@ -94,8 +94,8 @@ Sources: NSSDCA Mars fact sheet (NASA).
 space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
 ---
 
-<!-- Act 1, the Mars stop's second slide (owner, 3 Dec): Opportunity's last frame (PIA22929), whole on black, scaled to the slide's height, never cropped: its black lower quarter was never sent. The owner speaks the line himself; no words on screen. The bed carries on. -->
-<img class="act-frame" data-full-bleed :src="'figures/opportunity_last_frame.jpg'" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" />
+<!-- Act 1, the Mars stop's second slide (owner, 3 Dec): Opportunity's last frame (PIA22929), whole on black, scaled to the slide's height, never cropped: its black lower quarter was never sent, and a light-blue hairline round the square shows that band is part of the picture. The owner speaks the line himself; no words on screen. The bed carries on. -->
+<div class="act-frame-box" data-full-bleed><img class="act-frame" :src="'figures/opportunity_last_frame.jpg'" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" /><span class="act-frame-edge"></span></div>
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
 
 <div class="nums" style="--d1: 1s">
@@ -107,7 +107,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 <!--
 Number: the distance Opportunity drove (45.16 km), on entry.
 Picture: its last frame (Pancam, sol 5111, 10 June 2018), noisy and incomplete.
-Sources: NASA Science, the Opportunity mission page and "Opportunity's Last Message" (PIA22929); the line "my battery is low and it's getting dark" is journalist Jacob Margolis's interpretation (LAist, 12 and 16 Feb 2019), not words the rover sent.
+Sources: NASA Science, the Opportunity mission page and "Opportunity's Last Message" (PIA22929).
 
 (~0.5 min)
 -->

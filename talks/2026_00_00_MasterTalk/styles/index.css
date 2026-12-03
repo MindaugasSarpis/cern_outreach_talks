@@ -76,4 +76,10 @@ html[data-stage] .act-still { position: absolute; inset: 0; z-index: 1; width: 1
 
 /* A picture shown whole (3 Dec): centred on black, scaled to the slide's height, never cropped
    (Opportunity's last frame, whose black lower quarter is part of it). */
-html[data-stage] .act-frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #000; pointer-events: none; }
+html[data-stage] .act-frame-box { position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; }
+html[data-stage] .act-frame, html[data-stage] .act-frame-edge { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 1 / 1; max-width: 100%; display: block; }
+html[data-stage] .act-frame { width: auto; object-fit: contain; }
+/* the picture's own edge, drawn inside its box over it (the picture is the slide's full height, so an
+   outside line would fall off the slide): 1 px light blue at low alpha (half a canvas px is one screen
+   px at 1920), so an unfinished frame's black band reads as part of the picture, not as a box */
+html[data-stage] .act-frame-edge { box-shadow: inset 0 0 0 0.5px rgba(156, 196, 255, 0.45); }
