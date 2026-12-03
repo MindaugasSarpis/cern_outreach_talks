@@ -184,6 +184,11 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   --plates`, the take in `videos/plates.json`) and the venue zip built (`pnpm venue`). The publish,
   the no-WebGL2 shots and the file:// walk of the zip: `.superpowers/sdd/2026-12-03-mastertalk-act1/task-6-report.md`.
   Not deployed.
+- 3 Dec: Opportunity's last frame and "45 km" after the Curiosity clip (deck slide 4, the owner's
+  request); Act 1 is deck slides 1–11, the deck 17 visible slides. Plates re-recorded (1, 4, 11–17;
+  the takeover's is 11) and the changed ones published; the venue zip (483.5 MB) on the release,
+  linked by `videos/venue.json`. Report: `.superpowers/sdd/2026-12-03-mastertalk-act1/pass2-report.md`.
+  Not deployed.
 
 ## Arc
 
