@@ -28,8 +28,8 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
 - Date and venue: none. Maybe the Vilnius Lyceum "in the next few weeks or
   early next year"; "so we have time for iterations" (owner, 3 Dec). Screen
   1920x1080 (design, section 7).
-- How it is built: act by act on engine v1 (toolkit `presentation_tools`, tag
-  `v1.0.0-rc.1`): each act's engine pieces and slides together, deployed for
+- How it is built: act by act on engine v1 (toolkit `presentation_tools`, pinned
+  `v1.0.0-rc.2`, rc.4 pending): each act's engine pieces and slides together, deployed for
   the owner's reaction before the next act (owner, 3 Dec).
 - The acts (design section 4; minutes are targets, about 90 in all):
 
@@ -166,8 +166,8 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   `act1_webb_cliffs`, all on videos-2026-00-00-mastertalk (published, preflight
   ok, ≤ 8 Mbps); the takeover still `public/figures/act1_web_last.jpg`; ten
   scale facts in the bank. Their raws are cut here, not on gdrive: never a
-  plain `videos:sync`. `videos:check` lists them UNUSED until the slides (Task 5).
-- 3 Dec: both addons pinned v1.0.0-rc.2 (`<StageTakeover>`). Act 1 built, deck slides 1–10
+  plain `videos:sync`. `videos:check` listed them UNUSED until the slides (Task 5); resolved, the slides are in.
+- 3 Dec (superseded by the 3 Dec deploy line below: Act 1 is slides 1–11, credits slide 17): both addons pinned v1.0.0-rc.2 (`<StageTakeover>`). Act 1 built, deck slides 1–10
   (`notes/act1.md`): slide 1 the zoom's first frame as a still (the deck opens quiet; the first
   press starts the zoom and the bed), slides 2–9 the eight clips with their numbers at their time
   codes (`<AtClip>`), slide 10 the web's last frame into 500 000 grains (`<StageTakeover>`, n, size
@@ -182,22 +182,30 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   `hide: true` and move them back (git log of deck.md, 3 Dec).
 - 3 Dec: `stage.motion: floor` in the headmatter; plates recorded (`pnpm talk record mastertalk
   --plates`, the take in `videos/plates.json`) and the venue zip built (`pnpm venue`). The publish,
-  the no-WebGL2 shots and the file:// walk of the zip: `.superpowers/sdd/2026-12-03-mastertalk-act1/task-6-report.md`.
-  Not deployed.
+  the no-WebGL2 shots and the file:// walk of the zip: the zip was walked over file:// with slides
+  1–11 playing locally; plates are published with `--only` and never pruned; the no-WebGL2 shots
+  showed the takeover's plate playing. (Superseded: "Not deployed" held until the 3 Dec deploy line below.)
 - 3 Dec: Opportunity's last frame and "45 km" after the Curiosity clip (deck slide 4, the owner's
   request); Act 1 is deck slides 1–11, the deck 17 visible slides. Plates re-recorded (1, 4, 11–17;
   the takeover's is 11) and the changed ones published; the venue zip (483.5 MB) on the release,
-  linked by `videos/venue.json`. Report: `.superpowers/sdd/2026-12-03-mastertalk-act1/pass2-report.md`.
-  Not deployed.
+  linked by `videos/venue.json`. (Superseded: "Not deployed" held until the 3 Dec deploy line below.)
+- 3 Dec: deployed, both deploys green. cde857a (Act 1, slides 1–10) went out through main 230fbbc in
+  Pages run 47163779551; f67fb63 (the Opportunity slide at 4, so Act 1 = slides 1–11, and the venue
+  zip linked on the landing page) in Pages run 47173508074. URL
+  https://mindaugassarpis.github.io/cern_outreach_talks/2026_00_00_MasterTalk/ answers 200. The live
+  walk found 17 visible slides and nothing failed. The engine stays on rc.2 until the Home session
+  says rc.4; then the talk drops `:size="2.2" :gain="0.42"` on the takeover, keeps `:n="500000"` and
+  re-records the takeover slide's plate.
 
 ## Arc
 
-The timeline is in `notes/storyboard.md` (12 stations, 25 min); this
-section takes the slide list once the owner approves it.
+Act 1's slides, clips and timing are in `notes/act1.md`; the six acts are in the design spec
+(`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`). The 25-min pilot's timeline is in
+`notes/storyboard.md` (12 stations).
 
 ## Figures
 
-Every number on a slide, with its source. Search the facts bank first
+Act 1's numbers and fact ids are in `notes/act1.md`. Every number on a slide, with its source. Search the facts bank first
 (`pnpm talk facts search <words>`); cite its ids in the slide notes as
 `<!-- facts: id1, id2 -->`.
 
@@ -255,8 +263,9 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `WebTakeover.vue` + `takeover.js` (the web still into grains, then a web round
   it: here 220 000 + 300 000 grains, under the ~600 000 a slide), `funnel.js`
   (registered as `funnel`, station `funnel` in space.json; `funnelSeq.span`, new
-  here, hides it again past its own slide, since the peak's slides look its way),
-  `afterCover.js` (the CMB decode waits until slide 4), `AfterFlight.vue`,
+  here, shows it for that many slides after `funnelSeq.at`, the takeover's slide, and hides it again
+  after, since the peak's slides look its way),
+  `afterCover.js` (the CMB decode waits until slide 4: `slideOf(to.path) >= 4`, a literal), `AfterFlight.vue`,
   `Soundtrack.vue` + `soundLevel.js` (Innoday's player, Starfire's bed in
   public/audio, `+`/`-`), `slideHooks.js` (an onSlideEnter that does not re-run on
   a click), `view.js`. public/figures: `opener_last.jpg`, the CMB pictures.
@@ -284,8 +293,21 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `setup/AtClip.vue` (3 Dec): `<AtClip :at="56">…</AtClip>` shows what it holds once the slide's
   clip reaches that second of its own time, and keeps it (a paused or moved clip keeps its
   number with its picture); outside the live slide, or with no clip after 3 s, at once.
+- Parked funnel (3 Dec): in setup/main.ts `funnelSeq.at = Number.MAX_SAFE_INTEGER` (so `shows(n)` is
+  never true: the funnel shows on no slide) and `armAfterCover(router)` is not called (the CMB decode
+  latch never flips, so the disk is not warmed). The funnel's slides are hidden until Act 2. Un-parking
+  means re-deriving `funnelSeq.at` and afterCover's slide number from Act 2's deck slide, not only
+  restoring the old lines (they would fire the CMB decode and show the funnel inside Act 1).
+- Pictures in templates are written `:src="'figures/…'"`, never `src="/figures/…"`: the venue build
+  rewrites `/figures` to a path above the zip folder, and the slide goes black over file://. A toolkit
+  bug, reported to Home.
+- Slide-number literals (each must be re-derived whenever slides are inserted):
+  afterCover.js's slide 4 (`>= 4`); `funnelSeq`'s default `at: 3` (setup/funnel.js:519–520, set by
+  WebTakeover; parked in main.ts); the plate names `NN-plate.mp4` on the release (the take in
+  `videos/plates.json`; re-record with `pnpm talk record mastertalk --plates`, publish with `--only`).
 - `package.json`: both addons pinned v1.0.0-rc.2 (3 Dec); `stage:check --types
-  lhc-collision,stream,grid,spark` (the shared builder and this talk's).
+  lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark`
+  (the shared builder and this talk's registered builders; keep it equal to package.json).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -402,7 +424,7 @@ The owner's decisions, dated, newest last.
   Margolis's interpretation (a tweet of 12 Feb 2019, of what two of the rover team told him), not
   words the rover sent; its last data that day were a noisy, incomplete image, tau 10.5 and
   21 watt-hours (`opportunity-battery-low-line-is-margolis-interpretation`,
-  `opportunity-tau-10-5-energy-21-wh-2018-06-10`). Every later slide moved up by one; Act 1 is deck
+  `opportunity-tau-10-5-energy-21-wh-2018-06-10`). Every later slide moved down by one, to a higher number; Act 1 is deck
   slides 1–11. Undo: delete deck slide 4, then `pnpm talk record mastertalk --plates`.
 
 ## Open for the owner
@@ -411,11 +433,11 @@ Kept current; each item is also under Decisions or in `notes/master.md`.
 
 1. The spine: answered by the 3 Dec design (the Decisions above).
 2. The length: answered by the 3 Dec design (90 minutes).
-3. The dipole clip's burned-in labels (slide 8): kept; crop if he wants.
-4. The three cut phrases (slides 11, 12, 14): restore any he wants.
+3. The dipole clip's burned-in labels (slide 8; hidden slides, 27 Oct numbering): kept; crop if he wants.
+4. The three cut phrases (slides 11, 12, 14; hidden slides, 27 Oct numbering): restore any he wants.
 5. The close: an English take of Karjera's live close, after v0.11.
 6. Faces at the pull-back to Vilnius: who, with whose consent (storyboard).
-7. **The inventions' prototype** (slides 12 and 18): a strand grows out of the
+7. **The inventions' prototype** (slides 12 and 18; hidden slides, 27 Oct numbering): a strand grows out of the
    part that forced the invention to its picture standing in the world. Does
    each element carry meaning on the dense slide (Timepix over the lit
    detector)? A yes rolls it out to the rest (superconducting lines at the
@@ -436,6 +458,8 @@ Kept current; each item is also under Decisions or in `notes/master.md`.
    (`opportunity-rover-distance-45-km`). The alternative is its life: "90 sols" → "5 111 sols"
    (`opportunity-rover-design-life-90-sols`, `opportunity-rover-last-data-sol-5111`). Which one?
    The line is Margolis's interpretation, so it is "as people put it", not "it said".
+   Why ask: on screen, 45 km breaks the act's growing ladder (12 756 km → 384 400 km → 228 000 000 km →
+   45 km → 1 400 000 000 km). The sols option, or no number at all, keeps the ladder.
 
 ## Verify
 

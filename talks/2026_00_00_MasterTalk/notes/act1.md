@@ -52,7 +52,7 @@ deck slides 5–11. Act 1 is deck slides 1–11. Each number shows when its clip
 | 6 | `act1_webb_cliffs.mp4` | full | the Cosmic Cliffs in the Carina Nebula, Webb's NIRCam image, in slow pans with depth | `7 600 light-years` (`cosmic-cliffs-ngc3324-7600-light-years`, 0:05) | 1:29 |
 | 7 | `act1_zoom_4_galaxy.mp4` | full | through the Milky Way's dust lanes, over its core, the whole spiral (~0:35), turning edge-on and shrinking to a speck among other galaxies | `100 000 light-years` (`milky-way-100000-light-years`, 0:35) | 0:49.5 |
 | 8 | `act1_zoom_5_web.mp4` | full | other galaxies receding (the Local Group's scale), ~20 s of near-black flight (0:02–0:22), the cosmic web from ~0:22 | `2 500 000 light-years` (`andromeda-2-5-million-light-years`, 0:02) | 0:49.5 |
-| 9 | still `/figures/act1_web_last.jpg` → `<StageTakeover src="/figures/act1_web_last.jpg">` | — | the web's last frame (the same picture slide 8 ends on) breaking into grains | `46 000 000 000 light-years` (`observable-universe-radius-46-gly`, on entry; to the edge, a radius) | ~1:00 |
+| 9 | still `figures/act1_web_last.jpg` (no leading slash, on purpose: the venue zip) → `<StageTakeover src="figures/act1_web_last.jpg">` | — | the web's last frame (the same picture slide 8 ends on) breaking into grains | `46 000 000 000 light-years` (`observable-universe-radius-46-gly`, on entry; to the edge, a radius) | ~1:00 |
 
 Notes for the numbers:
 - The numbers grow along the zoom, and past the Moon each distance is from the Sun (Mars, Saturn), then
@@ -70,13 +70,14 @@ Notes for the numbers:
 
 | Asset | Used in | Source URL | Licence | Credit line |
 |---|---|---|---|---|
-| The zoom (SpaceEngine renders, the owner's edit `nftmc_zoom.mp4`, Resolve) | clips 1, 3, 5, 7, 8; still 9 | the owner's file (gdrive `work/outreach/resources/videos/spaceengine/`); SpaceEngine: https://spaceengine.org | the owner's own edit of SpaceEngine renders (design §7: "SpaceEngine edits are the owner's") | Zoom: the speaker's SpaceEngine edit |
+| The zoom (SpaceEngine renders, the owner's edit `nftmc_zoom.mp4`, Resolve) | clips 1, 3, 5, 7, 8; still 9 | the owner's file; SpaceEngine: https://spaceengine.org | the owner's own edit of SpaceEngine renders (design §7: "SpaceEngine edits are the owner's") | Zoom: the speaker's SpaceEngine edit |
 | Google Earth imagery (zoom 1, 0:00–0:29.9) | clip 1 | https://www.google.com/earth/ ; attribution rules: https://about.google/brand-resource-center/products-and-services/geo-guidelines/ | Google Earth terms: use in video with the attribution visible; the "Google Earth" logo is burnt into every Earth frame and the providers are named in the footage | Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies |
 | The cosmic web (zoom 5, from 0:22; still 9) | clip 8, still 9 | "Cosmic Bubble Bath: How the First Galaxies Reionize the Universe", https://mediaspace.illinois.edu/media/t/1_um7mayva (NCSA AVL, CADENS, NSF ACI-1445176) | not stated on the page (University of Illinois); credited as in Innoday and Karjera; **unconfirmed** (concern 2) | Cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) |
 | Mars panoramas | clip 2 | NASA SVS 31343 "Curiosity Mars rover panoramas", https://svs.gsfc.nasa.gov/31343/ (file `mars_pia26551_zoom_and_pan.mp4`, 3840×2160); the image: https://photojournal.jpl.nasa.gov/catalog/PIA26551 ; NASA media guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/ | public domain (NASA work; SVS credits as listed) | NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio |
 | Cassini's Grand Finale (2017) | clip 4 | https://www.jpl.nasa.gov/videos/cassinis-grand-finale/ ; https://commons.wikimedia.org/wiki/File:Cassini%27s_Grand_Finale.ogv | public domain (PD-USGov-NASA on Commons); NASA logo at its end not used | Cassini: NASA/JPL-Caltech (film by Erik Wernquist, music by Cristian Sandquist) |
 | Webb, the Cosmic Cliffs | clip 6 | "Exploring the Cosmic Cliffs in 3D" (NASA's Universe of Learning, STScI, 7 May 2025), https://svs.gsfc.nasa.gov/31348 (also https://svs.gsfc.nasa.gov/14833); the library's `webb_reel.mp4` 1:29–2:58 shows the same moves as its ~0:04–1:35 (compared on contact sheets, 3 Dec); the image: https://science.nasa.gov/missions/webb/nasas-webb-reveals-cosmic-cliffs-glittering-landscape-of-star-birth/ | public domain (NASA media guidelines, https://www.nasa.gov/nasa-brand-center/images-and-media/; made by STScI under NASA award NNX16AC65A); the SVS versions' music is production music, and the reel's music is not used (the clip is silent) | NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning |
-| `opportunity_last_frame.jpg` (PIA22929, "Opportunity's Last Message", 1024×1024, 8-bit grey) | still 2a | https://science.nasa.gov/resource/opportunitys-last-message/ ; the same frame on Commons: https://commons.wikimedia.org/wiki/File:NASA-MarsOpportunityRover-LastImage-PanCam-Sol5111-20180610.jpg (in `assets/photos/photos.toml`) | public domain (NASA; JPL image use policy, https://www.jpl.nasa.gov/jpl-image-use-policy/) | Opportunity: NASA/JPL-Caltech/Cornell/ASU |
+| `opportunity_last_frame.jpg` (PIA22929, "Opportunity's Last Message", 1024×1024, 8-bit grey) | still 2a | https://science.nasa.gov/resource/opportunitys-last-message/ ; the same frame on Commons: https://commons.wikimedia.org/wiki/File:NASA-MarsOpportunityRover-LastImage-PanCam-Sol5111-20180610.jpg (in `assets/photos/photos.toml`) | NASA/JPL image use policy (https://www.jpl.nasa.gov/jpl-image-use-policy/) | Opportunity: NASA/JPL-Caltech/Cornell/ASU |
+| `act1_zoom_first.jpg` (the first frame of clip 1) | deck slide 1 | our own frame of the zoom | as the zoom above | as the zoom above |
 | `act1_web_last.jpg` (the last frame of clip 8, source 253.433 s) | still 9 | our own frame of the zoom | as the zoom and the web above | as the zoom and the web above |
 
 On the credits slide (tiny print, last slide), add: Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech ·
@@ -102,7 +103,7 @@ is the alternative to clip 4 if the owner wants the whole film with its title an
 
 `talks/2026_00_00_MasterTalk/public/figures/act1_web_last.jpg` (1920×1080, JPEG q 2 ≈ 90+): source
 253.433 s of `nftmc_zoom.mp4`, the last frame of `act1_zoom_5_web.mp4` (SSIM 0.98 against the encoded
-clip's last frame). In the deck: `/figures/act1_web_last.jpg`. The older `opener_last.jpg` (26 Oct) is
+clip's last frame). In the deck: `figures/act1_web_last.jpg` (no leading slash, on purpose: the venue build rewrites a leading `/figures` to a path above the zip folder). The older `opener_last.jpg` (26 Oct) is
 a frame of the earlier Innoday opener; the two differ slightly (SSIM 0.96).
 
 ## (e) Running time
@@ -113,8 +114,8 @@ a frame of the earlier Innoday opener; the two differ slightly (SSIM 0.96).
 | Stops (Mars, Cassini, Webb) | 4:16 (1:00 + 1:47 + 1:29) |
 | Takeover (slide 9) | ~1:00 |
 | Opportunity's last frame (slide 2a, 3 Dec) | ~0:30 |
-| Footage, the still and the takeover | 10:00 |
-| With the owner's words at each clip's end (~30 s on each of 9 slides) | about 14.5 min (`pnpm talk map`, 3 Dec: deck slides 1–11 timed 14.3 min) |
+| Footage, Opportunity's frame and the takeover | about 10:00 (9:30 without Opportunity) |
+| With the owner's words at each clip's end (~30 s on each slide) | 14.3 min with Opportunity (`pnpm talk map`, 3 Dec: deck slides 1–11 timed 14.3 min) |
 
 ## Remaking the raws
 
@@ -139,8 +140,8 @@ Then `pnpm talk render -- slidev-videos encode --project talks/2026_00_00_Master
 
 ## Concerns for the owner
 
-1. **Length.** The footage and the takeover run 9:30; with about 30 s of the owner's words at each
-   clip's end the act is about 14 min, against the design's ~15. Room to add, all licensed and at
+1. **Length.** The footage and the takeover run 9:30 (about 10:00 with Opportunity's frame); with about 30 s of the owner's words at each
+   clip's end the act is 14.3 min timed with Opportunity (about 14 min without), against the design's ~15. Room to add, all licensed and at
    hand: the whole Cassini film by name (`cassini_grand_finale.mp4`, 3:41, +1:54, with its title and
    date cards); SVS 31343's second panorama (PIA26552, 1:00; its mosaic leaves black corners in most
    frames, so it was left out).
@@ -158,5 +159,5 @@ Then `pnpm talk render -- slidev-videos encode --project talks/2026_00_00_Master
 5. **Scale, not the place.** The zoom never shows Mars or Saturn; the stops cut in where the zoom is at
    their scale (above). If the owner wants the planets themselves in the flight, that is a new
    SpaceEngine render, his to make (design §9).
-6. **`pnpm talk check` until Task 5.** `videos:check` reports the eight new clips as UNUSED MANIFEST
-   until the deck references them; it passes again once Task 5's slides are in.
+6. **`pnpm talk check` until Task 5.** Resolved (3 Dec): `videos:check` reported the eight new clips as
+   UNUSED MANIFEST until the deck referenced them; it passes since Task 5's slides are in.

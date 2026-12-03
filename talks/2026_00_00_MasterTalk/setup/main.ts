@@ -50,8 +50,11 @@ import EVENT_LB from './data/event-lb.json'
 // @slidev/types is not a dependency of the talk.)
 export default ({ app, router }) => {
   // Parked until Act 2 is built (3 Dec): its funnel slides are hidden, so the funnel shows on no slide
-  // and its CMB disk is never warmed (the latch unarmed; it fired on Act 1's Sun clip). Undo: drop
-  // the `funnelSeq.at` line and call armAfterCover(router) again.
+  // and its CMB disk is never warmed (the latch unarmed; it fired on Act 1's Sun clip). Un-parking
+  // for Act 2 means re-deriving two slide numbers from Act 2's deck slide: `funnelSeq.at` (the
+  // takeover's slide, default 3, setup/funnel.js) and the slide number in afterCover.js (the CMB
+  // decode waits for slide 4, default), then calling armAfterCover(router). Restoring only the old
+  // lines would fire the CMB decode and show the funnel inside Act 1.
   funnelSeq.at = Number.MAX_SAFE_INTEGER
   trackSlides(router)   // the slide the deck came from (<Crossing :lead>)
   installGrains(registerBuilder)
