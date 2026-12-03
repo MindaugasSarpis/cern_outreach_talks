@@ -37,13 +37,15 @@ Times are in each clip's own time (m:ss). Numbers go on screen as HTML (number a
 as `.nums` does, from the time code to the end of the clip; each clip ends and waits for the press.
 
 In the deck (3 Dec, Task 5): deck slide 1 is the zoom's first frame as a still (`figures/act1_zoom_first.jpg`),
-so the deck opens quiet and the first press starts the zoom and the bed; the table's slides 1–9 are deck
-slides 2–10. Each number shows when its clip reaches the time code (`<AtClip :at>`, setup/AtClip.vue).
+so the deck opens quiet and the first press starts the zoom and the bed; the table's slides 1–2 are deck
+slides 2–3, slide 2a (Opportunity, added 3 Dec at the owner's request) is deck slide 4, and slides 3–9 are
+deck slides 5–11. Act 1 is deck slides 1–11. Each number shows when its clip reaches the time code (`<AtClip :at>`, setup/AtClip.vue).
 
 | # | Clip | In/out | What is seen | Number (fact id, at) | Duration |
 |---|---|---|---|---|---|
 | 1 | `act1_zoom_1_earth.mp4` | full | FTMC, Saulėtekis, Vilnius, Lithuania (Google Earth, to 0:29.9), the clouds, the Earth's limb, the whole Earth, the Earth shrinking to a crescent | `12 756 km` (`earth-diameter-12756-km`, 0:56, the whole Earth); `384 400 km` (`moon-distance-384400-km`, 1:04, the Earth a crescent) | 1:10.5 |
 | 2 | `act1_mars_curiosity.mp4` | full | Curiosity's Mastcam panorama from Mount Sharp, Gale Crater (7 Feb 2025): the whole panorama, a slow pan along it (the crater floor, a mesa, the crater rim on the horizon), the whole panorama again | `228 000 000 km` (`mars-sun-distance-228-million-km`, 0:03) | 1:00 |
+| 2a | still `figures/opportunity_last_frame.jpg` (PIA22929) | — | Opportunity's last Pancam frame (sol 5111, 10 Jun 2018), noisy and incomplete, whole on black and scaled to the slide's height, never cropped: its black lower quarter was never sent. The owner says the line "my battery is low and it's getting dark" himself, as people put it (Jacob Margolis's interpretation, 12 Feb 2019, not words the rover sent); nothing on screen but the number | `45 km` (`opportunity-rover-distance-45-km`, on entry; also cited: `opportunity-rover-design-life-90-sols`, `opportunity-rover-last-data-sol-5111`, `opportunity-tau-10-5-energy-21-wh-2018-06-10`, `opportunity-battery-low-line-is-margolis-interpretation`) | ~0:30 |
 | 3 | `act1_zoom_2_sun.mp4` | full | the Sun's glare as the camera swings past it, then the Sun a small star on the Milky Way's band | — | 0:17 |
 | 4 | `act1_cassini_dives.mp4` | full | Cassini at Saturn (0:00–0:36), then the Grand Finale: the dives between the planet and its rings, the plunge into the atmosphere (0:37–1:47); NASA/JPL animation | `1 400 000 000 km` (`saturn-sun-distance-1432-million-km`, 0:05) | 1:47 |
 | 5 | `act1_zoom_3_stars.mp4` | full | the Sun's glare shrinking to one star among others (to ~0:25), drifting with the band, then the flight past the stars (streaks from ~0:45) into the Milky Way's dust | `4.2 light-years` (`proxima-centauri-4-25-light-years`, 0:25, the Sun one star among others) | 1:07 |
@@ -74,9 +76,10 @@ Notes for the numbers:
 | Mars panoramas | clip 2 | NASA SVS 31343 "Curiosity Mars rover panoramas", https://svs.gsfc.nasa.gov/31343/ (file `mars_pia26551_zoom_and_pan.mp4`, 3840×2160); the image: https://photojournal.jpl.nasa.gov/catalog/PIA26551 ; NASA media guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/ | public domain (NASA work; SVS credits as listed) | NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio |
 | Cassini's Grand Finale (2017) | clip 4 | https://www.jpl.nasa.gov/videos/cassinis-grand-finale/ ; https://commons.wikimedia.org/wiki/File:Cassini%27s_Grand_Finale.ogv | public domain (PD-USGov-NASA on Commons); NASA logo at its end not used | Cassini: NASA/JPL-Caltech (film by Erik Wernquist, music by Cristian Sandquist) |
 | Webb, the Cosmic Cliffs | clip 6 | "Exploring the Cosmic Cliffs in 3D" (NASA's Universe of Learning, STScI, 7 May 2025), https://svs.gsfc.nasa.gov/31348 (also https://svs.gsfc.nasa.gov/14833); the library's `webb_reel.mp4` 1:29–2:58 shows the same moves as its ~0:04–1:35 (compared on contact sheets, 3 Dec); the image: https://science.nasa.gov/missions/webb/nasas-webb-reveals-cosmic-cliffs-glittering-landscape-of-star-birth/ | public domain (NASA media guidelines, https://www.nasa.gov/nasa-brand-center/images-and-media/; made by STScI under NASA award NNX16AC65A); the SVS versions' music is production music, and the reel's music is not used (the clip is silent) | NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning |
+| `opportunity_last_frame.jpg` (PIA22929, "Opportunity's Last Message", 1024×1024, 8-bit grey) | still 2a | https://science.nasa.gov/resource/opportunitys-last-message/ ; the same frame on Commons: https://commons.wikimedia.org/wiki/File:NASA-MarsOpportunityRover-LastImage-PanCam-Sol5111-20180610.jpg (in `assets/photos/photos.toml`) | public domain (NASA; JPL image use policy, https://www.jpl.nasa.gov/jpl-image-use-policy/) | Opportunity: NASA/JPL-Caltech/Cornell/ASU |
 | `act1_web_last.jpg` (the last frame of clip 8, source 253.433 s) | still 9 | our own frame of the zoom | as the zoom and the web above | as the zoom and the web above |
 
-On the credits slide (tiny print, last slide), add: Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Cassini: NASA/JPL-Caltech ·
+On the credits slide (tiny print, last slide), add: Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech ·
 the Cosmic Cliffs: NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning; the zoom, Google Earth and the web credits are there already.
 
 ## (c) Clip names
@@ -109,8 +112,9 @@ a frame of the earlier Innoday opener; the two differ slightly (SSIM 0.96).
 | Zoom segments (5) | 4:13.5 |
 | Stops (Mars, Cassini, Webb) | 4:16 (1:00 + 1:47 + 1:29) |
 | Takeover (slide 9) | ~1:00 |
-| Footage and takeover | 9:30 |
-| With the owner's words at each clip's end (~30 s on each of 9 slides) | about 14 min |
+| Opportunity's last frame (slide 2a, 3 Dec) | ~0:30 |
+| Footage, the still and the takeover | 10:00 |
+| With the owner's words at each clip's end (~30 s on each of 9 slides) | about 14.5 min (`pnpm talk map`, 3 Dec: deck slides 1–11 timed 14.3 min) |
 
 ## Remaking the raws
 

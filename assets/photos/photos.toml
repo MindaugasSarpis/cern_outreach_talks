@@ -378,3 +378,12 @@ licence = "CERN terms (non-commercial)"
 credit = "Photo: CERN"
 verified_on = "2026-10-27"
 px = [1712, 963]
+
+[[photo]]
+subject = "Opportunity's last data: the last Pancam frame, noisy and incomplete (its bottom quarter never sent), Mars, sol 5111, 10 June 2018. The file is NASA's PIA22929 (https://science.nasa.gov/resource/opportunitys-last-message/), the same frame as this Commons record (correlation 0.99995); in MasterTalk as public/figures/opportunity_last_frame.jpg"
+file = "opportunity-last-frame-2018.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:NASA-MarsOpportunityRover-LastImage-PanCam-Sol5111-20180610.jpg"
+licence = "Public domain (NASA; JPL image use policy, https://www.jpl.nasa.gov/jpl-image-use-policy/)"
+credit = "Opportunity: NASA/JPL-Caltech/Cornell/ASU"
+verified_on = "2026-12-03"
+px = [1024, 1024]

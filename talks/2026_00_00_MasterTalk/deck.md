@@ -94,6 +94,28 @@ Sources: NSSDCA Mars fact sheet (NASA).
 space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
 ---
 
+<!-- Act 1, the Mars stop's second slide (owner, 3 Dec): Opportunity's last frame (PIA22929), whole on black, scaled to the slide's height, never cropped: its black lower quarter was never sent. The owner speaks the line himself; no words on screen. The bed carries on. -->
+<img class="act-frame" data-full-bleed :src="'figures/opportunity_last_frame.jpg'" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
+
+<div class="nums" style="--d1: 1s">
+  <p><b>45</b><span>km</span></p>
+</div>
+
+<!-- facts: opportunity-rover-distance-45-km, opportunity-rover-design-life-90-sols, opportunity-rover-last-data-sol-5111, opportunity-tau-10-5-energy-21-wh-2018-06-10, opportunity-battery-low-line-is-margolis-interpretation -->
+
+<!--
+Number: the distance Opportunity drove (45.16 km), on entry.
+Picture: its last frame (Pancam, sol 5111, 10 June 2018), noisy and incomplete.
+Sources: NASA Science, the Opportunity mission page and "Opportunity's Last Message" (PIA22929); the line "my battery is low and it's getting dark" is journalist Jacob Margolis's interpretation (LAist, 12 and 16 Feb 2019), not words the rover sent.
+
+(~0.5 min)
+-->
+
+---
+space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
+---
+
 <!-- Act 1, slide 3: the zoom past the Sun's glare to the Sun a small star (0:17, silent); no number (notes/act1.md). -->
 <VideoPlayer src="act1_zoom_2_sun.mp4" muted />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
@@ -1299,7 +1321,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 
 <div class="credits credit">
   zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
-  Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Cassini: NASA/JPL-Caltech ·
+  Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech ·
   the Cosmic Cliffs: NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning ·
   Artemis I: NASA ·
   LHCb geometry: LHCb Collaboration, DD4hep (GPL-3.0), via HSF Phoenix (Apache-2.0) ·

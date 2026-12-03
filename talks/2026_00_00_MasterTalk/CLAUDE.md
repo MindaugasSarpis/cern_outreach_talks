@@ -272,7 +272,8 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `lead` engine-s in unless the deck stepped forward from the slide before.
 - `styles/index.css`: `.nums` (numbers low left, white with light-blue
   words, staggered by `--d1…--d3`) and the clock; `.act-still` (3 Dec), a still that fills the
-  slide (Act 1's first frame, the placeholder acts).
+  slide (Act 1's first frame, the placeholder acts); `.act-frame` (3 Dec), a picture shown whole,
+  centred on black at the slide's height, never cropped (Opportunity's last frame, deck slide 4).
 - `setup/AtClip.vue` (3 Dec): `<AtClip :at="56">…</AtClip>` shows what it holds once the slide's
   clip reaches that second of its own time, and keeps it (a paused or moved clip keeps its
   number with its picture); outside the live slide, or with no clip after 3 s, at once.
@@ -387,6 +388,15 @@ The owner's decisions, dated, newest last.
   first; no words baked into recordings except the finale's closing word,
   recorded per language, and on-screen words stay HTML so a Lithuanian cut
   swaps them.
+- 2026-12-03 (owner, in chat): the Mars stop gets Opportunity: "Also opportunity 'my battery is
+  low and it's getting dark'". Deck slide 4, after the Curiosity clip: the rover's last Pancam frame
+  (PIA22929, sol 5111, 10 June 2018) whole on black, and "45 km" (its total distance); the owner
+  says the line himself, nothing on screen but the number. Provenance: the line is journalist Jacob
+  Margolis's interpretation (a tweet of 12 Feb 2019, of what two of the rover team told him), not
+  words the rover sent; its last data that day were a noisy, incomplete image, tau 10.5 and
+  21 watt-hours (`opportunity-battery-low-line-is-margolis-interpretation`,
+  `opportunity-tau-10-5-energy-21-wh-2018-06-10`). Every later slide moved up by one; Act 1 is deck
+  slides 1–11. Undo: delete deck slide 4, then `pnpm talk record mastertalk --plates`.
 
 ## Open for the owner
 
@@ -410,11 +420,15 @@ Kept current; each item is also under Decisions or in `notes/master.md`.
 9. Licences carried over: Tokyo's Gell-Mann and Zweig portraits and passage
    scans (open in Tokyo); the funnel's CMB colours and the flag clip's warm
    copper are not white or light blue (inherited as they were).
-10. Act 3's still (slide 12, `figures/act3_cern_above.jpg`) is a frame of the
+10. Act 3's still (deck slide 13 since 3 Dec, `figures/act3_cern_above.jpg`) is a frame of the
    library's `cern_overview_short.mp4`, whose licence is not stated (earlier
    decks show the clip uncredited, as CERN's).
-11. `act1_zoom_5_web.mp4` (slide 9) has about 20 s of near-black flight
+11. `act1_zoom_5_web.mp4` (deck slide 10) has about 20 s of near-black flight
    (0:02–0:22, from the source): keep it, or trim it (a re-cut under a new name)?
+12. **Opportunity's number** (deck slide 4): "45 km" is shown, the distance it drove
+   (`opportunity-rover-distance-45-km`). The alternative is its life: "90 sols" → "5 111 sols"
+   (`opportunity-rover-design-life-90-sols`, `opportunity-rover-last-data-sol-5111`). Which one?
+   The line is Margolis's interpretation, so it is "as people put it", not "it said".
 
 ## Verify
 

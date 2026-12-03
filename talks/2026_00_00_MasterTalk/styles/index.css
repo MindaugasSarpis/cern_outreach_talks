@@ -73,3 +73,7 @@ html[data-stage] .nums.tr { left: auto; right: 56px; bottom: auto; top: 56px; te
 /* A still that fills the slide (3 Dec): Act 1's first frame, and the one still that stands for an
    act not built yet (design §5). No text on it; the world rests underneath. */
 html[data-stage] .act-still { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* A picture shown whole (3 Dec): centred on black, scaled to the slide's height, never cropped
+   (Opportunity's last frame, whose black lower quarter is part of it). */
+html[data-stage] .act-frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #000; pointer-events: none; }
