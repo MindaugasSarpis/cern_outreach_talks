@@ -1,6 +1,125 @@
 {
   "version": 1,
   "clips": {
+    "act1_cassini_dives.mp4": {
+      "file": "act1_cassini_dives.mp4.jpg",
+      "tile": [
+        320,
+        136
+      ],
+      "cols": 8,
+      "count": 27,
+      "interval": 4.0,
+      "size": [
+        1920,
+        810
+      ],
+      "duration": 107.1,
+      "poster": "act1_cassini_dives.mp4.poster.jpg",
+      "lit": 2.567
+    },
+    "act1_mars_curiosity.mp4": {
+      "file": "act1_mars_curiosity.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 15,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 60.0,
+      "poster": "act1_mars_curiosity.mp4.poster.jpg",
+      "lit": 0.0
+    },
+    "act1_webb_cliffs.mp4": {
+      "file": "act1_webb_cliffs.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 23,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 89.133,
+      "poster": "act1_webb_cliffs.mp4.poster.jpg",
+      "lit": 0.0
+    },
+    "act1_zoom_1_earth.mp4": {
+      "file": "act1_zoom_1_earth.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 18,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 70.5,
+      "poster": "act1_zoom_1_earth.mp4.poster.jpg",
+      "lit": 0.0
+    },
+    "act1_zoom_2_sun.mp4": {
+      "file": "act1_zoom_2_sun.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 5,
+      "count": 5,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 17.0,
+      "poster": "act1_zoom_2_sun.mp4.poster.jpg",
+      "lit": 0.0
+    },
+    "act1_zoom_3_stars.mp4": {
+      "file": "act1_zoom_3_stars.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 17,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 67.0,
+      "poster": "act1_zoom_3_stars.mp4.poster.jpg",
+      "lit": 0.3
+    },
+    "act1_zoom_4_galaxy.mp4": {
+      "file": "act1_zoom_4_galaxy.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 13,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 49.5,
+      "poster": "act1_zoom_4_galaxy.mp4.poster.jpg",
+      "lit": 0.0
+    },
     "cern_footage_2022_013_001_1080p_lhc.mp4": {
       "file": "cern_footage_2022_013_001_1080p_lhc.mp4.jpg",
       "tile": [
@@ -52,23 +171,6 @@
       "poster": "cern_video_2019_050_008.mp4.poster.jpg",
       "lit": 0.0
     },
-    "vilnius_zoom.mp4": {
-      "file": "vilnius_zoom.mp4.jpg",
-      "tile": [
-        320,
-        180
-      ],
-      "cols": 8,
-      "count": 13,
-      "interval": 4.0,
-      "size": [
-        1920,
-        1080
-      ],
-      "duration": 49.002,
-      "poster": "vilnius_zoom.mp4.poster.jpg",
-      "lit": 0.0
-    },
     "lhcb.mp4": {
       "file": "lhcb.mp4.jpg",
       "tile": [
@@ -101,6 +203,23 @@
       ],
       "duration": 20.0,
       "poster": "lis_flag.mp4.poster.jpg",
+      "lit": 0.0
+    },
+    "vilnius_zoom.mp4": {
+      "file": "vilnius_zoom.mp4.jpg",
+      "tile": [
+        320,
+        180
+      ],
+      "cols": 8,
+      "count": 13,
+      "interval": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 49.002,
+      "poster": "vilnius_zoom.mp4.poster.jpg",
       "lit": 0.0
     }
   }
