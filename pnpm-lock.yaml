@@ -2575,7 +2575,7 @@ packages:
         optional: true
 
   slidev-addon-stage@https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563#path:/packages/stage:
-    resolution: {gitHosted: true, integrity: sha512-m+pp1XlBpCHP6uZGVquWk/jxHb47/DxMGbQuM5LFETxRXybx5ds+7hkz+YFaYNfT43t2kyDPP2Xn+Cvl6mGjQA==, path: /packages/stage, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563}
+    resolution: {gitHosted: true, integrity: sha512-g9WxPYgtnipTG2fTvzKaFqLtCMzZykqsOoeoOA8HikbBOaV8KKg1X552DpQRBuqdP0803wfuXiXzom33B1IBcQ==, path: /packages/stage, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563}
     version: 0.5.1
     hasBin: true
     peerDependencies:
@@ -2614,13 +2614,13 @@ packages:
       '@slidev/cli': '>=52'
 
   slidev-addon-videos@https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563:
-    resolution: {integrity: sha512-m+pp1XlBpCHP6uZGVquWk/jxHb47/DxMGbQuM5LFETxRXybx5ds+7hkz+YFaYNfT43t2kyDPP2Xn+Cvl6mGjQA==, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563}
+    resolution: {integrity: sha512-g9WxPYgtnipTG2fTvzKaFqLtCMzZykqsOoeoOA8HikbBOaV8KKg1X552DpQRBuqdP0803wfuXiXzom33B1IBcQ==, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/2705aa12bb93093f2015dc25913bf27ed4c21563}
     version: 0.8.1
     peerDependencies:
       '@slidev/cli': '>=52'
 
   slidev-addon-videos@https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/3b098fc29fbc9ef4db67b47326d92db62b2140ac:
-    resolution: {integrity: sha512-PdSKxf5JoPS3OsGw7KkF8EonKdMdFN+BK0kW/aNmF04cZxtU4rU/hcu8mr2loddOlED4hFDbmIlQziOqUUjtBg==, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/3b098fc29fbc9ef4db67b47326d92db62b2140ac}
+    resolution: {integrity: sha512-4xO4NTmZLXAK5fIFxeQTLry9cvx7cw1hzjwXwfi4d0HfoxzraATNeuwjW7QijeB2L0X7faRFDFKgS6Hu6+PURA==, tarball: https://codeload.github.com/MindaugasSarpis/slidev-videos/tar.gz/3b098fc29fbc9ef4db67b47326d92db62b2140ac}
     version: 0.3.3
     peerDependencies:
       '@slidev/cli': '>=52'
