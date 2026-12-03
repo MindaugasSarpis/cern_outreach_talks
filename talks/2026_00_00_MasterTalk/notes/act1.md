@@ -23,9 +23,13 @@ and flies on out. Each stop is cut in where the zoom is at that stop's scale:
 - the galaxy, the Local Group and the web are the zoom's own pictures; the act ends on the web's last
   frame turning into grains (`<StageTakeover>`, Task 4).
 
-Sound: the zoom segments and the Mars and Webb stops are silent (the edit's music and the Webb reel's
-music have no checked licence); Cassini keeps its own score. A music bed (Starfire, CC BY 4.0, as in the
-26 Oct deck) or a hum under the silent clips is Task 5's choice.
+## Sound
+
+The zoom segments and the Mars and Webb clips are silent (the edit's music and the Webb reel's music
+have no checked licence). Under them plays the talk's existing Starfire bed (Scott Buckley, CC BY 4.0;
+`public/audio/starfire_bed.m4a`, already in this deck), run by the soundtrack, from slide 1 through slide 9. On slide 4
+Cassini plays its own score; the bed steps back there and returns on slide 5 (controller's ruling,
+3 Dec).
 
 ## (a) Slides
 
@@ -36,7 +40,7 @@ as `.nums` does, from the time code to the end of the clip; each clip ends and w
 |---|---|---|---|---|---|
 | 1 | `act1_zoom_1_earth.mp4` | full | FTMC, Saulėtekis, Vilnius, Lithuania (Google Earth, to 0:29.9), the clouds, the Earth's limb, the whole Earth, the Earth shrinking to a crescent | `12 756 km` (`earth-diameter-12756-km`, 0:56, the whole Earth); `384 400 km` (`moon-distance-384400-km`, 1:04, the Earth a crescent) | 1:10.5 |
 | 2 | `act1_mars_curiosity.mp4` | full | Curiosity's Mastcam panorama from Mount Sharp, Gale Crater (7 Feb 2025): the whole panorama, a slow pan along it (the crater floor, a mesa, the crater rim on the horizon), the whole panorama again | `228 000 000 km` (`mars-sun-distance-228-million-km`, 0:03) | 1:00 |
-| 3 | `act1_zoom_2_sun.mp4` | full | the Sun's glare as the camera swings past it, then the Sun a small star on the Milky Way's band | `150 000 000 km` (`earth-sun-distance-150-million-km`, 0:01) | 0:17 |
+| 3 | `act1_zoom_2_sun.mp4` | full | the Sun's glare as the camera swings past it, then the Sun a small star on the Milky Way's band | — | 0:17 |
 | 4 | `act1_cassini_dives.mp4` | full | Cassini at Saturn (0:00–0:36), then the Grand Finale: the dives between the planet and its rings, the plunge into the atmosphere (0:37–1:47); NASA/JPL animation | `1 400 000 000 km` (`saturn-sun-distance-1432-million-km`, 0:05) | 1:47 |
 | 5 | `act1_zoom_3_stars.mp4` | full | the Sun's glare shrinking to one star among others (to ~0:25), drifting with the band, then the flight past the stars (streaks from ~0:45) into the Milky Way's dust | `4.2 light-years` (`proxima-centauri-4-25-light-years`, 0:25, the Sun one star among others) | 1:07 |
 | 6 | `act1_webb_cliffs.mp4` | full | the Cosmic Cliffs in the Carina Nebula, Webb's NIRCam image, in slow pans with depth | `7 600 light-years` (`cosmic-cliffs-ngc3324-7600-light-years`, 0:05) | 1:29 |
@@ -45,6 +49,9 @@ as `.nums` does, from the time code to the end of the clip; each clip ends and w
 | 9 | still `/figures/act1_web_last.jpg` → `<StageTakeover src="/figures/act1_web_last.jpg">` | — | the web's last frame (the same picture slide 8 ends on) breaking into grains | `46 000 000 000 light-years` (`observable-universe-radius-46-gly`, on entry; to the edge, a radius) | ~1:00 |
 
 Notes for the numbers:
+- The numbers grow along the zoom, and past the Moon each distance is from the Sun (Mars, Saturn), then
+  light-years. The 17 s Sun cut (slide 3) carries no number, so 150 000 000 km does not fall between
+  Mars and Saturn (controller's ruling, 3 Dec; `earth-sun-distance-150-million-km` stays in the bank).
 - `4.2 light-years`: the fact stores 4.25 (NASA); the bank says to show 4.2.
 - `1 400 000 000 km`: the fact stores 1432.0 million km, about 1.4 billion.
 - `46 000 000 000 light-years` is the distance to the edge (the radius of the observable universe), not
@@ -134,8 +141,10 @@ Then `pnpm talk render -- slidev-videos encode --project talks/2026_00_00_Master
    (Illinois MediaSpace, CADENS, NSF ACI-1445176) states no licence. Open since Innoday; the owner or
    the AVL to confirm.
 3. **Sound.** The zoom's own music (the owner's Resolve edit) and the Webb reel's music have no checked
-   licence, so those clips are silent; Cassini keeps Cristian Sandquist's score from the NASA film
-   (public domain as a NASA work on Commons). A bed under the silent clips is Task 5's.
+   licence, so those clips are silent and the talk's Starfire bed plays under them (see Sound);
+   Cassini keeps Cristian Sandquist's score from the NASA film (public domain as a NASA work on
+   Commons). For the owner: restoring the edit's own music would mean re-cutting the zoom segments
+   with their audio under new clip names and publishing them again.
 4. **Burnt-in text.** Clip 1 carries Google Earth's logo and its imagery providers (required
    attribution). Cassini's title and date cards are cut out; nothing else in the stops has text.
 5. **Scale, not the place.** The zoom never shows Mars or Saturn; the stops cut in where the zoom is at
