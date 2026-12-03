@@ -111,6 +111,35 @@ an unbuilt act is one still from its source (no title card: the owner narrates) 
 - The deck works from the web on a venue Windows laptop, from the zip on the Mac, at 1920×1080.
 - Heavy renders through `flock /tmp/slidev-stage-shots.lock`, one at a time.
 
+## 9. Decisions after the builder check (3 Dec; "call" = the Home session's, the owner can overrule)
+
+- **The spine.** The acts follow the owner's 2 Dec order (out, then CERN, particle physics, knowledge
+  transfer). Call: the pilot's "one collision" becomes the thread *inside* Acts 3–4: the collision is
+  followed from the beam pipe through the detector, the trigger and the data centre to its dot in the
+  2019 peak; the pilot's stations 2–10 fold in there, stations 0–1 (the out-of-focus peak, the dive) give
+  way to Act 1; "the camera always follows something" stays as a camera rule.
+- **Act 1's zoom.** The full-length source exists: the owner's SpaceEngine edit from FTMC in Saulėtekis
+  to the cosmic web, 4 min 27 s, 1080p (`videos/raw/spaceengine/nftmc_zoom.mp4`, with its
+  `nftmc_zoom.motion.npy`). Call: FTMC is the master's building (the owner's own); a venue cut may swap in
+  its own building's zoom (`zoomout_licejus_src.mp4` for the Lyceum). Stops along it (Mars, Saturn and
+  Cassini, the galaxy) are cut in as real footage: NASA/ESA imagery (public domain) for Mars, the
+  existing `cassini_grand_finale.mp4`, `webb_reel.mp4`; the engine's scale axis is used only as glue
+  between real footage and for the grains takeover, never in place of real imagery. A new SpaceEngine
+  render is not needed for Act 1; if the owner wants one later, it is his to make.
+- **Review builds.** Call: each act is deployed on Pages at 1920×1080 with sound, recorded plates and the
+  Shift+C check working; the owner watches on a laptop. "Act done" = deployed (green run + 200), shots
+  reviewed, the owner's reaction recorded in the talk's CLAUDE.md.
+- **Engine timing.** Call: the Tools session follows the act order; an act needing an engine piece
+  waits for its rc (no talk-owned copies). Act 1 needs nothing beyond rc.1 except the grains takeover,
+  which already exists in Innoday/Karjera code — it becomes the first element (`takeover`).
+- **Facts.** New on-screen numbers are researched with sources and added to `research/facts.jsonl`
+  (the talk-research skill), as for every talk.
+- **Music.** The owner's earlier tracks (already in public decks) are reused; any new track needs its
+  licence checked before it goes in the repo.
+- **Language.** Call: no words baked into recordings except the finale's closing word, which is recorded
+  per language (the engine's element recording takes the talk's words); on-screen words stay HTML so a
+  Lithuanian cut swaps them.
+
 ## 8. Left to the builder
 
 Slide counts per act; which zoom edit (or a new one) carries Act 1 at full length; the exact NASA Mars
