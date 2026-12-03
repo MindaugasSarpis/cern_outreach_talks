@@ -1321,7 +1321,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 
 <div class="credits credit">
   zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
-  Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech ·
+  Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech (film by Erik Wernquist, music by Cristian Sandquist) ·
   the Cosmic Cliffs: NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning ·
   Artemis I: NASA ·
   LHCb geometry: LHCb Collaboration, DD4hep (GPL-3.0), via HSF Phoenix (Apache-2.0) ·
