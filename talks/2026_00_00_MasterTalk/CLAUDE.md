@@ -167,6 +167,19 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   ok, ≤ 8 Mbps); the takeover still `public/figures/act1_web_last.jpg`; ten
   scale facts in the bank. Their raws are cut here, not on gdrive: never a
   plain `videos:sync`. `videos:check` lists them UNUSED until the slides (Task 5).
+- 3 Dec: both addons pinned v1.0.0-rc.2 (`<StageTakeover>`). Act 1 built, deck slides 1–10
+  (`notes/act1.md`): slide 1 the zoom's first frame as a still (the deck opens quiet; the first
+  press starts the zoom and the bed), slides 2–9 the eight clips with their numbers at their time
+  codes (`<AtClip>`), slide 10 the web's last frame into 500 000 grains (`<StageTakeover>`, n, size
+  and gain tuned by SSIM against the still) with a turn round them; the engine's `<StageSoundtrack>`
+  plays Starfire's bed under slides 2–10, at 0.08 under Cassini's own score. Acts 2–5 and the
+  close are one still each (slides 11–15: the funnel, CERN from above, the 2019 peaks, Artemis I,
+  LHCb's grains), the credits slide 16. The 26–27 Oct slides stay in the deck hidden (`hide: true`)
+  under the act they will feed: the prologue zoom, its WebTakeover, the funnel and Tokyo's two
+  slides under Act 2; the way in, the beam pipe, the crossing, the detector and LHCb's people
+  under Act 3; the cover peak, the dive, the stations, the data, Europe, the trial and the peak
+  under Act 4; the two inventions' prototypes under Act 5; the flag under the close. Undo: drop
+  `hide: true` and move them back (git log of deck.md, 3 Dec).
 
 ## Arc
 
@@ -254,8 +267,12 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `setup/Crossing.vue` + `setup/slideNav.js` (27 Oct): `:lead` restarts the run
   `lead` engine-s in unless the deck stepped forward from the slide before.
 - `styles/index.css`: `.nums` (numbers low left, white with light-blue
-  words, staggered by `--d1…--d3`) and the clock.
-- `package.json`: both addons pinned v1.0.0-rc.1 (3 Dec); `stage:check --types
+  words, staggered by `--d1…--d3`) and the clock; `.act-still` (3 Dec), a still that fills the
+  slide (Act 1's first frame, the placeholder acts).
+- `setup/AtClip.vue` (3 Dec): `<AtClip :at="56">…</AtClip>` shows what it holds once the slide's
+  clip reaches that second of its own time, and keeps it (a paused or moved clip keeps its
+  number with its picture); outside the live slide, or with no clip after 3 s, at once.
+- `package.json`: both addons pinned v1.0.0-rc.2 (3 Dec); `stage:check --types
   lhc-collision,stream,grid,spark` (the shared builder and this talk's).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos

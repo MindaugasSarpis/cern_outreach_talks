@@ -36,6 +36,10 @@ Cassini plays its own score; the bed steps back there and returns on slide 5 (co
 Times are in each clip's own time (m:ss). Numbers go on screen as HTML (number and unit only), low left
 as `.nums` does, from the time code to the end of the clip; each clip ends and waits for the press.
 
+In the deck (3 Dec, Task 5): deck slide 1 is the zoom's first frame as a still (`figures/act1_zoom_first.jpg`),
+so the deck opens quiet and the first press starts the zoom and the bed; the table's slides 1–9 are deck
+slides 2–10. Each number shows when its clip reaches the time code (`<AtClip :at>`, setup/AtClip.vue).
+
 | # | Clip | In/out | What is seen | Number (fact id, at) | Duration |
 |---|---|---|---|---|---|
 | 1 | `act1_zoom_1_earth.mp4` | full | FTMC, Saulėtekis, Vilnius, Lithuania (Google Earth, to 0:29.9), the clouds, the Earth's limb, the whole Earth, the Earth shrinking to a crescent | `12 756 km` (`earth-diameter-12756-km`, 0:56, the whole Earth); `384 400 km` (`moon-distance-384400-km`, 1:04, the Earth a crescent) | 1:10.5 |
