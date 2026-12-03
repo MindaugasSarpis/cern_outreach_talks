@@ -160,6 +160,13 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   (`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`); Act 1 plan
   in `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`; main merged, both
   addons pinned v1.0.0-rc.1, `pnpm talk check` ok.
+- 3 Dec: Act 1's footage (`notes/act1.md`: nine slides, numbers with fact ids,
+  licences): the zoom cut into `act1_zoom_1_earth` … `act1_zoom_5_web`, the
+  stops `act1_mars_curiosity` (NASA SVS, Curiosity), `act1_cassini_dives`,
+  `act1_webb_cliffs`, all on videos-2026-00-00-mastertalk (published, preflight
+  ok, ≤ 8 Mbps); the takeover still `public/figures/act1_web_last.jpg`; ten
+  scale facts in the bank. Their raws are cut here, not on gdrive: never a
+  plain `videos:sync`. `videos:check` lists them UNUSED until the slides (Task 5).
 
 ## Arc
 
