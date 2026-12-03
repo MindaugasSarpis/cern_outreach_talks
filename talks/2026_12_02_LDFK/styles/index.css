@@ -1,0 +1,345 @@
+/* The report's own kit: this deck is read as a PDF too, so its slides carry
+   short titles and lists (the owner, 25 Nov 2026; an exception to the house
+   rule of wordless slides). White and light blue only. */
+
+:root {
+  --ink: #f4f8ff;
+  --soft: #b8c9de;
+  --blue: #7dd3fc;
+  --blue-2: #38bdf8;
+  --panel: rgba(4, 14, 36, 0.66);
+  --line: rgba(125, 211, 252, 0.26);
+}
+
+.slidev-layout {
+  padding: 1.7rem 2.5rem 1.6rem;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.38;
+}
+/* per-slide density, set with `class:` in the slide's frontmatter */
+.slidev-layout.dense { font-size: 0.93rem; }
+.slidev-layout.snug { font-size: 0.98rem; }
+.slidev-layout.full { font-size: 1.15rem; }
+.slidev-layout.roomy { font-size: 1.22rem; }
+.slidev-layout.airy { font-size: 1.34rem; }
+/* a dark veil over the theme's background photo, so text and print stay legible */
+.slidev-layout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(2, 8, 24, 0.9), rgba(3, 14, 38, 0.8));
+}
+.slidev-layout { position: relative; isolation: isolate; }
+
+.slidev-layout h1 {
+  font-size: 1.85rem;  /* the same on every page, whatever the slide's density */
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+.slidev-layout h1 + p { margin-top: 0; opacity: 1; }
+.slidev-layout p { margin: 0.3rem 0; text-wrap: pretty; }
+.slidev-layout ul { margin: 0.2rem 0; padding-left: 1.05rem; list-style: disc; }
+/* the theme gives list items a line-height of 1.8: a wrapped bullet then reads as two */
+.slidev-layout li { margin: 0.34rem 0; padding: 0; line-height: 1.36; text-wrap: pretty; }
+.slidev-layout li::marker { color: var(--blue); }
+.slidev-layout strong { color: #fff; }
+.slidev-layout a { color: var(--blue); border: 0; }
+.slidev-layout .katex { font-size: 1em; }
+
+.kick {
+  font-size: 0.94rem;  /* small print is set in rem: a dense slide must not shrink it under 15 px */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.2rem;
+}
+/* 'LHCb' keeps its lower-case b inside an upper-cased kicker */
+.nc { text-transform: none; }
+.muted { color: var(--soft); }
+.small { font-size: 0.78em; }
+.tiny { font-size: 0.62em; line-height: 1.3; color: var(--soft); }
+
+/* an open question for the owner, visible on the slide until it is answered */
+.todo {
+  display: inline-block;
+  padding: 0 0.3em;
+  border: 1px dashed var(--blue-2);
+  border-radius: 4px;
+  color: var(--blue);
+  font-size: 0.8em;
+  white-space: normal;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65em 0.85em;
+}
+.panel h3 {
+  font-size: 1.02rem;  /* in rem, like the kicker: the same on a dense slide and an airy one */
+  line-height: 1.2;
+  margin: 0 0 0.3rem;
+  color: #fff;
+  font-weight: 700;
+}
+.panel .who { font-size: 0.94rem; color: var(--blue); margin: -0.1rem 0 0.3rem; }
+
+.g2, .g3, .g4, .split, .split-r {
+  display: grid;
+  gap: 0.75em;
+  align-items: start;
+}
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.split-r { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.split-wide { display: grid; gap: 0.75em; align-items: start; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.stretch { align-items: stretch; }
+.stack { display: grid; gap: 0.75em; align-content: start; }
+
+/* key numbers */
+.kpi { text-align: left; }
+.kpi .n {
+  font-size: 2.3em;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+.kpi .n small { font-size: 0.4em; font-weight: 400; color: var(--blue); margin-left: 0.2em; }
+.kpi .l { margin-top: 0.35rem; font-size: 0.92em; color: var(--soft); }
+
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  margin: 0.1rem 0.15rem 0.1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #dbeeff;
+  background: rgba(56, 189, 248, 0.1);
+  white-space: nowrap;
+}
+
+/* a person: a hexagon and a few lines */
+.person { display: flex; gap: 0.7rem; align-items: flex-start; }
+.person + .person { margin-top: 0.55rem; }
+.person .t { min-width: 0; }
+.person .nm { font-weight: 700; color: #fff; line-height: 1.2; }
+.person .rl { font-size: 0.72em; color: var(--blue); margin-bottom: 0.1rem; }
+.person ul { font-size: 0.8em; }
+
+/* photographs */
+.ph {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+.ph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.ph-row .ph { aspect-ratio: 16 / 9; }
+.cap { font-size: 0.9rem; color: var(--soft); margin-top: 0.2rem; text-wrap: balance; }
+
+/* the group slide */
+.team { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: -0.4rem; }
+/* one height for the text beside the board, so its first line stays put from click to click */
+.team-side { min-height: 15rem; }
+.team-side .n { font-size: 3.4em; line-height: 1; font-weight: 700; }
+.team-side .n small { font-size: 0.3em; font-weight: 400; color: var(--blue); margin-left: 0.25em; }
+.team-side ul { font-size: 0.92em; margin-top: 0.6rem; }
+.team-side li { line-height: 1.32; margin: 0.42rem 0; text-wrap: pretty; }
+
+/* mentions per month */
+.bars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.35rem; align-items: end; height: 8.2rem; }
+.bars .bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.bars .bar i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #7dd3fc, #1d6fb8); min-height: 2px; }
+.bars .bar span { font-size: 0.9rem; color: var(--soft); margin-top: 0.2rem; }
+.bars .bar b { font-size: 1rem; font-weight: 400; color: #fff; margin-bottom: 0.15rem; }
+
+/* a dated list */
+.tl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.8rem; row-gap: 0.28rem; font-size: 0.84em; }
+.tl .d { color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.quote { font-size: 1.02em; line-height: 1.35; font-style: italic; color: #fff; }
+.quote + .cap { font-style: normal; }
+
+/* the cover */
+.cover-rep { height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 56%; }
+.cover-rep .t { font-size: 3.2rem; line-height: 1.05; font-weight: 700; color: #fff; }
+.cover-rep .s { font-size: 1.5rem; margin-top: 0.5rem; color: var(--blue); }
+.cover-rep .w { margin-top: 2rem; font-size: 0.95rem; color: var(--soft); }
+
+/* the page number, bottom right (slide-top.vue) */
+.rep-page {
+  position: absolute;
+  pointer-events: none;
+  /* on the kicker's line, which is free at the right on every slide: at the foot it met the panels' borders */
+  right: 2.5rem;
+  top: 1.75rem;
+  font-size: 0.8rem;
+  font-family: 'PT Serif', Georgia, serif;
+  color: rgba(184, 201, 222, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the budget table */
+.money { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.money th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.9em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  padding: 0 0.5em 0.3em 0;
+  border-bottom: 1px solid var(--line);
+}
+.money td { padding: 0.32em 0.5em 0.32em 0; vertical-align: top; border-bottom: 1px solid rgba(125, 211, 252, 0.12); }
+.money td.n, .money th:nth-child(3) { text-align: right; white-space: nowrap; }
+.money td.n { color: #fff; font-variant-numeric: tabular-nums; }
+.money td:last-child, .money th:last-child { white-space: nowrap; padding-right: 0; padding-left: 0.6em; color: var(--soft); }
+.money tr.sum td { border-bottom: 0; border-top: 1px solid var(--line); font-weight: 700; color: #fff; }
+/* the theme and UnoCSS give tables their own borders and stripes */
+.slidev-layout .money tr { background: none; border: 0; }
+
+/* the six points of the consortium's structure: the kicker carries the number */
+.kick b { font-weight: 700; color: #fff; margin-right: 0.35em; }
+/* the honeycomb with some people picked out: what they do, beside it */
+.team-side h3 { font-size: 1.3em; line-height: 1.15; margin: 0 0 0.35rem; color: #fff; font-weight: 700; text-wrap: balance; }
+.team-side .rl { font-size: 0.9em; color: var(--blue); margin: -0.15rem 0 0.4rem; }
+.team-side p { font-size: 0.9em; line-height: 1.32; text-wrap: pretty; color: var(--soft); margin: 0 0 0.3rem; }
+.team-side .after { font-size: 0.88em; color: var(--soft); margin-top: 0.8rem; }
+/* the direction of the group, on the cover */
+.cover-rep .d { margin-top: 1.1rem; font-size: 1.02rem; line-height: 1.45; color: var(--ink); max-width: 38em; }
+/* a long number in a narrow panel */
+.kpi.long .n { font-size: 1.75em; white-space: nowrap; }
+/* a panel that is one reference: a paper */
+.ref .ttl { font-style: italic; color: #fff; }
+/* a photograph still owed: its place, with the open mark in it */
+.ph.slot { display: grid; place-items: center; aspect-ratio: 5 / 2; border-style: dashed; background: rgba(4, 14, 36, 0.4); }
+
+/* ---- The stage: the moving world behind the report (the owner, 27 Nov 2026) ----
+   slidev-addon-stage keys its kit on html[data-stage] and sets its own typeface and a 42 px title;
+   this deck keeps the theme's PT Serif and its own title size. The veil that darkened the theme's
+   photograph goes: the world is the ground now, dimmed per slide (`space: { dim }`). In print and in
+   the PDF the same rules hold over each slide's still (public/stills). */
+html[data-stage] .slidev-layout,
+html[data-stage] .slidev-layout table,
+html[data-stage] .slidev-layout .panel {
+  font-family: 'PT Serif', ui-serif, Georgia, serif;
+  color: var(--ink);
+}
+html[data-stage] .slidev-layout h1 {
+  font-size: 1.85rem !important;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+html[data-stage] .slidev-layout::before { display: none; }
+.slidev-layout em, .quote { font-family: inherit; }
+/* text that stands on the world without a panel under it keeps a dark edge */
+html[data-stage] .slidev-layout h1,
+html[data-stage] .kick,
+html[data-stage] .cap,
+html[data-stage] .team-side,
+html[data-stage] .cover-rep,
+html[data-stage] .world-nums,
+html[data-stage] .world-cap,
+html[data-stage] .rep-page {
+  text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1);
+}
+/* panels: a little more of their own ground, so lists read over a moving world */
+html[data-stage] .panel { background: rgba(4, 12, 32, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* the detector slide: the world is the picture; three numbers down the left, one line at the foot */
+.world-nums { position: absolute; left: 2.5rem; top: 30%; display: grid; gap: 1.5rem; }
+.world-nums .kpi .n { font-size: 2.5rem; white-space: nowrap; }
+.world-nums .kpi .l { font-size: 1.05rem; color: var(--ink); margin-top: 0.3rem; }
+.world-cap { position: absolute; left: 2.5rem; bottom: 1.6rem; font-size: 1.05rem; color: var(--ink); }
+
+/* how the light injection system works: a chain of steps, left to right */
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5em; }
+.chain .st {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55em 0.7em;
+}
+html[data-stage] .chain .st { background: rgba(4, 12, 32, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.chain .st b { display: block; color: #fff; font-size: 1rem; line-height: 1.2; min-height: 2.4em; margin-bottom: 0.25rem; }
+.chain .st span { display: block; font-size: 0.92rem; line-height: 1.3; color: var(--soft); text-wrap: pretty; }
+.chain .st + .st::before {
+  content: '';
+  position: absolute;
+  left: -1.08em;
+  top: 50%;
+  width: 0.55em;
+  height: 0.55em;
+  border-top: 2px solid var(--blue);
+  border-right: 2px solid var(--blue);
+  transform: translateY(-50%) rotate(45deg);
+}
+/* a chain whose steps name their people at the foot (the data and software slide, 1 Dec 2026) */
+.chain-who .st { display: flex; flex-direction: column; }
+.chain-who .st i { display: block; margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.94rem; color: var(--blue); }
+
+/* the credits a licence asks for: tiny print at the foot of the last slide */
+.credits { position: absolute; left: 2.5rem; right: 2.5rem; bottom: 1.2rem; font-size: 0.8rem; line-height: 1.35; color: var(--soft); }
+
+/* the module slide: what the colours of the grains are */
+.world-legend { position: absolute; left: 2.5rem; top: 32%; display: grid; gap: 0.7rem; font-size: 1.15rem; color: var(--ink); }
+.world-legend div { display: flex; align-items: center; gap: 0.7rem; }
+.world-legend i { display: block; width: 0.8rem; height: 0.8rem; border-radius: 50%; flex: none; }
+.world-legend .k1 { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+.world-legend .k2 { background: #8fb4f5; }
+.world-legend .k3 { background: #2f4fd6; }
+html[data-stage] .world-legend { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+
+/* the 2027 finale (1 Dec 2026): the outlook comes in over the clip's last frame, the LHC and FCC rings;
+   a veil from the left keeps the list legible, the rings stay clear on the right */
+.finale { position: absolute; inset: 0; }
+.finale .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 6, 18, 0.92) 0%, rgba(2, 6, 18, 0.82) 40%, rgba(2, 6, 18, 0.15) 62%, rgba(2, 6, 18, 0) 75%); }
+.finale .out { position: absolute; left: 2.5rem; top: 2.2rem; bottom: 2rem; width: 50%; display: flex; flex-direction: column; justify-content: center; }
+.finale .yr { font-size: 4.6rem; line-height: 1; font-weight: 700; color: #fff; }
+.finale .yr small { font-size: 1.05rem; font-weight: 400; color: var(--blue); margin-left: 0.6rem; letter-spacing: 0.04em; }
+.finale .tl { font-size: 1.04rem; row-gap: 0.5rem; column-gap: 1rem; margin-top: 1.1rem; }
+.finale .tl .d { font-weight: 700; }
+.finale .ctx { margin-top: 1.2rem; font-size: 0.95rem; color: var(--soft); line-height: 1.35; }
+.finale .ring-lbl { position: absolute; font-size: 1rem; letter-spacing: 0.08em; color: #cfe3ff; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }
+/* slide 14 (1 Dec): the cover's three pictures of the pentaquark, cut from its world still */
+.pc3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.55rem; }
+.pc3 figure { margin: 0; }
+.pc3 img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.pc3 figcaption { font-size: 0.9rem; color: var(--soft); text-align: center; margin-top: 0.15rem; }
+/* the LRT clips (1 Dec): one plain line naming the programme, over the clip's lower left */
+.clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
+/* the AUGUSTAS slide (1 Dec): the owner's architecture figure on a light card */
+.arch { background: #fff; border-radius: 12px; padding: 0.35rem 0.5rem; }
+.arch img { display: block; width: 100%; height: auto; }
+/* the people slide (1 Dec): a table of two members' year by the consortium's points */
+.people { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+.people th { text-align: left; color: #fff; font-size: 1.02rem; padding: 0 0.6rem 0.35rem; }
+.people td { vertical-align: top; padding: 0.38rem 0.6rem; border-top: 1px solid var(--line); line-height: 1.3; }
+.people td.pt { color: var(--blue); font-weight: 700; width: 1.6em; }
+.people td:nth-child(2) { width: 58%; }
+.nums-line b { font-size: 1.35em; color: #fff; margin-right: 0.15em; }
+.money td { font-variant-numeric: tabular-nums; }
+/* slide 16 (1 Dec, the owner: "these should be moving and not in squares"): the cover's three forms as a
+   recorded loop, its black ground screened away, so they float on the panel with no frame */
+.pc3v { position: relative; aspect-ratio: 3 / 1; margin-top: 0.4rem; mix-blend-mode: screen; }
+.pc3v .video-player, .pc3v .video-player video, .pc3v .video-poster { background: transparent !important; }
+.pc3l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 0.9rem; color: var(--soft); margin-top: 0.05rem; }
+.pc3v { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; }
+.people td.pt { white-space: nowrap; }
+/* the talks slide (1 Dec, the owner: bullets and sub-bullets, no dates) */
+.talks2 ul ul { margin: 0.1rem 0 0.45rem 1.1rem; list-style: none; padding-left: 0; color: var(--soft); }
+.talks2 ul ul li::before { content: '– '; }
+/* the Dalitz slide (1 Dec): the 2019 plot full-bleed, its source on one line at the foot */
+.dz-cap { position: absolute; left: 2.5rem; bottom: 1.2rem; z-index: 3; font-size: 0.95rem; color: #dbeafe; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);  background: rgba(4, 14, 36, 0.78); padding: 0.15rem 0.55rem; border-radius: 8px; }

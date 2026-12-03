@@ -18,56 +18,50 @@
    "pulse": 6,
    "objects": [
     {
-     "type": "pentaquark",
+     "type": "pentaquark-cc",
+     "name": "pq",
      "pos": [
       0,
       0,
       0
      ],
-     "radius": 3.1,
-     "quarkRadius": 0.72,
-     "quarks": [
-      {
-       "flavour": "c",
-       "pos": [
-        1.2,
-        0.9,
-        0.3
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        0.4,
-        -1.5,
-        -0.9
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        1.5,
-        -0.3,
-        -1.2
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -0.9,
-        1.3,
-        -1.0
-       ]
-      },
-      {
-       "flavour": "cbar",
-       "pos": [
-        -1.3,
-        -0.6,
-        0.6
-       ]
-      }
-     ]
+     "spread": 2.9,
+     "radius": 1.05,
+     "heavy": 1.25,
+     "grains": 8000,
+     "gluon": 2800,
+     "loops": 4,
+     "sea": 12000,
+     "bag": 26000,
+     "size": 0.8,
+     "alpha": 0.7,
+     "gluonSize": 0.55,
+     "gluonAlpha": 0.9,
+     "spin": 0.16,
+     "tumble": 0.35,
+     "orbit": 1,
+     "crisp": true
+    },
+    {
+     "type": "cover-collision",
+     "name": "cover",
+     "pos": [
+      -8.1,
+      1.36,
+      3.38
+     ],
+     "grain": 1.8,
+     "settled": 7,
+     "scale": 9.5,
+     "hold": 9,
+     "gap": 14,
+     "flash": 0.008,
+     "sound": 0.85,
+     "tone": "#9cc4ff",
+     "muonTone": "#cfe2ff",
+     "splashTone": "#5b93ff",
+     "bunchColor": "#cfe6ff",
+     "light": 4.0
     }
    ]
   },
@@ -85,17 +79,7 @@
     "sway": 2
    },
    "gather": 1.2,
-   "objects": [
-    {
-     "type": "collider",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "radius": 7
-    }
-   ]
+   "objects": []
   },
   {
    "id": "atom",
@@ -110,31 +94,7 @@
     "pitch": 8,
     "sway": 2
    },
-   "objects": [
-    {
-     "type": "constellation",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "radius": 5,
-     "nodeRadius": 0.22,
-     "coreSize": 9,
-     "nodes": [
-      {
-       "pos": [
-        0.02,
-        0,
-        0
-       ],
-       "color": "#ffffff",
-       "core": "#ffffff"
-      }
-     ],
-     "haze": "#3d7fa6"
-    }
-   ]
+   "objects": []
   },
   {
    "id": "nucleus",
@@ -149,129 +109,7 @@
     "pitch": 8,
     "sway": 2
    },
-   "objects": [
-    {
-     "type": "constellation",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "radius": 3,
-     "nodeRadius": 0.34,
-     "speed": 0.4,
-     "nodes": [
-      {
-       "pos": [
-        0.55,
-        1.25,
-        0.0
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        -0.88,
-        1.35,
-        0.81
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      },
-      {
-       "pos": [
-        0.16,
-        1.31,
-        -1.82
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        0.82,
-        0.61,
-        1.07
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      },
-      {
-       "pos": [
-        -1.82,
-        0.48,
-        -0.33
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        1.99,
-        0.2,
-        -1.26
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      },
-      {
-       "pos": [
-        -0.4,
-        -0.13,
-        1.52
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        -0.91,
-        -0.51,
-        -1.74
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      },
-      {
-       "pos": [
-        2.11,
-        -1.03,
-        0.77
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        -1.27,
-        -0.99,
-        0.52
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      },
-      {
-       "pos": [
-        0.6,
-        -1.6,
-        -1.27
-       ],
-       "color": "#ff8f7a",
-       "core": "#ffe9e4"
-      },
-      {
-       "pos": [
-        0.17,
-        -1.25,
-        0.52
-       ],
-       "color": "#9fb4c8",
-       "core": "#eef4fa"
-      }
-     ]
-    }
-   ]
+   "objects": []
   },
   {
    "id": "proton",
@@ -287,44 +125,7 @@
     "sway": 3
    },
    "gather": 1.5,
-   "objects": [
-    {
-     "type": "pentaquark",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "radius": 2.2,
-     "quarkRadius": 0.62,
-     "quarks": [
-      {
-       "flavour": "u",
-       "pos": [
-        1.0,
-        0.6,
-        0.2
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -1.0,
-        0.5,
-        -0.3
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        0.1,
-        -1.1,
-        0.3
-       ]
-      }
-     ]
-    }
-   ]
+   "objects": []
   },
   {
    "id": "families",
@@ -339,70 +140,47 @@
     "pitch": 3,
     "sway": 1.5
    },
+   "objects": []
+  },
+  {
+   "id": "sakata",
+   "pos": [
+    150,
+    0,
+    0
+   ],
+   "look": {
+    "dist": 8,
+    "yaw": 0,
+    "pitch": 2,
+    "sway": 0.8
+   },
    "objects": [
     {
-     "type": "pentaquark",
+     "type": "page",
+     "src": "/figures/sakata.jpg",
      "pos": [
-      -3.8,
       0,
+      0.35,
       0
      ],
-     "radius": 1.6,
-     "quarkRadius": 0.7,
-     "quarks": [
-      {
-       "flavour": "u",
-       "pos": [
-        0.7,
-        0.3,
-        0
-       ]
-      },
-      {
-       "flavour": "dbar",
-       "pos": [
-        -0.7,
-        -0.3,
-        0.1
-       ]
-      }
-     ]
+     "width": 2.4,
+     "height": 3.2,
+     "tone": "#d0d4da",
+     "halo": false
     },
     {
-     "type": "pentaquark",
+     "type": "label",
+     "text": "Sakata",
      "pos": [
-      3.8,
       0,
+      -1.75,
       0
      ],
-     "radius": 2.0,
-     "quarkRadius": 0.7,
-     "quarks": [
-      {
-       "flavour": "u",
-       "pos": [
-        0.9,
-        0.5,
-        0.1
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        -0.9,
-        0.4,
-        -0.2
-       ]
-      },
-      {
-       "flavour": "s",
-       "pos": [
-        0.05,
-        -1.0,
-        0.25
-       ]
-      }
-     ]
+     "height": 0.6,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
     }
    ]
   },
@@ -435,7 +213,7 @@
      ],
      "width": 1.6,
      "height": 2.42,
-     "tone": "#6c7076",
+     "tone": "#d0d4da",
      "halo": false
     },
     {
@@ -462,7 +240,7 @@
      ],
      "width": 1.6,
      "height": 2.27,
-     "tone": "#6c7076",
+     "tone": "#d0d4da",
      "halo": false
     },
     {
@@ -560,6 +338,74 @@
    ]
   },
   {
+   "id": "km",
+   "pos": [
+    188,
+    0,
+    0
+   ],
+   "look": {
+    "dist": 9.5,
+    "yaw": 0,
+    "pitch": 2,
+    "sway": 0.8
+   },
+   "objects": [
+    {
+     "type": "page",
+     "src": "/figures/kobayashi.jpg",
+     "pos": [
+      -1.55,
+      0.35,
+      0
+     ],
+     "width": 2.4,
+     "height": 3.2,
+     "tone": "#d0d4da",
+     "halo": false
+    },
+    {
+     "type": "page",
+     "src": "/figures/maskawa.jpg",
+     "pos": [
+      1.55,
+      0.35,
+      0
+     ],
+     "width": 2.4,
+     "height": 3.2,
+     "tone": "#d0d4da",
+     "halo": false
+    },
+    {
+     "type": "label",
+     "text": "Kobayashi",
+     "pos": [
+      -1.55,
+      -1.75,
+      0
+     ],
+     "height": 0.6,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "label",
+     "text": "Maskawa",
+     "pos": [
+      1.55,
+      -1.75,
+      0
+     ],
+     "height": 0.6,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    }
+   ]
+  },
+  {
    "id": "lhcb",
    "pos": [
     200,
@@ -577,206 +423,114 @@
     "pitch": 2,
     "sway": 0.8
    },
-   "objects": [
-    {
-     "type": "page",
-     "src": "/figures/lhcb_2019_peaks.png",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "width": 6.8,
-     "height": 4.74,
-     "paper": "#ffffff",
-     "tone": "#6c7076",
-     "halo": false
-    },
-    {
-     "type": "pentaquark",
-     "pos": [
-      6.0,
-      0,
-      0.5
-     ],
-     "radius": 2.1,
-     "quarkRadius": 0.5,
-     "quarks": [
-      {
-       "flavour": "c",
-       "pos": [
-        0.75,
-        0.55,
-        0.2
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        0.25,
-        -0.95,
-        -0.55
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        0.95,
-        -0.2,
-        -0.75
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -0.55,
-        0.8,
-        -0.6
-       ]
-      },
-      {
-       "flavour": "cbar",
-       "pos": [
-        -0.8,
-        -0.35,
-        0.4
-       ]
-      }
-     ]
-    }
-   ]
+   "objects": []
   },
   {
    "id": "interiors",
    "pos": [
     235,
     0,
-    0
+    500
    ],
    "look": {
-    "dist": 13,
-    "yaw": -6,
-    "pitch": 6,
-    "sway": 1.5
+    "target": [
+     0,
+     -0.2,
+     0
+    ],
+    "dist": 18.5,
+    "yaw": 0,
+    "pitch": 28,
+    "sway": 2
    },
    "objects": [
     {
-     "type": "pentaquark",
+     "type": "interior",
+     "kind": "molecule",
      "pos": [
-      -6.2,
+      -5.8,
       0,
-      0
-     ],
-     "radius": 1.8,
-     "quarkRadius": 0.5,
-     "quarks": [
-      {
-       "flavour": "c",
-       "pos": [
-        0,
-        0.9,
-        0
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -0.85,
-        -0.5,
-        0.2
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        0.85,
-        -0.5,
-        -0.2
-       ]
-      }
+      -3.4
      ]
     },
     {
-     "type": "pentaquark",
+     "type": "interior",
+     "kind": "compact",
      "pos": [
+      0,
+      0,
+      6.7
+     ]
+    },
+    {
+     "type": "interior",
+     "kind": "hadroquarkonium",
+     "pos": [
+      5.8,
+      0,
+      -3.4
+     ]
+    },
+    {
+     "type": "label",
+     "text": "molecule",
+     "pos": [
+      -5.8,
       -2.9,
-      0,
-      0
+      -3.4
      ],
-     "radius": 1.4,
-     "quarkRadius": 0.5,
-     "quarks": [
-      {
-       "flavour": "cbar",
-       "pos": [
-        -0.6,
-        0.1,
-        0
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        0.6,
-        -0.1,
-        0.05
-       ]
-      }
-     ]
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
     },
     {
-     "type": "pentaquark",
+     "type": "label",
+     "text": "compact",
      "pos": [
-      5.6,
       0,
-      0
+      -2.9,
+      6.7
      ],
-     "radius": 2.4,
-     "quarkRadius": 0.5,
-     "quarks": [
-      {
-       "flavour": "c",
-       "pos": [
-        0.75,
-        0.55,
-        0.2
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        0.25,
-        -0.95,
-        -0.55
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        0.95,
-        -0.2,
-        -0.75
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -0.55,
-        0.8,
-        -0.6
-       ]
-      },
-      {
-       "flavour": "cbar",
-       "pos": [
-        -0.8,
-        -0.35,
-        0.4
-       ]
-      }
-     ]
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "label",
+     "text": "hadroquarkonium",
+     "pos": [
+      5.8,
+      -2.9,
+      -3.4
+     ],
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
     }
    ]
+  },
+  {
+   "id": "globe",
+   "pos": [
+    250,
+    70,
+    0
+   ],
+   "look": {
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "dist": 8.3,
+    "yaw": 0,
+    "pitch": 0,
+    "sway": 0
+   },
+   "objects": []
   },
   {
    "id": "project",
@@ -786,318 +540,18 @@
     0
    ],
    "look": {
-    "dist": 17,
+    "target": [
+     0,
+     0.0,
+     0
+    ],
+    "dist": 14.0,
     "yaw": 0,
-    "pitch": 8,
-    "sway": 2
+    "pitch": 5,
+    "sway": 1.5
    },
    "gather": 1.0,
-   "objects": [
-    {
-     "type": "constellation",
-     "pos": [
-      -8.5,
-      0,
-      0
-     ],
-     "radius": 2.3,
-     "nodeRadius": 0.3,
-     "coreSize": 10,
-     "speed": 0.4,
-     "haze": "#3d7fa6",
-     "nodes": [
-      {
-       "pos": [
-        0.45,
-        0.88,
-        0.0
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        -0.72,
-        0.88,
-        0.66
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        0.13,
-        0.73,
-        -1.46
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        0.64,
-        0.24,
-        0.83
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        -1.37,
-        0.0,
-        -0.24
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        1.41,
-        -0.38,
-        -0.9
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        -0.27,
-        -0.51,
-        1.0
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        -0.51,
-        -0.98,
-        -0.98
-       ],
-       "color": "#7dd3fc"
-      },
-      {
-       "pos": [
-        0.77,
-        -1.6,
-        0.28
-       ],
-       "color": "#7dd3fc"
-      }
-     ]
-    },
-    {
-     "type": "constellation",
-     "pos": [
-      8.5,
-      0,
-      0
-     ],
-     "radius": 2.3,
-     "nodeRadius": 0.3,
-     "coreSize": 10,
-     "speed": 0.4,
-     "haze": "#a8505e",
-     "nodes": [
-      {
-       "pos": [
-        0.45,
-        0.88,
-        0.0
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        -0.72,
-        0.88,
-        0.66
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        0.13,
-        0.73,
-        -1.46
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        0.64,
-        0.24,
-        0.83
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        -1.37,
-        0.0,
-        -0.24
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        1.41,
-        -0.38,
-        -0.9
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        -0.27,
-        -0.51,
-        1.0
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        -0.51,
-        -0.98,
-        -0.98
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      },
-      {
-       "pos": [
-        0.77,
-        -1.6,
-        0.28
-       ],
-       "color": "#ff9aa8",
-       "core": "#fff0f2"
-      }
-     ]
-    },
-    {
-     "type": "pentaquark",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "radius": 3.0,
-     "quarkRadius": 0.75,
-     "quarks": [
-      {
-       "flavour": "c",
-       "pos": [
-        0.8999999999999999,
-        0.66,
-        0.24
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        0.3,
-        -1.14,
-        -0.66
-       ]
-      },
-      {
-       "flavour": "d",
-       "pos": [
-        1.14,
-        -0.24,
-        -0.8999999999999999
-       ]
-      },
-      {
-       "flavour": "u",
-       "pos": [
-        -0.66,
-        0.96,
-        -0.72
-       ]
-      },
-      {
-       "flavour": "cbar",
-       "pos": [
-        -0.96,
-        -0.42,
-        0.48
-       ]
-      }
-     ]
-    },
-    {
-     "type": "tracks",
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "pulse": true,
-     "tracks": [
-      {
-       "points": [
-        [
-         -6.1,
-         0,
-         0
-        ],
-        [
-         -3.1,
-         0,
-         0
-        ]
-       ],
-       "color": "#9fe0ff",
-       "width": 2.5
-      },
-      {
-       "points": [
-        [
-         6.1,
-         0,
-         0
-        ],
-        [
-         3.1,
-         0,
-         0
-        ]
-       ],
-       "color": "#ffb3be",
-       "width": 2.5
-      }
-     ]
-    },
-    {
-     "type": "label",
-     "text": "Vilnius University",
-     "pos": [
-      -8.5,
-      -3.1,
-      0
-     ],
-     "height": 0.9,
-     "color": "#cfeaff",
-     "upper": false,
-     "tracking": 0.06
-    },
-    {
-     "type": "label",
-     "text": "Nagoya University",
-     "pos": [
-      8.5,
-      -3.1,
-      0
-     ],
-     "height": 0.9,
-     "color": "#cfeaff",
-     "upper": false,
-     "tracking": 0.06
-    }
-   ]
+   "objects": []
   }
  ]
 }

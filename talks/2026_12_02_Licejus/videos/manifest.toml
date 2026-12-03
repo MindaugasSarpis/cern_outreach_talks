@@ -1,0 +1,211 @@
+# Talk-OWNED clips only. Clips from the slidev-videos library
+# (https://github.com/MindaugasSarpis/slidev-videos, src/slidev_videos/shared.toml)
+# are inherited by name — reference them in the deck, never list them here.
+#
+# POLICY (since 2026-07-18): venues play the 1080p H.264 web tier, loudness
+# -16 LUFS. No HQ tier. Run `pnpm videos:preflight` before the talk.
+# Profiles: remux | standard | standard-tight | silent-loop | high-motion
+
+[defaults]
+# release_tag comes from videos.toml (videos-2026-12-02-licejus).
+
+# [[videos]]
+# name    = "example_clip.mp4"
+# profile = "standard"
+# used_in = ["deck"]
+# notes   = "What this clip is and where it came from."
+
+# Every clip below is a web encode copied as it is (profile remux) from another talk's release or recorded here on
+# 1 Dec 2026; public/videos/ holds the files, there are no raws of them in the raw bank. Never a plain videos:sync here.
+
+[[videos]]
+name     = "licejus_web.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Slide 2: licejus_zoom3.mp4 (86.3 s) + web_grains.mp4 (32 s, Užsikrauk karjerai's slide 3: the web picture breaking into grains, the flight through the 3D web, recorded 1 Dec on its pin), concatenated (x264 crf 18, at most 8 Mbit/s), 118.3 s; the owner, 1 Dec night: "transition to slide 3 3d space should be automatic and without this pixelation effect". The zoom part: from Vilnius Lyceum to the cosmic web, 86.3 s, no audio (licejus_zoom.mp4, 62.9 s, until the owner asked for a slow pull-out: from VZ 31 s at 0.42 speed, to VZ 49 s, the frame web_grains.mp4 starts on) (the owner, 1 Dec 2026). videos/clips/licejus_zoom.py \
+../../videos/raw/licejus/zoomout_licejus_src.mp4 (the owner's Google Earth flight, Zoomout_Licejus.mp4, 30 s 1080p60) \
+../../videos/raw/vilnius_zoom.mp4 (Užsikrauk karjerai's raw) OUT: the flight on one speed ramp, a warp into the join at \
+24.9 s, then vilnius_zoom from 11.0 s; x264 slow crf 18, at most 8 Mbit/s. Google Earth's attribution is in the footage."""
+
+[[videos]]
+name     = "atoms_fast.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 3: the Tokyo talk's atoms.mp4 sped up (videos-2026-11-18-tokyo), 47 s, played muted."
+
+[[videos]]
+name     = "cern_overview_swoosh.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 7: the Tokyo talk's copy of the library's cern_overview_short.mp4 with its swoosh (videos-2026-11-18-tokyo)."
+
+[[videos]]
+name     = "cern_footage_2022_013_001_tunnel_cut.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 8: CERN-FOOTAGE-2022-013-001, the 18 s cut of the LHC tunnel (the Tokyo talk's copy of the library encode). Played muted."
+
+[[videos]]
+name     = "data_loopb.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 14: the data clip's 12 s loop (the Tokyo talk's), started by <ClipLoop> as the clip ends."
+
+[[videos]]
+name     = "lis_flag_50.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 21: Užsikrauk karjerai's SciFi clip (videos-2026-10-26-uzsikraukkarjerai): the module, its cold box, the flag. 16.4 s."
+
+[[videos]]
+name     = "close6.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+close6: close5 with its mix raised 5.9 dB to -16 LUFS (preflight), alimiter 0.94, played at volume 0.5. close5 (1 Dec late night): the picture of close4 with the whole sound mixed offline: starfire_finale.m4a at -10.8 dB (after its arrival -24 LUFS, the bed's loudness as it plays at 0.38), faded in over its first 8 s, from 2.73 s so its arrival (its 16.02 s) lands on the collision at 18.75 s, out over 72-75 s; riser.py at +0.5 dB (up to -18 LUFS short-term); lowbang.py --boom at -1.4 dB (peak -14 LUFS short-term); alimiter 0.89. Played at full volume, no toolkit drop. Before: close2.mp4's picture (copied) with a sound (close4: the riser added, videos/clips/riser.py OUT.wav 75 18.75 6.5 at 0.7 under the hit, the mix at -16 LUFS): videos/clips/lowbang.py OUT.wav 75 18.75:78.75:1 --boom (the smooth low hit on the collision's crossing, 18.75 s), -16 LUFS, alimiter 0.85, AAC 192k (the owner, 1 Dec: \"I meant low pitch collision bang\"). Before it, Slide 22: Užsikrauk karjerai's close (slide 16) recorded on 1 Dec 2026 (slidev-stage-record, its v0.8.3 pin, arriving over \
+lis_flag_50.mp4's last frame; the 100 m and ~200 m labels left out of that recording, as they crossed the two ring labels). \
+No audio: the deck lays Starfire under it (StageSoundtrack drop on the collision). Recorded again the same evening\
+as close2.mp4 (the owner, of the person beside LHCb: "don't like the extremities and head glowing on this one"): in that\
+deck's scratch copy the person's grains (part 10) at weight 0.3 (1.4, the muon walls'), as the Tokyo talk's 0.07; crf 18,\
+at most 8 Mbit/s; the collision's timing unchanged (the flash 18.6-19.1 s)."""
+
+[[videos]]
+name     = "data2019e.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Slide 14: the Tokyo talk's data2019d.mp4 (its picture, copied) with a new sound (1 Dec; the owner: "the low bang on 14 \
+should be more clear, not with this jitter like sound"; "innoday had a good sound level, the bang just has to be \
+substantial, low sound, high fidelity"): videos/clips/lowbang.py OUT.wav 34.2 10.65:30:1 --boom (the Tokyo finale's \
+smooth hit: a glide from 92 Hz to 36 Hz with exact harmonics and a soft low rush, on the crossing at 10.65 s), with \
+data2019d's own sound from 16 s on (the grains, the swoosh, the landing; faded in over 2 s, at half), set to -16 LUFS \
+(alimiter at 0.85, peak -1.4 dBFS), AAC 192k."""
+[[videos]]
+name     = "funnel.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Slide 4: Užsikrauk karjerai's slide 4 (Innoday's funnel: the web's grains pour into the Universe's history, the CMB disk, „13,8 mlrd. metų“) from the same recording, 21 s, x264 slow crf 18, no audio."
+[[videos]]
+name     = "close_thanks6.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "Last slide. close_thanks6: close_thanks5 raised 5.3 dB to -16 LUFS, played at volume 0.55. close_thanks5 (1 Dec late night): close_thanks4's picture with Starfire from its 2:54.85 downbeat (Užsikrauk karjerai's starfire_downbeat.m4a from 1.9 s, so the downbeat lands on the collision at 0.70 s; -8.6 dB: -24 LUFS) and the hit at -1.2 dB; out over 40-43 s; full volume. Before: (the owner, 1 Dec night: \"particles keep flying, some orbiting\"): Užsikrauk karjerai's close after its click recorded again (its accel.js word shader, in a scratch copy: after the gather every grain drifts about its letter, a fifth orbit the word in tilted ellipses, a sixth stream out as sparks that fade and return; the collision at 4.0, the ClickPose at dist 14; --hold 45 --max 50), cut from 1.8 s for 43 s; its sound the low hit on the crossing at 0.70 s (lowbang.py --boom), -16 LUFS; played at volume 0.4."
+
+[[videos]]
+name     = "close_thanks4_loop.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The thanks clip's loop (23 s, no audio): the take's 21.8-46.8 s, its last 2 s cross-faded into its first 2 s, starting on the frame after close_thanks4.mp4's last; <ClipLoop> starts it as the clip ends."
+
+# >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
+
+[[videos]]
+name      = "01-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 1"]
+generated = true
+notes     = "the world of slide 1 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "05-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 5"]
+generated = true
+notes     = "the world of slide 5 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "06-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 6"]
+generated = true
+notes     = "the world of slide 6 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "07-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 7"]
+generated = true
+notes     = "the world of slide 7 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "11-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 11"]
+generated = true
+notes     = "the world of slide 11 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "12-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 12"]
+generated = true
+notes     = "the world of slide 12 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "13-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 13"]
+generated = true
+notes     = "the world of slide 13 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "14-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 14"]
+generated = true
+notes     = "the world of slide 14 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "16-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 16"]
+generated = true
+notes     = "the world of slide 16 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "17-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 17"]
+generated = true
+notes     = "the world of slide 17 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "18-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 18"]
+generated = true
+notes     = "the world of slide 18 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+# <<< plates
+
+[[videos]]
+name     = "route_map.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The map (the owner, 2 Dec: \"The particles shouldn't just stop in the map\"): Užsikrauk karjerai's slide 14 recorded again on 2 Dec 2026 in a scratch copy whose path holds the Europe view for 64 s before the dive (the names' animations stretched to match: kk-held 64 s, Manchester at 1.9-2.4 s, the dive's „Vilnius“ at 67.4 s); its first 32 s: the dot races CERN → Manchester → CERN → Vilnius, then the held map, the grains drifting. crf 18, at most 8 Mbit/s."
+
+[[videos]]
+name     = "route_map_loop.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The map's loop (18 s): the same take's 14-34 s, its last 2 s cross-faded into its first 2 s, starting on the frame after route_map.mp4's last; <ClipLoop> starts it."
+
+[[videos]]
+name     = "route_dive2.mp4"
+profile  = "remux"
+used_in  = ["deck"]
+loudnorm = false
+notes    = "The dive (its own slide since 2 Dec: \"zoomin to vilnius doesn't work\"): the same take from 63.2 s: the names go, the camera dives to Vilnius, Lithuania's outline, „Vilnius“; 9 s."

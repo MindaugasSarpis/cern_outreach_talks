@@ -1,0 +1,30 @@
+{
+  "name": "talk-2026-12-02-ldfk",
+  "private": true,
+  "description": "LHCb Vilnius 2026 m. ataskaita (2026_12_02)",
+  "scripts": {
+    "dev": "slidev deck.md",
+    "build": "slidev build deck.md",
+    "build:portable": "VITE_VIDEOS_LOCAL_FIRST=1 slidev build deck.md --base ./ --out dist-portable",
+    "export": "slidev export deck.md",
+    "videos:sync": "slidev-videos sync",
+    "videos:encode": "slidev-videos encode",
+    "videos:publish": "slidev-videos publish",
+    "videos:pull": "slidev-videos pull",
+    "videos:check": "slidev-videos check",
+    "videos:clean": "slidev-videos clean",
+    "videos:preflight": "slidev-videos preflight",
+    "venue": "slidev-videos venue",
+    "videos:frames": "slidev-videos frames",
+    "stage:check": "slidev-stage-check ."
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.14.2",
+    "katex": "^0.16.45",
+    "@fontsource/pt-serif": "^5.2.0"
+  },
+  "devDependencies": {
+    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v0.11.0",
+    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v0.11.0&path:/packages/stage"
+  }
+}
