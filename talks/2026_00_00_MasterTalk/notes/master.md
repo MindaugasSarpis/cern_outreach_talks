@@ -1,3 +1,8 @@
+> 3 Dec 2026: the talk is now the 90-minute seminar of
+> `docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`. The plan
+> below, of 26 Oct, stays as history; its spine and length questions are
+> answered there.
+
 # MasterTalk as the master deck
 
 Proposal, 26 Oct 2026 (iteration 1). The owner's brief, through the Scheduler:

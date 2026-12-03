@@ -8,34 +8,47 @@ makes them, Figures as they are checked. The repo is public: private context
 
 ## Brief
 
-- Event: a keynote seminar "something like Innoday" (owner, 18 Oct): an
-  innovation or business day; no event named yet
-- Date and slot: 2026-00-00 (placeholder); about 25 min, as Innoday (assumed)
-- Venue and screen: a venue with a 16:9 projector, as Innoday (assumed)
-- Audience: business and policy, no physics background, as Innoday; a
-  keynote, so no audience participation (owner, 18 Oct)
-- Language: English for slides, notes and the talk (owner, 18 Oct)
-- Look: slidev-addon-stage, blue palette (scaffold default)
-- Idea ("one collision, one shot", owner took it 18 Oct): the whole talk is
-  one continuous camera move with no cuts. It follows one real collision
-  through LHCb's real geometry, then the trigger and data flow (LHCb
-  Vilnius's work), down to the single dot it becomes in a discovery plot,
-  then pulls back to the whole peak and to Vilnius. Each reduction is a
-  station with its real number and unit, from 40 million crossings per
-  second down to one dot. The talk opens on the peak, which means nothing
-  yet, and closes on it once the audience can read it. No words on screen.
-- Reuse: the opening's push into the pipe, the real collision, the funnel
-  (as data reduction), the grain histograms. New: an LHCb open-data event in
-  the real geometry; two or three offline-rendered hero shots arriving as
-  dust; timing set to a recorded rehearsal; every station reachable by a jump.
-- Private brief: ~/.local/share/outreach_talks/briefs/mastertalk.md
-- 26 Oct (the owner, through the Scheduler): the **master deck**, "inheriting
-  from all previous talks, introducing CERN, LHCb and everything": the best
-  version of each element of the earlier talks; venue talks are cut from it.
-  The plan, the spine question and the venue cuts: `notes/master.md`.
+Design of 3 Dec 2026 (approved by the owner): `docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`.
+The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
 
-Open questions: the takeaway; what is off limits (defaults in the
-storyboard).
+- What: a 90-minute seminar. The owner, 2 Dec: "mastertalk, which should be
+  ~1.5h talk introducing CERN from zoomout to the edge of the universe (full
+  length) and then gradual introduction to CERN, particle physics, it's
+  knowledge transfer. Like a full scale seminar." Also: "we can use this
+  mastertalk as a test bench for the engine".
+- Audience and language: general public, English (owner, 3 Dec).
+- Success (owner, 3 Dec): "that it was the most incredible presentation they
+  have seen and their mind is blown (I got quite a few reactions like this for
+  10 years now)".
+- The moments that got those reactions (owner, 3 Dec): "the zoomout from the
+  building to the universe, LHCb detector (thank_you clip), 3d space views,
+  view of mars surface (but that's licenced, can't use anymore), cassini video
+  is always great, but also lhcb geometry and collision you built with matched
+  audio effects is great".
+- Date and venue: none. Maybe the Vilnius Lyceum "in the next few weeks or
+  early next year"; "so we have time for iterations" (owner, 3 Dec). Screen
+  1920x1080 (design, section 7).
+- How it is built: act by act on engine v1 (toolkit `presentation_tools`, tag
+  `v1.0.0-rc.1`): each act's engine pieces and slides together, deployed for
+  the owner's reaction before the next act (owner, 3 Dec).
+- The acts (design section 4; minutes are targets, about 90 in all):
+
+| Act | Min | The moment |
+| --- | --- | ---------- |
+| 1 Out | ~15 | the full-length zoom from the building to the edge of the universe; Cassini |
+| 2 In | ~15 | the web breaking into grains and the funnel |
+| 3 The machine | ~20 | the LHCb geometry and a collision with matched sound |
+| 4 The answer | ~20 | the peaks appearing out of the dots; the Dalitz fly-over |
+| 5 What it gave | ~15 | the first website on the first server; a strand from a detector to a hospital |
+| Close | ~5 | the LHCb to FCC finale, with its sound |
+
+  Build order: Act 1, the close, Act 3, Act 4, Act 2, Act 5. A later Lyceum cut
+  (Acts 1, 3 and the close, Lithuanian, ~30 min) comes from the master.
+- Look: slidev-addon-stage, blue palette (scaffold default)
+- History: the 25-min "one collision, one shot" keynote pilot is in
+  `notes/storyboard.md`; the 40-min master deck plan of 26 Oct is in
+  `notes/master.md`.
+- Private brief: ~/.local/share/outreach_talks/briefs/mastertalk.md
 
 ## Status
 
@@ -143,6 +156,11 @@ storyboard).
   `space.steady` and the grain-budget warning come with it. Bump only when
   the Scheduler relays the tag.
 
+- 3 Dec: the 90-minute seminar design approved by the owner
+  (`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`); Act 1 plan
+  in `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`; main merged, both
+  addons pinned v1.0.0-rc.1, `pnpm talk check` ok.
+
 ## Arc
 
 The timeline is in `notes/storyboard.md` (12 stations, 25 min); this
@@ -230,7 +248,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `lead` engine-s in unless the deck stepped forward from the slide before.
 - `styles/index.css`: `.nums` (numbers low left, white with light-blue
   words, staggered by `--d1…--d3`) and the clock.
-- `package.json`: both addons pinned v0.9.0; `stage:check --types
+- `package.json`: both addons pinned v1.0.0-rc.1 (3 Dec); `stage:check --types
   lhc-collision,stream,grid,spark` (the shared builder and this talk's).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
@@ -305,12 +323,50 @@ The owner's decisions, dated, newest last.
   was black opened directly); `setup/slideNav.js` keeps the slide the deck came
   from.
 
+- 2026-12-03: the 26-27 Oct provisional entries above, the spine and the length
+  (40 min), are superseded by the 3 Dec design: 90 minutes, the spine below.
+  They stay as history.
+- 2026-12-02 (owner): a ~1.5 h seminar, from the zoom out to the edge of the
+  universe (full length), then CERN, particle physics and its knowledge
+  transfer; MasterTalk is the test bench for the engine.
+- 2026-12-03 (owner): audience general public, English; success is "mind
+  blown"; no date, maybe the Vilnius Lyceum in weeks or early 2027; built act
+  by act (approach C), the owner reacting after each act.
+- 2026-12-03 (Home session's call, 3 Dec; the owner can overrule): the spine
+  follows the owner's order (out, then CERN, particle physics, knowledge
+  transfer); "one collision" becomes the thread inside Acts 3-4 (beam pipe,
+  detector, trigger, data centre, the dot in the 2019 peak); the pilot's
+  stations 2-10 fold in there, stations 0-1 give way to Act 1; "the camera
+  always follows something" stays as a camera rule.
+- 2026-12-03 (Home session's call, 3 Dec; the owner can overrule): Act 1's
+  zoom is the owner's SpaceEngine edit from FTMC in Saulėtekis to the cosmic
+  web (4 min 27 s, 1080p); FTMC is the master's building, a venue cut may swap
+  in its own. Stops (Mars, Saturn and Cassini, the galaxy) are real footage:
+  NASA/ESA imagery for Mars, `cassini_grand_finale.mp4`, `webb_reel.mp4`; the
+  engine's scale axis is glue and the grains takeover only, never in place of
+  real imagery. No new SpaceEngine render.
+- 2026-12-03 (Home session's call, 3 Dec; the owner can overrule): review
+  builds. Each act is deployed on Pages at 1920x1080 with sound, recorded
+  plates and the Shift+C check; "act done" = deployed (green run + 200), shots
+  reviewed, the owner's reaction recorded here.
+- 2026-12-03 (Home session's call, 3 Dec; the owner can overrule): engine
+  timing. The Tools session follows the act order; an act that needs an engine
+  piece waits for its rc, no talk-owned copies. Act 1 needs nothing beyond
+  rc.1 except the grains takeover, which becomes the first element
+  (`takeover`).
+- 2026-12-03 (Home session's call, 3 Dec; the owner can overrule): new
+  on-screen numbers are researched with sources into `research/facts.jsonl`;
+  the owner's earlier tracks are reused, a new track needs its licence checked
+  first; no words baked into recordings except the finale's closing word,
+  recorded per language, and on-screen words stay HTML so a Lithuanian cut
+  swaps them.
+
 ## Open for the owner
 
 Kept current; each item is also under Decisions or in `notes/master.md`.
 
-1. The spine: A taken provisionally (B and C in `notes/master.md`).
-2. The length: 40 min provisional for the master; the 25/15/7 cuts.
+1. The spine: answered by the 3 Dec design (the Decisions above).
+2. The length: answered by the 3 Dec design (90 minutes).
 3. The dipole clip's burned-in labels (slide 8): kept; crop if he wants.
 4. The three cut phrases (slides 11, 12, 14): restore any he wants.
 5. The close: an English take of Karjera's live close, after v0.11.

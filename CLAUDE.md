@@ -55,7 +55,7 @@ library are the package **`slidev-videos`** (the checkout beside this one,
 | `2026_10_23_Innoday` | Innoday (Lithuanian), a business audience; the stage; given |
 | `2026_10_26_UzsikraukKarjerai` | Užsikrauk karjerai, a Lithuanian TV talk; the stage; filmed |
 | `2026_11_18_Tokyo` | the Lithuania–Japan project, Embassy in Tokyo, 30 min; the stage |
-| `2026_00_00_MasterTalk` | placeholder keynote, "one collision, one shot"; the v0.9.0 pilot |
+| `2026_00_00_MasterTalk` | the 90-min seminar (general public, English), built act by act on engine v1; the test bench |
 
 A `00` day is a placeholder: once known, rename the dir, its `videos.toml`
 release_tag and the deck's `videos.release`.
