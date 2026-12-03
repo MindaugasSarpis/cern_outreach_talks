@@ -13,7 +13,7 @@ import Crossing from './Crossing.vue'
 // takeover.js), the funnel those grains make (funnel.js; here shown on its own slide only),
 // the latch that keeps the funnel's CMB decode off the cover (afterCover.js), <AfterFlight>,
 // and Innoday's music player with Starfire's bed (<Soundtrack>, `+` / `-` from soundLevel.js).
-import { installFunnel } from './funnel.js'
+import { installFunnel, funnelSeq } from './funnel.js'
 import { armAfterCover } from './afterCover.js'
 import WebTakeover from './WebTakeover.vue'
 import AfterFlight from './AfterFlight.vue'
@@ -49,7 +49,10 @@ import EVENT_LB from './data/event-lb.json'
 // (A plain function: Slidev's defineAppSetup is the identity, and
 // @slidev/types is not a dependency of the talk.)
 export default ({ app, router }) => {
-  armAfterCover(router)
+  // Parked until Act 2 is built (3 Dec): its funnel slides are hidden, so the funnel shows on no slide
+  // and its CMB disk is never warmed (the latch unarmed; it fired on Act 1's Sun clip). Undo: drop
+  // the `funnelSeq.at` line and call armAfterCover(router) again.
+  funnelSeq.at = Number.MAX_SAFE_INTEGER
   trackSlides(router)   // the slide the deck came from (<Crossing :lead>)
   installGrains(registerBuilder)
   installKGrains(registerBuilder)   // Karjera's forms (setup/kgrains.js)

@@ -406,6 +406,11 @@ Kept current; each item is also under Decisions or in `notes/master.md`.
 9. Licences carried over: Tokyo's Gell-Mann and Zweig portraits and passage
    scans (open in Tokyo); the funnel's CMB colours and the flag clip's warm
    copper are not white or light blue (inherited as they were).
+10. Act 3's still (slide 12, `figures/act3_cern_above.jpg`) is a frame of the
+   library's `cern_overview_short.mp4`, whose licence is not stated (earlier
+   decks show the clip uncredited, as CERN's).
+11. `act1_zoom_5_web.mp4` (slide 9) has about 20 s of near-black flight
+   (0:02–0:22, from the source): keep it, or trim it (a re-cut under a new name)?
 
 ## Verify
 
