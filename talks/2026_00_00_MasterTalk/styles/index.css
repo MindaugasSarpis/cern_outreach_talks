@@ -69,3 +69,7 @@ html[data-stage] .hero .invention span { color: #9cc4ff; font-weight: 500; margi
 
 /* the numbers top right, where a slide's picture fills the lower left (Tokyo's .num.tr) */
 html[data-stage] .nums.tr { left: auto; right: 56px; bottom: auto; top: 56px; text-align: right; }
+
+/* A still that fills the slide (3 Dec): Act 1's first frame, and the one still that stands for an
+   act not built yet (design §5). No text on it; the world rests underneath. */
+html[data-stage] .act-still { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

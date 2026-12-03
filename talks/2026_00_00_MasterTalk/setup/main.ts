@@ -5,6 +5,8 @@ import { installRoute } from './route.js'
 import { installOpening } from '../components/lhc-opening/index.js'
 import { trajectories } from '../components/lhc-opening/event.js'
 import Clock from './Clock.vue'
+// Act 1 (3 Dec): a number shown when the slide's clip reaches its time code (<AtClip :at>)
+import AtClip from './AtClip.vue'
 import Crossing from './Crossing.vue'
 // Inherited 26 Oct from Užsikrauk karjerai, the newest copies (the toolkit takes them over in
 // v0.11): the opening's cosmic web as a picture that breaks into grains (<WebTakeover>,
@@ -60,6 +62,7 @@ export default ({ app, router }) => {
   installRoute(registerBuilder)   // the data's route, the grid, the dot (setup/route.js)
   setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))   // the detector's hits: the grains our tracks pass through
   app.component('Clock', Clock)
+  app.component('AtClip', AtClip)
   app.component('Crossing', Crossing)
   app.component('WebTakeover', WebTakeover)
   app.component('AfterFlight', AfterFlight)
