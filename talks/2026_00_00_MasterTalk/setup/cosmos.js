@@ -20,7 +20,7 @@
 //   - B3 (4 Dec, storyboard v2 beat 2.2): Act 2's morph. The grains carry the takeover web's morph
 //     (Karjera's takeover.js VERT, lines 281-316, and its disk check DISK_GLSL and diskCheck, lines
 //     258-271 and 432-445, copied here): `aTarget`, `aTcol`, `aOrder` from setup/funnel.js
-//     funnelSeq.targetsPolar, set by prepareCosmosMorph(); the `share` of the grains nearest the knot
+//     funnelSeq.targetsPolar, set by prepareCosmosMorph(); the `share` of the grains (in view at slide 5's pose, nearest the knot first; 4 Dec)
 //     (200 000 at tier 0) fly into the funnel (`aMove` 1), the rest fade as the morph begins. The
 //     cosmos registers its points as funnelSeq.source, which drives `uMorph` and `uHand` (the hand-over
 //     to the funnel's own grains) in every mode, so a funnel that stands hides the cosmos however the
@@ -80,8 +80,15 @@ function buildCosmosObject(o, ctx) {
     if (!sample || !sample.n) sample = defaultSample()
     const c = buildCosmos(sample, { n, hub: o.hub, box: o.box })
     pts = makeCosmos(c, cam.matrixWorld, { gain, size })
-    // B3: the morph's source. The `movers` nearest the knot (by distance, c.dist) fly; their place in the
-    // history by that distance, their angle round the view axis (the camera's frame, about the knot)
+    // B3: the morph's source. The `movers` fly; their place in the history by their distance from the knot (c.dist),
+    // their angle round the view axis (the camera's frame, about the knot). Which fly (4 Dec, the uniform web): those
+    // in the frame seen from slide 5's pose (the picture's camera 1.5 units back) first, nearest the knot first, then
+    // the nearest outside it; before, the 200 000 nearest the knot, a ball that was the bulge's
+    const tanV = Math.tan(25 * Math.PI / 180), score = new Float32Array(c.n)
+    for (let k = 0; k < c.n; k++) {
+      const z = 1.5 - c.pos[k * 3 + 2], seen = z > 2 && Math.abs(c.pos[k * 3]) < tanV * 1.78 * z && Math.abs(c.pos[k * 3 + 1]) < tanV * z
+      score[k] = c.dist[k] + (seen ? 0 : 1e4)
+    }
     const hub = o.hub || [0.5, 0.8, -34]
     const movers = Math.min(c.n, Math.round((o.movers ?? MOVERS) * share))
     let withPx = false
@@ -90,9 +97,9 @@ function buildCosmosObject(o, ctx) {
       const px = !!funnelSeq.parts.diskPx
       if (pts.userData.targets && (withPx || !px)) return true
       // the movers: every grain within the movers-th smallest distance (a typed sort: ~20 ms, not a comparator's ~200)
-      const thr = movers < c.n ? Float32Array.from(c.dist).sort()[movers - 1] : Infinity
+      const thr = movers < c.n ? Float32Array.from(score).sort()[movers - 1] : Infinity
       const order = []
-      for (let k = 0; k < c.n && order.length < movers; k++) if (c.dist[k] <= thr) order.push(k)
+      for (let k = 0; k < c.n && order.length < movers; k++) if (score[k] <= thr) order.push(k)
       const rho = new Float32Array(movers), th = new Float32Array(movers)
       order.forEach((k, i) => { rho[i] = c.dist[k]; th[i] = Math.atan2(c.pos[k * 3 + 1] - hub[1], c.pos[k * 3] - hub[0]) })
       const tg = funnelSeq.targetsPolar(rho, th, movers)
@@ -194,24 +201,24 @@ export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110
   const pick = (list, lo, hi) => list[Math.min(list.length - 1, Math.floor((lo + (hi - lo) * rnd()) * list.length))]
   const gvec = (sg) => [gaussR(rnd) * sg, gaussR(rnd) * sg, gaussR(rnd) * sg]
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-  const tanH = Math.tan(25 * Math.PI / 180)
-  const richness = (q) => {
-    const d = Math.hypot(q[0] - hub[0], q[1] - hub[1], q[2] - hub[2])
-    let w = 0.25 + 0.75 * Math.exp(-d / 60)
-    const z = -q[2]
-    if (z > 10 && z < 58 && Math.abs(q[0]) < tanH * 1.78 * z && Math.abs(q[1]) < tanH * z) w *= 0.45
-    return w
-  }
-  const vol = box.reduce((v, [a, b]) => v * (b - a), 1), nn = Math.round(vol / spacing ** 3)
-  const nodes = [{ p: hub.slice(), m: 12, hub: true }]
-  for (let i = 0; i < nn; i++) {
-    const p = box.map(([a, b]) => a + rnd() * (b - a))
+  // (4 Dec, the owner: "the web has a weird bulge, it should be more uniform") no falloff from the knot: Karjera's
+  // 0.25 + 0.75·exp(−d/60) made the strands round the hub four times as rich as at the box's edge, and the cone the
+  // picture fills from its pose was thinned to 0.45 (the cosmos is hidden at the pose anyway, and on slide 5, with
+  // no picture, that cone is what the camera sees). Every strand and knot now weighs the same wherever it stands.
+  const richness = () => 1
+  // (4 Dec, uniform) one node a cell of a `spacing` lattice over the box, jittered by up to 0.4 of a cell, so
+  // nodes and voids spread evenly (Karjera's were uniform at random, which clumps); masses in 1–4 (Karjera's power
+  // law ran to 25, a few knots outshining the rest), the hub one of the richer, not twelve times the rest
+  const nodes = [{ p: hub.slice(), m: 3.5, hub: true }]
+  const cells = box.map(([a, b]) => Math.max(1, Math.round((b - a) / spacing)))
+  for (let ix = 0; ix < cells[0]; ix++) for (let iy = 0; iy < cells[1]; iy++) for (let iz = 0; iz < cells[2]; iz++) {
+    const p = [ix, iy, iz].map((c, q) => { const [a, b] = box[q], w = (b - a) / cells[q]; return a + (c + 0.5 + 0.8 * (rnd() - 0.5)) * w })
     if (Math.hypot(p[0] - hub[0], p[1] - hub[1], p[2] - hub[2]) < spacing * 0.6) continue
-    nodes.push({ p, m: Math.min(25, Math.pow(1 - rnd(), -1 / 1.2)) })
+    nodes.push({ p, m: 1 + 3 * Math.pow(rnd(), 1.5) })
   }
   const edges = [], seen = new Set()
   for (let i = 0; i < nodes.length; i++) {
-    const a = nodes[i], k = a.hub ? 7 : a.m > 6 ? 4 : a.m > 2 ? 3 : 2
+    const a = nodes[i], k = a.hub ? 4 : a.m > 2.5 ? 4 : a.m > 1.6 ? 3 : 2
     const near = []
     for (let j = 0; j < nodes.length; j++) {
       if (j === i) continue
