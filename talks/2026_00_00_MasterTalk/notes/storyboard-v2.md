@@ -1,0 +1,375 @@
+# MasterTalk, storyboard v2: the seminar as one flow
+
+4 Dec 2026. Replaces Act 1 of `notes/act1.md` (3 Dec) and fills in the acts of the approved design
+(`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`), whose acts, minutes and moments still hold;
+its "stops cut into the zoom" for Act 1 is overruled. What the reference talks did, with the owner's words:
+`notes/study.md`. Facts are cited by id from `research/facts.jsonl`; "new" means not yet in the bank.
+
+The owner's acceptance criteria, 4 Dec:
+
+- "jumping to videos / stills from the zoomout video breaks the flow, it's not a uniform video but these
+  transitions with pixels get in the way and look cheap, web of the universe looks like a flat image, we had a
+  very nice 3d space which could be traversed, cassini and such are out of place, and the spectrum was just
+  static"
+- "This pixelated transition I don't like anymore should be more seemless. The pixels remind me of early pptx."
+- "Look at them and make a flowing seamless talk with audio soundtrack, some effects, some 3D effects. Has to be
+  really incredible."
+- "cassini would go as a separate block after the zoomout in order not to break it"
+
+## Rules for every beat
+
+- The camera never jump-cuts out of a 3D scene. A pose change happens only under a clip that covers the world.
+- A clip's last frame becomes the next scene (a takeover) or the next clip's first frame. A fade through black
+  only where the place really changes. No dust, no pixels: the deck's `videos.transition` becomes `fade`, its
+  `dust:` goes, and no clip uses `exit="push"` (its grains stream past the camera: the same look).
+- Pictures and numbers only, each number with its unit; no titles or statements; never gold; real imagery;
+  credits in tiny print on the last slide; no advance-on-end; no speaker-notes writing; about 600 000 grains a
+  slide at most; a heavy finale is a recording.
+- One music arc per act. Accents land on measured points of the music, set on the audio clock
+  (`music.accent`, `drop`, `clock: music`, a clip slaved to the track), never on the world clock. Effects only
+  where something happens: the dive, the grains forming, the collisions. No flight or clip whooshes.
+
+Join codes used in the tables (where each lives: `notes/study.md`, "Joins that work"):
+**TK** frame-match takeover · **MO** grain morph · **CM** camera move in one world · **IX** dissolve inside a
+recorded clip · **RT** world → recorded take starting on the world's frame (or one take split on a click) ·
+**LP** clip → loop · **DD** dark-to-dark fade · **SC** subject continuity under a clip · **FB** fade through
+black (a real change of place).
+
+---
+
+## (a) The whole seminar
+
+### Act 1, Out (≈10 min)
+
+| # | On screen | What moves in 3D | Join into the next | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| 1.1 | The zoom's first frame: FTMC from above, still | world black, the camera already at the takeover pose | the press starts the clip on the same frame (the still is frame 0): no visible cut | silence; the press unlocks audio | — | 0.5 |
+| 1.2 | `act1_zoom_out.mp4`, 4:13.45, one clip: FTMC, Vilnius, the Earth, the Sun's glare, the stars, the Milky Way, other galaxies, the dark flight, the cosmic web | nothing live; the world waits at the takeover pose | **TK**: the clip's last frame is the next slide's still | „Age of Wonder“ from the piece's 0:03, the clip slaved to it; its arrival (piece 230.0 s) on the web's first frame (clip ≈227 s); the zoom's own low hum baked in | 12 756 km (`earth-diameter-12756-km`), 384 400 km (`moon-distance-384400-km`), 150 000 000 km (`earth-sun-distance-150-million-km`), 4.2 light-years (`proxima-centauri-4-25-light-years`), 100 000 light-years (`milky-way-100000-light-years`), 2 500 000 light-years (`andromeda-2-5-million-light-years`), one at a time | 4.5 |
+| 1.3 | The web: the still turns into grains, the generated web round it, then the flight through it and back to the picture's viewpoint | `<StageTakeover look="world">` 300 k + the `cosmos` builder 280 k; Innoday's flight, 60 s | **FB** (from the edge of the observable universe to Saturn): the world dims to black as Cassini fades in | the piece goes on; its climax (piece 284.0 s) fires a flare through the web's filaments by `music.accent`; a low swell as the still breaks; the piece ends on the drift | 46 000 000 000 light-years (`observable-universe-radius-46-gly`) | 2.5 |
+| 1.4 | Cassini block: `act1_cassini_dives.mp4` (1:47): Cassini at Saturn, the ring dives, the plunge | world black under the clip, held at the web's pose | **FB** back out to the web (Act 2 opens there) | Cassini's own score at 0.8, no bed | 1 400 000 000 km (`saturn-sun-distance-1432-million-km`) | 2.5 |
+
+### Act 2, In (≈11 min)
+
+| # | On screen | What moves in 3D | Join into the next | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| 2.1 | Back at the web where the flight left it, drifting | `cosmos` 280 k | **MO** on the press | Starfire bed from its top at 0.3 | — | 1.0 |
+| 2.2 | The web's grains pour into the funnel; its eras light; its mesh comes | `funnelSeq` takes the cosmos into the funnel (9 s); the camera out to the side, then low beside the mouth | **CM** | the morph starts on the bed's next downbeat; a rising low swell; a soft low settle when the mesh lands, three bars later | 13 800 000 000 years (`universe-age-planck-2018`), on the settle | 2.0 |
+| 2.3 | Down the funnel: today's galaxies, the first stars, the dark ages, the CMB disk filling the frame | the camera in at the mouth and down the axis | **RT**: the next clip starts on this pose's frame | bed 0.4 | 380 000 years (`cmb-formed-380000-years-esa`) | 2.5 |
+| 2.4 | `act2_dive_atoms.mp4`, ≈45 s: the dive into the disk until its grains fill the frame, a dissolve inside the clip into one atom, its nucleus, a proton, its three quarks | nothing live; the world cut to the proton's pose under the clip | **TK**: the clip's last frame becomes grains (the overlay look, an invisible switch) | baked: a low glide through the dive, a soft low landing on the dissolve; bed 0.35 | 0.1 nm (new), 0.84 fm (new), at their time codes | 1.5 |
+| 2.5 | The proton: its picture's grains fall back and the proton stands in colour charge (three quarks, gluon curls) where the clip's quarks were; the camera pulls back | takeover 300 k → `triplet` (baryon) | **CM** a short move | three low tones glide into one chord as the triplet gathers, on a downbeat | 3 quarks (`proton-neutron-three-quarks`), 1 % (`proton-mass-quarks-1-percent`) | 2.5 |
+| 2.6 | The two recipes: the meson (quark and antiquark) beside the proton | `triplet` ×2 | **FB** into Act 3 (from inside a proton to Geneva) | the bed rides down and fades on leaving | — | 1.5 |
+
+### Act 3, The machine (≈20 min; coarser)
+
+| # | On screen | What moves in 3D | Join into the next | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| 3.1 | `act3_way_in.mp4` (new, ≈40 s): CERN from above → a zoom-dissolve at the ring into the real tunnel → a dissolve into the dipole cutaway, ending inside a beam pipe | nothing live; the world cut to the beam pipe's pose | **DD**: the clip ends in the pipe's dark, the world opens in the pipe | „Age of Wonder“'s middle (Tokyo's `wonder_bed.m4a`) at 0.3; the clip silent | 27 km (`lhc-geneva-27km-100m-four-experiments`), −271.3 °C (`cern-lhc-cold`) | 2.5 |
+| 3.2 | The beam pipe: the bunches run in and stop short of each other | `<Crossing>` (pilot station 2) | **CM** | bed 0.3 | 25 ns, 2 500 bunches, 160 000 000 000 protons (`cern-lhc-collisions`, `lhc-bunch-milky-way`) | 2.0 |
+| 3.3 | The crossing: time nearly stops, the event's particles fan out | `lhc-collision`, the talk's Λb⁰ event (record 28040) | **CM** pull back through the detector | the bed ducks one bar before; the run-in is started by `music.accent` so the crossing lands on a downbeat; the collision's swell and thump (`components/lhc-opening/sound.js`) | 30 000 000 per second (`lhcb-hlt1-30mhz`); 65 particles (the event file) | 2.5 |
+| 3.4 | LHCb's real geometry in grains, a person at 1.83 m, the tracks lighting it part by part | the kit's `lhcb` plugin + Karjera's cavern, supports, person | **CM** up the shaft and through the surface | bed rises; glints where the debris front reaches each part | 100 m (`lhcb-100m-below-ground`), 18.8 m (`lhcb-muon-m5-18p8m`) | 5.0 |
+| 3.5 | The Earth: a globe of LHCb's institutes, Vilnius lit | globe in grains | **SC**: under the reel the world cuts to Act 4's first pose | bed | 1 891 members (`lhcb-collaboration-sep-2026`) | 3.0 |
+| 3.6 | LHCb's people: the English `lhcb_thanks` reel the owner named (source and licence to find), else `lhcb.mp4` muted | — | **SC**: the reel ends on the detector; Act 4 opens on it | bed 0.4 over the muted reel (`lhcb.mp4`'s score not cleared) | — | 2.0 |
+| | the owner's words at the holds | | | | | 3.0 |
+
+### Act 4, The answer (≈24 min; coarser)
+
+The pilot's "one collision" is the thread: from the detector through the trigger and the data centre to its dot
+in the 2019 peak. Music: Starfire bed, a later section cut as its own file (`starfire_bed_b.m4a`), so Act 2's
+opening does not repeat; the crescendo, the 1:37 arrival and the 2:54.85 downbeat stay held for the close.
+
+| # | On screen | What moves in 3D | Join into the next | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| 4.1 | The readout: the event's data leaving the detector | `stream` (pilot st. 5) | **CM** | bed 0.3 | 4 TB/s (`lhcb-run3-readout-4tbs`) | 2.0 |
+| 4.2 | HLT1 | `stream` gate 1 (st. 6) | **CM** | bed | 500 GPUs (`lhcb-hlt1-500-cards-89khz`), 1 MHz (`lhcb-run3-hlt1-1mhz-out`) | 2.0 |
+| 4.3 | The buffer and HLT2 | gate 2 (st. 7) | **CM** | bed | 80 hours (`lhcb-buffer-80-hours`) | 2.0 |
+| 4.4 | The data centre and the grid, a thread to Vilnius | `grid` (st. 8) | **CM** | bed | 1 EB (`cern-exabyte`), 170 sites (`cern-wlcg`) | 2.5 |
+| 4.5 | Open data as piles of 1 TB spheres | `floor`, `lineup` (OpenData's) | **CM** | bed | `lhcb-open-data`, `lhcb-ntupling-service-4pb` | 2.0 |
+| 4.6 | How you know: a bump that fills in days and goes away | `khistogram` ×2 (trial) | **CM** | landing clicks (Karjera's `DataSfx`) | `stonkus-bsc-2026-yield` | 2.0 |
+| 4.7 | 1964: the quark papers allow five; the colour-charge pentaquark gathers beside them | `page` ×4, `kpentaquark` | **CM** | bed | 1964 (`quark-model-1964-papers`, `pentaquark-idea-1964`) | 2.0 |
+| 4.8 | The 2019 peaks fill from the detector: grains arc from LHCb into the J/ψ p bins, the fit, three narrow peaks, our dot in its bin; the camera moves over it the whole time | live `histogram` with `focus` or Tokyo's data take (`data2019e.mp4` + `<ClipLoop>` + `<EndDrift>`) | **TK** (the plot's last frame) or **CM** to the Dalitz plane beside it | a low hit on the crossing frame (baked or live on the music); clicks as grains land; the peaks rung in B minor | 246 000 Λb⁰ (`lhcb-pentaquark-2019-yield`), 7.3 σ (`lhcb-pentaquark-2019`) | 3.5 |
+| 4.9 | Dalitz plot in 3D: candidates fall in, columns rise, the camera glides over the bands, then draws back | Dalitz3D as a world builder (not its own canvas) | **MO**: the bands' grains gather into the pentaquark | bed | 2019 (`lhcb-pentaquark-2019`) | 2.5 |
+| 4.10 | The pentaquark close up, four heartbeats | `pentaquark-cc` | **CM** to the three interiors | heartbeat (`heartbeat.js`), Act 4's last accent | 5 quarks | 1.5 |
+| 4.11 | What they could be: molecule, compact, hadroquarkonium, moving | `interior` ×3, one slow orbit | **FB** into Act 5 (from a particle's inside back to CERN's ring) | the bed fades | — | 2.0 |
+
+### Act 5, What it gave (≈14 min; coarser)
+
+No bed: the stage's low drone (Innoday's constant `Drone.vue`, about −29 LUFS) under speech, for contrast before
+the close. Each invention is a strand of grains from the part of the machine whose problem forced it to its photo
+standing in the world (spine A's prototypes, hidden slides 43–44), the camera along the strand (**CM**).
+
+| # | On screen | Strand from → to | Join | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| 5.1 | LHC ring in grains, six strands | `collider` + `strands` | **CM** | drone | — | 1.0 |
+| 5.2 | the first website on the first server | the grid → the web | **CM** | a soft glint on arrival | 1990 (`gave-www-first-site-date`) | 2.0 |
+| 5.3 | the touchscreen | the SPS control room → the screen | **CM** | glint | 1972 (`ktbest-touchscreen`) | 2.0 |
+| 5.4 | hadron therapy | the beam → a treatment room | **CM** | glint | 10 000 patients (`hadron-therapy-10000-patients-2020`) | 2.0 |
+| 5.5 | PET and Timepix | the calorimeters / the VELO → a scanner, the chip in space | **CM** | glint | 1977 (`gave-pet-mouse-1977`), 2006 (`gave-timepix-2006`) | 2.5 |
+| 5.6 | White Rabbit | the 25 ns clock → the timing network | **CM** | glint | 2008 (`gave-white-rabbit-2008`) | 1.5 |
+| 5.7 | Superconducting lines | the dipole → a power line | **CM** | glint | `gave-cryo-lhc` | 1.5 |
+| 5.8 | The whole route in one frame: every station still running | one pose beyond every station | **CM** onto the Europe map | drone fades | — | 1.5 |
+
+### Close (≈6 min)
+
+| # | On screen | What moves | Join | Sound | Number (fact) | Min |
+|---|---|---|---|---|---|---|
+| C.1 | The road round Europe, names with their trail, then the dive to Vilnius | `map`, `path` (Karjera 13–14) | **RT**: the flag clip is recorded to start on the dive's last frame | Starfire's quiet opening | `lhcb-vilnius-joined` | 2.0 |
+| C.2 | The SciFi module, its cold box, the flag | `lis_flag.mp4` | **TK** into the recorded close (as Licėjus' close6) | Starfire continues | `lhcb-vilnius-scifi-lis` | 0.5 |
+| C.3 | The recorded close: the flag's grains into LHCb's point cloud, a person for scale, LHCb's collision on Starfire's 1:37.38 arrival, the glow, the climb to the LHC and the FCC rings | one take (Karjera's live close, English labels) | **RT**: the next clip is the same take after its click | mixed offline into the clip: Starfire at its measured level, the riser, the low hit on the crossing | LHC 27 km, FCC (`cern-fcc-study`, value to check) | 2.0 |
+| C.4 | "Thank you" out of a collision on Starfire's 2:54.85 downbeat, then its loop | `close_thanks` take + `<ClipLoop>` | **LP**; the credits page plays the same loop | baked downbeat and hit | — | 1.0 |
+| C.5 | Credits, tiny print, over the same loop | — | — | Starfire to its end | — | 0.5 |
+
+---
+
+## (b) Acts 1 and 2 in build detail
+
+### The deck after Acts 1–2
+
+| Deck slide | Beat | Kind | Grains (tier 0) | Plate |
+|---|---|---|---|---|
+| 1 | 1.1 cold open | still `figures/act1_zoom_first.jpg` | dust only | yes |
+| 2 | 1.2 the zoom | clip `act1_zoom_out.mp4` | `cosmos` held at step 0 (not drawn) | no (clip) |
+| 3 | 1.3 the web | `<StageTakeover look="world" :n="300000">` + `cosmos` | 300 k + 280 k = 580 k | yes |
+| 4 | 1.4 Cassini | clip `act1_cassini_dives.mp4` | world dimmed to black, `cosmos` 280 k | no (clip) |
+| 5 | 2.1 back at the web | world | `cosmos` 280 k | yes |
+| 6 | 2.2 the morph | world, `<FunnelMorph>` | 280 k morphing + funnel ≈200 k = ≈480 k at the hand-over, ≈200 k after | yes |
+| 7 | 2.3 down the funnel | world | funnel ≈200 k (`cosmos` at 0) | yes |
+| 8 | 2.4 the dive into atoms | clip `act2_dive_atoms.mp4` | `triplet` ×2, small | no (clip) |
+| 9 | 2.5 the proton | `<StageTakeover src="figures/act2_quarks_last.jpg" :n="300000">` (overlay look) + `triplet` | ≈330 k | yes |
+| 10 | 2.6 the two recipes | world | `triplet` ×2, ≈30 k | yes |
+| 11 | credits | world resting, black | — | yes |
+
+Ten slides of content, 21 minutes with the owner's words. Hidden slides kept for later acts move after the
+credits, so they never shift the built slides' numbers (plates, `funnelSeq.at`, afterCover's latch).
+
+### The clips
+
+**The zoom: one new single cut from the raw, `act1_zoom_out.mp4`.**
+
+- Source: the owner's `spaceengine/nftmc_zoom.mp4` (main checkout `videos/raw/`), 0 to 253.45 s, 60 fps kept,
+  video only from the source; its audio track is the new zoom hum (below), at −16 LUFS, played `:volume="0.25"`.
+  Profile `high-motion`, at most 8 Mbit/s (≈250 MB). In the render slot:
+  `ffmpeg -i nftmc_zoom.mp4 -i zoom_hum_out.wav -t 253.45 -map 0:v:0 -map 1:a:0 -map_metadata -1 -write_tmcd 0
+  -c:v libx264 -preset slow -crf 14 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart
+  act1_zoom_out.mp4`, then `slidev-videos encode --only act1_zoom_out.mp4`.
+- Why this and not the others. Innoday's `nftmc_zoom_web.mp4` (4:13) has the same frames, but it carries the
+  Resolve edit's own music (licence not checked) with a 3 s fade, and it sits on Innoday's release. Re-joining
+  this talk's five `act1_zoom_*` cuts gives four joins and a second encode for no gain. A remap with warps
+  (Licėjus) changes the owner's edit and its pace, and he asked for the whole length; it stays an option if he
+  wants it shorter. One cut from the raw is the zoom as he made it, one encode, no join, no unlicensed sound.
+- The last frame: the cut ends on source 253.433 s (frame 15 206 at 60 fps), the frame
+  `public/figures/act1_web_last.jpg` was taken from (`notes/act1.md` (d): SSIM 0.98 against the encoded
+  `act1_zoom_5_web.mp4`, which ended on the same source frame). Innoday measured 253.40–253.43 s as the best match
+  for its takeover still (correlation 0.996). Gate after the encode: SSIM ≥ 0.98 of the clip's last frame
+  against `act1_web_last.jpg`, and of its first frame against `act1_zoom_first.jpg`.
+- The five `act1_zoom_*` cuts, `act1_mars_curiosity.mp4` and `act1_webb_cliffs.mp4` leave `videos/manifest.toml`
+  (their assets stay on the release; no prune), so `videos:check` stays clean.
+
+**Cassini: `act1_cassini_dives.mp4`, unchanged** (1:47, its score, letterboxed `fit="contain"`, `:volume="0.8"`,
+`transition="fade"`).
+
+**The dive into atoms: `act2_dive_atoms.mp4` (new, ≈45 s).**
+
+1. A take recorded from this deck (`slidev-stage-record`, 1080p50): from slide 7's last pose on the CMB disk
+   ([30, 40, −136] dist 9.5) the camera dives in to dist 0.6 over 6 s until the disk fills the frame. An empty
+   slide before the take (Tokyo pitfall 7).
+2. The library's `atoms.mp4` (presentation_tools `videos/raw/`) from the first frame where one atom fills the
+   frame (read off a contact sheet) to 116.5 s (before its fade to black), at 1.5× with frames blended (as Tokyo's
+   `atoms_fast.mp4`, but without the hair).
+3. A 1.6 s dissolve inside the clip between the two (Tokyo's `videos/finale/segments.sh` xfade), x264 crf 17,
+   aq-mode 3 (no blocking in the dark), at most 8 Mbit/s.
+4. Its sound, mixed offline: Licėjus' `riser.py` (the low tone 38 → 66 Hz, the noise band kept under 500 Hz) over
+   the dive's 6 s, stopping at the dissolve; `lowbang.py` without `--boom`'s rush, 8 dB down, as a soft landing on
+   the dissolve's middle frame; −16 LUFS, played at `:volume="0.5"`.
+5. The still for slide 9: its last frame, `public/figures/act2_quarks_last.jpg`; gate SSIM ≥ 0.98.
+
+### The setup/ files
+
+Each copy keeps a provenance header (source path, commit, date, what changed).
+
+| File | Source to copy | What it does here |
+|---|---|---|
+| `setup/cosmos.js` (new) | `talks/2026_10_26_UzsikraukKarjerai/setup/takeover.js` `buildCosmos` and `makeCosmos` (lines 141–414; this talk's `setup/takeover.js` is identical) | registers the `cosmos` builder: the generated web round the frame, coloured from the still's sample, placed from the frame's pose; steps 0 hidden, 1 shown, 2 the morph's source; `flare(k)` brightens the filaments (0.6 s up, 6 s down); declares `grains` so the check counts it |
+| `setup/funnel.js` (here, Karjera's 24 Oct copy) | — | `funnelSeq.play` takes the cosmos's grains (the 200 k nearest the hub, targets set with `takeover.js` `setTargets`; the rest fade); STEPS stretched to land the mesh on the third downbeat: morph 0–5.4 s, body 4.4–7.0, fade 5.2–7.6, mesh 7.0–9.0 |
+| `setup/FunnelMorph.vue` (new) | the driving part of `setup/WebTakeover.vue` (lines 270–325) | on slide 6: sets `funnelSeq.at` from its own slide (no literal), reads `musicClock('starfire_bed')`, starts the morph on the next downbeat at least 0.3 s ahead and schedules the settle and the number on `music.accent` three bars later |
+| `setup/afterCover.js` (here) | — | the CMB disk's decode armed under the Cassini clip (slide 4), the slide found at run time |
+| `setup/AtClip.vue` (here) | — | gains `:until`: each zoom number gives way to the next |
+| `setup/sfx.js` (new) | the swell of `components/lhc-opening/sound.js` and the voice shape of `talks/2026_11_18_Tokyo/setup/heartbeat.js` | three Web Audio voices on the stage's `ctx.audio()` output (so `+`, `-`, `0` and the output follow reach them): `swell(level, rise, fall)` (38 Hz sine and octave over brown noise low-passed at 140 Hz), `settle(level)` (a glide 92 → 36 Hz with its harmonics, 2 s, nothing above 200 Hz), `converge(chord)` (three tones gliding into B minor) |
+| `setup/triplet.js` (here, Karjera's) | — | unchanged; the baryon placed where the dive clip's three quarks stand from slide 9's pose |
+| offline `videos/clips/zoom_hum_out.py` (new) | `talks/2026_10_26_UzsikraukKarjerai/scripts/zoom_hum.py` | the hum retimed to 253.45 s: ~41 Hz drone with harmonics, nothing above ~400 Hz, swells at the scale changes (≈30 s clouds, 56 s the whole Earth, 70–87 s the Sun's glare, 132–154 s the stars streaking, 189 s the whole galaxy), thinning to near silence over the dark flight (205–225 s), a low swell on the web (≈227 s) |
+| offline `videos/clips/riser.py`, `lowbang.py` | `talks/2026_12_02_Licejus/videos/clips/` | the dive's sound |
+| offline `videos/clips/dive_atoms.sh` (new) | `talks/2026_11_18_Tokyo/videos/finale/segments.sh` | the take, the atoms section, the xfade and the mux |
+| offline `videos/music/wonder_out.py` (new) | `talks/2026_11_18_Tokyo/videos/music/wonder_bed.py` (its grid and loudness steps, no walk) | `public/audio/wonder_out.m4a`: „Age of Wonder“ from the offset to its end, one gain, −16 LUFS, true peak under −1.5 dBFS |
+| offline `videos/music/starfire_bars.py` (new) | the anchor in `talks/2026_10_26_UzsikraukKarjerai/scripts/starfire_bed.py` | `public/audio/starfire_bed.bars.json`: the bed's downbeats |
+
+Removed from `setup/main.ts` once Acts 1–2 pass review: the parking line `funnelSeq.at = Number.MAX_SAFE_INTEGER`
+(FunnelMorph sets it), `installSoundKeys()` and the `Soundtrack` and `WebTakeover` registrations. The talk's
+own `+` / `-` keys would take the presses the engine's master control needs: the Licėjus failure ("+- also
+didn't work"). `package.json`'s `stage:check --types` gains `cosmos`.
+
+**Taken from the engine as it is (rc.5, rc.6 when tagged):** `<StageTakeover>` (both uses), `<StageSoundtrack>`
+(`clipAt`, `level`, `drop`), `music.accent`, `musicClock`, `space.clock: music`, `space.recorded: { kind:
+'clip', music, at }`, plates, `R`, `Shift+C`, the master `+` `-` `0`, outputs followed on `devicechange`. The
+`sync-to` of Karjera's `InsideLhcb.vue` is `music.accent` with a `call`: nothing to copy.
+
+### space.json and the camera
+
+Stations (all in Karjera's frame, so the web, the funnel and the morph line up as they did there):
+
+| Station | At | Objects |
+|---|---|---|
+| `web` (new) | [30, 40, −70] | `cosmos` `{ name: 'cosmos', src: 'figures/act1_web_last.jpg', pose: { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }, hub: [0.5, 0.8, -34], box: [[-110, 90], [-62, 62], [-190, 30]], n: 280000, size: 1.55, gain: 2.6, grains: 280000 }` (this talk's 26 Oct tuning of Karjera's) |
+| `funnel` (here) | [30, 40, −110] | `funnel` (pos [0, 0, −26], axis z+, length 26, mouth 6.3, neck 3.4, the CMB disk) |
+| `families` (here) | Tokyo's, y 300 | `triplet` meson, `triplet` baryon; a named pose `proton` that frames the baryon as the clip frames the quarks |
+
+Camera, by slide (seconds from the slide's entry; keys written every ~1.5 s along these routes by a small script,
+since the stage runs each segment at constant pace):
+
+| Slide | Path |
+|---|---|
+| 1, 2 | `[[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]]`, `sway: 0, dim: 0, ambient: 0` (Karjera: "no blue in the back") |
+| 3 | `cameraRate: [[0, 0], [4, 0], [6, 1]]`; 0 the picture's pose · 8 the knot [30.6, 40.8, −86] dist 40 yaw 30 pitch 10 · 15 knot dist 30 yaw 70 pitch 4 · 22 [10, 36, −112] dist 34.5 yaw 60.5 pitch 2.5 · 29 [−10, 38, −128] dist 33 yaw 61.4 pitch −6.8 (33, not 25.2: Karjera's review found 25.2 went through a strand) · 36 knot dist 34.2 yaw −107.1 pitch 5.4 · 46 knot dist 54.9 yaw −9 pitch 5.4 (the whole web) · 60 [30, 40, −70] dist 18 yaw 0 pitch 0 (the picture's viewpoint, where the morph is seen best) · 90 dist 19.5 (drift); `clock: music` |
+| 4 | held at slide 3's last pose, `dim: 1` |
+| 5 | held at [30, 40, −70] dist 19.5; the world comes up from black over 1.5 s as Cassini fades out |
+| 6 | 0 dist 19.5 · 2 dist 21 · held to 12 (the morph lands within it) · 16 [30, 40, −116] dist 50 yaw −58 pitch 12 · 24 [30, 39.3, −120.5] dist 23.5 yaw −78 pitch 7 (Karjera's, its hold lengthened for the downbeat wait) |
+| 7 | 0 slide 6's last pose · 4 [30, 39, −119] dist 25 yaw −72 pitch 13 (Innoday 4) · 12 at the mouth [30, 40, −112] dist 6 yaw 0 · 24 [30, 40, −128] dist 6 (the dark ages) · 30 [30, 40, −136] dist 9.5 yaw 0 pitch 0 (the disk, Innoday 5), `dim: 0.1`; the number at 31 |
+| 8 | cut to the `proton` pose under the clip |
+| 9 | `cameraRate: [[0, 0], [4, 0], [6, 1]]`; 0 `proton` · 12 twice the distance, yaw 20 · 30 drift |
+| 10 | a 3 s flight to a pose showing the meson (left) and the baryon (right), then a slow drift |
+
+### The soundtrack
+
+**Act 1: „Age of Wonder“** (Scott Buckley, CC BY 4.0, 5:51; 82 bpm, a bar 2.925 s, a four-bar phrase 11.7 s,
+measured for Tokyo's `wonder_bed.py`). `public/audio/wonder_out.m4a` is the piece from 3.0 s to its end, so the
+piece's arrival after its quiet middle (230.0 s) lands on the web's first frame in the zoom (≈227 s, Innoday's
+notes put the web at ~3:47). Both times are read again off the files before the cut. On slide 2:
+`<StageSoundtrack src="audio/wonder_out.m4a" :level="0.45" :clip-at="0" />` and `space.recorded: { kind:
+'clip', music: 'wonder_out', at: 0 }`, so the clip keeps the track's time (±10 %).
+
+| Piece s | Clip s (slide 2) | What it meets | Source of the time |
+|---|---|---|---|
+| 24.9 | 21.9 | the phrase turn where the piece settles: the climb out of Vilnius | Licėjus, `licejus_zoom.py` |
+| 36–41 | 33–38 | the swell: into the clouds | Licėjus |
+| 99.6 | 96.6 | the opening ends: the Sun becoming one star | Tokyo, `wonder_bed.py` |
+| ≈105–160 | ≈102–157 | the first swell: the stars streaking (from ≈132 s) | Tokyo |
+| 230.0 | ≈227 | the arrival: the cosmic web appears | Tokyo, 13 Nov (a loudness reading, to confirm by ear) |
+| 284.0 | slide 3, ≈28 s in if the press comes on time | the climax where the low end comes in: `music.accent('wonder_out', 281.0, { call: flare })` lights the web's filaments wherever the camera is | Tokyo, 14 Nov (a loudness reading, to confirm by ear) |
+| 351 | slide 3, ≈95 s in | the piece ends on the drift | the file |
+
+Slide 3 level 0.4; slide 4 has no `<StageSoundtrack>`, so the piece fades out under Cassini's score.
+
+**Act 2: Starfire bed** (Scott Buckley, CC BY 4.0; `public/audio/starfire_bed.m4a`, already here: Karjera's
+walk, 17.6 min, the crescendo, the 1:37 arrival and the first climax left out for the close). 80 bpm, a bar
+3.0005 s; the downbeats sit at ≈0.82 + 3.0005·k s of the file (174.85 s, the anchor, minus 58 bars; the walk's
+joins keep the grid), checked by `starfire_bars.py` against the file. Levels: 0.3 on slide 5, 0.4 on 6 and 7,
+0.35 on 8, 0.3 on 9, 0.2 on 10, `start` on each. Accents: the morph's start and settle (slide 6) and the
+proton's chord (slide 9), each on a downbeat through `music.accent`.
+
+### The sound effects (Acts 1–2)
+
+| Effect | Made by | Where and when | Level |
+|---|---|---|---|
+| The zoom's hum | `zoom_hum_out.py`, baked into `act1_zoom_out.mp4` | slide 2, swells at the scale changes, near silence over the dark flight | file −16 LUFS, played 0.25 |
+| The web forming | `sfx.swell` | slide 3, as the still breaks (0.45 s in), 3 s up, 4 s down | 0.5 of the effects' level |
+| The web's flare | the music itself (no extra sound) | slide 3, on the piece's 284.0 s | — |
+| The grains pouring into the funnel | `sfx.swell` over the morph, `sfx.settle` on the mesh | slide 6, on the bed's downbeats | 0.6; the settle 8 dB under the bed's peak |
+| The dive into the disk | `riser.py` + a soft `lowbang.py`, baked | slide 8 | 0.5 |
+| The proton forming | `sfx.converge` (three tones into one chord) | slide 9, on the downbeat after the takeover's dissolve | 0.4 |
+
+No hum, no flight whoosh, no clip rise (`stage.sound: { hum: false, flight: false, clip: false }` as now).
+
+### Plates
+
+`motion: floor` stays. After the order is fixed and the engine pinned at rc.6, `pnpm talk record mastertalk
+--plates` records slides 1, 3, 5, 6, 7, 9, 10 and 11 (the clip slides 2, 4 and 8 have none), and `videos:publish
+--only` the changed `NN-plate.mp4`. Slide 3's flight is 90 s: at the 4 Mbit/s cap ≈45 MB, over the 40 MB plate
+budget, so its plate holds the first 60 s and then its pose. The plates keep their `NN` names: check them from a
+fresh browser profile (a release name keeps its old file in a browser's cache, Tokyo pitfall 5).
+
+### Removed from the deck
+
+- Act 1's stop slides: deck 3 (Mars), 4 (Opportunity), 5, 7, 9, 10 (four of the five zoom segments; slide 2 is
+  rewritten for the single cut), 8 (Webb). Slide 6 (Cassini) moves to slide 4. The Act 1 pose
+  [−600, 120, −30] goes.
+- The act stills: 12 (`act2_funnel.jpg`), 18 (`act3_cern_above.jpg`), 26 (`act4_peaks.jpg`), 42
+  (`hero_artemis.jpg`), 45 (`close_lhcb.jpg`). The files stay in `public/figures/` where a hidden slide uses
+  them.
+- Hidden slides that the built beats replace: 13 (`vilnius_zoom.mp4`), 14 (`<WebTakeover>`), 15 (the funnel),
+  16 (the families: rebuilt as slide 10). Hidden 27 and 28 (the pilot's stations 0 and 1, the peak out of focus
+  and the dive into a bin): the design gives them up for Act 1.
+
+Kept hidden, after the credits, for later acts: 17 (1964 papers and the pentaquark, Act 4), 19–21 (CERN from
+above, the tunnel, the dipole: the sources of `act3_way_in.mp4`), 22–24 (beam pipe, crossing, detector, Act 3),
+25 (LHCb's people, Act 3), 29–32 (readout, HLT1, buffer and HLT2, data centre and grid, Act 4), 33–35 (open data,
+Act 4), 36–37 (Europe route and Vilnius, the close), 38–41 (how you know, cut three, the peak, the pull-back, Act
+4), 43–44 (the two invention prototypes, Act 5), 46 (the flag, the close).
+
+### The deck's end state after Acts 1–2
+
+Headmatter: `videos.transition: fade`, `dust:` removed, `stage.options.maxBufferWidth: 1920` added, `info`
+rewritten for the two acts. Slides 1–10 as in the table above; slide 11 the credits, the last slide shown, with
+only what slides 1–10 show: the zoom (the speaker's SpaceEngine edit), Google Earth and its providers, the cosmic
+web (NCSA AVL "Cosmic Bubble Bath", NSF), Cassini (NASA/JPL-Caltech; film by Erik Wernquist, music by Cristian
+Sandquist), the Planck CMB map (ESA and the Planck Collaboration, CC BY-NC 3.0 IGO, reprojected, smoothed,
+recoloured), the atoms clip (its source to state), music by Scott Buckley, „Age of Wonder“ and „Starfire“
+(CC BY 4.0, cut and joined). Mars, Opportunity, Webb, Artemis and the LHCb lines leave until their slides return.
+
+---
+
+## (c) Decisions
+
+| # | Decision | Alternatives weighed | Why | Undo |
+|---|---|---|---|---|
+| 1 | **Cassini goes after the web flight (slide 4); Act 2 opens back on the web and morphs it into the funnel there.** | (a) the coordinator's zoom → web → Cassini → funnel straight from Cassini; (b) Cassini between the zoom and the takeover; (c) Cassini after Act 2 | The owner wants it "after the zoomout"; (b) would break the one join the zoom exists for, the last frame becoming the web. The web's grains morphing into the funnel (Innoday 3→4) is the other seamless join, and (a) would cut it; returning to the web after Cassini keeps it, at the price of two fades through black, both real changes of place (the edge of the observable universe to Saturn and back). (c) puts Saturn in the middle of a descent into matter. | move slide 4 after slide 10 or delete it; slide 5 merges into 6 |
+| 2 | **The zoom is one new single cut from the raw** | Innoday's `nftmc_zoom_web.mp4`; the five `act1_zoom_*` re-joined; a remap with warps (Licėjus) | the owner's edit at its length and pace, one encode, no join, no unlicensed music | the five cuts stay on the release; restore slides 2, 5, 7, 9, 10 from git |
+| 3 | **Mars, Opportunity and Webb leave the deck** | a Solar System block before Cassini (Curiosity 1:00, Opportunity's last frame, then Cassini), each joined by a fade through black | "cassini and such are out of place"; three more fades in a row read as slides again. Opportunity was the owner's own ask on 3 Dec, so it is the first to offer back | restore deck slides 3, 4, 8 from git (3 Dec); facts and assets are in place |
+| 4 | **The web's depth is a talk-owned `cosmos` builder round the engine's `<StageTakeover look="world">`** | Karjera's `<WebTakeover>` (does both and the morph, but morphs only when the funnel's slide follows at once, and opens a second WebGL context for 3 s); `<StageTakeover>` alone (what the owner called "a flat image") | the cosmos is what made Innoday's web traversable; as a world object it outlives the slide, so the morph still has its grains after Cassini | hidden slide 14's `<WebTakeover>` line from git, Cassini moved after Act 2 |
+| 5 | **300 k frame grains + 280 k cosmos on slide 3** | 500 k + a thin 100 k cosmos; 500 k + 300 k = 800 k as a recorded slide | under ~600 k a slide (Karjera's white screen); look A's size and gain raised for fewer grains, compared on shots against rc.5 at 500 k | `:n` and `gain` on the slide |
+| 6 | **„Age of Wonder“ for Act 1, the Starfire bed for Act 2** | Starfire under both (Karjera); „Age of Wonder“ walked under both (Tokyo) | one arc per act; Age of Wonder's arrival lands on the web inside the zoom, a measured hit; Starfire's arrival and downbeat stay unheard until the close | the `src` on slides 2–10 |
+| 7 | **No dust, no push anywhere; `videos.transition: fade`** | keep dust on clip arrivals only | the owner's words | the headmatter |
+| 8 | **The dive into atoms is a recorded clip with the dissolve inside it** | a live flight into the disk then a fade through black into `atoms_fast.mp4`; the atoms clip arriving by dust (Licėjus) | the join is part of one picture; the take starts on the live slide's frame | slide 8 back to `atoms_fast.mp4` with a fade |
+| 9 | **Act 2's quarks stand in the world (`triplet`); Tokyo's glass `QuarkRecipes` waits for Act 4, lifted into the engine so it draws in the stage's renderer** | `QuarkRecipes nopenta` on its own canvas | its own canvas fades in over a darkened world: the flat overlay the study rejects | a `<QuarkRecipes nopenta>` slide from Licėjus |
+| 10 | **Vilnius's part moves from Act 4 to the close** (route, dive, flag, close) | the design's Act 4 | Karjera's order already flows: 13→14 on one pose, 15→16 by the flag's last frame | move C.1–C.2 into Act 4 |
+| 11 | **The zoom waits for the press at its end** (house rule) | `advance-on-end` on this clip, as Innoday did when the owner named it | the rule; the clip's last frame is the next still, so the press shows nothing | `advance-on-end` on slide 2 if the owner asks for it by name |
+| 12 | **The engine's music player only** | keep the talk's `Soundtrack.vue` and `soundLevel.js` | the engine carries Licėjus' fixes; the talk's keys would take the master control's presses | the files stay in git |
+
+---
+
+## (d) Risks
+
+| Risk | What could happen | What covers it |
+|---|---|---|
+| **The M2 Mac, live grains** | slide 3 (580 k) and slide 6 (≈480 k at the hand-over) run live; Karjera's 1.1 M went white on it while filmed, with no context-lost event | plates on every world slide (`motion: floor`), `R` for recorded mode, `maxBufferWidth: 1920`, the `Shift+C` check; rehearse slides 3 and 6 on the M2 from the venue zip and log it before the talk |
+| **No WebGL2** | the takeover, the flight, the morph and the proton play as plates; the flare and the morph's downbeat are not on the music there (a plate keeps its recorded time) | plates recorded after the rc.6 pin; the clips and music do not depend on WebGL |
+| **The venue zip** | size: the zoom ≈250 MB, Cassini, the dive clip, the plates and two audio files; python's http.server has no byte ranges, so no seeks | every music file starts at its top (`wonder_out.m4a`, the bed); stills, not clips, feed both takeovers (a clip over `file://` cannot be read back); `zip-parity` over `file://` before the talk |
+| **Audio over HDMI on the Mac** | Licėjus' silence: "the entire soundtrack didn't work just the way effect"; "+- also didn't work" | the engine (rc.1 on) plays the music on its own `<audio>`, moves it and the effects to a new output on `devicechange`, and owns `+` `-` `0`; the talk drops its own keys and player; the effects go through `ctx.audio()`, never a context of their own; baked sounds are clip audio. Not yet heard on the Mac over HDMI, and Licėjus' fix was tested in Chromium only. At the venue: HDMI connected and chosen as output before the deck opens, Chrome not Safari, the check's test tone heard in the room. Also to verify on rc.6: a press during a fade does not throw (Tokyo's `holdOnOverlap`) |
+| **The grain budget** | `cosmos` uncounted by the check if its object lacks `grains`; the morph's peak | `grains: 280000` in space.json; the check run with `--tier 0`; shots of slide 6 mid-morph |
+| **Timing** | Age of Wonder's 230.0 s and 284.0 s are loudness readings from Tokyo, not confirmed by ear; the web's first frame ≈227 s is from Innoday's notes | read both again off the files; the owner listens to slide 2's last 40 s before the deploy |
+| **rc.6** | if it slips, look "world" shows the still-to-grains switch (rc.5) | build on rc.5, pin rc.6 before the plates |
+| **Licences** | the cosmic web (NCSA AVL) has no stated licence (open since Innoday); Cassini's score is public domain only by its Commons tag (a named composer); `atoms.mp4`'s origin is not stated in the library; `lhcb.mp4`'s score is probably a commercial film score (not cleared: mute it); `cern_overview_short.mp4`'s terms are not stated; the CMB map is CC BY-NC | listed for the owner; nothing unclear plays with its own sound except Cassini |
+
+---
+
+## (e) Minutes against 90
+
+| Act | Minutes |
+|---|---|
+| 1 Out (incl. the Cassini block) | 10.0 |
+| 2 In | 11.0 |
+| 3 The machine | 20.0 |
+| 4 The answer | 24.0 |
+| 5 What it gave | 14.0 |
+| Close | 6.0 |
+| **Total** | **85.0** |
+
+About 5 minutes are left for the owner's pace and questions inside 90. Acts 1–2 come to 21 minutes against
+the design's 30. What can go in if the owner wants it, each already licensed or at hand: the Solar System block
+before Cassini (+2.5), the whole Cassini film by name, `cassini_grand_finale.mp4`, 3:41 with its cards (+1.9), a
+held stop on the first stars inside the funnel (+1.5), two more inventions in Act 5 (+3 to 4).
+
+## Open for the owner
+
+1. Cassini after the web, with the return to the web before the funnel (decision 1)?
+2. Opportunity back as a still before Cassini (decision 3)?
+3. `advance-on-end` from the zoom into the web, as Innoday had it (decision 11)?
+4. Where „Age of Wonder“ peaks: 3:50 and 4:44 are readings of its loudness; the owner's ear decides.
+5. The English `lhcb_thanks` reel he named on 3 Dec: where its file is and under what terms.
