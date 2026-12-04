@@ -8,6 +8,7 @@
 
 [defaults]
 # release_tag comes from videos.toml (videos-2026-00-00-mastertalk).
+max_size_mb = 320   # act1_zoom_out.mp4 (4:13.45 at 7.87 Mbit/s, 249.5 MB); as Innoday's for its 4:13 zoom (4 Dec, B2)
 
 # [[videos]]
 # name    = "example_clip.mp4"

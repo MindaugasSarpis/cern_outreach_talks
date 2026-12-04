@@ -1,7 +1,7 @@
 ---
 theme: ../../theme
 colorSchema: dark
-transition: fade
+transition: none          # no page cross-fade by default: two identical frames cross-faded dip to black (4 Dec: slide 2's last frame to 3's still measured a dip); slides 3, 4, 5 and the credits fade
 routerMode: hash
 aspectRatio: 16/9
 addons:
@@ -11,126 +11,121 @@ videos:
   repo: MindaugasSarpis/cern_outreach_talks
   release: videos-2026-00-00-mastertalk
   fit: cover
-  transition: dust          # clips arrive and leave as particles
-  dust: '#5b93ff'
+  transition: fade          # no dust, no pixels (owner, 4 Dec: "The pixels remind me of early pptx"); no clip leaves by exit="push"
 stage:
   space: data/space.json
   plugins: [lhcb]           # LHCb's Run 3 geometry as grains (the detector), fetched from the kit's geometry-lhcb release
   palette: { base: blue, bg: '#000206' }   # a true black ground, as OpenData's
-  sound: { hum: false, flight: false, clip: false }   # no hum, no transition sounds (house rule); the collision's own sound plays
-  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42 }
+  sound: { hum: false, flight: false, clip: false }   # no hum, no transition sounds (house rule); the talk's own effects (setup/sfx.js) and the collision's play
+  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920 }   # maxBufferWidth: a Retina laptop draws at most 1920 wide (Innoday, the M2)
   check: { lang: en }       # the Shift+C check in English; stage.sound.labels left at the engine's English default
   motion: floor             # under reduced motion the world runs, floored; without WebGL2 the slides' recorded plates play (root CLAUDE.md)
 title: MasterTalk
 info: |
   A 90-minute seminar for the general public, in English, built act by act
-  (docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md): 1 Out, the
-  zoom from FTMC in Vilnius to the cosmic web; 2 In; 3 The machine; 4 The
-  answer; 5 What it gave; the close. Act 1 is built (notes/act1.md); each other
-  act is one still from its source until it is built, its earlier slides hidden
-  under it.
+  (docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md), as one
+  flow (notes/storyboard-v2.md, 4 Dec). Act 1, Out: the zoom's first frame;
+  the zoom from FTMC in Vilnius to the cosmic web as one clip, kept on the
+  time of „Age of Wonder“; its last frame breaking into grains in a generated
+  web the camera flies through; Cassini at Saturn; back at the web, where Act
+  2, In, begins. Act 2 (the web pouring into the funnel, down to the CMB, the
+  dive into an atom, the proton, the two recipes) comes next; the later acts'
+  slides wait hidden after the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
 duration: 90min           # the seminar (design, 3 Dec)
 sources: notes
 layout: default
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }   # Act 1's pose, far from every station, the world black: the clips rest on it, the takeover's grains stand in it
+space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }   # the takeover's pose from the first frame (Karjera's frame: the web, the funnel and the morph line up); the world black: "no blue in the back"
 ---
 
-<!-- ACT 1, "Out" (notes/act1.md, 3 Dec). The zoom's first frame as a still: the deck opens quiet, and the first press starts the zoom and the music (a browser plays sound only after a press). -->
+<!-- ACT 1, "Out" (notes/storyboard-v2.md, beat 1.1): the zoom's first frame as a still, frame 0 of the next slide's clip (SSIM 0.993), so the press that starts the clip shows no cut. The deck opens in silence; the press unlocks the audio. -->
 <img class="act-still" data-full-bleed src="/figures/act1_zoom_first.jpg" alt="FTMC in Saulėtekis, Vilnius, from above" />
 
 <!--
-Picture: the first frame of act1_zoom_1_earth.mp4 (FTMC, Google Earth; its attribution is in the frame).
+Picture: the first frame of act1_zoom_out.mp4 (FTMC, Google Earth; its attribution is in the frame).
 
 (~0.5 min)
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
+space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false, recorded: { kind: clip, music: wonder_out, at: 0 } }   # the clip keeps the music's time (±10 %); the world rests at the takeover's pose under it
 ---
 
-<!-- Act 1, slide 1 of notes/act1.md: the zoom from FTMC to the Earth a crescent (1:10.5, silent; Google Earth's attribution kept in the frame, no crop). The Starfire bed starts here. -->
-<VideoPlayer src="act1_zoom_1_earth.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
+<!-- Beat 1.2: the zoom as one clip (4:13.45, 60 fps): FTMC, Vilnius, the clouds, the Earth, the Sun's glare, the stars, the Milky Way, other galaxies, the dark flight, the cosmic web (from 225.7 s). Its own low hum at 0.25; „Age of Wonder“ from the piece's 3.0 s starts with the clip, so the piece's arrival (clip 227.2 s) lands on the web. No advance-on-end: it waits for the press on its last frame, which is the next slide's still. -->
+<img class="act-under" data-full-bleed src="/figures/act1_zoom_first.jpg" alt="" />   <!-- the clip's frame 0 under it, so its arrival shows no black whatever its load time -->
+<VideoPlayer src="act1_zoom_out.mp4" :volume="0.25" />
+<StageSoundtrack src="audio/wonder_out.m4a" :level="0.45" :clip-at="0" />
 
-<div class="nums scrim" style="--d1: 0s; min-height: 112px">   <!-- the scrim: the whole Earth stands behind the numbers at 0:56, the Sun's glare at 1:04 -->
-  <AtClip :at="56"><p><b>12 756</b><span>km</span></p></AtClip>
-  <AtClip :at="64"><p><b>384 400</b><span>km</span></p></AtClip>
+<div class="nums scrim stack" style="--d1: 0s">   <!-- one number at a time, each while its scale is on screen (time codes read off the clip's frames, 4 Dec) -->
+  <AtClip :at="56" :until="61"><p><b>12 756</b><span>km</span></p></AtClip>
+  <AtClip :at="61" :until="73"><p><b>384 400</b><span>km</span></p></AtClip>
+  <AtClip :at="73" :until="104"><p><b>150 000 000</b><span>km</span></p></AtClip>
+  <AtClip :at="104" :until="160"><p><b>4.2</b><span>light-years</span></p></AtClip>
+  <AtClip :at="190" :until="203"><p><b>100 000</b><span>light-years</span></p></AtClip>
+  <AtClip :at="203" :until="225"><p><b>2 500 000</b><span>light-years</span></p></AtClip>
 </div>
 
-<!-- facts: earth-diameter-12756-km, moon-distance-384400-km -->
+<!-- facts: earth-diameter-12756-km, moon-distance-384400-km, earth-sun-distance-150-million-km, proxima-centauri-4-25-light-years, milky-way-100000-light-years, andromeda-2-5-million-light-years -->
 
 <!--
-Numbers: the Earth's diameter at 0:56 (the whole Earth), the Moon's distance at 1:04 (the Earth a crescent).
-Sources: NSSDCA Earth and Moon fact sheets (NASA).
+Numbers, by the clip's time: the Earth's diameter 56–61 s (the Earth's disc filling the frame); the Moon's distance 61–73 s (the Earth shrinking to a crescent); the Sun's distance 73–104 s (the Sun's glare sweeping past, then the Sun one star with its spikes); the nearest star, Proxima Centauri (4.25 light-years), 104–160 s (the Sun one star among others, then the stars streaking); the Milky Way across 190–203 s (the whole spiral, then edge-on); the Andromeda galaxy's distance 203–225 s (the galaxy a speck, the dark flight).
+Sources: NSSDCA Earth, Moon and Sun fact sheets (NASA); NASA Science, Proxima Centauri, the Milky Way, Hubble's Andromeda (M31).
 
-(~0.5 min)
+(~4.5 min: the clip runs 4:13)
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  steady: true   # no twinkle: the grains hold the picture's light
+  clock: music   # the world and the flight keep „Age of Wonder“'s time
+  cameraRate: [[0, 0], [4, 0], [6, 1]]   # still while the still lets go into grains (0.45 + 2.4 s), then into the flight
+  path:   # Innoday's flight (23 Oct) through the web in depth, storyboard v2: 29 s at dist 33, not 25.2 (Karjera's review: 25.2 went through a strand); back at the picture's viewpoint at 60 s, then a drift
+    - [0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
+    - [8, { at: [30.6, 40.8, -86], dist: 40, yaw: 30, pitch: 10 }]
+    - [15, { at: [30.6, 40.8, -86], dist: 30, yaw: 70, pitch: 4 }]
+    - [22, { at: [10, 36, -112], dist: 34.5, yaw: 60.5, pitch: 2.5 }]
+    - [29, { at: [-10, 38, -128], dist: 33, yaw: 61.4, pitch: -6.8 }]
+    - [36, { at: [30.6, 40.8, -86], dist: 34.2, yaw: -107.1, pitch: 5.4 }]
+    - [46, { at: [30.6, 40.8, -86], dist: 54.9, yaw: -9, pitch: 5.4 }]
+    - [60, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
+    - [90, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
+transition: fade   # 3 → 4: a fade through black, a real change of place (storyboard FB)
+steps: { cosmos: 1 }   # the generated web round the frame, coming in as the camera leaves the picture's viewpoint (setup/cosmos.js)
 ---
 
-<!-- Act 1, slide 2: Curiosity's Mastcam panorama from Mount Sharp, Gale Crater (NASA SVS 31343, 1:00, silent). -->
-<VideoPlayer src="act1_mars_curiosity.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
+<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "world"), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). -->
+<StageTakeover src="/figures/act1_web_last.jpg" look="world" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
+<StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" />
+<WebCues />
 
-<div class="nums scrim" style="--d1: 0s">
-  <AtClip :at="3"><p><b>228 000 000</b><span>km</span></p></AtClip>
+<div class="nums scrim" style="--d1: 1s">
+  <p><b>46 000 000 000</b><span>light-years</span></p>
 </div>
 
-<!-- facts: mars-sun-distance-228-million-km -->
+<!-- facts: observable-universe-radius-46-gly -->
 
 <!--
-Number: Mars from the Sun, at 0:03.
-Sources: NSSDCA Mars fact sheet (NASA).
+Number: the distance to the edge of the observable universe (a radius), on entry.
+Picture: the web from a cosmological simulation (NCSA Advanced Visualization Lab, "Cosmic Bubble Bath"), its grains placed in depth along each pixel's line of sight; round it a generated web in the frame's colours (filaments, clusters, voids, warm gas), not a real map of the sky; the flight through it, 60 s, then a drift.
+Sources: Davis & Lineweaver 2004 (arXiv astro-ph/0310808).
 
-(~0.5 min)
+(~2.5 min)
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
+space: { path: [[3, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world to black under the clip; the camera back to the web's last pose there, unseen
+transition: fade
+steps: { cosmos: 0 }   # the web fades out (1 s) and waits, built, for slide 5
 ---
 
-<!-- Act 1, the Mars stop's second slide (owner, 3 Dec): Opportunity's last frame (PIA22929), whole on black, scaled to the slide's height, never cropped: its black lower quarter was never sent, and a light-blue hairline round the square shows that band is part of the picture. The owner speaks the line himself; no words on screen. The bed carries on. -->
-<div class="act-frame-box" data-full-bleed><img class="act-frame" src="/figures/opportunity_last_frame.jpg" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" /><span class="act-frame-edge"></span></div>
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums" style="--d1: 1s">
-  <p><b>45</b><span>km</span></p>
-</div>
-
-<!-- facts: opportunity-rover-distance-45-km, opportunity-rover-design-life-90-sols, opportunity-rover-last-data-sol-5111, opportunity-tau-10-5-energy-21-wh-2018-06-10, opportunity-battery-low-line-is-margolis-interpretation -->
-
-<!--
-Number: the distance Opportunity drove (45.16 km), on entry.
-Picture: its last frame (Pancam, sol 5111, 10 June 2018), noisy and incomplete.
-Sources: NASA Science, the Opportunity mission page and "Opportunity's Last Message" (PIA22929).
-
-(~0.5 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- Act 1, slide 3: the zoom past the Sun's glare to the Sun a small star (0:17, silent); no number (notes/act1.md). -->
-<VideoPlayer src="act1_zoom_2_sun.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<!--
-(~0.3 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- Act 1, slide 4: Cassini at Saturn, then the Grand Finale's dives (1:47, NASA/JPL; its own score). The clip is 1920×810: letterboxed, its number in the black band below. The bed steps back here and returns on the next slide. -->
-<VideoPlayer src="act1_cassini_dives.mp4" fit="contain" :volume="0.8" />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.08" start />
+<!-- Beat 1.4: Cassini at Saturn, then the Grand Finale's dives (1:47, NASA/JPL; its own score at 0.8). The clip is 1920×810: letterboxed, its number in the black band below. No <StageSoundtrack>: „Age of Wonder“ fades out under Cassini's score. -->
+<VideoPlayer src="act1_cassini_dives.mp4" fit="contain" :volume="0.8" transition="fade" />
 
 <div class="nums" style="--d1: 0s; bottom: 6px">   <!-- in the 69 px band below the 1920×810 picture -->
   <AtClip :at="5"><p><b>1 400 000 000</b><span>km</span></p></AtClip>
@@ -142,91 +137,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 Number: Saturn from the Sun (1 432 million km), at 0:05.
 Sources: NSSDCA Saturn fact sheet (NASA).
 
-(~0.5 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- Act 1, slide 5: the Sun one star among others, then the flight past the stars into the Milky Way's dust (1:07, silent). -->
-<VideoPlayer src="act1_zoom_3_stars.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums" style="--d1: 0s">
-  <AtClip :at="25"><p><b>4.2</b><span>light-years</span></p></AtClip>
-</div>
-
-<!-- facts: proxima-centauri-4-25-light-years -->
-
-<!--
-Number: the nearest star, Proxima Centauri (4.25 light-years), at 0:25.
-Sources: NASA Science, Proxima Centauri.
-
-(~0.5 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- Act 1, slide 6: the Cosmic Cliffs in the Carina Nebula, Webb's NIRCam image in 3D pans (1:29, silent). -->
-<VideoPlayer src="act1_webb_cliffs.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums scrim" style="--d1: 0s">
-  <AtClip :at="5"><p><b>7 600</b><span>light-years</span></p></AtClip>
-</div>
-
-<!-- facts: cosmic-cliffs-ngc3324-7600-light-years -->
-
-<!--
-Number: the Cosmic Cliffs' distance, at 0:05.
-Sources: NASA Science, Webb's Cosmic Cliffs release (12 July 2022).
-
-(~0.5 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- Act 1, slide 7: through the Milky Way's dust, the whole spiral, then a speck among galaxies (0:49.5, silent). -->
-<VideoPlayer src="act1_zoom_4_galaxy.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums" style="--d1: 0s">
-  <AtClip :at="35"><p><b>100 000</b><span>light-years</span></p></AtClip>
-</div>
-
-<!-- facts: milky-way-100000-light-years -->
-
-<!--
-Number: the Milky Way across, at 0:35 (the whole spiral).
-Sources: NASA Science, the Milky Way.
-
-(~0.5 min)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }   # the takeover's pose, cut to under the clip: the next slide stands exactly here
----
-
-<!-- Act 1, slide 8: other galaxies receding, the dark flight, the cosmic web (0:49.5, silent). It fades onto the next slide's still, its own last frame, so the cut does not show. -->
-<VideoPlayer src="act1_zoom_5_web.mp4" muted transition="fade" />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums" style="--d1: 0s">
-  <AtClip :at="2"><p><b>2 500 000</b><span>light-years</span></p></AtClip>
-</div>
-
-<!-- facts: andromeda-2-5-million-light-years -->
-
-<!--
-Number: the Andromeda galaxy's distance, the scale of the Milky Way's neighbours, at 0:02 (not named in the picture).
-Sources: NASA Science, Hubble's Andromeda (M31).
-
-(~0.5 min)
+(~2.5 min: the clip runs 1:47)
 -->
 
 ---
@@ -235,143 +146,43 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  steady: true   # no twinkle: the grains hold the picture's light
-  path:   # held while the still lets go into grains (0.45 + 2.4 s), then round the grains to show their depth, and back to the picture
-    - [0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]
-    - [4, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]
-    - [14, { at: [-600, 120, -30], dist: 34, yaw: 38, pitch: 10 }]
-    - [24, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]
+  path:   # back at the web's pose (cut to under the black), then a slow drift; Act 2's morph (slide 6, B3) starts from where this leaves it
+    - [0, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
+    - [80, { at: [30, 40, -70], dist: 21, yaw: 4, pitch: 1.5 }]
+transition: fade
+steps: { cosmos: 2 }   # the generated web whole, up from black over 1.5 s: Act 2's morph takes its grains
 ---
 
-<!-- Act 1, slide 9: the web's last frame (the clip's own, notes/act1.md (d)) breaks into grains: the engine's <StageTakeover>, `look="world"` since rc.5 (rc.2's bright cloud in the world, the switch from the still visible: the owner's choice A, 4 Dec). The still, never the clip: the venue zip opens over file://. n, size and gain tuned 3 Dec on rc.2 for this frame (the best of 22 tries by SSIM of the grains against the still: 0.53 at 1920×1080, 0.61 at 480×270); 500 000 grains, under the ~600 000 a slide. -->
-<StageTakeover src="figures/act1_web_last.jpg" look="world" :n="500000" :size="2.2" :gain="0.42" alt="The cosmic web" />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
-
-<div class="nums scrim" style="--d1: 1s">
-  <p><b>46 000 000 000</b><span>light-years</span></p>
-</div>
-
-<!-- facts: observable-universe-radius-46-gly -->
+<!-- Beat 2.1: back at the web after Cassini, the generated web drifting. Act 2's music starts here: the Starfire bed from its downbeat 27 (bed 81.8 s, public/audio/starfire_act2.m4a), so the morph on the next slide lands on downbeats the music marks (heard from 12 s in; storyboard v2, B2). -->
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start />
 
 <!--
-Number: the distance to the edge of the observable universe (a radius), on entry.
-Picture: the web from a cosmological simulation (NCSA Advanced Visualization Lab, "Cosmic Bubble Bath"), its grains placed in depth along each pixel's line of sight; the camera turns round them and comes back.
-Sources: Davis & Lineweaver 2004 (arXiv astro-ph/0310808).
+Picture: the generated web round the zoom's last frame, in the frame's colours (slide 3's builder, setup/).
 
 (~1 min)
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
+class: credits-page
+transition: fade
+space: { path: [[2, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]], sway: 0, dim: 0.7, ambient: 0, hum: false }   # the world resting, black: no flight to a page not shown in the room
+steps: { cosmos: 0 }
 ---
 
-<!-- ACT 2, "In": not built yet, one still from its source (design §5): Innoday's funnel as this deck drew it (the 26 Oct slide below, the world alone, 3 Dec). The act's earlier slides are hidden below it. -->
-<img class="act-still" data-full-bleed src="/figures/act2_funnel.jpg" alt="The history of the Universe as a funnel of grains" />
-
-<!--
-Act 2 is a placeholder; the design gives it about 15 minutes.
-
-(~15 min)
--->
-
----
-hide: true
-space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0 }   # a cut to the takeover's pose under the clip (Karjera's): the next slide stands exactly here
----
-
-<!-- Inherited 26 Oct from Užsikrauk karjerai (its slide 2, the newest copy): the zoom out from NFTMC in Saulėtekis past the Earth and our galaxy to the cosmic web, 49 s (Karjera's remap of Innoday's SpaceEngine edit). It ends on the frame the next slide's still is (public/figures/opener_last.jpg) and holds it; no advance-on-end. -->
-<VideoPlayer src="vilnius_zoom.mp4" transition="fade" :volume="0.25" />
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.45" start keys />
 <StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
 <Clock off />
 
-<!-- facts: nftmc-opened-2016 -->
+<div class="credits credit">
+  zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
+  cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
+  Cassini: NASA/JPL-Caltech, "Cassini's Grand Finale" (2017; film by Erik Wernquist, music by Cristian Sandquist) ·
+  music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
+</div>
 
 <!--
-Message: where we are, then out past everything to the largest scale.
-Picture: the owner's SpaceEngine zoom (Karjera's 49 s cut, stabilised): the NFTMC building in Saulėtekis, Vilnius, the Earth from space, our galaxy (a slow flight past its stars), the cosmic web, held on its last frame until the press. Its low hum at 0.25; Starfire's bed starts here.
-Footage: the owner's SpaceEngine edit (Google Earth for the Earth part, its attribution in the footage); the web, NCSA's Advanced Visualization Lab ("Cosmic Bubble Bath"), credited on the last slide.
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–5 show (storyboard v2, the deck's end state). The lines for Act 2 and the later acts come back with their slides.
 
-(~0.1 min: the clip runs 49 s)
--->
-
----
-hide: true
-space:
-  dim: 0
-  sway: 0
-  hum: false
-  ambient: 0
-  cameraRate: [[0, 0], [4, 0], [6, 1]]   # still for the dissolve (WebTakeover restarts this when it places the grains), then into the path
-  path:   # Karjera's flight through the web in depth (24 Oct), 23 s, back to the picture's own viewpoint
-    - [0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
-    - [5.5, { at: [30.6, 40.8, -86], dist: 40, yaw: 30, pitch: 10 }]
-    - [9.5, { at: [30.6, 40.8, -86], dist: 30, yaw: 70, pitch: 4 }]
-    - [13.5, { at: [10, 36, -112], dist: 34.5, yaw: 60.5, pitch: 2.5 }]
-    - [17.5, { at: [-10, 38, -128], dist: 33, yaw: 61.4, pitch: -6.8 }]
-    - [23, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
-    - [46, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
----
-
-<!-- Karjera's slide 3 with fewer grains: 220 000 in the frame and 300 000 round it (360 000 and 380 000 there, 740 000 in all; the MasterTalk keeps every slide under ~600 000 since Karjera's finale went white on the owner's M2), a little more gain for the light they lose. -->
-<WebTakeover :grains="220000" :cosmos="300000" :gain="2.0" :cosmos-gain="2.6" :size="0.48" :cosmos-size="1.55" />
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: cosmic-web-simulation-filaments-voids -->
-
-<!--
-Message: the Universe at its largest scale, as a picture that breaks into grains.
-Picture: the zoom's own last frame as a still, so the cut from the clip does not show; its dark lets go and its filaments break into grains (3 s), each on its pixel's line of sight; then the camera turns and flies through the web in depth and comes back to the picture's viewpoint. The grains make the funnel on the next step.
-The picture: a cosmological simulation's visualisation (NCSA Advanced Visualization Lab, "Cosmic Bubble Bath", NSF), as Innoday and Karjera credit it.
-
-(~0.5 min)
--->
-
----
-hide: true
-space:
-  dim: 0
-  ambient: 0
-  path:   # Karjera's slide 4 (24 Oct): held down the funnel's axis while the web's grains fly in, then out to the side and in low beside it
-    - [1, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
-    - [4.4, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
-    - [8.5, { at: [30, 40, -116], dist: 50, yaw: -58, pitch: 12 }]
-    - [16, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
----
-
-<AfterFlight :delay="9"><div class="nums" style="--d1: 0s"><p><b>13 800 000 000</b><span>years</span></p></div></AfterFlight>
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: universe-age-planck-2018, cmb-oldest-light-planck-2018, cmb-formed-380000-years-esa, atom-nucleus-protons-neutrons, proton-neutron-three-quarks, lhcb-pentaquark-2015 -->
-
-<!--
-Message: the funnel is the Universe's 13.8-billion-year history; everything in it is made of atoms, their nuclei of protons and neutrons, each of three quarks; the peak on the cover is where particles of five quarks showed up.
-Picture: Innoday's funnel as Karjera last cut it: the web's grains fly into the funnel's shape (4.4 s), then the funnel's own grains and the CMB disk resolve over them and its mesh comes in; the Big Bang at the narrow end, the Planck disk, the dark ages, the first galaxies, today at the mouth. "13 800 000 000 years" (written out, as the deck's other numbers) once the funnel stands (9 s). Shown on this slide only: the peak's slides look towards it.
-Sources: Planck 2018 results VI, A&A 641, A6 (13.787 ± 0.020 billion years); the CMB picture: Planck 2018 SMICA-noSZ map, ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured), credited on the last slide.
-
-(~0.6 min)
--->
-
----
-hide: true
-space: { at: families, dim: 0.15, ambient: 0 }   # Tokyo's slide 6 (its station 300 up here)
----
-
-<!-- Part IV's five quarks (master.md 22), from Tokyo's slides 6–7 (kit builders only): the two recipes, then the 1964 papers that already allow five. -->
-<StageSteps :set="{ meson: 1, baryon: 1, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: quark-model-1964-papers -->
-
-<!--
-Message: every hadron known for fifty years followed one of two recipes: a quark and an antiquark (a meson, left) or three quarks (a baryon, right). Does nature allow more?
-Picture: two particles in the colour-charge picture Karjera's Ωc⁰ used (setup/triplet.js): a quark and an antiquark held by one gluon (left), three quarks held by three (right), standing still.
-
-(~1.25 min)
+(~0 min)
 -->
 
 ---
@@ -397,26 +208,13 @@ Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). T
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- ACT 3, "The machine": not built yet, one still from its source: CERN and Geneva from above, the library clip cern_overview_short.mp4 at 6.85 s (CERN), before its ring and label are drawn. -->
-<img class="act-still" data-full-bleed src="/figures/act3_cern_above.jpg" alt="CERN and Geneva from above" />
-
-<!--
-Act 3 is a placeholder; the design gives it about 20 minutes.
-
-(~20 min)
--->
-
----
 hide: true
 space: { at: opening, dim: 1, ambient: 0, hum: false }
 ---
 
-<!-- Inherited 26 Oct from Karjera (its slides 5–7, as OpenData's way in): CERN from above, the library clip cern_overview_short.mp4 (11 s, no sound), the LHC ring drawn over the fields. At the press after its end the camera pushes on into the ring, where the tunnel follows. -->
-<VideoPlayer src="cern_overview_short.mp4" exit="push" exit-at="0.72,0.45" />
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
+<!-- Inherited 26 Oct from Karjera (its slides 5–7, as OpenData's way in): CERN from above, the library clip cern_overview_short.mp4 (11 s, no sound), the LHC ring drawn over the fields. Its exit="push" went on 4 Dec (storyboard v2: no push, no dust); Act 3 joins these three as one clip, act3_way_in.mp4. -->
+<VideoPlayer src="cern_overview_short.mp4" />
+<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
 <StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
 <Clock off />
 
@@ -435,9 +233,9 @@ hide: true
 space: { at: opening, dim: 1, ambient: 0, hum: false }
 ---
 
-<!-- The real LHC tunnel, CERN-FOOTAGE-2022-013-001, Karjera's 18 s cut (videos/manifest.toml), muted under the music (Karjera, 25 Oct). At the press after its end it pushes on into the magnet. -->
-<VideoPlayer src="cern_footage_2022_013_001_1080p_lhc.mp4" muted exit="push" exit-at="0.45,0.53" />
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
+<!-- The real LHC tunnel, CERN-FOOTAGE-2022-013-001, Karjera's 18 s cut (videos/manifest.toml), muted under the music (Karjera, 25 Oct). Its exit="push" went on 4 Dec. -->
+<VideoPlayer src="cern_footage_2022_013_001_1080p_lhc.mp4" muted />
+<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
 <StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
 <Clock off />
 
@@ -462,7 +260,7 @@ space: { at: opening, dim: 1, ambient: 0, hum: false }
 
 <!-- The LHC dipole, CERN-VIDEO-2019-050-008, Karjera's first 10.8 s (videos/manifest.toml): a cutaway of the blue cryostat into the two beam pipes, its small English/French labels kept. Silent. It lands where the tunnel's push went in; the beam pipe follows. -->
 <VideoPlayer src="cern_video_2019_050_008.mp4" muted :controls="false" />
-<Soundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
+<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
 <StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
 <Clock off />
 
@@ -660,88 +458,6 @@ Picture: the LHCb reel (39 s, music), from the shafts down to the detector in it
 Source: the library's lhcb.mp4 (CERN), cut as OpenData's and Karjera's.
 
 (~0.1 min: the clip runs 39 s)
--->
-
----
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- ACT 4, "The answer": not built yet, one still from its source: the 2019 J/ψ p spectrum's peaks as this deck draws them (station 10, the world alone, 3 Dec). -->
-<img class="act-still" data-full-bleed src="/figures/act4_peaks.jpg" alt="The 2019 J/ψ p mass spectrum with its three peaks, in grains" />
-
-<!--
-Act 4 is a placeholder; the design gives it about 20 minutes.
-
-(~20 min)
--->
-
----
-hide: true
-layout: cover
-space:
-  at: [0, 4.2, 0]
-  dist: 19
-  yaw: 0
-  pitch: 3
-  sway: 0.6
-  dim: 0
-  ambient: 0.15
----
-
-<StageSteps :set="{ jp: 1, dot: 1, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- Station 0, the peak (storyboard 0:00–0:45). -->
-
-<!--
-Message: this picture is where the talk ends; for now it means nothing.
-
-Say: "This is a picture from LHCb, the experiment I work on at CERN. By the
-end of this talk you will be able to read it. Right now it is a blur, and
-that is fine: we will find out what one point in it is."
-
-The 2019 m(J/ψ p) spectrum (HEPData ins1728691, Table 2, the bins Užsikrauk
-karjerai uses), its grains spread out of focus (`focus` 1), no axis, no
-peaks lit, but the bins' steps and the narrow spike still show through
-(`focus` 0.55). The grains fall into place as the slide opens.
-
-(~0.75 min)
--->
-
----
-hide: true
-space:
-  at: [0.754, 7.17, 0]
-  dist: 4
-  yaw: 6
-  pitch: 1
-  dim: 0
-  ambient: [[0, 0.15], [6, 0.12], [7.5, 0]]
-  path:
-    - [0, { at: [0, 4.2, 0], dist: 19, yaw: 0, pitch: 3 }]
-    - [3.5, { at: [0.754, 6.9, 0], dist: 5, yaw: 4, pitch: 2 }]
-    - [7, { at: [0.754, 7.17, 0], dist: 4, yaw: 6, pitch: 1 }]
----
-
-<StageSteps :set="{ jp: 1, dot: 1, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- Station 1, the dive (0:45–1:15): into one bin, until one grain fills the frame; black. -->
-
-<!--
-Message: every point in this picture is one collision; we follow one of them.
-
-Say: "Each grain here is one collision, one moment inside the detector. Let's
-take one of them and follow it from the beginning."
-
-The camera dives into the top of the bin at 4440 MeV, toward the one white
-grain there (`dot`, the talk's own collision: m(J/ψ p̄) 4437.5 MeV), and
-stops 4 units from it: the white dot stands among its bin's blue grains, so it
-reads as one of them. The ambient world goes black; the join to the next slide
-is the fade. To come: the grain unfolds backwards
-into its tracks (storyboard).
-
-(~0.5 min)
 -->
 
 ---
@@ -1219,19 +935,6 @@ Sources: those of stations 2–10 (the numbers said here are theirs).
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- ACT 5, "What it gave": not built yet, one still from its source: Artemis I's launch (NASA), the picture of the Timepix prototype below. -->
-<img class="act-still" data-full-bleed src="/figures/hero_artemis.jpg" alt="Artemis I lifting off" />
-
-<!--
-Act 5 is a placeholder; the design gives it about 15 minutes.
-
-(~15 min)
--->
-
----
 hide: true
 space: { at: [-0.8, -398.0, 0.9], dist: 15.5, yaw: -15, pitch: 5, flight: 2.2, dim: 0, ambient: 0, hum: false }   # wide: the VELO lower right, the strand climbing to the picture upper left (27 Oct review: the place's front view hid both)
 ---
@@ -1279,19 +982,6 @@ Sources: home.cern, "The birth of the web" and info.cern.ch (the facts above). T
 -->
 
 ---
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }
----
-
-<!-- THE CLOSE: not built yet, one still from its source: LHCb's geometry as grains with the collision's tracks (station 4, the world alone, 3 Dec). -->
-<img class="act-still" data-full-bleed src="/figures/close_lhcb.jpg" alt="LHCb's detector as grains, the collision's tracks through it" />
-
-<!--
-The close is a placeholder; the design gives it about 5 minutes.
-
-(~5 min)
--->
-
----
 hide: true
 space: { at: [0, 4.2, 0], dist: 52, yaw: 18, pitch: 10, dim: 0, ambient: 0 }   # the pull-back's last pose, resting under the clip
 ---
@@ -1309,31 +999,4 @@ Picture: a Blender render after the SciFi drawing (not a photograph): the module
 Source: Innoday's notes (lis_flag.mp4 in its manifest).
 
 (~0.4 min)
--->
-
----
-class: credits-page
-space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway: 0, dim: 0.7, ambient: 0, hum: false }   # Act 1's black pose: no flight to a page not shown in the room
----
-
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="credits credit">
-  zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
-  Mars: NASA/JPL-Caltech/MSSS; NASA's Scientific Visualization Studio · Opportunity: NASA/JPL-Caltech/Cornell/ASU · Cassini: NASA/JPL-Caltech (film by Erik Wernquist, music by Cristian Sandquist) ·
-  the Cosmic Cliffs: NASA, ESA, CSA, STScI; visualisation: G. Bacon, F. Summers et al. (STScI), NASA's Universe of Learning ·
-  Artemis I: NASA ·
-  LHCb geometry: LHCb Collaboration, DD4hep (GPL-3.0), via HSF Phoenix (Apache-2.0) ·
-  the collision: CERN Open Data, LHCb 2012 (CC0) · the spectrum: LHCb, HEPData ins1728691 ·
-  Planck CMB map: ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured) ·
-  cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
-  music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 (sections joined)
-  · maps: Natural Earth (public domain); © OpenStreetMap contributors (ODbL)
-</div>
-
-<!--
-The licence credits, kept on a page of their own after the close (as Innoday and Karjera do); not shown in the room.
-
-(~0 min)
 -->
