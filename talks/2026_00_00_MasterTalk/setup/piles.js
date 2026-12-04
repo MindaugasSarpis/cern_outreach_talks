@@ -551,5 +551,5 @@ function buildFloor(o) {
 
 export function installPiles(registerBuilder) {
   registerBuilder('lineup', buildLineup, { fields: ['pos', 'name', 'balls'] })
-  registerBuilder('floor', buildFloor, { fields: ['pos'], enterable: true })
+  registerBuilder('store-floor', buildFloor, { fields: ['pos'], enterable: true })   // MasterTalk Act 4: `store-floor`, not `floor`, which the kit's lhcb plugin owns (the cavern)
 }

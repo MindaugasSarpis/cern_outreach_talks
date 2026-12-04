@@ -85,3 +85,46 @@ export function converge(chord = [61.74, 92.5, 146.83], { level = 0.4, glide = 2
   })
   return true
 }
+
+// Act 4 (4 Dec 2026). `heartbeat`: talks/2026_11_18_Tokyo/setup/heartbeat.js (13–14 Nov: two low thumps 0.46 s apart, the
+// first the heavier, 58 → 36 Hz, each with its octave so a small speaker carries it), one heartbeat a call, on the stage's
+// output, so <HeartCue> can set each on a beat of the music. `tick`: Užsikrauk karjerai's setup/DataSfx.vue `click` (a
+// band-passed noise tick, 12 ms, panned), the patter of grains landing in a plot (<LandingTicks>).
+export function heartbeat(level = 0.8) {
+  const a = audio(); if (!a) return false
+  const ac = a.context, out = ac.createGain(); out.gain.value = level
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220
+  out.connect(lp).connect(a.out)
+  const t = ac.currentTime + 0.02
+  const thump = (t0, f0, f1, dur, gain) => {
+    for (const [k, amp] of [[1, 1], [2, 0.38]]) {
+      const o = ac.createOscillator(), v = ac.createGain()
+      o.type = 'sine'; o.frequency.setValueAtTime(f0 * k, t0); o.frequency.exponentialRampToValueAtTime(f1 * k, t0 + dur * 0.6)
+      v.gain.setValueAtTime(0.0001, t0); v.gain.exponentialRampToValueAtTime(gain * amp, t0 + 0.014); v.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
+      o.connect(v).connect(out); o.start(t0); o.stop(t0 + dur + 0.05)
+    }
+  }
+  thump(t, 58, 36, 0.42, 1.0)
+  thump(t + 0.46, 66, 42, 0.32, 0.72)
+  setTimeout(() => { try { out.disconnect(); lp.disconnect() } catch { /* gone */ } }, 1500)
+  return true
+}
+
+let noiseBuf = null
+export function tick({ f = 4000, q = 1.2, dur = 0.012, gain = 0.1, x = 0 } = {}) {
+  const a = audio(); if (!a) return false
+  const ac = a.context
+  if (!noiseBuf || noiseBuf.sampleRate !== ac.sampleRate) {
+    const n = ac.sampleRate; noiseBuf = ac.createBuffer(1, n, n)
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1
+  }
+  const t = ac.currentTime + 0.01
+  const s = ac.createBufferSource(); s.buffer = noiseBuf
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, x))
+  s.connect(bp).connect(g).connect(p).connect(a.out)
+  s.start(t, Math.random() * 0.9); s.stop(t + dur + 0.02)
+  s.onended = () => { for (const n of [s, bp, g, p]) { try { n.disconnect() } catch { /* gone */ } } }
+  return true
+}

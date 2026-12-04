@@ -1,399 +1,900 @@
 {
-  "hero": "web",
-  "stations": [
+ "hero": "web",
+ "stations": [
+  {
+   "id": "web",
+   "pos": [
+    30,
+    40,
+    -70
+   ],
+   "look": {
+    "target": [
+     30,
+     40,
+     -70
+    ],
+    "dist": 18,
+    "yaw": 0,
+    "pitch": 0,
+    "sway": 0
+   },
+   "objects": [
     {
-      "id": "web",
-      "pos": [
-        30,
-        40,
-        -70
-      ],
-      "look": {
-        "target": [
-          30,
-          40,
-          -70
-        ],
-        "dist": 18,
-        "yaw": 0,
-        "pitch": 0,
-        "sway": 0
-      },
-      "objects": [
-        {
-          "type": "cosmos",
-          "name": "cosmos",
-          "src": "figures/act1_web_last.jpg",
-          "pose": {
-            "at": [
-              30,
-              40,
-              -70
-            ],
-            "dist": 18,
-            "yaw": 0,
-            "pitch": 0
-          },
-          "hub": [
-            0.5,
-            0.8,
-            -34
-          ],
-          "box": [
-            [
-              -110,
-              90
-            ],
-            [
-              -62,
-              62
-            ],
-            [
-              -190,
-              30
-            ]
-          ],
-          "n": 280000,
-          "size": 1.55,
-          "gain": 2.6,
-          "grains": 280000
-        }
-      ]
-    },
-    {
-      "id": "funnel",
-      "pos": [
-        30,
-        40,
-        -110
-      ],
-      "look": {
-        "dist": 30,
-        "yaw": 90,
-        "pitch": 12
-      },
-      "objects": [
-        {
-          "type": "funnel",
-          "name": "funnel",
-          "rings": 8,
-          "lines": 10,
-          "pos": [
-            0,
-            0,
-            -26
-          ],
-          "axis": "z+",
-          "length": 26,
-          "mouth": 6.3,
-          "neck": 3.4,
-          "cmb": "figures/cmb_wmap.png",
-          "cmbDisk": "figures/cmb_disk.jpg",
-          "cmbDiskSmall": "figures/cmb_disk_1024.jpg",
-          "cmbTint": 0.5,
-          "cmbSheet": 0.6,
-          "grains": 212982,
-          "inside": 0.65
-        }
-      ]
-    },
-    {
-      "id": "families",
-      "pos": [
-        135,
-        300,
-        0
-      ],
-      "look": {
-        "dist": 9.5,
-        "yaw": 0,
-        "pitch": 3,
-        "sway": 1.5
-      },
-      "objects": [
-        {
-          "type": "triplet",
-          "name": "meson",
-          "count": 2,
-          "pos": [
-            -3.8,
-            0,
-            0
-          ],
-          "spread": 1.0,
-          "radius": 0.55,
-          "colors": [
-            "#ff8378",
-            "#7fe8ff",
-            "#ffffff"
-          ],
-          "grains": 2400,
-          "gluon": 1600,
-          "gluonSize": 1.2,
-          "gluonAlpha": 0.6
-        },
-        {
-          "type": "triplet",
-          "name": "baryon",
-          "pos": [
-            3.8,
-            0,
-            0
-          ],
-          "spread": 1.3,
-          "radius": 0.55,
-          "grains": 2400,
-          "gluon": 1500,
-          "colors": [
-            "#72e09c",
-            "#7fa6ff",
-            "#ff8378"
-          ],
-          "delay": 0.2
-        }
-      ]
-    },
-    {
-      "id": "opening",
-      "pos": [
-        0,
-        -400,
-        0
-      ],
-      "look": {
-        "target": [
-          0,
-          -400,
-          0
-        ],
-        "dist": 6,
-        "yaw": 60,
-        "pitch": 6,
-        "sway": 0
-      },
-      "objects": [
-        {
-          "type": "lhc-collision",
-          "name": "crossing",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "tone": "#9cc4ff",
-          "muonTone": "#cfe2ff",
-          "splashTone": "#5b93ff",
-          "bunchColor": "#cfe6ff",
-          "scale": 1.2,
-          "stretch": 1.0,
-          "grains": 82624
-        },
-        {
-          "type": "detector",
-          "name": "det",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "src": "lhcb-dense",
-          "parts": "lhcb",
-          "sweep": 3.5,
-          "alpha": 0.85,
-          "size": 1.2,
-          "color": "#5b93ff",
-          "hot": "#ffffff",
-          "out": [
-            16,
-            0,
-            0
-          ],
-          "scale": 1.2,
-          "stretch": 1.0,
-          "near": {
-            "size": 48,
-            "from": 2.5,
-            "to": 7
-          }
-        },
-        {
-          "type": "offshoot",
-          "name": "timepix",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "from": [
-            1.1,
-            1.3,
-            0
-          ],
-          "to": [
-            -5.2,
-            2.7,
-            1.95
-          ],
-          "color": "#cfe2ff",
-          "alpha": 0.75,
-          "size": 1.3,
-          "photo": {
-            "src": "figures/hero_artemis.jpg",
-            "width": 5,
-            "at": [
-              -5.2,
-              4.4,
-              1.9
-            ],
-            "yaw": -15
-          },
-          "lift": -0.12,
-          "node": 260,
-          "nodeRadius": 0.28,
-          "nodeAlpha": 0.8
-        },
-        {
-          "type": "supports",
-          "name": "cradles",
-          "of": "det",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "floor": -6.72,
-          "grains": 18000,
-          "alpha": 0.3,
-          "size": 1.2,
-          "color": "#6fa4ff",
-          "parts": [
-            [
-              3.32,
-              9.12,
-              4.0,
-              -3.61
-            ],
-            [
-              9.36,
-              11.32,
-              3.6,
-              -2.92
-            ],
-            [
-              11.44,
-              14.16,
-              5.4,
-              -4.48
-            ],
-            [
-              15.02,
-              18.07,
-              4.6,
-              -4.1
-            ]
-          ],
-          "frame": "legs"
-        },
-        {
-          "type": "floor",
-          "name": "cavern",
-          "of": "det",
-          "pos": [
-            13,
-            -6.72,
-            12
-          ],
-          "step": 2,
-          "grains": 24000,
-          "alpha": 0.9,
-          "color": "#7f9fd8",
-          "area": [
-            44,
-            48
-          ],
-          "size": 1.4
-        },
-        {
-          "type": "emblem",
-          "name": "person",
-          "of": "det",
-          "pos": [
-            19.8,
-            -5.62,
-            7.92
-          ],
-          "width": 0.66,
-          "yaw": 0,
-          "src": "figures/person_grains.png",
-          "mode": "alpha",
-          "grains": 9000,
-          "size": 1.1,
-          "alpha": 0.75,
-          "dur": 3.5
-        }
-      ]
-    },
-    {
-      "id": "globe",
-      "pos": [
-        10,
-        -336,
-        0
-      ],
-      "look": {
-        "dist": 13,
-        "yaw": 0,
-        "pitch": 0,
-        "sway": 0
-      },
-      "objects": [
-        {
-          "type": "collab-globe",
-          "name": "globe",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "src": "data/globe.json",
-          "radius": 3.8,
-          "tilt": 26,
-          "roll": -8,
-          "lon": 22,
-          "spin": 0.3,
-          "spacing": 0.2,
-          "size": 0.5,
-          "color": "#9cc4ff",
-          "hot": "#dfe8ff",
-          "lit": "#ffffff",
-          "grains": 46000,
-          "delay": 5.5
-        }
-      ]
-    }
-  ],
-  "poses": {
-    "proton": {
-      "station": "families",
-      "offset": [
-        3.8,
-        0,
-        0
-      ],
-      "dist": 7.7,
-      "yaw": 0,
-      "pitch": 0,
-      "sway": 0
-    },
-    "lhcb": {
+     "type": "cosmos",
+     "name": "cosmos",
+     "src": "figures/act1_web_last.jpg",
+     "pose": {
       "at": [
-        11.5,
-        -401.5,
-        0
+       30,
+       40,
+       -70
       ],
-      "dist": 28,
-      "yaw": -24,
-      "pitch": 10
+      "dist": 18,
+      "yaw": 0,
+      "pitch": 0
+     },
+     "hub": [
+      0.5,
+      0.8,
+      -34
+     ],
+     "box": [
+      [
+       -110,
+       90
+      ],
+      [
+       -62,
+       62
+      ],
+      [
+       -190,
+       30
+      ]
+     ],
+     "n": 280000,
+     "size": 1.55,
+     "gain": 2.6,
+     "grains": 280000
     }
+   ]
+  },
+  {
+   "id": "funnel",
+   "pos": [
+    30,
+    40,
+    -110
+   ],
+   "look": {
+    "dist": 30,
+    "yaw": 90,
+    "pitch": 12
+   },
+   "objects": [
+    {
+     "type": "funnel",
+     "name": "funnel",
+     "rings": 8,
+     "lines": 10,
+     "pos": [
+      0,
+      0,
+      -26
+     ],
+     "axis": "z+",
+     "length": 26,
+     "mouth": 6.3,
+     "neck": 3.4,
+     "cmb": "figures/cmb_wmap.png",
+     "cmbDisk": "figures/cmb_disk.jpg",
+     "cmbDiskSmall": "figures/cmb_disk_1024.jpg",
+     "cmbTint": 0.5,
+     "cmbSheet": 0.6,
+     "grains": 212982,
+     "inside": 0.65
+    }
+   ]
+  },
+  {
+   "id": "families",
+   "pos": [
+    135,
+    300,
+    0
+   ],
+   "look": {
+    "dist": 9.5,
+    "yaw": 0,
+    "pitch": 3,
+    "sway": 1.5
+   },
+   "objects": [
+    {
+     "type": "triplet",
+     "name": "meson",
+     "count": 2,
+     "pos": [
+      -3.8,
+      0,
+      0
+     ],
+     "spread": 1.0,
+     "radius": 0.55,
+     "colors": [
+      "#ff8378",
+      "#7fe8ff",
+      "#ffffff"
+     ],
+     "grains": 2400,
+     "gluon": 1600,
+     "gluonSize": 1.2,
+     "gluonAlpha": 0.6
+    },
+    {
+     "type": "triplet",
+     "name": "baryon",
+     "pos": [
+      3.8,
+      0,
+      0
+     ],
+     "spread": 1.3,
+     "radius": 0.55,
+     "grains": 2400,
+     "gluon": 1500,
+     "colors": [
+      "#72e09c",
+      "#7fa6ff",
+      "#ff8378"
+     ],
+     "delay": 0.2
+    }
+   ]
+  },
+  {
+   "id": "opening",
+   "pos": [
+    0,
+    -400,
+    0
+   ],
+   "look": {
+    "target": [
+     0,
+     -400,
+     0
+    ],
+    "dist": 6,
+    "yaw": 60,
+    "pitch": 6,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "lhc-collision",
+     "name": "crossing",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "tone": "#9cc4ff",
+     "muonTone": "#cfe2ff",
+     "splashTone": "#5b93ff",
+     "bunchColor": "#cfe6ff",
+     "scale": 1.2,
+     "stretch": 1.0,
+     "grains": 82624
+    },
+    {
+     "type": "detector",
+     "name": "det",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "src": "lhcb-dense",
+     "parts": "lhcb",
+     "sweep": 3.5,
+     "alpha": 0.85,
+     "size": 1.2,
+     "color": "#5b93ff",
+     "hot": "#ffffff",
+     "out": [
+      16,
+      0,
+      0
+     ],
+     "scale": 1.2,
+     "stretch": 1.0,
+     "near": {
+      "size": 48,
+      "from": 2.5,
+      "to": 7
+     }
+    },
+    {
+     "type": "offshoot",
+     "name": "timepix",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "from": [
+      1.1,
+      1.3,
+      0
+     ],
+     "to": [
+      -5.2,
+      2.7,
+      1.95
+     ],
+     "color": "#cfe2ff",
+     "alpha": 0.75,
+     "size": 1.3,
+     "photo": {
+      "src": "figures/hero_artemis.jpg",
+      "width": 5,
+      "at": [
+       -5.2,
+       4.4,
+       1.9
+      ],
+      "yaw": -15
+     },
+     "lift": -0.12,
+     "node": 260,
+     "nodeRadius": 0.28,
+     "nodeAlpha": 0.8
+    },
+    {
+     "type": "supports",
+     "name": "cradles",
+     "of": "det",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "floor": -6.72,
+     "grains": 18000,
+     "alpha": 0.3,
+     "size": 1.2,
+     "color": "#6fa4ff",
+     "parts": [
+      [
+       3.32,
+       9.12,
+       4.0,
+       -3.61
+      ],
+      [
+       9.36,
+       11.32,
+       3.6,
+       -2.92
+      ],
+      [
+       11.44,
+       14.16,
+       5.4,
+       -4.48
+      ],
+      [
+       15.02,
+       18.07,
+       4.6,
+       -4.1
+      ]
+     ],
+     "frame": "legs"
+    },
+    {
+     "type": "floor",
+     "name": "cavern",
+     "of": "det",
+     "pos": [
+      13,
+      -6.72,
+      12
+     ],
+     "step": 2,
+     "grains": 24000,
+     "alpha": 0.9,
+     "color": "#7f9fd8",
+     "area": [
+      44,
+      48
+     ],
+     "size": 1.4
+    },
+    {
+     "type": "emblem",
+     "name": "person",
+     "of": "det",
+     "pos": [
+      19.8,
+      -5.62,
+      7.92
+     ],
+     "width": 0.66,
+     "yaw": 0,
+     "src": "figures/person_grains.png",
+     "mode": "alpha",
+     "grains": 9000,
+     "size": 1.1,
+     "alpha": 0.75,
+     "dur": 3.5
+    }
+   ]
+  },
+  {
+   "id": "globe",
+   "pos": [
+    10,
+    -336,
+    0
+   ],
+   "look": {
+    "dist": 13,
+    "yaw": 0,
+    "pitch": 0,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "collab-globe",
+     "name": "globe",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "src": "data/globe.json",
+     "radius": 3.8,
+     "tilt": 26,
+     "roll": -8,
+     "lon": 22,
+     "spin": 0.3,
+     "spacing": 0.2,
+     "size": 0.5,
+     "color": "#9cc4ff",
+     "hot": "#dfe8ff",
+     "lit": "#ffffff",
+     "grains": 46000,
+     "delay": 5.5
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "pos": [
+    49,
+    -400,
+    0
+   ],
+   "look": {
+    "target": [
+     39,
+     -400,
+     0
+    ],
+    "dist": 10,
+    "yaw": -35,
+    "pitch": 8,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "stream",
+     "name": "data",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "from": -27,
+     "to": 75,
+     "gates": [
+      -10,
+      20
+     ],
+     "keep": [
+      0.034,
+      0.06
+     ],
+     "packets": 340,
+     "grains": 22,
+     "speed": 7,
+     "lane": 1.1,
+     "buffer": {
+      "at": 15,
+      "r": 2.2,
+      "grains": 7000,
+      "depth": 0.8
+     },
+     "ours": [
+      -27,
+      -26,
+      -8.5,
+      22,
+      74
+     ],
+     "glide": 3.5,
+     "color": "#9cc4ff",
+     "hot": "#ffffff",
+     "alpha": 0.9,
+     "size": 1.15
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "pos": [
+    127,
+    -400,
+    0
+   ],
+   "look": {
+    "target": [
+     127,
+     -400,
+     0
+    ],
+    "dist": 34,
+    "yaw": -30,
+    "pitch": 18,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "grid",
+     "name": "grid",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "store": 3.0,
+     "sites": 42,
+     "radius": 16,
+     "flat": 0.26,
+     "vilnius": [
+      12,
+      2,
+      6
+     ],
+     "color": "#9cc4ff",
+     "hot": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "pos": [
+    200,
+    -412,
+    0
+   ],
+   "look": {
+    "target": [
+     -1.6,
+     0,
+     0
+    ],
+    "dist": 9,
+    "yaw": -18,
+    "pitch": 8,
+    "sway": 3
+   },
+   "gather": 0.2,
+   "objects": [
+    {
+     "type": "store-floor",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 30,
+     "spacing": 0.9,
+     "alpha": 0.3,
+     "color": "#7f9fd6",
+     "name": "storefloor"
+    },
+    {
+     "type": "lineup",
+     "name": "scale",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "unit": 0.1,
+     "anchor": 1,
+     "gaps": [
+      3.0
+     ],
+     "balls": [
+      {
+       "n": 1,
+       "color": "#eef4ff",
+       "label": "1 TB",
+       "at": [
+        3.2,
+        0.1,
+        6.0
+       ]
+      },
+      {
+       "n": 800,
+       "color": "#eef4ff",
+       "at": [
+        -2.6,
+        1.14,
+        3.2
+       ]
+      }
+     ],
+     "labelH": 0.12,
+     "armWait": 2.5
+    }
+   ]
+  },
+  {
+   "id": "trial",
+   "pos": [
+    260,
+    -412,
+    0
+   ],
+   "look": {
+    "dist": 18,
+    "yaw": 0,
+    "pitch": 3,
+    "sway": 0.4,
+    "target": [
+     0,
+     4.0,
+     0
+    ]
+   },
+   "objects": [
+    {
+     "type": "khistogram",
+     "name": "th1",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "src": "data/theta-toy.json",
+     "key": "small",
+     "width": 18,
+     "height": 7,
+     "size": 4.2,
+     "alpha": 0.95,
+     "fill": 7,
+     "fall": 0.9,
+     "color": "#cfe2ff",
+     "marks": [
+      [
+       1.54,
+       1.55
+      ]
+     ],
+     "steps": [
+      0,
+      1,
+      1
+     ],
+     "tickSize": 2.2,
+     "tickAlpha": 0.55,
+     "markStep": 2
+    },
+    {
+     "type": "khistogram",
+     "name": "th2",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "src": "data/theta-toy.json",
+     "key": "large",
+     "width": 18,
+     "height": 7,
+     "size": 2.6,
+     "alpha": 0.95,
+     "fill": 12,
+     "fall": 0.9,
+     "color": "#8fb6ff",
+     "axis": false,
+     "marks": [
+      [
+       1.54,
+       1.55
+      ]
+     ],
+     "steps": [
+      0,
+      1,
+      1
+     ],
+     "tickSize": 2.2,
+     "tickAlpha": 0.55,
+     "markStep": 2
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "pos": [
+    310,
+    -412,
+    0
+   ],
+   "look": {
+    "target": [
+     5.55,
+     1.5,
+     0
+    ],
+    "dist": 11,
+    "yaw": 0,
+    "pitch": 2,
+    "sway": 0.8
+   },
+   "objects": [
+    {
+     "type": "page",
+     "src": "/figures/GellMannPhoto.png",
+     "pos": [
+      0,
+      3.99,
+      0
+     ],
+     "width": 1.6,
+     "height": 2.42,
+     "tone": "#6c7076",
+     "halo": false
+    },
+    {
+     "type": "page",
+     "src": "/figures/Gell-Mann.png",
+     "pos": [
+      4.9,
+      3.4625,
+      0
+     ],
+     "width": 7.6,
+     "height": 3.475,
+     "paper": "#f4f1ea",
+     "tone": "#6c7076",
+     "halo": false
+    },
+    {
+     "type": "page",
+     "src": "/figures/ZweigPhoto.png",
+     "pos": [
+      0,
+      -0.585,
+      0
+     ],
+     "width": 1.6,
+     "height": 2.27,
+     "tone": "#6c7076",
+     "halo": false
+    },
+    {
+     "type": "page",
+     "src": "/figures/Zweig.png",
+     "pos": [
+      4.9,
+      -0.4825,
+      0
+     ],
+     "width": 7.6,
+     "height": 2.065,
+     "paper": "#f4f1ea",
+     "tone": "#6c7076",
+     "halo": false
+    },
+    {
+     "type": "label",
+     "text": "Gell-Mann",
+     "pos": [
+      -0.5,
+      2.3,
+      0
+     ],
+     "height": 0.65,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "label",
+     "text": "Zweig",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "height": 0.65,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "kpentaquark",
+     "name": "pq5",
+     "pos": [
+      11.1,
+      1.0,
+      0.6
+     ],
+     "spread": 0.85,
+     "radius": 0.38,
+     "sea": 2500,
+     "bag": 4000,
+     "flat": true
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "pos": [
+    380,
+    -412,
+    0
+   ],
+   "look": {
+    "target": [
+     0,
+     -0.2,
+     0
+    ],
+    "dist": 18.5,
+    "yaw": 0,
+    "pitch": 28,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "pentaquark-cc",
+     "name": "pqcc",
+     "pos": [
+      0,
+      7.5,
+      0
+     ],
+     "spread": 2.9,
+     "radius": 1.05,
+     "heavy": 1.25,
+     "grains": 8000,
+     "gluon": 2800,
+     "loops": 4,
+     "sea": 12000,
+     "bag": 26000,
+     "size": 0.8,
+     "alpha": 0.7,
+     "gluonSize": 0.55,
+     "gluonAlpha": 0.9,
+     "spin": 0.16,
+     "tumble": 0.35,
+     "orbit": 1,
+     "crisp": true
+    },
+    {
+     "type": "interior",
+     "name": "inside",
+     "kind": "molecule",
+     "pos": [
+      -5.8,
+      0,
+      -3.4
+     ]
+    },
+    {
+     "type": "interior",
+     "name": "inside",
+     "kind": "compact",
+     "pos": [
+      0,
+      0,
+      6.7
+     ]
+    },
+    {
+     "type": "interior",
+     "name": "inside",
+     "kind": "hadroquarkonium",
+     "pos": [
+      5.8,
+      0,
+      -3.4
+     ]
+    },
+    {
+     "type": "label",
+     "text": "molecule",
+     "pos": [
+      -5.8,
+      -2.9,
+      -3.4
+     ],
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "label",
+     "text": "compact",
+     "pos": [
+      0,
+      -2.9,
+      6.7
+     ],
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    },
+    {
+     "type": "label",
+     "text": "hadroquarkonium",
+     "pos": [
+      5.8,
+      -2.9,
+      -3.4
+     ],
+     "height": 0.85,
+     "color": "#cfeaff",
+     "upper": false,
+     "tracking": 0.06
+    }
+   ]
   }
+ ],
+ "poses": {
+  "proton": {
+   "station": "families",
+   "offset": [
+    3.8,
+    0,
+    0
+   ],
+   "dist": 7.7,
+   "yaw": 0,
+   "pitch": 0,
+   "sway": 0
+  },
+  "lhcb": {
+   "at": [
+    11.5,
+    -401.5,
+    0
+   ],
+   "dist": 28,
+   "yaw": -24,
+   "pitch": 10
+  },
+  "pq": {
+   "at": [
+    380,
+    -404.5,
+    0
+   ],
+   "dist": 9.5,
+   "yaw": -18,
+   "pitch": 7
+  }
+ }
 }

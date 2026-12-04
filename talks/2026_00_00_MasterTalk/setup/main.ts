@@ -48,6 +48,19 @@ import { installPentaquark } from './pentaquark.js'
 // anti-Λb⁰ → J/ψ p̄ K⁺ candidate, m(J/ψ p̄) = 4437.5 MeV. Provenance and the
 // candidate's tracks: setup/data/candidate-lb.json; extraction in
 // ~/talks/.cache/opendata/mastertalk-event/.
+// Act 4 (4 Dec 2026): Tokyo's pieces, copied with a provenance header each (CLAUDE.md, "Talk-owned code"): the colour-charge
+// pentaquark `pentaquark-cc` and the three interiors (`interior`, with a step), the Dalitz plot in 3D, the data take's loop,
+// drift and end labels; and the talk's cues on the act's bed: the clip's hit on a downbeat (<ClipCue>), the heartbeats
+// (<HeartCue>), the grains' landing ticks (<FillTicks>)
+import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
+import { installInteriors } from './interiors.js'
+import Dalitz3D from './Dalitz3D.vue'
+import ClipLoop from './ClipLoop.vue'
+import EndDrift from './EndDrift.vue'
+import AtClipEnd from './AtClipEnd.vue'
+import ClipCue from './ClipCue.vue'
+import HeartCue from './HeartCue.vue'
+import FillTicks from './FillTicks.vue'
 import EVENT_LB from './data/event-lb.json'
 
 // The MasterTalk's pieces, registered before the stage boots: the histogram
@@ -71,6 +84,8 @@ export default ({ app, router }) => {
   installTriplet(registerBuilder)
   installPentaquark(registerBuilder)
   installOffshoot(registerBuilder)   // the inventions' strands (setup/offshoot.js)
+  installPentaquarkCC(registerBuilder)   // `pentaquark-cc`, Act 4's close-up (setup/pentaquarkcc.js, Tokyo's)
+  installInteriors(registerBuilder)   // `interior`, Act 4's three pictures (setup/interiors.js, Tokyo's)
   installFunnel(registerBuilder)   // the Universe's history in grains (setup/funnel.js)
   installCosmos(registerBuilder)   // the web round the zoom's last frame (setup/cosmos.js)
   installGlobe(registerBuilder)   // `collab-globe`, Act 3's globe of institutes (setup/globe.js)
@@ -88,4 +103,11 @@ export default ({ app, router }) => {
   app.component('FunnelMorph', FunnelMorph)
   app.component('DownbeatCue', DownbeatCue)
   app.component('CrossingCue', CrossingCue)
+  app.component('Dalitz3D', Dalitz3D)
+  app.component('ClipLoop', ClipLoop)
+  app.component('EndDrift', EndDrift)
+  app.component('AtClipEnd', AtClipEnd)
+  app.component('ClipCue', ClipCue)
+  app.component('HeartCue', HeartCue)
+  app.component('FillTicks', FillTicks)
 }
