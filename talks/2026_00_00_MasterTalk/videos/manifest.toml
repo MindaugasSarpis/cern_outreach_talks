@@ -211,11 +211,12 @@ silent): the module, its cold box, the Lithuanian flag written by the light inje
 the recorded close's first (mt_close.mp4). Never a plain videos:sync."""
 
 [[videos]]
-name     = "mt_close.mp4"
+name     = "mt_close_blue.mp4"
 profile  = "remux"   # the raw is the web encode itself (x264 crf 18, at most 8 Mbit/s, aq-mode 3; AAC copied)
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
+Recoloured (4 Dec, decision 75, videos/clips/close_blue.sh): from 36 s the FCC ring's orange and the red shafts moved to light blue (hue 218) by a 3D LUT on saturated reds, oranges and yellows; 0-36 s untouched, so the flag keeps its colours; x264 crf 18, at most 7.5 Mbit/s; the audio copied (same md5), the frames the same 3750, so the hit is where it was. \
 The Close, beat C.3 (4 Dec), 75 s, 1080p50: Užsikrauk karjerai's live close (its slide 16) recorded on that deck's v0.8.3 \
 pin from a scratch copy (Licėjus' recipe of 1 Dec: VITE_VIDEOS_LOCAL_FIRST=1, lis_flag_50.mp4 in public/videos, \
 slidev-stage-record --slides 16 --clicks all --hold 75 --max 75, d3d12), with the copy's changes: the ring labels in \
@@ -225,23 +226,25 @@ the low hit, -16 LUFS): the take matches close6's picture frame for frame (SSIM 
 on the same frame), so the hit lands where it did. Played at volume 0.5. The take and the scratch copy are not kept."""
 
 [[videos]]
-name     = "mt_close_thanks.mp4"
+name     = "mt_close_thanks_blue.mp4"
 profile  = "remux"   # the raw is the web encode itself
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
+Recoloured (4 Dec, decision 75, videos/clips/close_blue.sh): the whole clip through the same LUT, the CMS tracks and the shafts gold/red to light blue; audio copied (same md5). \
 The Close, beat C.4 (4 Dec), 43 s: the same recording after its click (16-c1.mp4) from 1.8 s: the CMS collision over \
 the FCC's middle at 0.70 s, its debris gathering into "Thank you" (the copy's word builder: after the gather every grain \
 drifts, a sixth orbit the word, a tenth stream out as sparks and return). Its sound is Licėjus' close_thanks6.mp4's \
 (Starfire's 2:54.85 downbeat on the collision at 0.70 s, the hit, out over 40-43 s, -16 LUFS), copied as is. Volume 0.55."""
 
 [[videos]]
-name     = "mt_close_loop.mp4"
+name     = "mt_close_loop_blue.mp4"
 profile  = "remux"   # the raw is the web encode itself
 used_in  = ["deck"]
 loudnorm = false
 notes    = """\
-The thanks clip's loop (no sound): the click take's 44.8-69.8 s (the frame after mt_close_thanks.mp4's last), its last \
+Recoloured (4 Dec, decision 75): the same LUT on the whole loop. \
+The thanks clip's loop (no sound): the click take's 44.8-69.8 s (the frame after mt_close_thanks_blue.mp4's last), its last \
 2 s cross-faded into its first 2 s. <ClipLoop> starts it as the clip ends; the credits page plays it too."""
 
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost

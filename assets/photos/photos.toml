@@ -387,3 +387,21 @@ licence = "NASA/JPL image use policy (https://www.jpl.nasa.gov/jpl-image-use-pol
 credit = "Opportunity: NASA/JPL-Caltech/Cornell/ASU"
 verified_on = "2026-12-03"
 px = [1024, 1024]
+
+[[photo]]
+subject = "Artemis II launch: SLS and Orion lift off from Launch Complex 39B, Kennedy Space Center, 1 April 2026, 6:35 p.m. EDT (NASA ID SLS_MAF_20260401_ArtemisIILaunch_05, https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIILaunch_05, matched by thumbnail); MasterTalk's and Innoday's hero_artemis.jpg is a 2400 px copy"
+file = "artemis-ii-launch-2026.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:Artemis_II_launch_(SLS_MAF_20260401_ArtemisIILaunch_05).jpg"
+licence = "Public domain (NASA media, not subject to copyright in the US; NASA acknowledged as the source)"
+credit = "Photo: NASA/Michael DeMocker"
+verified_on = "2026-12-04"
+px = [3840, 2560]
+
+[[photo]]
+subject = "The HL-LHC superconducting link (MgB2) demonstrator on its test bench in SM18, April 2019, matched by thumbnail; MasterTalk's and Innoday's hero_cold.jpg is a 1600 px copy"
+file = "superconducting-link-sm18-2019.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-201904-080-8"
+licence = "CERN terms (non-commercial)"
+credit = "Photo: Maximilien Brice/CERN"
+verified_on = "2026-12-04"
+px = [1440, 960]

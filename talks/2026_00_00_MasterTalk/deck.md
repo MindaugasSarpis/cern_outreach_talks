@@ -931,7 +931,7 @@ steps: { gpet: 2 }
 
 <!--
 Picture: the strand from the detectors' side to two pictures: a PET-CT scanner (left; the first PET image at CERN, of a mouse, early summer 1977: PET was not invented at CERN, but CERN's detector and reconstruction work fed it) and NASA's Artemis rocket (right; Timepix, 2006, from CERN's hybrid pixel chips, counts radiation on Artemis; LHCb's VELO reads out with VeloPix, built on Timepix3).
-Sources: the facts above. Photos: a PET-CT scanner room at CERMEP, Lyon, by Romainbehar, CC0 (Wikimedia Commons); Artemis, NASA (public domain).
+Sources: the facts above. Photos: a PET-CT scanner room at CERMEP, Lyon, by Romainbehar, CC0 (Wikimedia Commons); Artemis II launch, NASA/Michael DeMocker (public domain; NASA ID SLS_MAF_20260401_ArtemisIILaunch_05).
 
 (~2.5 min)
 -->
@@ -975,7 +975,7 @@ steps: { gcold: 2 }
 
 <!--
 Picture: the strand from the cold magnets' side to CERN's MgB₂ superconducting line in its test stand: built for the HL-LHC, in early 2014 it carried a record 20 kA at 24 K; the same technology went into a line tested with Airbus.
-Sources: the facts above. Photo: Maximilien Brice/CERN.
+Sources: the facts above. Photo: the superconducting link demonstrator in SM18, April 2019, Maximilien Brice/CERN (CERN-PHOTO-201904-080-8).
 
 (~1.5 min)
 -->
@@ -1096,8 +1096,8 @@ Sources: the facts above; the clip: Innoday's render, cut by Užsikrauk karjerai
 space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the take
 ---
 
-<!-- Beat C.3: the recorded close (mt_close.mp4, 75 s, with its sound mixed offline): it starts on the flag clip's last frame; the flag's grains fall into LHCb's point cloud, the camera draws back past a 1.83 m person, LHCb's collision crosses on Starfire's 1:37.38 arrival (18.75 s), the crossings come faster until the detector glows, then the climb out of the cavern to the LHC and the FCC rings, 27 km and 90.7 km. Užsikrauk karjerai's live close recorded on its own pin with English labels (notes/storyboard-v2.md, "Built (Act 5, Close)"). No advance-on-end: it holds on its last frame. -->
-<VideoPlayer src="mt_close.mp4" :controls="false" :volume="0.5" transition="cut" />
+<!-- Beat C.3: the recorded close (mt_close_blue.mp4, 75 s, with its sound mixed offline): it starts on the flag clip's last frame; the flag's grains fall into LHCb's point cloud, the camera draws back past a 1.83 m person, LHCb's collision crosses on Starfire's 1:37.38 arrival (18.75 s), the crossings come faster until the detector glows, then the climb out of the cavern to the LHC and the FCC rings, 27 km and 90.7 km. Užsikrauk karjerai's live close recorded on its own pin with English labels (notes/storyboard-v2.md, "Built (Act 5, Close)"). No advance-on-end: it holds on its last frame. -->
+<VideoPlayer src="mt_close_blue.mp4" :controls="false" :volume="0.5" transition="cut" />
 <Clock off />
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis -->
@@ -1113,10 +1113,10 @@ Sources: the facts above (the FCC feasibility study, 31 Mar 2025: 90.7 km). The 
 space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }
 ---
 
-<!-- Beat C.4: the same take after its click (mt_close_thanks.mp4, 43 s, its sound mixed offline): the camera to the FCC's middle, a CMS collision crossing on Starfire's 2:54.85 downbeat (0.70 s), its debris gathering into "Thank you", the grains drifting, some orbiting the word, a few streaming out and back; then its loop (<ClipLoop>, mt_close_loop.mp4). A cut from the close's last frame (the same take, the camera's flight to the word cut off: its first 1.8 s). -->
-<VideoPlayer src="mt_close_thanks.mp4" :controls="false" :volume="0.55" transition="fade" />
-<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="mt_close_loop.mp4" muted loop />) -->
-<ClipLoop src="mt_close_loop.mp4" />
+<!-- Beat C.4: the same take after its click (mt_close_thanks_blue.mp4, 43 s, its sound mixed offline): the camera to the FCC's middle, a CMS collision crossing on Starfire's 2:54.85 downbeat (0.70 s), its debris gathering into "Thank you", the grains drifting, some orbiting the word, a few streaming out and back; then its loop (<ClipLoop>, mt_close_loop_blue.mp4). A cut from the close's last frame (the same take, the camera's flight to the word cut off: its first 1.8 s). -->
+<VideoPlayer src="mt_close_thanks_blue.mp4" :controls="false" :volume="0.55" transition="fade" />
+<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="mt_close_loop_blue.mp4" muted loop />) -->
+<ClipLoop src="mt_close_loop_blue.mp4" />
 <Clock off />
 
 <!-- facts: cern-fcc-study -->
@@ -1134,7 +1134,7 @@ space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1,
 steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
 ---
 
-<VideoPlayer src="mt_close_loop.mp4" muted loop :controls="false" transition="fade" />
+<VideoPlayer src="mt_close_loop_blue.mp4" muted loop :controls="false" transition="fade" />
 <Clock off />
 
 <div class="credits credit">
@@ -1146,7 +1146,7 @@ steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, t
   globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
   collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
   J/ψ p spectrum and Dalitz plot: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
-  first web server: Patrice Loïez/CERN, CC BY-SA 4.0 · touchscreen: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · PET-CT scanner: Romainbehar, CC0 · Artemis: NASA (public domain) ·
+  first web server: Patrice Loïez/CERN, CC BY-SA 4.0 · touchscreen: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · PET-CT scanner: Romainbehar, CC0 · Artemis II: NASA/Michael DeMocker (public domain) ·
   Europe and Lithuania: Natural Earth (public domain) · the close's map: © OpenStreetMap contributors (ODbL) · CMS collision: CERN Open Data, record 300 (CC0) · SciFi module and the close: after Innoday and Užsikrauk karjerai (Blender; LHCb geometry above) ·
   music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
 </div>
