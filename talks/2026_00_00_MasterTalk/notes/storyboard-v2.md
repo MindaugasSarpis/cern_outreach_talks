@@ -485,3 +485,88 @@ web whole and `starfire_act2.m4a` playing; `+` / `-` the master level (the music
 block at 40–52 s of the flight): rc.5's `look: 'world'` has no border feather (Karjera's `aEdge` did); for the
 engine (rc.6), not a talk-owned copy. Plates: the release's `NN-plate.mp4` are the 3 Dec order's; record them
 after the rc.6 pin (slides 1, 3, 5, 6).
+
+---
+
+## Built (B3), 4 Dec: Act 2
+
+The deck is slides 1–10 and the credits (11), then the 24 hidden slides kept for later acts. What B3 settled or
+changed against the plan above:
+
+**Slide 6, the morph** (`setup/FunnelMorph.vue`, `setup/funnel.js` adapted, `setup/cosmos.js`). `funnelSeq.at` is
+the slide before FunnelMorph's own (null until it mounts: the funnel on no slide); `span` 2 shows the funnel on 6 and
+7. The cosmos's 200 000 grains nearest the knot (by their distance from it, `aDist`) fly into the funnel, placed by
+`funnelSeq.targetsPolar` (the distance's rank is the place in the history, the knot first; the angle round the view
+axis is kept); the other 80 000 fade over the morph's first 1.35 s. The cosmos registers its points as
+`funnelSeq.source`, which sets their `uMorph` and `uHand` in every mode, so a funnel that stands hides the cosmos
+however the slide is reached. STEPS: morph 0–5.4 s, body 4.4–7.0, fade 5.2–7.6, mesh 7.0–9.0. The start is a
+`music.accent` on `starfire_act2` at the first downbeat the bars file marks heard at least 0.3 s ahead (the next grid
+downbeat if that is more than 6.6 s away); the settle (`sfx.settle`, 0.4) and the number at the downbeat three bars on
+(`downbeats[i + 3]`); a swell (0.6, 5.4 s up, 3.6 s down) under the morph; `space.clock: music` keeps the world and
+its STEPS on the track. Any other arrival finds the funnel whole and the number shown; without music the morph starts
+0.6 s in. The targets are worked out 1.2 s after the Cassini slide is reached (the world black under the clip), or on
+the way to 6. Hidden, the funnel's 212 982 grains have an empty draw range (its CMB picture still warms).
+
+The camera: storyboard 12 / 16 / 24 s became **7 / 14 / 22 s** (first key at 2 s, dist 21, from where slide 5's
+drift leaves it). Seen from the web's pose the funnel is 60–84 units away and about 210 px wide: with the hold to 12 s
+the mesh landed end-on and small; now the camera swings out to the side while the funnel's own grains and its mesh
+land. Undo: the keys on slide 6.
+
+**Slide 7** as planned (Innoday 4 then 5), `steps: { cosmos: 0 }`, the number at 31 s (`<AfterFlight :delay="31">`).
+
+**Slide 8, `act2_dive_atoms.mp4`** (`videos/clips/dive_atoms.sh`, `dive_take.py`, `dive_key.py`; `riser.py` and
+`lowbang.py` copied from Licėjus): 37.8 s, not ≈45. 0–8.4 s the take (dive_take.py writes a four-slide deck: the web
+pose, deck slide 6 with `<FunnelMorph :span="3">`, deck slide 7, the dive; `slidev-stage-record --slides 4 --hold 2`,
+d3d12, 450 frames): held 1 s at slide 7's last pose, then to dist 0.6 over 6 s. A 1.6 s xfade at 6.8 s into the
+atoms animation from 70.0 s (the carbon atom fills the frame) to 116.5 s at 1.5× (`framerate=fps=50`, blended),
+31.0 s. **Its source:** CERN's "Voyage into the world of atoms" (OPEN-VIDEO-2018-007-001, 8 Mar 2018, creator Daniel
+Dominguez, © CERN, CERN's terms: videos.cern.ch's record, read 4 Dec); the library's `atoms.mp4` is a Resolve
+re-export of it (the same frames as the library's `voyage_in_to_the_world_of_atoms.mp4`). CERN also publishes a
+version without labels (OPEN-VIDEO-2018-007-003). As CERN's, it takes no credit line (house rule).
+
+The animation's end is a proton over a grey ground with its labels ("Proton 1fm", "Up Quarks", "Down Quark") and a
+scale bar. A grey sheet of grains on slide 9 would be the flat picture the owner rejected, and its "Proton 1fm" stood
+beside our 0.84 fm. So over its source 101.5–107.5 s (clip 27.8–31.8 s, the camera still) the ground, the labels and
+the bar fade to black: a pixel kept by its saturation, inside the proton's disc also by its lightness (the quarks'
+pale cores), the labels' strokes first filled from their neighbours (`dive_key.py`). Undo: drop the `dive_key.py` pipe
+in the atoms step (slide 9's still then has the grey ground).
+
+Sound: riser 1.0–6.8 s (low-passed at 500 Hz in the mix), lowbang without `--boom` 8 dB down landing at 7.6 s (the
+dissolve's middle), one measured gain to −16 LUFS (two-pass loudnorm's linear mode fell back to dynamic and landed at
+−14.8). The encode: 1890 frames, 6.4 Mbit/s, −16.1 LUFS, peak −3.6 dBFS, 30 155 422 bytes; profile `remux` (the raw
+is the web encode); published with `--only`. Numbers: 0.1 nm 8.4–13.4 s (the carbon atom), 0.84 fm from 30 s (as the
+labels fade). Its first frame stands under the player (`act2_dive_first.jpg`, `.act-under`), so the clip's own fade
+starts from the same picture. The world cuts to the `proton` pose under it.
+
+Gates: the still `act2_quarks_last.jpg` against the clip's decoded last frame **0.9933**; the under-still against
+frame 0, 0.9875; frame 0 against the take's, 0.9971.
+
+**Slide 9.** `<StageTakeover :n="300000" :near="7.2" :far="8.2" turned="cloud">` (overlay look). The named pose
+`proton` (station `families` + [3.8, 0, 0], dist 7.7): the clip's quarks stand 196 px from their centroid at
+(959, 544), the triplet's spread 1.3 at fov 50 gives that at 7.7. The baryon's colours follow the clip's quarks (top
+green, lower left blue, lower right red) and its `delay` is 0.2 s. With the takeover's default depth (14–46) the
+pull-back showed six quarks, the picture's behind the triplet's; in the triplet's plane they stay one proton.
+`<DownbeatCue :after="2.85" :set="{ baryon: 1 }" sound="converge">` sets the baryon, the chord and the numbers on the
+first heard downbeat 2.85 s (the still's hold and dissolve) or more after entry.
+
+**Slide 10**: a 3 s flight (first key at 3 s) to the families station, dist 10, then to dist 11, yaw 6 by 60 s;
+`steps: { meson: 1, baryon: 1 }`; the bed at 0.2. **Credits** stand at slide 10's last pose (dim 0.7, the recipes
+resting behind), and gain the Planck line.
+
+**Measured on a local build** (Playwright, d3d12 on the RTX 5080, 1920×1080, `VITE_VIDEOS_LOCAL_FIRST=1`):
+
+| | |
+|---|---|
+| the morph's start against its downbeat | music clock 15.0097 s at the call, downbeat 15.002 s (heard): **+7.7 ms** (the first run +10.7 ms) |
+| the mesh's settle | 24.019 s against 24.004 s: +15 ms |
+| slide 9's chord | 75.0217 s against 75.013 s: +8.7 ms |
+| grains at the hand-over | the cosmos 280 000 + the funnel 212 982 = **492 982** Act 2 grains; with the rest of the scene about 827 000 points (computed: those and the 333 998 measured lit on slides 8 and 9, the dust and other stations' undriven forms; before B3's empty draw range the hidden funnel's 212 982 were sent through the vertex shader on every slide, the parked one too) |
+| 7 → 8 (SSIM, luma) | slide 7's last frame against slide 8 at the press **0.943** (0.958 without the number's corner), 0.893 half a second into the clip (the map's fine grain and the twinkle; to the eye the same picture); against the clip's decoded frame 0, 0.965 (0.982) |
+| 8 → 9 | slide 8 at the clip's end against slide 9 at the press **0.962** (0.968 without the numbers' corner); slide 9 at 0.5 s against the still 0.996 |
+
+Walked 1 → 11 and back 11 → 5; each slide loaded directly (`#/1` … `#/11`): the funnel hidden on 1–5 and 8–11 and
+whole on 6 and 7 (the number shown on 6), the cosmos whole on 5, the triplets present on 9 (baryon) and 10 (both);
+nothing thrown but the headless "Wake Lock permission request denied", and media requests aborted on leaving a slide.
+
+**Open after B3.** Back from the credits the bed stays off (StageSoundtrack's `start` begins only on a forward
+arrival). Plates for 6–11 after the rc.6 pin. `dive_take.py` finds slide 7's last key by its time (`- [30, …`).

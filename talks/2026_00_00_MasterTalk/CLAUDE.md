@@ -214,6 +214,16 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   joins; the engine's master `+` `-` `0`. Lint 0/0, `pnpm talk check` ok, review shots of slides 1–6, a
   Playwright walk 1→5 and back on a local build. Plates not recorded (after the rc.6 pin), nothing published.
   Next: B3, Act 2 (slides 6–10).
+- 4 Dec, B3: Act 2 built (`notes/storyboard-v2.md`, "Built (B3)"); not deployed. 6 the web's grains pour into the
+  funnel on Starfire's heard downbeat (`<FunnelMorph>`: 200 000 cosmos grains fly, the mesh and 13 800 000 000 years
+  three bars later with a low settle), 7 down the funnel to the CMB disk (380 000 years), 8 `act2_dive_atoms.mp4`
+  (37.8 s: a take of this deck diving into the disk, a dissolve inside the clip into CERN's "Voyage into the world of
+  atoms" at 1.5×, its grey ground fading to black round the proton; 0.1 nm, 0.84 fm; published with `--only`),
+  9 the proton (the engine's takeover, 300 000 grains, overlay look; the baryon `triplet` gathering on a downbeat with
+  three tones into one chord; 3 quarks, 1 %), 10 the meson beside the proton, 11 the credits (+ the Planck line). The
+  funnel un-parked: no slide-number literal left in setup/. Lint 0/0, `pnpm talk check` ok, review shots, a Playwright
+  walk 1→11 and back to 5 and direct loads of 1–11; the morph lands 7.7 ms after its downbeat. Plates not recorded
+  (after the rc.6 pin). Next: the owner's reaction to Acts 1–2; rc.6; plates 1, 3, 5–11.
 
 ## Arc
 
@@ -283,7 +293,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   (registered as `funnel`, station `funnel` in space.json; `funnelSeq.span`, new
   here, shows it for that many slides after `funnelSeq.at`, the takeover's slide, and hides it again
   after, since the peak's slides look its way),
-  `afterCover.js` (the CMB decode waits until slide 4: `slideOf(to.path) >= 4`, a literal), `AfterFlight.vue`,
+  `afterCover.js` (the CMB decode's latch; since B3 its slide comes from `funnelSeq.at` at run time), `AfterFlight.vue`,
   `Soundtrack.vue` + `soundLevel.js` (Innoday's player, Starfire's bed in
   public/audio, `+`/`-`), `slideHooks.js` (an onSlideEnter that does not re-run on
   a click), `view.js`. public/figures: `opener_last.jpg`, the CMB pictures.
@@ -330,20 +340,32 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - Music files: `public/audio/wonder_out.m4a` (Act 1, `videos/music/wonder_out.py`), `starfire_act2.m4a` (Act 2,
   the bed from 81.834 s, `videos/music/starfire_act2.py`), `starfire_bed.m4a` (the hidden slides).
 - `styles/index.css` (4 Dec): `.nums.stack` (numbers in one place), `.act-under` (a clip's frame 0 under its player).
-- Parked funnel (3 Dec): in setup/main.ts `funnelSeq.at = Number.MAX_SAFE_INTEGER` (so `shows(n)` is
-  never true: the funnel shows on no slide) and `armAfterCover(router)` is not called (the CMB decode
-  latch never flips, so the disk is not warmed). The funnel's slides are hidden until Act 2. Un-parking
-  means re-deriving `funnelSeq.at` and afterCover's slide number from Act 2's deck slide, not only
-  restoring the old lines (they would fire the CMB decode and show the funnel inside Act 1).
+- Un-parked funnel (B3, 4 Dec; parked 3 Dec): `funnelSeq.at` starts null (the funnel on no slide) and
+  `<FunnelMorph>` sets it to the slide before its own, `span` 2; afterCover's latch flips on the slide before that
+  (the Cassini clip), read from `funnelSeq.at` at run time (`armAfterCover(router, from)`, `checkAfterCover(n)`).
+- `setup/funnel.js` (B3 adaptation of Karjera's 24 Oct copy): `funnelSeq.source` (the cosmos's points, driven in
+  every mode through `uMorph` and `uHand`), `targetsPolar(rho, th, n)` (the cosmos's grains by distance from the knot
+  and angle), `place()` split out of `targets()`, STEPS 0–5.4 / 4.4–7.0 / 5.2–7.6 / 7.0–9.0 s (the mesh on the third
+  Starfire downbeat), `sync()` keyed on the hash and `at`, an empty draw range while hidden.
+- `setup/cosmos.js` (B3): the morph in the grains' shader (Karjera's takeover.js VERT, its disk check and
+  `diskCheck`), `prepareCosmosMorph()` (the 200 000 nearest the knot fly, `MOVERS`), `uHand`.
+- `setup/FunnelMorph.vue` (B3): on slide 6, the morph on the next heard downbeat of `starfire_act2` (`music.accent`),
+  the settle and its slot (the number) three bars later; whole on any other arrival; `window.__mtMorph`,
+  `window.__mtFunnel` for the walk. `:span` 3 in the dive's take deck.
+- `setup/DownbeatCue.vue` (B3): on slide 9, steps, a sound (`converge`) and its slot on the first heard downbeat at
+  least `after` s in. `setup/bars.js`: a bars file's downbeats and `nextDownbeat()`.
+- `videos/clips/dive_atoms.sh`, `dive_take.py`, `dive_key.py`, `riser.py`, `lowbang.py` (B3): slide 8's clip
+  (manifest `act2_dive_atoms.mp4`; the take deck, the key to black, the sound). `space.json`: the named pose
+  `proton`; the baryon's colours follow the clip's quarks, `delay` 0.2.
 - Pictures in templates are written `src="/figures/…"` (4 Dec). Before rc.4 the venue build pointed
   root-absolute `/figures` paths above the zip folder and the slide went black over file://, so the
   talk wrote `:src="'figures/…'"`; rc.4 fixed `src`, rc.5 CSS `url(/…)`, and the workaround is gone.
-- Slide-number literals (each must be re-derived whenever slides are inserted): afterCover.js's slide 4
-  (`>= 4`, not armed: Cassini is slide 4 since 4 Dec, the slide storyboard v2 arms the CMB decode under; B3
-  finds it at run time); `funnelSeq`'s default `at: 3` (setup/funnel.js:519–520; parked in main.ts until B3's
-  FunnelMorph sets it from its own slide); the plate names `NN-plate.mp4` on the release, still the 3 Dec order's
-  (01, 04, 11–17: re-record after the rc.6 pin with `pnpm talk record mastertalk --plates`, publish with
-  `--only`). The slides' `steps: { cosmos }` and slide 5's path are per slide, no numbers.
+- Slide-number literals (each must be re-derived whenever slides are inserted): none left in setup/ (B3, 4 Dec):
+  `funnelSeq.at` comes from `<FunnelMorph>`'s own slide and afterCover's latch from `funnelSeq.at`. Left: the plate
+  names `NN-plate.mp4` on the release, still the 3 Dec order's (01, 04, 11–17: re-record after the rc.6 pin with
+  `pnpm talk record mastertalk --plates`, publish with `--only`); the dive's take deck (`videos/clips/dive_take.py`)
+  records its own slide 4 and finds deck slide 7's last key by its time (`- [30, …`). The slides' `steps:` and paths
+  are per slide, no numbers.
 - `package.json`: both addons pinned v1.0.0-rc.5 (4 Dec); `stage:check --types
   lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark,cosmos`
   (`cosmos` 4 Dec; the shared builder and this talk's registered builders; keep it equal to package.json).
@@ -493,6 +515,23 @@ The owner's decisions, dated, newest last.
       if the owner asks for it by name.
   12. The engine's music player only: `Soundtrack.vue`, `soundLevel.js` and `installSoundKeys()` unregistered,
       the engine's master `+` `-` `0`. Undo: the files are in git; register them again in setup/main.ts.
+- 2026-12-04, B3 (the builder's calls on storyboard v2 for Act 2; the owner can overrule each), with their undos:
+  13. Slide 6's camera holds to 7 s, not 12, and reaches the side view at 14 s, not 16: end-on from the web's pose
+      the funnel is about 210 px wide and the mesh landed unseen. Undo: the keys on slide 6 (12 / 16 / 24 s).
+  14. The dive clip is 37.8 s, not ≈45: the take 8.4 s, the animation from its carbon atom (70.0 s) to 116.5 s at
+      1.5×. Undo: an earlier start in `dive_atoms.sh` (66 s: the molecules), or 1.25×.
+  15. The animation's grey ground, labels and scale bar fade to black over clip 27.8–31.8 s (`dive_key.py`), so
+      slide 9's grains stand on the world's black and its "Proton 1fm" is gone before our 0.84 fm. Undo: drop the
+      key from the atoms step (CERN also has a version without labels, OPEN-VIDEO-2018-007-003, not fetched).
+  16. The atoms animation is CERN's, so no credit line (house rule), though the brief listed one. Undo: a line on
+      the credits slide.
+  17. Slide 9's picture lies in the triplet's plane (`near` 7.2, `far` 8.2, `turned: cloud`): in the default depth
+      the pull-back showed six quarks. Undo: drop the three props.
+  18. The baryon's quark colours follow the clip's (top green, lower left blue, lower right red). Undo: the
+      `colors` on `baryon` in space.json.
+  19. 0.84 fm appears at 30 s of the clip (as the labels fade), 0.1 nm at 8.4–13.4 s. Undo: the `AtClip`s on slide 8.
+  20. The credits stand at slide 10's last pose (the recipes resting behind at dim 0.7), not the web's. Undo: the
+      credits' `space`.
 
 ## To lift into the engine
 
@@ -507,6 +546,12 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
 - `setup/AtClip.vue` with `:until`: numbers at a clip's time codes (with `music.accent` for the music's).
 - `setup/WebCues.vue`'s guard: a `music.accent` call that checks its slide and the clip (rc.6 fixes the early
   call on a stopped track).
+- `setup/FunnelMorph.vue` with the adapted `setup/funnel.js` (and the cosmos's morph in `setup/cosmos.js`): a grain
+  morph from one world object into another, started on a music downbeat the bars file marks heard, landing three
+  bars later; the target slide found from the component's own slide; a source driven in every mode so direct loads
+  never show both. With them `setup/bars.js` / `DownbeatCue.vue` (cues on heard downbeats) and the take-deck recipe
+  of `videos/clips/dive_take.py` (a recorded take that starts on a live slide's last frame).
+- Hidden forms with an empty draw range: the parked funnel cost 212 982 vertices a frame on every slide.
 
 ## Open for the owner
 
