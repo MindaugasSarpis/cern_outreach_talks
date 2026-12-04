@@ -844,6 +844,27 @@ The owner's decisions, dated, newest last.
   74. Removed hidden slides: the two inventions prototypes (now Act 5), the hidden road and dive (now 36–37) and the hidden
       flag (now 38, with Karjera's cut); the `timepix` offshoot at `opening`. The pilot's stations 9–11 stay hidden after the
       credits (decision 56). Undo: git 182fa52.
+  75. (Final pass, 4 Dec) Never gold in the Close: `mt_close_blue.mp4`, `mt_close_thanks_blue.mp4` and
+      `mt_close_loop_blue.mp4` replace the three Karjera-take clips on slides 39–41 (`videos/clips/close_blue.sh`). A 3D LUT
+      (`close_blue_lut.py`, 65³) moves saturated reds, oranges and yellows (hue about 315°–75°, saturation above about 0.2)
+      to light blue (hue 218°, #7fa9ff–#cfe2ff, the pixel's value kept): the FCC ring's orange dashes, the red shafts, the
+      CMS event's gold tracks and its flash. On the close only from 36 s: the flag's grains and the small flag in the
+      detector (0–35 s) keep their colours, and no warm pixel above 0.01 % of the frame shows between 3 and 36 s anyway.
+      Saturated warm pixels after the flag: 3.5–4 % of the frame before, ≤ 0.01 % after. Audio stream-copied (same md5),
+      frame counts unchanged (3750, 2150, 1150), so Starfire's arrival (18.758 s) and the 2:54.85 downbeat (0.70 s) land on
+      the same frames. x264 crf 18 at most 7.5 Mbit/s (7.3, 7.8, 7.7 Mbit/s overall). Joins (last → first frame, SSIM,
+      original → blue): flag → close 0.973 → 0.968, close → thanks 0.443 → 0.467 (a fade, decision 72), thanks → loop
+      0.943 → 0.935, loop → itself 0.916 → 0.902. Published with `--only`; the old three assets stay on the release.
+      Alternatives: ffmpeg `huesaturation` (one hue rotation sends reds to cyan and golds to violet); a native rc.7 close
+      (a day). Undo: the three names back in the deck and the manifest (the old assets are on the release, the raws in the
+      raw bank).
+  76. Act 5's two photo records (`assets/photos/photos.toml`), each matched to the deck's copy by a thumbnail:
+      `hero_artemis.jpg` is NASA's SLS_MAF_20260401_ArtemisIILaunch_05 (Artemis II's launch, 1 Apr 2026, NASA/Michael
+      DeMocker; public domain per NASA's media guidelines and its Commons record), so the credits page now names DeMocker;
+      `hero_cold.jpg` is CERN-PHOTO-201904-080-8 (the HL-LHC superconducting link demonstrator on its SM18 test bench, April
+      2019, Maximilien Brice/CERN, CERN terms, no line on the credits by the house rule). Both licences usable: no swap.
+      The photo is the 2019 MgB₂ demonstrator, while slide 34's number is the 2014 record (the same line's technology).
+      Undo: the two records and the credits' "Artemis II: NASA/Michael DeMocker".
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -889,46 +910,41 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
 
 ## Open for the owner
 
-Kept current; each item is also under Decisions or in `notes/master.md`. Storyboard v2's own five questions (Cassini after the web, Opportunity back, advance-on-end from the
-zoom, where „Age of Wonder“ peaks by ear, the `lhcb_thanks` reel) are in `notes/storyboard-v2.md`, "Open for
-the owner".
+One list (final pass, 4 Dec): every question still open from the act reports, storyboard v2's own five and the items
+before. Answered and dropped: the spine and the length (3 Dec design), the close's English take (decision 71), the
+photo records (decision 76), the inventions' prototype (built as Act 5), Opportunity's number (out of the deck).
 
-1. The spine: answered by the 3 Dec design (the Decisions above).
-2. The length: answered by the 3 Dec design (90 minutes).
-3. The dipole clip's burned-in labels (slide 8; hidden slides, 27 Oct numbering): kept; crop if he wants.
-4. The three cut phrases (slides 11, 12, 14; hidden slides, 27 Oct numbering): restore any he wants.
-5. The close: an English take of Karjera's live close, after v0.11.
-6. Faces at the pull-back to Vilnius: who, with whose consent (storyboard).
-7. **The inventions' prototype** (slides 12 and 18; hidden slides, 27 Oct numbering): a strand grows out of the
-   part that forced the invention to its picture standing in the world. Does
-   each element carry meaning on the dense slide (Timepix over the lit
-   detector)? A yes rolls it out to the rest (superconducting lines at the
-   dipole, White Rabbit at the crossing, PET at the calorimeters, the first
-   server beside the web; the touchscreen and hadron therapy as one press).
-8. Timepix's strand leaves the VELO as its family's place in LHCb; the
-   lineage runs Medipix → Timepix (2006) → VeloPix (Timepix3-based), so the
-   strand simplifies it (the notes say so). Keep, or root it elsewhere?
-9. Licences carried over: Tokyo's Gell-Mann and Zweig portraits and passage
-   scans (open in Tokyo); the funnel's CMB colours and the flag clip's warm
-   copper are not white or light blue (inherited as they were).
-10. Act 3's still (deck slide 13 since 3 Dec, `figures/act3_cern_above.jpg`) is a frame of the
-   library's `cern_overview_short.mp4`, whose licence is not stated (earlier
-   decks show the clip uncredited, as CERN's).
-11. (4 Dec: the zoom is one clip now; its dark flight is 204–225.6 s, the music's quiet middle under it.) `act1_zoom_5_web.mp4` (deck slide 10) had about 20 s of near-black flight
-   (0:02–0:22, from the source): keep it, or trim it (a re-cut under a new name)?
-12. (4 Dec: moot while Opportunity is out of the deck, decision 3 of storyboard v2.) **Opportunity's number** (deck slide 4): "45 km" is shown, the distance it drove
-   (`opportunity-rover-distance-45-km`). The alternative is its life: "90 sols" → "5 111 sols"
-   (`opportunity-rover-design-life-90-sols`, `opportunity-rover-last-data-sol-5111`). Which one?
-   The line is Margolis's interpretation, so it is "as people put it", not "it said".
-   Why ask: on screen, 45 km breaks the act's growing ladder (12 756 km → 384 400 km → 228 000 000 km →
-   45 km → 1 400 000 000 km). The sols option, or no number at all, keeps the ladder.
+**By ear** (nobody has heard these):
+1. „Age of Wonder“'s peak (3:50 or 4:44 by its loudness) against slide 3's flare; the swell at 0.5; Starfire's cold
+   start; the funnel's settle, the triplet chord, the dive's riser and landing.
+2. Act 3–4's beds: the 105 s loop (about 11 times) and its downbeat phase; Act 4's clip and heartbeats sit on grid
+   downbeats, not heard ones.
+3. Act 5's drone at Innoday's 0.22 (not measured against −29 LUFS) and its six glints.
+4. Starfire ends with the thanks clip's mix (40–43 s); the loop and the credits are silent. Keep, or Starfire to its end?
+5. On a Mac (WebKit, not testable here): does slide 2 start its music on the press?
 
-13. (Act 5 and the Close, 4 Dec) `assets/photos/photos.toml` has no record for two of Act 5's photos, both Innoday's: the
-   Artemis launch (credited NASA, public domain; Innoday names NASA/Michael DeMocker) and the MgB₂ line (Maximilien
-   Brice/CERN, credited as CERN's). The other five are there (first web server, Stumpe, MedAustron, the PET-CT room, the
-   White Rabbit switch).
-14. The close is Karjera's take with Licėjus' sound: not this deck's own LHCb (decision 71). Its rings read "LHC 27 km" and
-   "FCC 90.7 km"; the depths are drawn about 20 times deeper than true. Nobody has heard Act 5's drone or glints yet.
+**Look**:
+6. The close is Karjera's take recoloured (decision 75), not this deck's LHCb; its depths are drawn about 20× deeper than
+   true. A native rc.7 close is about a day.
+7. Bright or dim: slide 14's vertex glow at true scale; slide 3's picture (a dim blue shaped cloud); the web on 5–6
+   (the cosmos' gain could rise); Act 4's 4.4 grid before its clicks.
+8. Joins that are fades, not the storyboard's: 24→25, 25→26 (the Dalitz plot is its own canvas), 37→38, 39→40.
+9. Burned-in labels kept: the way-in clip (CERN's names), the atoms clip's "Proton 1fm" for 4 s before our 0.84 fm,
+   the dipole clip (hidden slides).
+10. Slide 35 shows only the inventions' ring, not every station (all at once would pass 600 000 grains).
+
+**Content**:
+11. Storyboard v2: Cassini after the web; Opportunity back as a still; `advance-on-end` from the zoom into the web;
+    the English `lhcb_thanks` reel he named on 3 Dec (its file, its terms).
+12. Timepix's strand leaves the VELO (Medipix → Timepix → VeloPix, simplified): keep, or root it elsewhere?
+13. Faces at the pull-back to Vilnius: who, with whose consent.
+14. The zoom's dark flight (204–225.6 s, the music's quiet middle): keep, or trim under a new name?
+15. Hidden slides (27 Oct numbering): the three cut phrases (11, 12, 14), the dipole clip's crop.
+
+**Licences**:
+16. Tokyo's Gell-Mann and Zweig portraits and passage scans (Act 4, open in Tokyo); Act 3's still, a frame of the
+    library's `cern_overview_short.mp4` (licence not stated); HEPData's CC0, credited from the brief, not re-read.
+17. Colours inherited as they are: the funnel's CMB map and `lis_flag_50.mp4`'s warm copper (slide 38).
 
 ## Verify
 
