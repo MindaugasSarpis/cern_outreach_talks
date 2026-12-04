@@ -99,7 +99,7 @@ steps: { cosmos: 1 }   # the generated web round the frame, coming in as the cam
 ---
 
 <!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). -->
-<StageTakeover src="/figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
+<StageTakeover src="figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
 <StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" resync tail="audio/wonder_out.m4a" />
 <WebCues />
 
@@ -266,7 +266,7 @@ space:
 ---
 
 <!-- Beat 2.5: the clip's last frame (its own, SSIM gated) becomes 300 000 grains (the engine's <StageTakeover>, the overlay look: from the pose the grains are the still, an invisible switch). On the first heard downbeat after the dissolve (<DownbeatCue>, music.accent) the baryon `triplet` gathers where the clip's quarks were, three low tones glide into one chord (setup/sfx.js converge), and the numbers come; then the camera pulls back and turns. The picture's grains lie in the triplet's plane (near 7.2, far 8.2: the triplet stands 7.7 from the pose), so the picture's quarks stay under the triplet's as the camera moves (in the default 14-46 depth they stood apart: six quarks on screen); `turned: cloud` lets its dimmer grains go dark as the camera turns, so the proton's skin and the triplet remain. -->
-<StageTakeover src="/figures/act2_quarks_last.jpg" :n="300000" :near="7.2" :far="8.2" turned="cloud" alt="A proton and its three quarks" />
+<StageTakeover src="figures/act2_quarks_last.jpg" :n="300000" :near="7.2" :far="8.2" turned="cloud" alt="A proton and its three quarks" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
 
 <div class="nums scrim" style="--d1: 0s; --d2: 5s">
