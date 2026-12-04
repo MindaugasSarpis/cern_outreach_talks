@@ -14,10 +14,9 @@ videos:
   transition: fade          # no dust, no pixels (owner, 4 Dec: "The pixels remind me of early pptx"); no clip leaves by exit="push"
 stage:
   space: data/space.json
-  plugins: [lhcb]           # LHCb's Run 3 geometry as grains (the detector), fetched from the kit's geometry-lhcb release
   palette: { base: blue, bg: '#000206' }   # a true black ground, as OpenData's
   sound: { hum: false, flight: false, clip: false }   # no hum, no transition sounds (house rule); the talk's own effects (setup/sfx.js) and the collision's play
-  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920 }   # maxBufferWidth: a Retina laptop draws at most 1920 wide (Innoday, the M2)
+  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }   # maxBufferWidth: a Retina laptop draws at most 1920 wide (Innoday, the M2); density 0.1 (B3 fix): the ambient dust is 12 544 grains, not 123 904 (352²), since every slide of Acts 1-2 shows none of it (`ambient: 0`) and slide 3's 580 000 must stay under 600 000 with it; Act 3 puts it back to 1
   check: { lang: en }       # the Shift+C check in English; stage.sound.labels left at the engine's English default
   motion: floor             # under reduced motion the world runs, floored; without WebGL2 the slides' recorded plates play (root CLAUDE.md)
 title: MasterTalk
@@ -84,24 +83,24 @@ space:
   hum: false
   steady: true   # no twinkle: the grains hold the picture's light
   clock: music   # the world and the flight keep „Age of Wonder“'s time
-  cameraRate: [[0, 0], [4, 0], [6, 1]]   # still while the still lets go into grains (0.45 + 2.4 s), then into the flight
-  path:   # Innoday's flight (23 Oct) through the web in depth, storyboard v2: 29 s at dist 33, not 25.2 (Karjera's review: 25.2 went through a strand); back at the picture's viewpoint at 60 s, then a drift
+  path:   # Innoday's flight (23 Oct) through the web in depth, storyboard v2: 29 s at dist 33, not 25.2 (Karjera's review: 25.2 went through a strand); back at the picture's viewpoint at 60 s, then a drift. (rc.6, B3 fix: the first two keys hold the picture's pose while the still dissolves, 0.45 + 2.4 s, as the seamless look wants, in place of B2's cameraRate hold; every later key 3 s on, so the flight keeps its wall times)
     - [0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
-    - [8, { at: [30.6, 40.8, -86], dist: 40, yaw: 30, pitch: 10 }]
-    - [15, { at: [30.6, 40.8, -86], dist: 30, yaw: 70, pitch: 4 }]
-    - [22, { at: [10, 36, -112], dist: 34.5, yaw: 60.5, pitch: 2.5 }]
-    - [29, { at: [-10, 38, -128], dist: 33, yaw: 61.4, pitch: -6.8 }]
-    - [36, { at: [30.6, 40.8, -86], dist: 34.2, yaw: -107.1, pitch: 5.4 }]
-    - [46, { at: [30.6, 40.8, -86], dist: 54.9, yaw: -9, pitch: 5.4 }]
-    - [60, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
-    - [90, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
+    - [3, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
+    - [11, { at: [30.6, 40.8, -86], dist: 40, yaw: 30, pitch: 10 }]
+    - [18, { at: [30.6, 40.8, -86], dist: 30, yaw: 70, pitch: 4 }]
+    - [25, { at: [10, 36, -112], dist: 34.5, yaw: 60.5, pitch: 2.5 }]
+    - [32, { at: [-10, 38, -128], dist: 33, yaw: 61.4, pitch: -6.8 }]
+    - [39, { at: [30.6, 40.8, -86], dist: 34.2, yaw: -107.1, pitch: 5.4 }]
+    - [49, { at: [30.6, 40.8, -86], dist: 54.9, yaw: -9, pitch: 5.4 }]
+    - [63, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
+    - [93, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
 transition: fade   # 3 → 4: a fade through black, a real change of place (storyboard FB)
 steps: { cosmos: 1 }   # the generated web round the frame, coming in as the camera leaves the picture's viewpoint (setup/cosmos.js)
 ---
 
-<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "world"), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). -->
-<StageTakeover src="/figures/act1_web_last.jpg" look="world" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
-<StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" />
+<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). -->
+<StageTakeover src="/figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
+<StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" resync tail="audio/wonder_out.m4a" />
 <WebCues />
 
 <div class="nums scrim" style="--d1: 1s">
@@ -154,7 +153,7 @@ steps: { cosmos: 2 }   # the generated web whole, up from black over 1.5 s: Act 
 ---
 
 <!-- Beat 2.1: back at the web after Cassini, the generated web drifting. Act 2's music starts here: the Starfire bed from its downbeat 27 (bed 81.8 s, public/audio/starfire_act2.m4a), so the morph on the next slide lands on downbeats the music marks (heard from 12 s in; storyboard v2, B2). -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
 
 <!--
 Picture: the generated web round the zoom's last frame, in the frame's colours (slide 3's builder, setup/).
@@ -174,10 +173,11 @@ space:
     - [7, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
     - [14, { at: [30, 40, -116], dist: 50, yaw: -58, pitch: 12 }]
     - [22, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
+steps: { funnel: 1 }   # (B3 fix) mirrors <FunnelMorph>, which shows the funnel on 6 and 7 (funnel.js reads no step): so slidev-stage-check counts its 212 982 grains on these two slides only
 ---
 
 <!-- Beat 2.2: the web's grains pour into the funnel. <FunnelMorph> (setup/FunnelMorph.vue) starts funnel.js's morph on Starfire's next heard downbeat (music.accent on the audio clock): the 200 000 cosmos grains nearest the web's knot fly into the funnel's shape, the knot first (the Big Bang, the CMB disk, then the bell to the mouth), the other 80 000 fade; the funnel's own grains resolve, then its mesh lands three bars later with a low settle (setup/sfx.js), and the number appears. Reached any other way (a jump, a step back) the funnel stands whole. -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
 
 <div class="nums scrim" style="--d1: 0s">
   <FunnelMorph><p><b>13 800 000 000</b><span>years</span></p></FunnelMorph>
@@ -209,7 +209,7 @@ steps: { cosmos: 0 }   # the web has gone into the funnel
 ---
 
 <!-- Beat 2.3: down the funnel to the CMB disk; the number at 31 s, once the camera stands before the disk. The next slide's clip starts on this slide's last frame (a take recorded from this deck, videos/clips/dive_atoms.sh). -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
 
 <AfterFlight :delay="31">
 <div class="nums scrim" style="--d1: 0s">
@@ -229,12 +229,13 @@ Sources: ESA, Planck and the cosmic microwave background.
 
 ---
 space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the clip the world cuts to the proton's pose (the clip's quarks are where the triplet will stand), black
+steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's span), for the check's count
 ---
 
-<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
+<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003) from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
 <img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
-<VideoPlayer src="act2_dive_atoms.mp4" :volume="0.5" />
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start />
+<VideoPlayer src="act2_dive_atoms_clean.mp4" :volume="0.5" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start resync tail="audio/starfire_act2.m4a" />
 
 <div class="nums scrim stack" style="--d1: 0s">
   <AtClip :at="8.4" :until="13.4"><p><b>0.1</b><span>nm</span></p></AtClip>
@@ -244,8 +245,8 @@ space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false } 
 <!-- facts: atom-size-0-1-nm-bohr-radius, proton-charge-radius-0-84-fm-codata-2022 -->
 
 <!--
-Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 8.4-13.4 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 30 s, as the animation's own labels (its "Proton 1fm" among them) fade with its grey ground.
-Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; OPEN-VIDEO-2018-007-001) from the carbon atom through the nucleus to a proton and its quarks; its labels are the animation's own.
+Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 8.4-13.4 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 30 s, as the grey ground fades round the proton.
+Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; the version without labels, OPEN-VIDEO-2018-007-003) from the carbon atom through the nucleus to a proton and its quarks; only its scale bar is on the frames.
 Sources: CODATA 2022 (NIST): the Bohr radius, the proton rms charge radius.
 
 (~1.5 min)
@@ -266,7 +267,7 @@ space:
 
 <!-- Beat 2.5: the clip's last frame (its own, SSIM gated) becomes 300 000 grains (the engine's <StageTakeover>, the overlay look: from the pose the grains are the still, an invisible switch). On the first heard downbeat after the dissolve (<DownbeatCue>, music.accent) the baryon `triplet` gathers where the clip's quarks were, three low tones glide into one chord (setup/sfx.js converge), and the numbers come; then the camera pulls back and turns. The picture's grains lie in the triplet's plane (near 7.2, far 8.2: the triplet stands 7.7 from the pose), so the picture's quarks stay under the triplet's as the camera moves (in the default 14-46 depth they stood apart: six quarks on screen); `turned: cloud` lets its dimmer grains go dark as the camera turns, so the proton's skin and the triplet remain. -->
 <StageTakeover src="/figures/act2_quarks_last.jpg" :n="300000" :near="7.2" :far="8.2" turned="cloud" alt="A proton and its three quarks" />
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
 
 <div class="nums scrim" style="--d1: 0s; --d2: 5s">
   <DownbeatCue :after="2.85" :set="{ baryon: 1 }" sound="converge"><p><b>3</b><span>quarks</span></p><p><b>1</b><span>%</span></p></DownbeatCue>
@@ -295,7 +296,7 @@ steps: { meson: 1, baryon: 1 }
 ---
 
 <!-- Beat 2.6: the two recipes, a quark and an antiquark (a meson) beside the three quarks of the proton (a baryon), Karjera's `triplet` builder at Tokyo's families station. The bed rides down; Act 2 ends here. -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.2" start />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.2" start resync tail="audio/starfire_act2.m4a" />
 
 <!--
 Picture: the two ways quarks make particles: a quark and an antiquark (a meson, left), three quarks (a baryon, right), each in colour charge.
