@@ -71,7 +71,9 @@ export default ({ app, router }) => {
   installCosmos(registerBuilder)   // the web round the zoom's last frame (setup/cosmos.js)
   installOpening({ app, registerBuilder, event: EVENT_LB })
   installRoute(registerBuilder)   // the data's route, the grid, the dot (setup/route.js)
-  setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))   // the detector's hits: the grains our tracks pass through
+  // the detector's hits: the grains our tracks pass through. (B3 fix: `plugins: [lhcb]` and the `opening` station wait in
+  // notes/space.later.json until Act 3; this call only sets the plugin's track list and is harmless without them.)
+  setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))
   app.component('Clock', Clock)
   app.component('AtClip', AtClip)
   app.component('Crossing', Crossing)
