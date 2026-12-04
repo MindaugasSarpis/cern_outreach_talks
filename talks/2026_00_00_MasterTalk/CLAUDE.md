@@ -284,6 +284,15 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   its downbeat (in the files), the flag → close join SSIM 0.98 at 0.6 s, every slide 28–41 loaded directly with its own
   state. Plates not recorded (one plate pass for the whole deck follows). Next: the owner's reaction; the plate pass.
 
+- 4 Dec, final pass: the seminar complete on rc.7, plates and zip done; not deployed. The Close without gold
+  (`mt_close_blue.mp4`, `mt_close_thanks_blue.mp4`, `mt_close_loop_blue.mp4`, decision 75) and Act 5's two photo records
+  (decision 76). 31 plates recorded on rc.7 and published with `--only` (decision 77); slides 3, 6, 14 show their plates
+  and 39 its clip under `--force no-webgl2`. The venue zip (1 333 604 045 bytes, 129 files, built from 9c57cc7) walked
+  1→41 over file:// in Chromium (d3d12): every clip from its local file, no request to github.com, the takeovers (3, 9)
+  breaking into grains, the credits shown over the loop; uploaded to videos-2026-00-00-mastertalk and linked by
+  `videos/venue.json` (decision 78). Then `pnpm talk lint` and `pnpm talk ready`. Next: the owner's reaction ("Open for
+  the owner" below), then `pnpm talk deploy mastertalk` under the standing rule.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
@@ -865,6 +874,29 @@ The owner's decisions, dated, newest last.
       2019, Maximilien Brice/CERN, CERN terms, no line on the credits by the house rule). Both licences usable: no swap.
       The photo is the 2019 MgB₂ demonstrator, while slide 34's number is the 2014 record (the same line's technology).
       Undo: the two records and the credits' "Artemis II: NASA/Michael DeMocker".
+  77. The plate pass for the whole deck on rc.7: `pnpm talk record mastertalk --plates` (31 plates, the ten clip slides
+      have none), then `-- --slides 12,13,27 --max 180`. 27 now settles at 102 s with its 20 s hold (cut at 120 s
+      before). 12 and 13 never settle in 180 s (the recorder keeps them "running": their crossing waits on the bed's
+      music cue, which a recording does not give), so they stay capped and `ready` warns; their plates show the held
+      world. Over the 40 MB a plate may take: 05 (47.8 MB, 100 s) and 27 (51.8 MB, 122 s), warnings; 410 MB in all,
+      under the deck's 600. Mean luma at mid-length (Y, 16 = black): the takeovers 03 30.0 and 09 17.7 (the proton on
+      black, 2.2 % of the frame above 40), so neither is black; 01 and 25 are black by design (a still and the Dalitz
+      canvas cover the world there); the rest 16.2–67.6. All 31 differ from the release's bytes (new numbering) and
+      were published with `--only`; the stale plates under old numbers stay (no prune). The recorder logged one page
+      error under its fake clock ("timer created with requestAnimationFrame() but cleared with clearTimeout()"), not
+      seen live: for Tools. No `public/stills/` exist for this talk, so the no-WebGL2 shots log 404s for the stills
+      and a plate plays without its poster. Undo: `git checkout 9931f05 -- videos/plates.json videos/manifest.toml`.
+  78. The venue zip (`pnpm venue`, built from 9c57cc7): 1.33 GB (act1_zoom_out.mp4 250 MB, venue-assets.js 178 MB,
+      the plates 410 MB, and clips that hidden slides reference). The file:// walk 1→41 (/tmp/mtz/zipwalk.mjs, not
+      kept) found every clip on `file:`, no request to github.com, 13 aborted loads (clips and blobs unloaded on a
+      step), and two requests to Google Fonts (the theme's PT Serif and PT Mono; offline the browser falls back to
+      another font). Uploaded with `gh release upload … --clobber` over the 3 Dec zip; `videos/venue.json` names it.
+      Undo: venue.json from git (the 3 Dec zip itself is replaced on the release).
+  79. The plates' take re-stamped (as on 3 Dec, f67fb63): after the plate commit only notes changed (this file,
+      `videos/venue.json`), which no plate shows, so `videos/plates.json`'s fingerprint was set to the talk's
+      content fingerprint after those edits instead of recording 31 plates again for an hour. Check:
+      `git diff 9c57cc7 HEAD --stat -- talks/2026_00_00_MasterTalk` lists only CLAUDE.md, venue.json and plates.json.
+      Undo: re-record (`pnpm talk record mastertalk --plates`).
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
