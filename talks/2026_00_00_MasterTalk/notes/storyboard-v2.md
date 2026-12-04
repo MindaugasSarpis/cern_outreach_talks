@@ -373,3 +373,60 @@ held stop on the first stars inside the funnel (+1.5), two more inventions in Ac
 3. `advance-on-end` from the zoom into the web, as Innoday had it (decision 11)?
 4. Where „Age of Wonder“ peaks: 3:50 and 4:44 are readings of its loudness; the owner's ear decides.
 5. The English `lhcb_thanks` reel he named on 3 Dec: where its file is and under what terms.
+
+---
+
+## Measured (B1), 4 Dec
+
+**The zoom's frames** (low-res frames of `spaceengine/nftmc_zoom.mp4` at the listed times and between, and its
+mean luma every 0.1 s, per frame over 212–235 s). The scale changes the hum swells at, source = clip seconds:
+the clouds 28–36 s (the zoom's brightest); the whole Earth shrinking to a crescent 56–62 s; the Sun's glare
+sweeping past 64–74 s and again, one star with its spikes, 88–97 s (the table's "70–87 s" was off); the stars
+streaking 136–158 s (not from 132 s); into the Milky Way's dust 160–180 s; the whole galaxy 189–193 s, edge-on by
+200 s, a speck by 205 s; the dark flight 204–225.6 s (luma at the black floor, 16.0–17.4); **the web's first
+frame 225.7 s** (luma leaves its 16.0 low at 225.70 s, clearly above the flight's floor from 226.13 s; the web is
+faint on the 226.0 s frame, half-way in at 227.05 s, fully in by ≈227.6 s). `videos/clips/zoom_hum_out.py` swells
+on these.
+
+**„Age of Wonder“** (`videos/music/wonder_out.py measure`: EBU R128 momentary loudness sampled every 0.5 s and the
+energy below 100 Hz in the same blocks, on `public/audio/wonder_out.m4a`; then the momentary loudness every 0.1 s
+and the spectral-flux onsets over piece 223–239 s). Piece seconds; file/clip = piece − 3.0.
+
+| Moment | Piece s | Clip s | How it reads |
+|---|---|---|---|
+| The quiet middle's trough | 225–226.5 | 222–223.5 | −25 LUFS momentary |
+| Its end: the new section enters | 227.5 (onsets 227.42, 227.61) | 224.5 | −25 → −18.6 LUFS by 227.7 |
+| **The arrival** (the loudness step) | **230.2** (230.1–230.4) | **227.2** | −19.6 → −16.5 LUFS in 0.3 s, one bar (2.925 s) after the entry |
+| **The climax, the low end comes in** | **284.0** (the rise 284–286.5) | slide 3 | below 100 Hz −31 dB at 282.0 → −25.5 at 285.0 → −22.4 at 286.5 (the largest 3 s rise, +3.9 dB, from 284.0); full band −12.4 LUFS at 285.0 |
+
+Tokyo's 230.0 s and 284.0 s hold. **The offset stays 3.0 s**: the arrival lands at clip 227.2 s, 1.5 s after the
+web's first frame (225.7 s) and as it finishes fading in (≈227.6 s); the trough's end (clip 224.5 s) comes under
+the last of the dark flight. `music.accent('wonder_out', 281.0, …)` for the climax stands (file 281.0 = piece
+284.0). The file: 347.95 s, −16.10 LUFS integrated, true peak −2.80 dBFS, one gain −3.52 dB.
+
+**`act1_zoom_out.mp4`**: 15 207 frames at 60 fps (253.45 s), H.264 high 1920×1080, video 7.67 Mbit/s (7.87 with
+the audio), 237.9 MB, faststart, no tags but the muxer's; its hum −15.9 LUFS, true peak −1.4 dBFS (the encode's
+loudnorm). SSIM gates, the clip's own decoded frames against the stills:
+
+| | Against the 3 Dec stills | Against the source frame (PNG) | Against the re-exported stills |
+|---|---|---|---|
+| first frame vs `act1_zoom_first.jpg` | 0.9796 | 0.9786 (frame 0) | **0.9933** |
+| last frame vs `act1_web_last.jpg` | 0.9719 | 0.9800 (frame 15 206) | **0.9845** |
+
+The cut is right: of the source's frames 253.20–253.48 s, frame 15 206 (253.433 s) matches the old still best
+(0.984; SpaceEngine's frames come in pairs and threes, so 15 204–15 206 tie), and the clip ends on it. The loss
+is the web tier's (7.7 Mbit/s against the source frame: 0.980) and the old stills' own JPEGs (made from the
+source and from `act1_zoom_1_earth.mp4`). So the two stills were **re-exported from the clip's own first and last
+frames** (`-q:v 2`): what is on screen when the clip ends is what the takeover and the cosmos read. The new stills
+against the old: 0.976 (web), 0.981 (first). The takeover's and the cosmos's tuning was set on the old web still;
+slide 1's plate shows the old first still until the plates are recorded again.
+
+**`public/audio/starfire_bed.bars.json`**: 375 downbeats, 0.821 s + k·3.0005 s (Karjera's 174.85 s anchor carried
+through its walk, whose joins are whole bars). Checked against the file's onsets (spectral flux, per 16 bars and
+per walk part): every SECOND part (master 2:27.8–5:00.9) sits on the grid, the bar's strongest onset on the
+downbeat within 10 ms, the downbeats 2.8–3.4 times the other beats, the eighths within +10 to +20 ms (the onset
+curve's lag); its first 12 s, the breakdown, accent beat 3. The opening's material (master 0:00–1:21.8: bed
+0–81.8 s and each AGAIN part) has no steady pulse in its onsets (the eighth phase wanders −160 to +155 ms,
+downbeats 0.84–1.13 times the other beats): there the downbeats are the grid, not heard. Slide 6's morph starts
+about a minute into the bed (bed ≈60–100 s), across the join at 81.8 s: a downbeat it lands on is heard from bed
+93.8 s; before that it is on the grid but the music does not mark it.
