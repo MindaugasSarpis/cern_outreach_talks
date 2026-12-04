@@ -29,7 +29,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   early next year"; "so we have time for iterations" (owner, 3 Dec). Screen
   1920x1080 (design, section 7).
 - How it is built: act by act on engine v1 (toolkit `presentation_tools`, pinned
-  `v1.0.0-rc.2`, rc.4 pending): each act's engine pieces and slides together, deployed for
+  `v1.0.0-rc.5`): each act's engine pieces and slides together, deployed for
   the owner's reaction before the next act (owner, 3 Dec).
 - The acts (design section 4; minutes are targets, about 90 in all):
 
@@ -298,14 +298,14 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   latch never flips, so the disk is not warmed). The funnel's slides are hidden until Act 2. Un-parking
   means re-deriving `funnelSeq.at` and afterCover's slide number from Act 2's deck slide, not only
   restoring the old lines (they would fire the CMB decode and show the funnel inside Act 1).
-- Pictures in templates are written `:src="'figures/…'"`, never `src="/figures/…"`: the venue build
-  rewrites `/figures` to a path above the zip folder, and the slide goes black over file://. A toolkit
-  bug, reported to Home.
+- Pictures in templates are written `src="/figures/…"` (4 Dec). Before rc.4 the venue build pointed
+  root-absolute `/figures` paths above the zip folder and the slide went black over file://, so the
+  talk wrote `:src="'figures/…'"`; rc.4 fixed `src`, rc.5 CSS `url(/…)`, and the workaround is gone.
 - Slide-number literals (each must be re-derived whenever slides are inserted):
   afterCover.js's slide 4 (`>= 4`); `funnelSeq`'s default `at: 3` (setup/funnel.js:519–520, set by
   WebTakeover; parked in main.ts); the plate names `NN-plate.mp4` on the release (the take in
   `videos/plates.json`; re-record with `pnpm talk record mastertalk --plates`, publish with `--only`).
-- `package.json`: both addons pinned v1.0.0-rc.2 (3 Dec); `stage:check --types
+- `package.json`: both addons pinned v1.0.0-rc.5 (4 Dec); `stage:check --types
   lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark`
   (the shared builder and this talk's registered builders; keep it equal to package.json).
 - The bake and the hero shots' Blender scene are the kit's

@@ -39,7 +39,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- ACT 1, "Out" (notes/act1.md, 3 Dec). The zoom's first frame as a still: the deck opens quiet, and the first press starts the zoom and the music (a browser plays sound only after a press). -->
-<img class="act-still" data-full-bleed :src="'figures/act1_zoom_first.jpg'" alt="FTMC in Saulėtekis, Vilnius, from above" />
+<img class="act-still" data-full-bleed src="/figures/act1_zoom_first.jpg" alt="FTMC in Saulėtekis, Vilnius, from above" />
 
 <!--
 Picture: the first frame of act1_zoom_1_earth.mp4 (FTMC, Google Earth; its attribution is in the frame).
@@ -95,7 +95,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- Act 1, the Mars stop's second slide (owner, 3 Dec): Opportunity's last frame (PIA22929), whole on black, scaled to the slide's height, never cropped: its black lower quarter was never sent, and a light-blue hairline round the square shows that band is part of the picture. The owner speaks the line himself; no words on screen. The bed carries on. -->
-<div class="act-frame-box" data-full-bleed><img class="act-frame" :src="'figures/opportunity_last_frame.jpg'" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" /><span class="act-frame-edge"></span></div>
+<div class="act-frame-box" data-full-bleed><img class="act-frame" src="/figures/opportunity_last_frame.jpg" alt="Opportunity's last Pancam frame, Mars, 10 June 2018" /><span class="act-frame-edge"></span></div>
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
 
 <div class="nums" style="--d1: 1s">
@@ -266,7 +266,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- ACT 2, "In": not built yet, one still from its source (design §5): Innoday's funnel as this deck drew it (the 26 Oct slide below, the world alone, 3 Dec). The act's earlier slides are hidden below it. -->
-<img class="act-still" data-full-bleed :src="'figures/act2_funnel.jpg'" alt="The history of the Universe as a funnel of grains" />
+<img class="act-still" data-full-bleed src="/figures/act2_funnel.jpg" alt="The history of the Universe as a funnel of grains" />
 
 <!--
 Act 2 is a placeholder; the design gives it about 15 minutes.
@@ -401,7 +401,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- ACT 3, "The machine": not built yet, one still from its source: CERN and Geneva from above, the library clip cern_overview_short.mp4 at 6.85 s (CERN), before its ring and label are drawn. -->
-<img class="act-still" data-full-bleed :src="'figures/act3_cern_above.jpg'" alt="CERN and Geneva from above" />
+<img class="act-still" data-full-bleed src="/figures/act3_cern_above.jpg" alt="CERN and Geneva from above" />
 
 <!--
 Act 3 is a placeholder; the design gives it about 20 minutes.
@@ -667,7 +667,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- ACT 4, "The answer": not built yet, one still from its source: the 2019 J/ψ p spectrum's peaks as this deck draws them (station 10, the world alone, 3 Dec). -->
-<img class="act-still" data-full-bleed :src="'figures/act4_peaks.jpg'" alt="The 2019 J/ψ p mass spectrum with its three peaks, in grains" />
+<img class="act-still" data-full-bleed src="/figures/act4_peaks.jpg" alt="The 2019 J/ψ p mass spectrum with its three peaks, in grains" />
 
 <!--
 Act 4 is a placeholder; the design gives it about 20 minutes.
@@ -1223,7 +1223,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- ACT 5, "What it gave": not built yet, one still from its source: Artemis I's launch (NASA), the picture of the Timepix prototype below. -->
-<img class="act-still" data-full-bleed :src="'figures/hero_artemis.jpg'" alt="Artemis I lifting off" />
+<img class="act-still" data-full-bleed src="/figures/hero_artemis.jpg" alt="Artemis I lifting off" />
 
 <!--
 Act 5 is a placeholder; the design gives it about 15 minutes.
@@ -1283,7 +1283,7 @@ space: { path: [[0, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]], sway
 ---
 
 <!-- THE CLOSE: not built yet, one still from its source: LHCb's geometry as grains with the collision's tracks (station 4, the world alone, 3 Dec). -->
-<img class="act-still" data-full-bleed :src="'figures/close_lhcb.jpg'" alt="LHCb's detector as grains, the collision's tracks through it" />
+<img class="act-still" data-full-bleed src="/figures/close_lhcb.jpg" alt="LHCb's detector as grains, the collision's tracks through it" />
 
 <!--
 The close is a placeholder; the design gives it about 5 minutes.
