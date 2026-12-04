@@ -85,58 +85,6 @@ Same name as the library's 10 s version of 19-20 Oct, so this talk's release win
 # the commands in notes/act1.md ("Remaking the raws"), in the render slot.
 
 [[videos]]
-name    = "act1_zoom_1_earth.mp4"
-profile = "high-motion"
-used_in = ["deck"]
-notes   = """\
-Act 1, zoom 1 of 5 (70.5 s): from FTMC in Saulėtekis out over Vilnius and Lithuania \
-(Google Earth to ~29.9 s, its logo on every frame and the imagery providers named in the \
-footage, "Landsat / Copernicus" ~0:20, "Airbus, CNES / Airbus, Maxar Technologies" ~0:26), \
-into the clouds, the Earth from space, the Earth shrinking to a thin crescent. The owner's \
-SpaceEngine edit spaceengine/nftmc_zoom.mp4 (1080p60 HEVC, 4:27.6), source 0-70.5 s, real \
-speed, no audio (the edit's music has no checked licence). Raw: x264 CRF 14 cut."""
-
-[[videos]]
-name    = "act1_zoom_2_sun.mp4"
-profile = "high-motion"
-used_in = ["deck"]
-notes   = """\
-Act 1, zoom 2 of 5 (17 s): the Sun's glare as the camera swings past it, then the Sun a \
-small bright star against the Milky Way's band. nftmc_zoom.mp4 source 70.5-87.5 s, real \
-speed, no audio. Follows the Mars stop. SpaceEngine (the owner's edit)."""
-
-[[videos]]
-name    = "act1_zoom_3_stars.mp4"
-profile = "high-motion"
-used_in = ["deck"]
-notes   = """\
-Act 1, zoom 3 of 5 (67 s): the Sun's glare shrinking to one star among others, the \
-flight on past the stars (streaks from ~2:12 of the source) into the Milky Way's dust. \
-nftmc_zoom.mp4 source 87.5-154.5 s, real speed, no audio. Follows the Cassini stop. \
-SpaceEngine (the owner's edit)."""
-
-[[videos]]
-name    = "act1_zoom_4_galaxy.mp4"
-profile = "high-motion"
-used_in = ["deck"]
-notes   = """\
-Act 1, zoom 4 of 5 (49.5 s): through the Milky Way's dust lanes, out over its bright \
-core, the whole spiral (~35 s), turning edge-on and shrinking to a speck among other \
-galaxies. nftmc_zoom.mp4 source 154.5-204.0 s, real speed, no audio. Follows the Webb \
-stop. SpaceEngine (the owner's edit)."""
-
-[[videos]]
-name    = "act1_zoom_5_web.mp4"
-profile = "high-motion"
-used_in = ["deck"]
-notes   = """\
-Act 1, zoom 5 of 5 (49.45 s): other galaxies receding, ~20 s of near-black flight between \
-them, then the cosmic web (from ~22 s; the NCSA Advanced Visualization Lab's "Cosmic \
-Bubble Bath", as Innoday and Karjera credit it) to the frame the takeover starts from. \
-nftmc_zoom.mp4 source 204.0-253.45 s (Innoday's nftmc_zoom_web.mp4 ends at the same \
-frame), no audio. Its last frame is public/figures/act1_web_last.jpg (source 253.433 s)."""
-
-[[videos]]
 name    = "act1_cassini_dives.mp4"
 profile = "standard"
 used_in = ["deck"]
@@ -149,35 +97,9 @@ and 2:09.5-3:20.5 (the ring dives to the plunge into Saturn, cut after "April 26
 The Grand Finale begins" and before "September 15, 2017 / End of mission"), joined by a 1 s \
 cross-fade, the score kept and faded out over the last 2 s. 1920x810 (scope), as the source."""
 
-[[videos]]
-name    = "act1_webb_cliffs.mp4"
-profile = "standard"
-used_in = ["deck"]
-notes   = """\
-Act 1, the deep-sky stop (1:29): the Cosmic Cliffs (NGC 3324, Carina Nebula), Webb's \
-NIRCam image of 12 July 2022 (NASA, ESA, CSA, STScI) in slow pans and depth: 1:29-2:58.1 \
-of the library's webb_reel.mp4 (the owner's Clipchamp edit of NASA Webb footage; its first \
-1:29 is the telescope, its launch and deployment). The pans are "Exploring the Cosmic Cliffs in \
-3D" (NASA's Universe of Learning, STScI, May 2025; https://svs.gsfc.nasa.gov/31348), ~0:04-1:35 \
-of it. Public domain (NASA). Credit: NASA, ESA, CSA, STScI; visualisation G. Bacon, F. Summers \
-et al. (STScI). No audio (the reel's music has no checked source)."""
-
-[[videos]]
-name    = "act1_mars_curiosity.mp4"
-profile = "standard"
-used_in = ["deck"]
-notes   = """\
-Act 1, the Mars stop (1:00, silent): NASA's Curiosity rover on Mount Sharp, Gale Crater, \
-looking down to the crater floor and the crater rim (Mastcam panorama PIA26551, sol 4447, \
-7 Feb 2025, colours adjusted to how the eye would see them on Earth), as NASA SVS's \
-zoom-and-pan 31343 (Marit Jentoft-Nilsen, GST; 1 May 2025): the whole panorama, a slow pan \
-along it, the whole panorama again. Public domain (NASA). Credit: NASA/JPL-Caltech/MSSS; \
-NASA's Scientific Visualization Studio. Raw: SVS's 3840x2160 30 fps master \
-mars_pia26551_zoom_and_pan.mp4, unchanged \
-(https://svs.gsfc.nasa.gov/vis/a030000/a031300/a031343/mars_pia26551_zoom_and_pan.mp4, \
-page https://svs.gsfc.nasa.gov/31343/). Replaces the licensed mars_surface.mp4, which is \
-not used. The second SVS panorama (PIA26552) was left out: its mosaic leaves black corners \
-in most frames."""
+# Act 1 rebuilt (4 Dec 2026, notes/storyboard-v2.md): the zoom as one cut from the raw. The five
+# act1_zoom_* cuts, act1_mars_curiosity.mp4 and act1_webb_cliffs.mp4 left this manifest the same
+# day; their assets stay on the release (no prune) and their entries are in git (b9ca11c).
 
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
