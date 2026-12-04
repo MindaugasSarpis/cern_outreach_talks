@@ -196,6 +196,16 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   walk found 17 visible slides and nothing failed. The engine stays on rc.2 until the Home session
   says rc.4; then the talk drops `:size="2.2" :gain="0.42"` on the takeover, keeps `:n="500000"` and
   re-records the takeover slide's plate.
+- 4 Dec: rc.5 pass held on the owner's review; plates/zip not published from this pass, but for one
+  plate. Done: both addons pinned v1.0.0-rc.5 (the lock's 2705aa12 block kept main's `path:
+  /packages/stage`); the takeover `look="world" :n="500000" :size="2.2" :gain="0.42"` (look A,
+  superseding the 3 Dec line's plan to drop size and gain); pictures back to `src="/figures/…"`; all
+  nine plates re-recorded, only `11-plate.mp4` changed bytes. Already published before the hold:
+  `11-plate.mp4` (17 173 821 bytes, rc.5 look world) on videos-2026-00-00-mastertalk, so the release
+  now holds that take (`videos/plates.json`), while the live deploy (f67fb63) still runs rc.2. The
+  venue zip was rebuilt locally (506 983 685 bytes) but not uploaded; `videos/venue.json` still
+  names the 3 Dec zip. `ready` not run. Not deployed. Open: the credits slide (17) in the zip shows
+  blank when reached by a step from 16 (its text at opacity 0.01 after 6 s; fine on a direct load); not checked whether rc.2 did the same.
 
 ## Arc
 
