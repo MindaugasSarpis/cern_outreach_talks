@@ -52,7 +52,7 @@ black (a real change of place).
 
 | # | On screen | What moves in 3D | Join into the next | Sound | Number (fact) | Min |
 |---|---|---|---|---|---|---|
-| 2.1 | Back at the web where the flight left it, drifting | `cosmos` 280 k | **MO** on the press | Starfire bed from its top at 0.3 | — | 1.0 |
+| 2.1 | Back at the web where the flight left it, drifting | `cosmos` 280 k | **MO** on the press | Starfire bed from bed 81.8 s (`starfire_act2.m4a`, B2) at 0.3 | — | 1.0 |
 | 2.2 | The web's grains pour into the funnel; its eras light; its mesh comes | `funnelSeq` takes the cosmos into the funnel (9 s); the camera out to the side, then low beside the mouth | **CM** | the morph starts on the bed's next downbeat; a rising low swell; a soft low settle when the mesh lands, three bars later | 13 800 000 000 years (`universe-age-planck-2018`), on the settle | 2.0 |
 | 2.3 | Down the funnel: today's galaxies, the first stars, the dark ages, the CMB disk filling the frame | the camera in at the mouth and down the axis | **RT**: the next clip starts on this pose's frame | bed 0.4 | 380 000 years (`cmb-formed-380000-years-esa`) | 2.5 |
 | 2.4 | `act2_dive_atoms.mp4`, ≈45 s: the dive into the disk until its grains fill the frame, a dissolve inside the clip into one atom, its nucleus, a proton, its three quarks | nothing live; the world cut to the proton's pose under the clip | **TK**: the clip's last frame becomes grains (the overlay look, an invisible switch) | baked: a low glide through the dive, a soft low landing on the dissolve; bed 0.35 | 0.1 nm (new), 0.84 fm (new), at their time codes | 1.5 |
@@ -430,3 +430,58 @@ curve's lag); its first 12 s, the breakdown, accent beat 3. The opening's materi
 downbeats 0.84–1.13 times the other beats): there the downbeats are the grid, not heard. Slide 6's morph starts
 about a minute into the bed (bed ≈60–100 s), across the join at 81.8 s: a downbeat it lands on is heard from bed
 93.8 s; before that it is on the grid but the music does not mark it.
+
+---
+
+## Built (B2), 4 Dec: the deck and Act 1
+
+The deck is slides 1–5 and the credits (6), then the 24 hidden slides kept for later acts, in their old order.
+What B2 settled or changed against the plan above:
+
+**Act 2's music starts on slide 5, from bed 81.834 s.** `public/audio/starfire_act2.m4a` is the Starfire bed
+from its downbeat 27 (bed 0.821 + 27·3.0005 = 81.834 s, the walk's first join, where the piece's SECOND part
+begins) to its end, at the bed's gain (`videos/music/starfire_act2.py`, with `starfire_act2.bars.json`: file s
+= bed s − 81.834; downbeats at 0 + k·3.0005 s; heard in 12.0–153.0, 234.0–375.1, 456.1–597.1, 678.1–819.1 and
+900.1–1041.2 s). Slide 5 opens with it at 0.3 (`start`). Why slide 5 and why this offset: from the bed's top,
+the morph on slide 6 (about a minute in) would land at bed ≈60–100 s, where the downbeats are the grid but not
+heard (heard only from bed 93.8 s); started on slide 6 from the top it would land in the first seconds, the
+same. From 81.834 s the breakdown opens slide 5 and the downbeats are heard from 12 s on, so the morph lands on
+heard downbeats for any stay on slide 5 between 12 s and ≈2 min 20 s. B3's `FunnelMorph` reads
+`musicClock('starfire_act2')` and the new bars file (or the bed's, minus 81.834 s). Undo: slide 5's `src` back
+to `audio/starfire_bed.m4a`.
+
+**The joins.** The deck's page transition is `none` (headmatter), with `transition: fade` on slides 3, 4, 5 and
+the credits: Slidev fades a page by the slide being left (forward), and two identical frames cross-faded dip
+toward black (slide 2's last frame against slide 3's first, SSIM 0.42 with the fade; 0.918 without). Slide 2
+carries frame 0 as a still under its player (`.act-under`), so the clip's own 0.45 s fade-in starts from the
+same picture. Undo: `transition: fade` in the headmatter.
+
+**The numbers on slide 2** (`<AtClip :at :until>`, read off the clip's frames, 4 Dec): 12 756 km 56–61 s (the
+Earth's disc), 384 400 km 61–73 s (the Earth to a crescent), 150 000 000 km 73–104 s (the Sun's glare, then the
+Sun a star with spikes), 4.2 light-years 104–160 s (the Sun one star among others, the stars streaking),
+100 000 light-years 190–203 s (the whole spiral, edge-on), 2 500 000 light-years 203–225 s (a speck, the dark
+flight). One at a time in one place (`.nums.stack`).
+
+**Slide 3.** `<StageTakeover look="world" :n="300000" :size="2.84" :gain="0.5">`: size 2.2/√0.6 (the engine's
+own rule for a share of the grains), gain from shots against rc.5's 500 000 at 2.2/0.42 (mean luma of the
+hand-over: 46 at gain 0.42, 59 at 0.52, 56 at 500 000; SSIM to the 500 000 frame 0.76 at 0.42, 0.86 at 0.52).
+The path is the knots above as written: rc.5's `pathAt` is a time-parametrised Catmull-Rom (eased at its two
+ends), so the camera keeps its speed through the knots and no 1.5 s keys are needed. The flare: each grain of
+a strand or knot up in 0.6 s and down over 6 s as a front from the frame's knot passes at 80 units a second, at
+1.9× its light (2.6× washed the frame white under the bloom). `steps: { cosmos: 1 }`.
+
+**Slide 4** sets `cosmos: 0` (the web fades out over 1 s under Cassini's fade) and moves the camera to slide
+5's pose over 3 s from 3 s in, under the clip; **slide 5** sets `cosmos: 2` (whole wherever the camera stands,
+up from black over 1.5 s) and drifts from dist 19.5 to 21, yaw 4, pitch 1.5 over 80 s: B3's slide 6 should
+start its path from where slide 5 leaves it (a first key later than 0), not cut back to dist 19.5.
+
+**Measured on a local build** (Playwright, d3d12 on the RTX 5080, 1920×1080): the zoom and the music within
+0.1 s (the clip's rate 1.00–1.10 while it catches up); a press mid-zoom on slide 3 in 26 ms; slide 3's 300 000
+takeover grains and the 280 000 of the web standing; the flare's accent cancelled on 3 → 2 (the music run past
+281 s on slide 2: no flare) and fired on 3; slide 4 with the music faded out and the web at 0; slide 5 with the
+web whole and `starfire_act2.m4a` playing; `+` / `-` the master level (the music sounding 0.40 → 0.44 → 0.36).
+
+**Open after B2.** Seen from the side, the takeover's 300 000 grains end in the picture's straight border (a
+block at 40–52 s of the flight): rc.5's `look: 'world'` has no border feather (Karjera's `aEdge` did); for the
+engine (rc.6), not a talk-owned copy. Plates: the release's `NN-plate.mp4` are the 3 Dec order's; record them
+after the rc.6 pin (slides 1, 3, 5, 6).

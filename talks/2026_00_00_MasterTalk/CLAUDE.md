@@ -206,16 +206,24 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   venue zip was rebuilt locally (506 983 685 bytes) but not uploaded; `videos/venue.json` still
   names the 3 Dec zip. `ready` not run. Not deployed. Open: the credits slide (17) in the zip shows
   blank when reached by a step from 16 (its text at opacity 0.01 after 6 s; fine on a direct load); not checked whether rc.2 did the same.
+- 4 Dec, B2: Act 1 rebuilt as one flow (`notes/storyboard-v2.md`, its "Built (B2)" section); not deployed.
+  The deck: 1 the zoom's first frame, 2 the zoom as one clip on „Age of Wonder“'s time with six numbers one at a
+  time, 3 the web (the engine's takeover, 300 000 grains, and the talk's `cosmos` builder, 280 000; Innoday's
+  flight; the flare on the music's climax), 4 Cassini, 5 back at the web with Starfire from bed 81.8 s, 6 the
+  credits; the 24 slides kept for later acts hidden after them. No dust, no push, no page cross-fade on the
+  joins; the engine's master `+` `-` `0`. Lint 0/0, `pnpm talk check` ok, review shots of slides 1–6, a
+  Playwright walk 1→5 and back on a local build. Plates not recorded (after the rc.6 pin), nothing published.
+  Next: B3, Act 2 (slides 6–10).
 
 ## Arc
 
-Act 1's slides, clips and timing are in `notes/act1.md`; the six acts are in the design spec
+Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
 (`docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`). The 25-min pilot's timeline is in
 `notes/storyboard.md` (12 stations).
 
 ## Figures
 
-Act 1's numbers and fact ids are in `notes/act1.md`. Every number on a slide, with its source. Search the facts bank first
+Act 1's numbers and fact ids are in the deck (slides 2–4) and `notes/storyboard-v2.md`. Every number on a slide, with its source. Search the facts bank first
 (`pnpm talk facts search <words>`); cite its ids in the slide notes as
 `<!-- facts: id1, id2 -->`.
 
@@ -300,9 +308,28 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   centred on black at the slide's height, never cropped (Opportunity's last frame, deck slide 4), in
   `.act-frame-box` with `.act-frame-edge`: a 1 px light-blue hairline at 0.45 alpha drawn inside the
   picture's square, so its unfinished black band reads as part of it.
-- `setup/AtClip.vue` (3 Dec): `<AtClip :at="56">…</AtClip>` shows what it holds once the slide's
-  clip reaches that second of its own time, and keeps it (a paused or moved clip keeps its
-  number with its picture); outside the live slide, or with no clip after 3 s, at once.
+- `setup/AtClip.vue` (3 Dec; `:until` 4 Dec): `<AtClip :at="56" :until="61">…</AtClip>` shows what it holds while
+  the slide's clip is between those seconds of its own time and fades it (0.6 s) after `until`, so slide 2's six
+  numbers give way to each other in one place (`.nums.stack`); without `until` it keeps the number once shown.
+  Read every frame, so a paused or moved clip keeps the right number; outside the live slide a number with
+  `until` shows only with `still`.
+- `setup/cosmos.js` (4 Dec): the `cosmos` builder, Karjera's `buildCosmos` / `makeCosmos` (takeover.js, 9ee4187)
+  as a world object in station `web` (space.json, `grains: 280000`): the generated web round the zoom's last
+  frame, coloured from the still, placed from its `pose`. Steps on the bus (`cosmos`): 0 hidden (1 s out), 1 in
+  as the camera leaves the picture's viewpoint (slide 3), 2 whole, up from black over 1.5 s (slide 5; Act 2's
+  morph source). `flareCosmos(k)` runs a flare out from the knot through the strands on the world clock. It hands
+  its `ctx` to sfx.js.
+- `setup/sfx.js` (4 Dec): the talk's effects on the stage's output (`ctx.audio()`; never an AudioContext of its
+  own): `swell` (38 Hz and its octave over brown noise under 140 Hz), `settle` (92 → 36 Hz, 2 s) and `converge`
+  (three tones into B minor); B2 plays the swell, B3 the other two.
+- `setup/WebCues.vue` (4 Dec), on slide 3: the swell 0.45 s in, and `music.accent('wonder_out', 281.0, { call })`
+  for the flare, cancelled on leaving; the call checks the slide and the music's clock (rc.5 fires a call at once
+  when its track stops; rc.6 fixes that).
+- Unregistered 4 Dec (in git, unused): `WebTakeover.vue`, `takeover.js`, `Soundtrack.vue`, `soundLevel.js`. The
+  music is the engine's `<StageSoundtrack>` and the engine's master control owns `+` `-` `0`.
+- Music files: `public/audio/wonder_out.m4a` (Act 1, `videos/music/wonder_out.py`), `starfire_act2.m4a` (Act 2,
+  the bed from 81.834 s, `videos/music/starfire_act2.py`), `starfire_bed.m4a` (the hidden slides).
+- `styles/index.css` (4 Dec): `.nums.stack` (numbers in one place), `.act-under` (a clip's frame 0 under its player).
 - Parked funnel (3 Dec): in setup/main.ts `funnelSeq.at = Number.MAX_SAFE_INTEGER` (so `shows(n)` is
   never true: the funnel shows on no slide) and `armAfterCover(router)` is not called (the CMB decode
   latch never flips, so the disk is not warmed). The funnel's slides are hidden until Act 2. Un-parking
@@ -311,13 +338,15 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - Pictures in templates are written `src="/figures/…"` (4 Dec). Before rc.4 the venue build pointed
   root-absolute `/figures` paths above the zip folder and the slide went black over file://, so the
   talk wrote `:src="'figures/…'"`; rc.4 fixed `src`, rc.5 CSS `url(/…)`, and the workaround is gone.
-- Slide-number literals (each must be re-derived whenever slides are inserted):
-  afterCover.js's slide 4 (`>= 4`); `funnelSeq`'s default `at: 3` (setup/funnel.js:519–520, set by
-  WebTakeover; parked in main.ts); the plate names `NN-plate.mp4` on the release (the take in
-  `videos/plates.json`; re-record with `pnpm talk record mastertalk --plates`, publish with `--only`).
+- Slide-number literals (each must be re-derived whenever slides are inserted): afterCover.js's slide 4
+  (`>= 4`, not armed: Cassini is slide 4 since 4 Dec, the slide storyboard v2 arms the CMB decode under; B3
+  finds it at run time); `funnelSeq`'s default `at: 3` (setup/funnel.js:519–520; parked in main.ts until B3's
+  FunnelMorph sets it from its own slide); the plate names `NN-plate.mp4` on the release, still the 3 Dec order's
+  (01, 04, 11–17: re-record after the rc.6 pin with `pnpm talk record mastertalk --plates`, publish with
+  `--only`). The slides' `steps: { cosmos }` and slide 5's path are per slide, no numbers.
 - `package.json`: both addons pinned v1.0.0-rc.5 (4 Dec); `stage:check --types
-  lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark`
-  (the shared builder and this talk's registered builders; keep it equal to package.json).
+  lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark,cosmos`
+  (`cosmos` 4 Dec; the shared builder and this talk's registered builders; keep it equal to package.json).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -437,9 +466,53 @@ The owner's decisions, dated, newest last.
   `opportunity-tau-10-5-energy-21-wh-2018-06-10`). Every later slide moved down by one, to a higher number; Act 1 is deck
   slides 1–11. Undo: delete deck slide 4, then `pnpm talk record mastertalk --plates`.
 
+- 2026-12-04, storyboard v2 (`notes/storyboard-v2.md` (c); the Home session's calls on the owner's 4 Dec
+  words, "a flowing seamless talk", built in B2; the owner can overrule each), with their undos:
+  1. Cassini goes after the web flight (slide 4); Act 2 opens back on the web (slide 5) and morphs it into the
+     funnel there. Undo: move slide 4 after Act 2 or delete it; slide 5 merges into 6.
+  2. The zoom is one new cut from the raw (`act1_zoom_out.mp4`, 4:13.45). Undo: the five `act1_zoom_*` cuts are
+     on the release; restore their slides from git (3 Dec).
+  3. Mars, Opportunity and Webb leave the deck (this supersedes the 3 Dec Opportunity slide). Undo: restore the
+     3 Dec slides from git; facts and assets are in place (the web copies moved to
+     ~/.local/share/outreach_talks/archive/mastertalk-act1-3dec-web/, `videos:pull` fetches them again).
+  4. The web's depth is the talk-owned `cosmos` builder round the engine's `<StageTakeover look="world">`.
+     Undo: the hidden 26 Oct `<WebTakeover>` slide from git (WebTakeover.vue registered again), Cassini moved
+     after Act 2.
+  5. 300 000 takeover grains + 280 000 cosmos on slide 3 (size 2.84, gain 0.5, tuned against rc.5's 500 000).
+     Undo: `:n`, `:size`, `:gain` on slide 3.
+  6. „Age of Wonder“ for Act 1, the Starfire bed for Act 2 (from bed 81.834 s, `starfire_act2.m4a`, so the
+     morph lands on heard downbeats). Undo: the `src` on slides 2, 3 and 5.
+  7. No dust, no push anywhere; `videos.transition: fade`; no page cross-fade on the joins (`transition: none`
+     in the headmatter, `fade` on slides 3, 4, 5 and the credits). Undo: the headmatter.
+  8. Act 2's dive into atoms is a recorded clip with the dissolve inside it (B3). Undo: slide 8 back to
+     `atoms_fast.mp4` with a fade.
+  9. Act 2's quarks stand in the world (`triplet`); Tokyo's `QuarkRecipes` waits for Act 4 (B3). Undo: a
+     `<QuarkRecipes nopenta>` slide from Licėjus.
+  10. Vilnius's part moves from Act 4 to the close. Undo: move C.1–C.2 into Act 4.
+  11. The zoom waits for the press at its end (house rule: no advance-on-end). Undo: `advance-on-end` on slide 2
+      if the owner asks for it by name.
+  12. The engine's music player only: `Soundtrack.vue`, `soundLevel.js` and `installSoundKeys()` unregistered,
+      the engine's master `+` `-` `0`. Undo: the files are in git; register them again in setup/main.ts.
+
+## To lift into the engine
+
+Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
+
+- `setup/cosmos.js`: a procedural cosmic web round a takeover's frame as a world object (steps, a tier share,
+  a flare on the world clock), the depth that makes `look: 'world'` traversable. With it, rc.5's `look:
+  'world'` wants Karjera's border feather (`aEdge`): seen from the side, its grains end in the picture's
+  straight edge (slide 3's flight, 40–52 s).
+- `setup/sfx.js`: the effects voices (`swell`, `settle`, `converge`) on `ctx.audio()`, next to the collision's
+  sound in `stage/sound.js`; and a way for a slide component to reach `ctx.audio()` without a builder.
+- `setup/AtClip.vue` with `:until`: numbers at a clip's time codes (with `music.accent` for the music's).
+- `setup/WebCues.vue`'s guard: a `music.accent` call that checks its slide and the clip (rc.6 fixes the early
+  call on a stopped track).
+
 ## Open for the owner
 
-Kept current; each item is also under Decisions or in `notes/master.md`.
+Kept current; each item is also under Decisions or in `notes/master.md`. Storyboard v2's own five questions (Cassini after the web, Opportunity back, advance-on-end from the
+zoom, where „Age of Wonder“ peaks by ear, the `lhcb_thanks` reel) are in `notes/storyboard-v2.md`, "Open for
+the owner".
 
 1. The spine: answered by the 3 Dec design (the Decisions above).
 2. The length: answered by the 3 Dec design (90 minutes).
@@ -462,9 +535,9 @@ Kept current; each item is also under Decisions or in `notes/master.md`.
 10. Act 3's still (deck slide 13 since 3 Dec, `figures/act3_cern_above.jpg`) is a frame of the
    library's `cern_overview_short.mp4`, whose licence is not stated (earlier
    decks show the clip uncredited, as CERN's).
-11. `act1_zoom_5_web.mp4` (deck slide 10) has about 20 s of near-black flight
+11. (4 Dec: the zoom is one clip now; its dark flight is 204–225.6 s, the music's quiet middle under it.) `act1_zoom_5_web.mp4` (deck slide 10) had about 20 s of near-black flight
    (0:02–0:22, from the source): keep it, or trim it (a re-cut under a new name)?
-12. **Opportunity's number** (deck slide 4): "45 km" is shown, the distance it drove
+12. (4 Dec: moot while Opportunity is out of the deck, decision 3 of storyboard v2.) **Opportunity's number** (deck slide 4): "45 km" is shown, the distance it drove
    (`opportunity-rover-distance-45-km`). The alternative is its life: "90 sols" → "5 111 sols"
    (`opportunity-rover-design-life-90-sols`, `opportunity-rover-last-data-sol-5111`). Which one?
    The line is Margolis's interpretation, so it is "as people put it", not "it said".

@@ -1,3 +1,5 @@
+**Superseded on 4 Dec 2026 by `notes/storyboard-v2.md` (Act 1 rebuilt as one flow, B2); kept as the 3 Dec record.**
+
 # Act 1 "Out": footage, numbers and licences
 
 Working document for Task 5 (the slides), 3 Dec 2026. The design: `docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md`
