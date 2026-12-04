@@ -159,6 +159,24 @@ Recipe (in the talk directory, each step in the render slot): `bash videos/clips
 sound join still` writes this raw into the main checkout's videos/raw/ (symlinked from the worktree's), \
 the remux profile copies it to public/videos/. Cut on this machine, not on gdrive: never a plain videos:sync."""
 
+# Act 3 (4 Dec 2026, notes/storyboard-v2.md beat 3.1): the way in as one clip, its joins inside it.
+[[videos]]
+name    = "act3_way_in.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+Act 3, the way in (33.24 s, 25 fps, silent; H.264 high, x264 CRF 17 slow, aq-mode 3, at most 8 Mbit/s): \
+CERN from above (the library's cern_overview_short.mp4 master, CERN: the Earth, Europe, the fields, the LHC ring \
+drawn over them with CERN's own names), a 1.4 s zoom-dissolve at LHCb's point of the ring into the LHC tunnel \
+(CERN-FOOTAGE-2022-013-001, CERN, from 2:35, 12 s), a 1.4 s zoom-dissolve at its vanishing point into CERN's dipole \
+cutaway (CERN-VIDEO-2019-050-008, CERN, its first 10.8 s, its small labels kept), whose last frame (square on one \
+beam pipe, the bore at the middle) is held 2 s while the camera goes on into the bore (1 -> 10x) and the clip fades \
+to black over its last 0.8 s, so slide 12's world opens in the dark of the pipe. Recipe (in the talk directory, in \
+the render slot): `bash videos/clips/way_in.sh <raw bank>/act3_way_in.mp4` from the library's raws \
+(presentation_tools/videos/raw), written 4 Dec into the main checkout's videos/raw/ (symlinked from the worktree's); \
+the remux profile copies it to public/videos/. All three sources are CERN's: no credit line (house rule). Cut on \
+this machine, not on gdrive: never a plain videos:sync."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]
