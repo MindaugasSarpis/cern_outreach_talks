@@ -200,6 +200,50 @@ Act 4, beat 4.8: the histogram after data2019e.mp4's last frame, 12 s, a loop, n
 the fit every 6 s, the peaks breathe). <ClipLoop> starts it as the clip ends; <EndDrift> moves clip, loop and labels \
 together. A copy of Licėjus' release asset; never a plain videos:sync."""
 
+[[videos]]
+name     = "lis_flag_50.mp4"
+profile  = "remux"   # the raw is the web encode itself (Užsikrauk karjerai's release, as Licėjus took it; in the repo raw bank)
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+The Close, beat C.2 (4 Dec): Užsikrauk karjerai's SciFi clip (Innoday's Blender render from its 3.5 s, 16.42 s, 1080p50, \
+silent): the module, its cold box, the Lithuanian flag written by the light injection system's laser. Its last frame is \
+the recorded close's first (mt_close.mp4). Never a plain videos:sync."""
+
+[[videos]]
+name     = "mt_close.mp4"
+profile  = "remux"   # the raw is the web encode itself (x264 crf 18, at most 8 Mbit/s, aq-mode 3; AAC copied)
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+The Close, beat C.3 (4 Dec), 75 s, 1080p50: Užsikrauk karjerai's live close (its slide 16) recorded on that deck's v0.8.3 \
+pin from a scratch copy (Licėjus' recipe of 1 Dec: VITE_VIDEOS_LOCAL_FIRST=1, lis_flag_50.mp4 in public/videos, \
+slidev-stage-record --slides 16 --clicks all --hold 75 --max 75, d3d12), with the copy's changes: the ring labels in \
+English (LHC 27 km, FCC 90.7 km), the 100 m and ~200 m labels gone, the person's grains at weight 0.3. Its sound is \
+Licėjus' close6.mp4's, copied as is (its offline mix: Starfire's 1:37.38 arrival on the collision at 18.75 s, the riser, \
+the low hit, -16 LUFS): the take matches close6's picture frame for frame (SSIM 0.986 at 18.7 and 19.0 s, the peak glow \
+on the same frame), so the hit lands where it did. Played at volume 0.5. The take and the scratch copy are not kept."""
+
+[[videos]]
+name     = "mt_close_thanks.mp4"
+profile  = "remux"   # the raw is the web encode itself
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+The Close, beat C.4 (4 Dec), 43 s: the same recording after its click (16-c1.mp4) from 1.8 s: the CMS collision over \
+the FCC's middle at 0.70 s, its debris gathering into "Thank you" (the copy's word builder: after the gather every grain \
+drifts, a sixth orbit the word, a tenth stream out as sparks and return). Its sound is Licėjus' close_thanks6.mp4's \
+(Starfire's 2:54.85 downbeat on the collision at 0.70 s, the hit, out over 40-43 s, -16 LUFS), copied as is. Volume 0.55."""
+
+[[videos]]
+name     = "mt_close_loop.mp4"
+profile  = "remux"   # the raw is the web encode itself
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+The thanks clip's loop (no sound): the click take's 44.8-69.8 s (the frame after mt_close_thanks.mp4's last), its last \
+2 s cross-faded into its first 2 s. <ClipLoop> starts it as the clip ends; the credits page plays it too."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]
