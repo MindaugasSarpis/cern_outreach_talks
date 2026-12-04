@@ -988,8 +988,8 @@ space:
   sway: 0.3
   path:
     - [0, { at: [500, -410.5, 0], dist: 30, yaw: 110, pitch: 22 }]
-    - [5, { at: [500, -410.5, 0], dist: 40, yaw: 70, pitch: 34 }]
-    - [60, { at: [500, -410.5, 0], dist: 46, yaw: -40, pitch: 40 }]   # once a third round, every strand and picture in the frame
+    - [5, { at: [500, -410.5, 0], dist: 34, yaw: 70, pitch: 34 }]
+    - [60, { at: [500, -410.5, 0], dist: 36, yaw: -40, pitch: 40 }]   # once a third round, every strand and picture in the frame
 ---
 
 <!-- Beat 5.8: the whole set in one frame: the camera draws back and goes slowly round the ring, every strand flowing and every picture standing at its end. The drone fades on leaving. -->
@@ -1009,7 +1009,7 @@ space:
   dim: 0.05
   ambient: 0
   path:
-    - [0.6, { at: [500, -410.5, 0], dist: 46, yaw: -40, pitch: 40 }]       # slide 35's last pose, held while the picture goes to black
+    - [0.6, { at: [500, -410.5, 0], dist: 36, yaw: -40, pitch: 40 }]       # slide 35's last pose, held while the picture goes to black
     - [1.5, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }]    # unseen: Karjera's slide 13, the Europe pose its names are projected from
 steps: { lhcring: 0, gweb: 0, gtouch: 0, ghadron: 0, gpet: 0, gwr: 0, gcold: 0 }
 clicks: 5

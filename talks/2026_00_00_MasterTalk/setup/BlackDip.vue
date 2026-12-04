@@ -25,5 +25,5 @@ onSlideLeave(() => { anim?.cancel(); anim = null })
 <template><div ref="el" class="blackdip" aria-hidden="true" /></template>
 
 <style>
-.blackdip { position: absolute; inset: -60px; z-index: 40; pointer-events: none; background: #000206; opacity: 0; }
+.blackdip { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #000206; opacity: 0; }
 </style>

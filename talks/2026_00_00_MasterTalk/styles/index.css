@@ -115,3 +115,6 @@ html[data-stage] .act-frame-edge { box-shadow: inset 0 0 0 0.5px rgba(156, 196, 
   animation: our-dot-fall 1.6s cubic-bezier(0.3, 0, 0.6, 1) 1s both; }
 @keyframes our-dot-fall { 0% { transform: translateY(-120px); opacity: 0; } 30% { opacity: 1; } 85% { transform: translateY(2px); } 100% { transform: translateY(0); opacity: 1; } }
 @media print { .slidev-layout .our-dot { animation: none; } }
+
+/* (the Close, 4 Dec) the credits page plays the close's loop behind the tiny print: the loop dimmed so the lines read over the word and the ring */
+html[data-stage] .credits-page video { opacity: 0.32 !important; }
