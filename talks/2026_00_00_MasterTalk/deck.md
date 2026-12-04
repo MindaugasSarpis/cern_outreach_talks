@@ -29,8 +29,8 @@ info: |
   time of „Age of Wonder“; its last frame breaking into grains in a generated
   web the camera flies through; Cassini at Saturn; back at the web, where Act
   2, In, begins. Act 2 (the web pouring into the funnel, down to the CMB, the
-  dive into an atom, the proton, the two recipes) comes next; the later acts'
-  slides wait hidden after the credits.
+  dive into an atom, the proton, the two recipes) follows on Starfire; the
+  later acts' slides wait hidden after the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
@@ -163,9 +163,150 @@ Picture: the generated web round the zoom's last frame, in the frame's colours (
 -->
 
 ---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  clock: music   # the world, the morph and the camera keep Starfire's time
+  path:   # from where slide 5's drift leaves it (a first key later than 0: the camera flies there); held while the web's grains pour in (the morph starts on the next heard downbeat, 0.3-3.3 s in, its grains in the funnel 5.4 s later); then out to the side as the funnel's own grains and its mesh land (9 s after the start: seen from the side, not end-on 60 units away), and low beside the mouth (Karjera's poses; storyboard v2's 12/16/24 s moved to 7/14/22, B3)
+    - [2, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
+    - [7, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
+    - [14, { at: [30, 40, -116], dist: 50, yaw: -58, pitch: 12 }]
+    - [22, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
+---
+
+<!-- Beat 2.2: the web's grains pour into the funnel. <FunnelMorph> (setup/FunnelMorph.vue) starts funnel.js's morph on Starfire's next heard downbeat (music.accent on the audio clock): the 200 000 cosmos grains nearest the web's knot fly into the funnel's shape, the knot first (the Big Bang, the CMB disk, then the bell to the mouth), the other 80 000 fade; the funnel's own grains resolve, then its mesh lands three bars later with a low settle (setup/sfx.js), and the number appears. Reached any other way (a jump, a step back) the funnel stands whole. -->
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start />
+
+<div class="nums scrim" style="--d1: 0s">
+  <FunnelMorph><p><b>13 800 000 000</b><span>years</span></p></FunnelMorph>
+</div>
+
+<!-- facts: universe-age-planck-2018 -->
+
+<!--
+Number: the age of the Universe (13.787 ± 0.020 billion years, Planck 2018), as the funnel's mesh lands.
+Picture: the history of the Universe as a funnel in grains (the NASA/WMAP "timeline of the universe" figure): the Big Bang a point at the narrow end, the CMB disk (the Planck map), the dark ages, the first stars, the galaxies, today's web at the mouth.
+Sources: Planck 2018 results VI (A&A 641, A6).
+
+(~2 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0.1
+  ambient: 0
+  hum: false
+  path:   # Innoday 4 then 5: from the side in at the mouth and down the axis, past today's web, the galaxies, the first stars and the dark ages, to the CMB disk
+    - [0, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
+    - [4, { at: [30, 39, -119], dist: 25, yaw: -72, pitch: 13 }]
+    - [12, { at: [30, 40, -112], dist: 6, yaw: 0, pitch: 0 }]
+    - [24, { at: [30, 40, -128], dist: 6, yaw: 0, pitch: 0 }]
+    - [30, { at: [30, 40, -136], dist: 9.5, yaw: 0, pitch: 0 }]
+steps: { cosmos: 0 }   # the web has gone into the funnel
+---
+
+<!-- Beat 2.3: down the funnel to the CMB disk; the number at 31 s, once the camera stands before the disk. The next slide's clip starts on this slide's last frame (a take recorded from this deck, videos/clips/dive_atoms.sh). -->
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start />
+
+<AfterFlight :delay="31">
+<div class="nums scrim" style="--d1: 0s">
+  <p><b>380 000</b><span>years</span></p>
+</div>
+</AfterFlight>
+
+<!-- facts: cmb-formed-380000-years-esa -->
+
+<!--
+Number: the Universe's age when the CMB was released (about 380 000 years after the Big Bang).
+Picture: the funnel from inside, back in time to the CMB disk: the Planck 2018 SMICA-noSZ map (ESA and the Planck Collaboration), the northern Galactic hemisphere, smoothed to 1 degree, in WMAP-like colours.
+Sources: ESA, Planck and the cosmic microwave background.
+
+(~2.5 min)
+-->
+
+---
+space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the clip the world cuts to the proton's pose (the clip's quarks are where the triplet will stand), black
+---
+
+<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
+<img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
+<VideoPlayer src="act2_dive_atoms.mp4" :volume="0.5" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start />
+
+<div class="nums scrim stack" style="--d1: 0s">
+  <AtClip :at="8.4" :until="13.4"><p><b>0.1</b><span>nm</span></p></AtClip>
+  <AtClip :at="30"><p><b>0.84</b><span>fm</span></p></AtClip>
+</div>
+
+<!-- facts: atom-size-0-1-nm-bohr-radius, proton-charge-radius-0-84-fm-codata-2022 -->
+
+<!--
+Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 8.4-13.4 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 30 s, as the animation's own labels (its "Proton 1fm" among them) fade with its grey ground.
+Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; OPEN-VIDEO-2018-007-001) from the carbon atom through the nucleus to a proton and its quarks; its labels are the animation's own.
+Sources: CODATA 2022 (NIST): the Bohr radius, the proton rms charge radius.
+
+(~1.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  cameraRate: [[0, 0], [4, 0], [6, 1]]   # still while the still lets go into grains (0.45 + 2.4 s), then the pull-back
+  path:   # the proton's pose (the clip's framing), then back to twice the distance, turned, so the triplet stands before the picture's grains; then a drift
+    - [0, { at: [138.8, 300, 0], dist: 7.7, yaw: 0, pitch: 0 }]
+    - [12, { at: [138.8, 300, 0], dist: 15.4, yaw: 20, pitch: 4 }]
+    - [30, { at: [138.8, 300, 0], dist: 16.5, yaw: 24, pitch: 5 }]
+---
+
+<!-- Beat 2.5: the clip's last frame (its own, SSIM gated) becomes 300 000 grains (the engine's <StageTakeover>, the overlay look: from the pose the grains are the still, an invisible switch). On the first heard downbeat after the dissolve (<DownbeatCue>, music.accent) the baryon `triplet` gathers where the clip's quarks were, three low tones glide into one chord (setup/sfx.js converge), and the numbers come; then the camera pulls back and turns. The picture's grains lie in the triplet's plane (near 7.2, far 8.2: the triplet stands 7.7 from the pose), so the picture's quarks stay under the triplet's as the camera moves (in the default 14-46 depth they stood apart: six quarks on screen); `turned: cloud` lets its dimmer grains go dark as the camera turns, so the proton's skin and the triplet remain. -->
+<StageTakeover src="/figures/act2_quarks_last.jpg" :n="300000" :near="7.2" :far="8.2" turned="cloud" alt="A proton and its three quarks" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start />
+
+<div class="nums scrim" style="--d1: 0s; --d2: 5s">
+  <DownbeatCue :after="2.85" :set="{ baryon: 1 }" sound="converge"><p><b>3</b><span>quarks</span></p><p><b>1</b><span>%</span></p></DownbeatCue>
+</div>
+
+<!-- facts: proton-neutron-three-quarks, proton-mass-quarks-1-percent -->
+
+<!--
+Numbers: a proton is three quarks (two up, one down); their masses are about 1 % of the proton's mass, the rest the energy of their motion and of the gluons that bind them.
+Picture: the proton's picture (the clip's last frame) in grains, and the proton in colour charge: three quarks, each a ball of grains in its colour, held by gluon curls.
+Sources: home.cern, The Standard Model; Yang et al., PRL 121, 212001 (2018), via BNL.
+
+(~2.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # a 3 s flight from wherever slide 9 left the camera to the two recipes side by side (the meson left, the baryon right), then a slow drift
+    - [3, { at: [135, 300, 0], dist: 10, yaw: 0, pitch: 3 }]
+    - [60, { at: [135, 300, 0], dist: 11, yaw: 6, pitch: 4 }]
+steps: { meson: 1, baryon: 1 }
+---
+
+<!-- Beat 2.6: the two recipes, a quark and an antiquark (a meson) beside the three quarks of the proton (a baryon), Karjera's `triplet` builder at Tokyo's families station. The bed rides down; Act 2 ends here. -->
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.2" start />
+
+<!--
+Picture: the two ways quarks make particles: a quark and an antiquark (a meson, left), three quarks (a baryon, right), each in colour charge.
+
+(~1.5 min)
+-->
+
+---
 class: credits-page
 transition: fade
-space: { path: [[2, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]], sway: 0, dim: 0.7, ambient: 0, hum: false }   # the world resting, black: no flight to a page not shown in the room
+space: { at: [135, 300, 0], dist: 11, yaw: 6, pitch: 4, sway: 0, dim: 0.7, ambient: 0, hum: false }   # the two recipes resting behind the page, where slide 10's drift ends: no flight to a page not shown in the room
 steps: { cosmos: 0 }
 ---
 
@@ -176,11 +317,12 @@ steps: { cosmos: 0 }
   zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
   cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
   Cassini: NASA/JPL-Caltech, "Cassini's Grand Finale" (2017; film by Erik Wernquist, music by Cristian Sandquist) ·
+  CMB: Planck 2018 SMICA-noSZ map, ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured) ·
   music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
 </div>
 
 <!--
-The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–5 show (storyboard v2, the deck's end state). The lines for Act 2 and the later acts come back with their slides.
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–10 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). The later acts' lines come back with their slides.
 
 (~0 min)
 -->
