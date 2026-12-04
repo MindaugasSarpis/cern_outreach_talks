@@ -55,7 +55,7 @@ space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0
 <!-- Beat 1.2: the zoom as one clip (4:13.45, 60 fps): FTMC, Vilnius, the clouds, the Earth, the Sun's glare, the stars, the Milky Way, other galaxies, the dark flight, the cosmic web (from 225.7 s). Its own low hum at 0.25; „Age of Wonder“ from the piece's 3.0 s starts with the clip, so the piece's arrival (clip 227.2 s) lands on the web. No advance-on-end: it waits for the press on its last frame, which is the next slide's still. -->
 <img class="act-under" data-full-bleed src="/figures/act1_zoom_first.jpg" alt="" />   <!-- the clip's frame 0 under it, so its arrival shows no black whatever its load time -->
 <VideoPlayer src="act1_zoom_out.mp4" :volume="0.25" />
-<StageSoundtrack src="audio/wonder_out.m4a" :level="0.45" :clip-at="0" />
+<StageSoundtrack src="audio/wonder_out.m4a" :level="0.45" start />   <!-- (4 Dec, the owner on the preview: "I don't hear age of wonder") `start`, not `:clip-at="0"`: begun on the press's arrival like slide 3's, not from an animation frame after it, where the browser refused play() and the track waited for the next press (slide 3); space.recorded keeps the clip on its time -->
 
 <div class="nums scrim stack" style="--d1: 0s">   <!-- one number at a time, each while its scale is on screen (time codes read off the clip's frames, 4 Dec) -->
   <AtClip :at="56" :until="61"><p><b>12 756</b><span>km</span></p></AtClip>
