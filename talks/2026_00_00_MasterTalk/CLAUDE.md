@@ -244,6 +244,19 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   0.1 nm without the scrim's smudge. Slide 10: the two recipes closer and denser. Lint 0/0, `pnpm talk check` ok, review
   shots, timed Playwright frames of 3, 6–10. Plates not recorded (after rc.7).
 
+- 4 Dec, Act 3 built, not deployed (`notes/storyboard-v2.md`, "Built (Act 3)"; decisions 34–46). First, both addons pinned
+  v1.0.0-rc.7 (the lock's 2705aa12 block kept main's `path: /packages/stage`, the frozen install clean) and slide 2's zoom
+  freed from the music (decision 34: no `space.recorded`; music to the clip's first frame 20 ms, 0.34 s on a press 0.8 s after
+  load, no stall in 60 s, Pages base, cold cache). Then deck slides 11–16: 11 `act3_way_in.mp4` (published with `--only`),
+  12 the beam pipe, 13 the crossing on a downbeat of `wonder_act3.m4a`, 14 LHCb (`lhcb-dense`, true proportions, the cavern
+  and a person), 15 the globe of institutes, 16 `lhcb.mp4` muted; the credits 17 with Act 3's lines. Lint 0/0, `pnpm talk
+  check` ok, most grains on a slide 592 568 (14) by stage:check's rule; review shots of 2, 10–17; a Playwright walk 9→17
+  and back on a local build: the crossing 6.5 ms before its downbeat (12.1 ms on a direct load), 11→12 SSIM 0.988 at 0.08 s
+  (dark to dark, luma 0.39 → 0.27), every slide 11–17 loaded directly with its own state and no error but the Wake Lock
+  message. Open: the credits read black in both long walks after the reel had ended (two shorter probes show them at luma
+  8–10: see the 4 Dec rc.5 open item above); slide 14's vertex glow; going back from Act 3 into Act 2 keeps Act 3's bed.
+  Plates not recorded (one pass at the end of the deck). Next: the owner's reaction; Act 4.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
@@ -390,11 +403,28 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `pnpm talk record mastertalk --plates`, publish with `--only`); the dive's take deck (`videos/clips/dive_take.py`)
   records its own slide 4 and finds deck slide 7's last key by its time (`- [30, …`). The slides' `steps:` and paths
   are per slide, no numbers.
-- `package.json`: both addons pinned v1.0.0-rc.6 (4 Dec, the B3 fix round; the lock's 2705aa12 blocks kept as main has them, `path: /packages/stage`; the frozen install clean); `stage:check --types funnel,triplet,cosmos` since the B3
-  fix (4 Dec): only what slides 1–11 build. Act 3 restores the full list with the stations: `lhc-collision,stream,
-  grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark,cosmos`.
-- `public/data/space.json` holds only `web`, `funnel` and `families` (and the pose `proton`), `hero: web`, since the
-  B3 fix (4 Dec): the other eight stations (`peak`, `opening`, `stream`, `grid`, `trial`, `europe`, `store`, `paper`)
+  Act 3 (4 Dec) adds none: `<CrossingCue>` acts on its own slide (`$page`), the globe and the detector on step names. The
+  plates' `NN` now name slides 11–17 differently again (11 the way in, 12–15 the world, 16 the reel, 17 the credits): the
+  one plate pass at the end of the deck re-records them; until then `11-plate.mp4` … `17-plate.mp4` on the release are
+  stale for these slides.
+- `package.json`: both addons pinned v1.0.0-rc.7 (4 Dec, Act 3; the lock's 2705aa12 block kept as main has it, `path: /packages/stage`; the frozen install clean); before it v1.0.0-rc.6 (4 Dec, the B3 fix round; the lock's 2705aa12 blocks kept as main has them, `path: /packages/stage`; the frozen install clean); `stage:check --types funnel,triplet,cosmos` since the B3
+  fix (4 Dec): only what slides 1–11 build. Since Act 3 (4 Dec) the full list and `collab-globe`.
+- Act 3 (4 Dec): `setup/CrossingCue.vue` (slide 13): the bunches cross on a heard downbeat of `wonder_act3` (music.accent on
+  the audio clock: the release 1.5 s before, bullet time on it, the burst 3.5 s on, rate 1 at 7 s, the bed's duck), the
+  run's phase set from `setup/Crossing.vue`'s uniforms (`uTc`, `uStart`), the world and camera released through
+  `window.__stage.space.setRate`; `window.__mtCross` keeps the downbeat and the music's clock at the `cross` event.
+  `setup/globe.js`: Innoday's `collab-globe` (df30e62) without its photo, on the kit's steps (`stepper`), with `delay` and
+  `spacing`; data `public/data/globe.json` (Innoday's: Natural Earth, the Greybook's institutes, Vilnius marked).
+  `public/figures/person_grains.png` (Innoday's 1.83 m figure, drawn as the kit's `emblem` of `det`).
+  `videos/clips/way_in.sh` (act3_way_in.mp4) and `videos/music/wonder_act3.py` (`public/audio/wonder_act3.m4a` and its
+  `.bars.json`). space.json: the station `opening` back (the collision `crossing` and the detector `det` at scale 1.2,
+  stretch 1, `src: lhcb-dense`; Innoday's `supports` `cradles`, `floor` `cavern` and `emblem` `person`, all `of: det`), the
+  station `globe` (pos [10, −336, 0]) and the pose `lhcb` (the whole detector: Act 4's first pose, the reel's and the
+  credits'). `plugins: [lhcb]` in the deck's `stage:` block again. The kit's `floor` (the plugin's) and this talk's `floor`
+  (setup/piles.js, the hidden store slides) share a type name: whichever registers last wins; the store station is still in
+  notes/space.later.json, so nothing uses piles' `floor` now (check when Act 4 brings the store back).
+- `public/data/space.json` held only `web`, `funnel` and `families` (and the pose `proton`), `hero: web`, from the
+  B3 fix (4 Dec) to Act 3 (which brought `opening` back and added `globe` and the pose `lhcb`): the other eight stations (`peak`, `opening`, `stream`, `grid`, `trial`, `europe`, `store`, `paper`)
   and the pose `whole` are in `notes/space.later.json`, unchanged, its header naming which hidden slides and acts need
   each; `hero` was `peak`. `plugins: [lhcb]` left the deck's `stage:` block with them (no geometry fetch at build);
   `setLhcbTracks` in main.ts stays. Act 3 merges them back, with the plugin and the types above. The hidden slides
@@ -602,6 +632,58 @@ The owner's decisions, dated, newest last.
   33. Slide 10 at dist 8 → 8.6 (was 10 → 11), the credits at its last pose; the triplets 2 400 grains a quark, gluons
       1 600 / 1 500 (was 600, 420 / 380). Undo: the keys, the credits' `space`, the four numbers in space.json.
 
+- 2026-12-04, Act 3 (the builder's calls under the AFK protocol, "Just push to completion of a presentable version, we will
+  then iterate" (owner, 4 Dec); the owner can overrule each), with alternatives and undos:
+  34. (The coordinator's ruling on the owner's preview: the zoom hung again and again from its first seconds.) Slide 2 has no
+      `space.recorded`: the clip runs free of the music, both started by the same press. Measured on a Pages-base build, cold
+      cache: 20 ms (0.34 s for a press 0.8 s after load) from the music to the clip's first frame, no waiting or seeking in
+      60 s. Alternative not needed: warming the clip on slide 1 (the player's look-ahead preloads it already). Undo: `recorded:
+      { kind: clip, music: wonder_out, at: 0 }` back in slide 2's `space`.
+  35. Slide 11 is one clip, `act3_way_in.mp4` (33.2 s, not ≈40): the overview whole (11.2 s), 12 s of the tunnel, the dipole's
+      10.8 s and 2 s into the bore; CERN's burned-in names on the ring (CERN, LHC, the four experiments) are kept, as the 27 Oct
+      ruling kept the dipole's labels. Alternatives: cut the overview at 7 s, before its labels (no ring, so no "27 km"
+      picture); a longer tunnel. Undo: the three hidden way-in slides from git (a1a5e20).
+  36. Act 3's music is a cut made here, `wonder_act3.m4a` (videos/music/wonder_act3.py: „Age of Wonder“ from the piece's 52.8 s,
+      then its 105.3–210.6 s middle looped on whole bars, ridden to one loudness, −16 LUFS, 22.9 min), not Tokyo's
+      `wonder_bed.m4a` byte for byte: Tokyo's starts at the piece's opening, which Act 1 plays. Its downbeats are read from the
+      master (the bar's phase 2.183 s; the strongest beat 34.1 against 28.7–29.9). Alternatives: Tokyo's file from its 99.6 s;
+      Starfire. Undo: the `src` on slides 11–16.
+  37. The collision and the detector stand in LHCb's true proportions (`scale: 1.2, stretch: 1`, as Innoday's and Karjera's
+      closes), not the pilot's 0.5 and 2.4: a person for scale means nothing beside a detector stretched 2.4× across the beam.
+      The crossing's look changes with it (tracks along the beam 2.4× longer, the fan narrower). Alternative: a stretched
+      crossing (12–13) and a second, true-scale detector elsewhere (a flight between them). Undo: drop `scale` and `stretch`
+      from `crossing` and `det` in space.json (the hidden Act 4 slides' poses were set in the stretched frame).
+  38. The detector is `lhcb-dense` (446 400 grains, Innoday's), with Innoday's cradles (18 000), a lighter floor (24 000, was
+      44 000) and its 1.83 m person (9 000): slide 14 lights 592 568 grains with the collision (82 624) and the dust. Alternative:
+      `src: lhcb` (93 000) with room for more floor. Undo: `src`, the floor's `grains` and `area` in space.json.
+  39. The crossing lands on a downbeat by holding slide 13's world and camera (`rate: 0`, `cameraRate: 0`) and letting them go
+      from `setup/CrossingCue.vue` on `music.accent` calls: the run-in at R/1.5 (R the world-seconds left, about 0.27, so the
+      bunches do not jump) 1.5 s before the downbeat, bullet time on it, the burst 3.5 s on, rate 1 at 7 s; the bed ducks to
+      0.16 a bar before and returns at 3.5 s. Alternative: start the slide's own rate keys on the accent (they count from the
+      slide's opening, so they would have to be rewritten as calls anyway). Undo: the pilot's slide (rate keys, `<Crossing
+      :lead="3.05">`, the clock's keys) from git (a1a5e20).
+  40. The globe is Innoday's `collab-globe` (setup/globe.js), not Tokyo's (its tour, strand and pentaquark are not needed): no
+      photo, on the kit's steps, forming 5.5 s after the slide opens as the camera arrives from the detector (up, looking down
+      on it, then on to the globe 60 units above), turning 0.3°/s, Europe at the middle (`lon` 22). Alternative logged by the
+      brief: a camera move up the shaft instead. Undo: delete slide 15 and the `globe` station.
+  41. LHCb's people (slide 16) is `lhcb.mp4` muted (Karjera's 39 s cut), not the `lhcb_thanks` reel: that reel is
+      WorldOfParticles' (talks/2026_09_10_WorldOfParticles/videos/manifest.toml, 2:28 with audio, raw on gdrive), its music's
+      terms are not stated and it ends on the word "Thanks", a close, not a mid-talk beat. Undo: `src` on slide 16 once its
+      terms are known.
+  42. The credits page stands at the whole detector (`at: lhcb`, dim 0.7), where slide 16's reel leaves the world, not at the
+      two recipes (decision 20). Act 3's lines added: the geometry (GPL-3.0, Apache-2.0), Natural Earth and the Greybook, the
+      2012 event (CC0). Undo: the credits' `space` and the three lines.
+  43. The ambient dust stays at `density: 0.1` (decision 24): no Act 3 slide shows the ambient world (`ambient: 0`), so putting it
+      back to 1 would cost 111 360 grains for nothing. Undo: drop `density`.
+  44. `steps: { crossing: 0 }` in the headmatter and `crossing: 1` on slide 12, for stage:check's count only (as decision 25's
+      funnel): the collision listens to its own bus and draws nothing until slide 12 starts it. Undo: drop both and the object's
+      `grains`.
+  45. The hidden pilot slides that Act 3 now shows (the way in ×3, the beam pipe, the crossing, the detector, LHCb's people)
+      left the hidden block: they are deck slides 11–16. The other hidden slides (Acts 4, 5, the close) stay after the credits.
+      Undo: git (a1a5e20).
+  46. Slide 11 starts its bed with `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so in the first
+      walk Act 2's Starfire went on under all of Act 3; with clip-at 0 the entry fades Starfire out (1.2 s) and starts
+      `wonder_act3` inside the press. Undo: `start`, with a slide of no music between the acts.
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -621,6 +703,13 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
   never show both. With them `setup/bars.js` / `DownbeatCue.vue` (cues on heard downbeats) and the take-deck recipe
   of `videos/clips/dive_take.py` (a recorded take that starts on a live slide's last frame).
 - Hidden forms with an empty draw range: the parked funnel cost 212 982 vertices a frame on every slide.
+- Act 3 (4 Dec): `setup/globe.js` (a globe of grains with lit places; Innoday, Tokyo and this talk each hold a copy) as a kit
+  builder on the steps bus; `setup/CrossingCue.vue` (a collision's crossing put on a music downbeat: a held world released by
+  accents, a duck) next to `music.accent`, with a public way to set an lhc-collision run's phase (it reaches into the
+  uniforms today, as Crossing.vue does); `videos/music/wonder_act3.py`'s bar-phase reading (a bars file for any track);
+  `videos/clips/way_in.sh`'s zoom-dissolves (zoompan on a 2× upscale, xfade) as a recipe beside Licėjus' and Karjera's; a
+  stage:check `steps` mirror for forms driven on their own bus (the collision, the funnel); the person for scale as a shipped
+  emblem asset.
 
 ## Open for the owner
 

@@ -655,3 +655,55 @@ once; drawn: about 15 100 for the two). Slide 9's baryon is denser too: at 6 s 1
 
 Not fixed here: L2 (the under-still after a seek), L4–L6, M5 (the plates: after rc.7). WebKit was not checked: Playwright's
 webkit is installed but the host lacks its libraries.
+
+## Built (Act 3), 4 Dec: The machine
+
+Built after the rc.7 pin (both addons `v1.0.0-rc.7`). The deck is slides 1–16 and the credits (17); the hidden
+slides of Acts 4, 5 and the close follow them. Act 3 is deck slides 11–16 (decisions 34–45 in the talk's CLAUDE.md).
+
+| Deck | Beat | On screen | Join into the next | Sound |
+|---|---|---|---|---|
+| 11 | 3.1 | `act3_way_in.mp4` (33.24 s): CERN from above and the ring, a zoom-dissolve at LHCb's point into the tunnel, a zoom-dissolve into the dipole, into one pipe's bore, black; 27 km (clip 8.6–11.4 s), −271.3 °C (22–30 s) | **DD**: the clip's black, then (page fade) the world inside the pipe | `wonder_act3.m4a` starts on the press at 0.3; the clip silent |
+| 12 | 3.2 | the beam pipe: the bunches run in and stop short; the camera from inside the pipe out to its side; 25 ns, 2 500 bunches, 160 000 000 000 protons | **CM** | the collision's swell (sound.js); bed 0.3 |
+| 13 | 3.3 | the crossing on a downbeat (`<CrossingCue>`), bullet time, the fly-out; 65 particles, 30 000 000 crossings/s | **CM** pull back | bed ducked to 0.16 a bar before, back at 3.5 s; the thump on the crossing |
+| 14 | 3.4 | LHCb (`lhcb-dense`, true proportions) lit from the collision part by part, the floor, the cradles, the 1.83 m person; 100 m, 18.8 m | **CM** up and on to the globe | bed 0.36 |
+| 15 | 3.5 | the globe of institutes forming as the camera arrives, Vilnius last; 1 891 members | **SC**: under the reel the world cuts to the whole detector | bed 0.36 |
+| 16 | 3.6 | `lhcb.mp4` muted (39 s, ends on the detector) | **SC**: the credits over the same detector (Act 4 opens there) | bed 0.4 |
+
+**The way in** (`videos/clips/way_in.sh`, from the library's raws): the overview's 11.24 s with its last 1.4 s zooming 1→3×
+about LHCb's point (0.65, 0.80); the tunnel (CERN-FOOTAGE-2022-013-001 from 2:35, 12 s) in from 1.5× and out 1→3× about its
+vanishing point (0.44, 0.53); the dipole's first 10.8 s in from 1.5×, its last frame held 2 s while the zoom goes 1→10× into
+the bore at the frame's middle; a 0.8 s fade to black. Dissolves 1.4 s (xfade). Its mean luma falls from 150 (frame 774) to
+17 at the last frame. Published with `--only` on videos-2026-00-00-mastertalk.
+
+**The music** (`videos/music/wonder_act3.py`): the piece from 52.8 s to 163.8 s, then its 105.3–210.6 s eleven more times
+(one-bar equal-power joins on its grid), ridden, −16 LUFS (−3.37 dB from −12.6), 1 374.6 s; 470 downbeats from the bar's
+phase read off the master (2.183 s). Not heard by anyone: the cut's joins and whether the read phase is the downbeat by ear.
+
+**The crossing** (`setup/CrossingCue.vue`): on entry the run is put where slide 12 leaves it (0.27 world-s short) if it is
+not there; the first heard downbeat at least 2.4 s ahead is the crossing; 1.5 s before it the world and the camera run at
+R/1.5; on it 0.03; 3.5 s on 2.2; 7 s on 1. The clock's keys start at the release. Without music: timers, the crossing 2.4 s in.
+
+**The world**: `opening` back from `notes/space.later.json` at scale 1.2, stretch 1 (the crossing's camera keys kept from the
+pilot); the detector at alpha 0.85, size 1.2 (0.4 read too dim in the first shots: the dense grains are fine); Innoday's
+cradles, floor (24 000) and person; the globe 60 units above at [10, −336, 0]. Grains lit (stage:check's rule, tier 0):
+slides 12–13 95 168 (collision 82 624, dust 12 544); 14 592 568 (+ detector 446 400, floor 24 000, cradles 18 000, person
+9 000); 15 141 168 (collision, globe ≤ 46 000, dust; the detector fading out); 16 and the credits 592 568. The deck's most is
+slide 3's 592 544 or 14's 592 568: under 600 000.
+
+**Measured** (a local build at base `/`, Playwright, d3d12, 1920×1080; the walk 9→17 and back to 9, then each of 11–17 loaded
+directly in a fresh page):
+
+| What | Result |
+|---|---|
+| The crossing against its downbeat (the music's clock at the run's `cross` event, which plays the thump) | −6.5 ms in the walk (downbeat 19.582 s, cross 19.5755 s); −12.1 ms on a direct load of 13 (4.958 s, 4.9459 s) |
+| 11 → 12, the clip's black into the world in the pipe (SSIM of the clip's last frame against the page after the press) | 0.988 at 0.08 s, 0.836 at 0.6 s, 0.808 at 2.1 s; mean luma 0.39 → 0.27 → 0.09 → 0.80 |
+| 16 → 17, the reel's end (the detector) into the credits over the world's detector | 0.07 (a change of picture by design, SC, not a frame match); luma 18.3 → 8–10 in two probes; black (0.0 for ≥ 2.1 s) in both long walks: open |
+| The music across the act | `wonder_act3` from 11's press to 16 (levels 0.3, 0.3, 0.3, 0.36, 0.36, 0.4); Starfire faded out on 11 (after the fix, decision 46) |
+| Direct loads 11–17 | each in its own state (11 the clip and the bed, 13 the crossing on a downbeat, 14 the lit detector, 15 the globe, 16 the reel, 17 the credits); no page error but Chromium's Wake Lock refusal; aborted requests only for media left behind |
+| Slide 2 (decision 34) | music → the clip's first frame 20 ms (press 3 s after load) and 343 ms (0.8 s); no `waiting`, `seeking` or rate change in 60 s; music − clip −0.040 s at 1 s, −0.042 s at 60 s |
+
+Seen in the shots: the way in's frames (the ring, the two zoom-dissolves, the bore's dark); the beam pipe dark with the two
+bunches as streaks (the pipe itself hardly shows at this scale); the crossing's fan; LHCb's grains lit, the floor's grid,
+the cradles and the person at the muon wall's foot (the detector first read too dim at alpha 0.4: now 0.85); the vertex's
+glow bright on the left of 14; the globe with Europe's institutes lit. Not seen: the act in motion as a whole, by ear.
