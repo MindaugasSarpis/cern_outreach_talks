@@ -9,6 +9,17 @@ import { disk as diskLatch } from './afterCover.js'
 // "make slide 4 look more dramatic, and vast"; until then its 18 Oct copy, d80ea9a). Its comments keep
 // Innoday's slide numbers: its 3 is the web's slide here too, its 4 the funnel's.
 //
+// MasterTalk B3 (4 Dec 2026, notes/storyboard-v2.md beat 2.2): adapted for Act 2's morph.
+//   - funnelSeq takes the `cosmos` builder's grains (setup/cosmos.js) instead of <WebTakeover>'s picture
+//     grains: the cosmos registers itself as funnelSeq.source, targetsPolar() places them by their distance
+//     from the web's knot and their angle round the view axis (the 200 000 nearest the knot fly, the rest
+//     fade: cosmos.js), and apply() drives the source in every mode (hidden: the cosmos as its steps say;
+//     shown: gone into the funnel), so a direct load of the funnel's slides never shows both;
+//   - STEPS stretched to land the mesh on the third downbeat after the start (3 bars of Starfire,
+//     9.0015 s): morph 0-5.4, body 4.4-7.0, fade 5.2-7.6, mesh 7.0-9.0;
+//   - `at` starts null (the funnel on no slide) until <FunnelMorph> (setup/FunnelMorph.vue) sets it from its
+//     own slide; sync() looks again when `at` changes, not only the hash. No literal slide number here.
+//
 //   funnel   the history of the Universe as the NASA/WMAP "timeline of the
 //            universe" figure draws it, in grains: a bell lying on its side,
 //            a white-blue Big Bang flare at the narrow end, inflation flaring
@@ -445,7 +456,7 @@ function buildFunnel(o, ctx) {
   const diskMat = new MeshBasicMaterial({ color: new Color().setScalar(o.cmbTint ?? 0.85), side: DoubleSide, transparent: true })
   const disk = new Mesh(new CircleGeometry(r0d, 192), diskMat)
   disk.visible = false; disk.renderOrder = -1
-  const parts = { mat, diskMat, disk, diskReady: false, diskPx: null, group: g, geom: { L, R, place, bb, dawn: o.dawn ?? 0.32, r0: r0d } }
+  const parts = { mat, diskMat, disk, geo, diskReady: false, diskPx: null, group: g, geom: { L, R, place, bb, dawn: o.dawn ?? 0.32, r0: r0d } }
   if (o.cmbDisk && axis === 'z+') {
     // the circle faces +z (the mouth); its u runs with world x (b, right), v with world y (a, up)
     disk.position.set(0, 0, 0.02)
@@ -511,18 +522,22 @@ function buildFunnel(o, ctx) {
 // wait for its end. (One funnel in the world: the controller is the module's.)
 // (the grains' funnel stands a moment before the funnel's own grains take over)
 // (this talk, 24 Oct review: the body and its hand-over a second sooner, so the frame does not thin out between the web's landing and the funnel)
-const STEPS = { morph: [0, 4.4], body: [3.6, 5.6], fade: [4.2, 6.2], mesh: [5.6, 7.2] }
+// (MasterTalk B3, 4 Dec: stretched so the mesh lands three Starfire bars (9.0015 s) after the morph's downbeat)
+const STEPS = { morph: [0, 5.4], body: [4.4, 7.0], fade: [5.2, 7.6], mesh: [7.0, 9.0] }
+export const FUNNEL_STEPS = STEPS
 const lin = ([a, b], x) => Math.min(1, Math.max(0, (x - a) / (b - a)))
 export const funnelSeq = {
   mode: 'hidden', t0: null, skip: 0, web: null, parts: null, hash: null,
-  // the takeover's slide (WebTakeover sets it; 3 until it mounts) and how many live
-  // WebTakeovers drive this window
-  at: 3, drivers: 0,
+  // MasterTalk B3: `source`, the cosmos's grains (setup/cosmos.js registers them), driven in every mode
+  source: null,
+  // the slide the morph starts from (<FunnelMorph> sets it from its own slide: the slide before it); null:
+  // the funnel shows on no slide. `drivers`: how many live <FunnelMorph>s drive this window
+  at: null, drivers: 0,
   // MasterTalk (26 Oct): how many slides after the takeover's show the funnel. Its deck
   // goes on to the 2019 peak at the world's origin, and the funnel (40 up, 110 back)
   // stood in that view; past the funnel's own slide it is hidden again.
   span: 1,
-  shows(n) { return n > this.at && n <= this.at + this.span },
+  shows(n) { return this.at != null && n > this.at && n <= this.at + this.span },
   get busy() { return this.mode === 'playing' },
   // a new world (the first boot, or a rebuild after a lost WebGL context) never holds the
   // web's grains: it starts with the funnel whole if the deck stands past the takeover,
@@ -533,11 +548,19 @@ export const funnelSeq = {
     if (this.shows(n)) this.show(); else this.hide()
   },
   detach(parts) { if (this.parts === parts) this.parts = null },
+  // B3: the cosmos's points (setup/cosmos.js), driven in every mode from here
+  attachSource(pts) { this.source = pts; if (this.mode !== 'playing') this.apply(0) },
+  detachSource(pts) { if (this.source === pts) this.source = null },
   hide() { this.mode = 'hidden'; this.web = null; this.apply(0) },
   show() { if (this.web) this.web.visible = false; this.mode = 'shown'; this.web = null; this.apply(0) },
   // `web`: the takeover's grains, their targets set (takeover.js setTargets); without
   // them the funnel only resolves and its mesh comes in
-  play(web) { this.mode = 'playing'; this.t0 = null; this.web = web || null; this.skip = web ? 0 : STEPS.body[0] - 0.3; this.apply(this.skip) },
+  // (B3: without `web`, the source flies if its targets are set: cosmos.js `userData.targets`)
+  play(web) {
+    this.mode = 'playing'; this.t0 = null; this.web = web || null
+    this.skip = web || this.source?.userData.targets ? 0 : STEPS.body[0] - 0.3
+    this.apply(this.skip)
+  },
   // With no live <WebTakeover> mounted (its slide is far from the one shown: a jump from the
   // cover straight to slide 5, as the shots, the plates and the stills do, comes before
   // Slidev's preload mounts slide 3), nothing else would show the funnel: it stayed hidden
@@ -547,8 +570,9 @@ export const funnelSeq = {
   sync() {
     if (this.mode === 'playing' || this.drivers > 0) return
     const h = globalThis.location?.hash || ''
-    if (h === this.hash) return
-    this.hash = h
+    const key = `${h}|${this.at}|${this.span}`   // (B3: again when `at` arrives, not only on a new hash)
+    if (key === this.hash) return
+    this.hash = key
     const m = /^#\/(?:presenter\/)?(\d+)/.exec(h)
     if (!m) return
     const n = Number(m[1])
@@ -569,11 +593,28 @@ export const funnelSeq = {
       : { morph: lin(STEPS.morph, e), body: sstep(STEPS.body[0], STEPS.body[1], e), fade: 1 - sstep(STEPS.fade[0], STEPS.fade[1], e), mesh: lin(STEPS.mesh, e) }
     const p = this.parts
     if (p) {
+      // (B3: hidden, its 213 000 grains are not even sent through the vertex shader: an empty draw range, which
+      // keeps the points' onBeforeRender, so the CMB picture is still warmed while the funnel is hidden)
+      p.geo?.setDrawRange(0, this.mode === 'hidden' ? 0 : Infinity)
       p.mat.uniforms.uBody.value = v.body; p.mat.uniforms.uMesh.value = v.mesh
       p.diskMat.opacity = v.body; p.disk.visible = p.diskReady && v.body > 0.002
     }
     const w = this.web?.material.uniforms
     if (w) { w.uMorph.value = v.morph; w.uFade.value = v.fade }
+    // B3: the cosmos (the source) in every mode: as its steps say while the funnel is hidden, flying
+    // while it plays, gone once the funnel stands (uHand, its own hand-over uniform beside its uFade)
+    const c = this.source?.material.uniforms
+    if (c && c !== w) { c.uMorph.value = this.source.userData.targets ? v.morph : 0; c.uHand.value = v.fade }
+  },
+  // B3: the cosmos's grains into the funnel. `rho`: each grain's distance from the web's knot, `th` its
+  // angle round the view axis, `move`: 1 for the grains that fly (the rest fade). The nearer the knot,
+  // the earlier in the history it lands (the knot becomes the Big Bang, then the CMB disk, then the bell
+  // out to the mouth), as targets() does with a picture's middle; the angle is kept.
+  targetsPolar(rho, th, n) {
+    if (!this.parts) return null
+    let rmax = 1e-6
+    for (let k = 0; k < n; k++) if (rho[k] > rmax) rmax = rho[k]
+    return this.place(rank(rho, n, 0, rmax * 1.0001, 8192), th, n)
   },
   // Where each of the web's grains lands. `uv`: its place in the takeover's picture
   // (0–1, y down), `aspect` the picture's width over height. The nearer the middle,
@@ -583,16 +624,20 @@ export const funnelSeq = {
   // → world positions, colours (0–255), each grain's order (0 first, 1 last) and
   // the funnel's axis in the world (origin, unit direction).
   targets(uv, n, aspect) {
-    const p = this.parts
-    if (!p) return null
-    const { L, R, place, bb, dawn, r0 } = p.geom
+    if (!this.parts) return null
     const rho = new Float32Array(n), th = new Float32Array(n)
     let rmax = 1e-6
     for (let k = 0; k < n; k++) {
       const x = (uv[k * 2] - 0.5) * aspect, y = 0.5 - uv[k * 2 + 1]
       rho[k] = Math.hypot(x, y); th[k] = Math.atan2(y, x); if (rho[k] > rmax) rmax = rho[k]
     }
-    const q = rank(rho, n, 0, rmax * 1.0001, 8192)
+    return this.place(rank(rho, n, 0, rmax * 1.0001, 8192), th, n)
+  },
+  // (B3: split out of targets(), unchanged: q each grain's rank 0-1, th its angle)
+  place(q, th, n) {
+    const p = this.parts
+    if (!p) return null
+    const { L, R, place, bb, dawn, r0 } = p.geom
     // the angle, evened out within bands of equal count
     const BANDS = 48, TB = 720, cnt = new Uint32Array(BANDS * TB), tot = new Uint32Array(BANDS)
     const bandOf = (k) => Math.min(BANDS - 1, Math.floor(q[k] * BANDS))

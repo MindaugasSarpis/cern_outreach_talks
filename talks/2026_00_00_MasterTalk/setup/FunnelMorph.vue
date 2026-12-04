@@ -1,0 +1,131 @@
+<script setup>
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { useNav, useSlideContext } from '@slidev/client'
+import { music, musicClock } from 'slidev-addon-stage'
+import { funnelSeq } from './funnel.js'
+import { prepareCosmosMorph } from './cosmos.js'
+import { checkAfterCover, currentSlide } from './afterCover.js'
+import { swell, settle } from './sfx.js'
+import { loadBars, heard, nextDownbeat } from './bars.js'
+
+// <FunnelMorph>…number…</FunnelMorph> on Act 2's morph slide (notes/storyboard-v2.md, beat 2.2), 4 Dec 2026 (B3).
+// Provenance: the driving part of this talk's setup/WebTakeover.vue (lines 296-325, Karjera's, 26 Oct: the
+// `funnelSeq.at` it set from its own slide, the drivers count, the watch on the slide number that hides, plays
+// or shows the funnel), without the picture's grains: the morph's source is the `cosmos` builder's grains
+// (setup/cosmos.js), and the start is on the music's clock, not the step's.
+//   - funnelSeq.at is set from this slide (the slide before it is the morph's source); no literal number.
+//     The funnel shows on this slide and the next (`span` 2), hidden everywhere else.
+//   - On the step here from the slide before, with the music sounding: the morph starts on the next downbeat
+//     of `track` that the music marks (its bars file's `heard`) at least `lead` s ahead (if that is more than
+//     `maxWait` s away, the next downbeat of the grid), through music.accent on the audio clock. The swell
+//     rises under it; three bars later (`land`), as the mesh lands (funnel.js STEPS: 9.0 s, three bars of
+//     80 bpm are 9.0015 s), the settle sounds and the slot (the number) appears.
+//   - Any other arrival (a direct load, a jump, a step back from the next slide) finds the funnel whole and the
+//     number shown. Without music (no press yet, muted, the presenter's window) the morph starts `noMusic` s in.
+//   - The cosmos's targets are worked out under the Cassini slide (two before this one), where the world rests
+//     black under the clip, or on the way here if that slide was skipped.
+// window.__mtMorph keeps what the last run measured (the downbeat, the music's clock at the call), window.__mtFunnel the
+// funnel's controller: the walk reads both.
+const props = defineProps({
+  track: { type: String, default: 'starfire_act2' },
+  bars: { type: String, default: 'audio/starfire_act2.bars.json' },
+  lead: { type: Number, default: 0.3 },
+  land: { type: Number, default: 3 },        // bars from the start to the mesh landing
+  maxWait: { type: Number, default: 6.6 },
+  swellLevel: { type: Number, default: 0.6 },
+  settleLevel: { type: Number, default: 0.4 },
+  noMusic: { type: Number, default: 0.6 },
+  span: { type: Number, default: 2 },        // slides from this one on that show the funnel (the dive's take: 3)
+})
+const { $renderContext, $page } = useSlideContext()
+const nav = useNav()
+const page = () => $page?.value ?? $page
+const print = () => !!nav.isPrintMode?.value
+const live = () => $renderContext?.value === 'slide' && !nav.isPresenter?.value && !print()
+const here = () => nav.currentSlideNo?.value === page()
+const landed = ref(print())
+
+let cancels = [], timers = [], runId = 0
+function stop() { for (const c of cancels) c?.(); cancels = []; for (const t of timers) clearTimeout(t); timers = []; runId++ }
+const prepare = () => { try { return prepareCosmosMorph() } catch (e) { console.warn('FunnelMorph:', e); return false } }
+
+function start(rec) {
+  if (!here()) return
+  rec.calledAt = musicClock(props.track); rec.started = performance.now()
+  prepare()
+  funnelSeq.play()
+  swell(props.swellLevel, 5.4, 3.6)
+}
+function finish(rec) {
+  if (!here()) return
+  rec.landedAt = musicClock(props.track)
+  settle(props.settleLevel)
+  landed.value = true
+}
+
+async function arm() {
+  stop()
+  const id = runId
+  landed.value = false
+  funnelSeq.hide()
+  prepare()
+  const g = await loadBars(props.bars)
+  if (id !== runId || !here()) return
+  const now = musicClock(props.track)
+  const rec = { now, downbeat: null, heard: null, calledAt: null, landedAt: null, music: now != null }
+  globalThis.__mtMorph = rec
+  if (now == null) {   // no music sounding: on the world's time, as near as a timer gets
+    timers.push(setTimeout(() => start(rec), props.noMusic * 1000))
+    timers.push(setTimeout(() => finish(rec), (props.noMusic + props.land * (g.bar || 3.0005)) * 1000))
+    return
+  }
+  const db = g.downbeats || []
+  const pick = nextDownbeat(g, now, { lead: props.lead, maxWait: props.maxWait })
+  if (!pick) return
+  const [d, i] = pick
+  const dl = db[i + props.land] ?? d + props.land * (g.bar || 3.0005)
+  rec.downbeat = d; rec.heard = heard(g, d); rec.land = dl
+  // each call checks the music really stands there: rc.5 fires a call at once when its track stops (WebCues.vue)
+  cancels.push(music.accent(props.track, d, { call: () => {
+    const c = musicClock(props.track)
+    if (c == null || c < d - 0.5) { if (id === runId) arm(); return }
+    start(rec)
+  } }))
+  cancels.push(music.accent(props.track, dl, { call: () => {
+    const c = musicClock(props.track)
+    if (c == null || c < dl - 0.5) return
+    finish(rec)
+  } }))
+}
+
+// what this slide and the two after the source slide do, by the slide on screen
+let last = null, early = 0
+function route(n) {
+  const prev = last; last = n
+  const p = page()
+  funnelSeq.at = p - 1
+  funnelSeq.span = props.span
+  checkAfterCover(n)
+  if (n === p - 2 || n === p - 1) { clearTimeout(early); early = setTimeout(prepare, 1200) }   // under Cassini: the world rests black
+  if (!live() && funnelSeq.drivers) return
+  if (n !== p) stop()
+  if (n < p || n > p + props.span - 1) { funnelSeq.hide(); landed.value = false; return }
+  if (n === p) {
+    if (live() && prev === p - 1) { arm(); return }
+    funnelSeq.show(); landed.value = true; return
+  }
+  if (funnelSeq.mode !== 'playing') funnelSeq.show()   // the next slide: whole (a morph still under way finishes)
+}
+
+let driving = false
+globalThis.__mtFunnel = funnelSeq
+onMounted(() => {
+  if (print()) return
+  if (live()) { funnelSeq.drivers++; driving = true }
+  route(nav.currentSlideNo?.value ?? currentSlide())
+})
+watch(() => nav.currentSlideNo?.value, (n) => { if (!print() && n != null && n !== last) route(n) })
+onUnmounted(() => { stop(); clearTimeout(early); if (driving) funnelSeq.drivers-- })
+</script>
+
+<template><div class="funnel-morph"><template v-if="landed"><slot /></template></div></template>

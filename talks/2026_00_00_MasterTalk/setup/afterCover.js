@@ -31,7 +31,20 @@ export const disk = latch()
 
 const slideOf = (path) => Number((/^\/(?:presenter\/)?(\d+)/.exec(path || '') || [])[1] || 1)
 
-export function armAfterCover(router) {
-  if (typeof window === 'undefined' || slideOf(location.hash.slice(1)) > 1) return disk.flip()
-  router?.beforeEach?.((to) => { if (slideOf(to.path) >= 4) disk.flip() })
+// MasterTalk B3 (4 Dec, notes/storyboard-v2.md "The setup/ files"): the slide the decode waits for is no
+// literal now. `from()` gives it at run time (main.ts: the slide before the morph's source slide, i.e. the
+// Cassini clip under which the world rests black, found from <FunnelMorph>'s own slide; null until that slide
+// has mounted). The latch flips on the route reaching it or any later slide; a page opened at or past it
+// flips it as soon as the slide is known (check(), which <FunnelMorph> calls on mount). Opened before it (the
+// web's takeover, slide 3) it waits: the 2048² decode and upload must not stall the takeover.
+let warmFrom = () => null
+export function checkAfterCover(n) {
+  const at = warmFrom()
+  if (at != null && n >= at) disk.flip()
 }
+export function armAfterCover(router, from) {
+  if (from) warmFrom = from
+  if (typeof window === 'undefined') return disk.flip()
+  router?.beforeEach?.((to) => checkAfterCover(slideOf(to.path)))
+}
+export const currentSlide = () => slideOf(globalThis.location?.hash?.slice(1))

@@ -23,6 +23,10 @@ import { trackSlides } from './slideNav.js'
 // git unregistered (storyboard decision 12; the Licėjus failure "+- also didn't work").
 import { installCosmos } from './cosmos.js'
 import WebCues from './WebCues.vue'
+// Act 2's morph (B3, 4 Dec): the web's grains into the funnel on Starfire's downbeat (setup/FunnelMorph.vue)
+import FunnelMorph from './FunnelMorph.vue'
+// slide 9's cue: the proton's triplet and its chord on a downbeat after the takeover (setup/DownbeatCue.vue)
+import DownbeatCue from './DownbeatCue.vue'
 // Karjera's forms on the kit's step bus (setup/kgrains.js: `khistogram`, `path`, `map`, …),
 // and <FillClock>, the days or years of data on a plot as its grains land
 import { installKGrains } from './kgrains.js'
@@ -52,13 +56,10 @@ import EVENT_LB from './data/event-lb.json'
 // (A plain function: Slidev's defineAppSetup is the identity, and
 // @slidev/types is not a dependency of the talk.)
 export default ({ app, router }) => {
-  // Parked until Act 2 is built (3 Dec): its funnel slides are hidden, so the funnel shows on no slide
-  // and its CMB disk is never warmed (the latch unarmed; it fired on Act 1's Sun clip). Un-parking
-  // for Act 2 means re-deriving two slide numbers from Act 2's deck slide: `funnelSeq.at` (the
-  // takeover's slide, default 3, setup/funnel.js) and the slide number in afterCover.js (the CMB
-  // decode waits for slide 4, default), then calling armAfterCover(router). Restoring only the old
-  // lines would fire the CMB decode and show the funnel inside Act 1.
-  funnelSeq.at = Number.MAX_SAFE_INTEGER
+  // Act 2 (B3, 4 Dec): no slide number here. <FunnelMorph> sets `funnelSeq.at` from its own slide (null
+  // until it mounts: the funnel on no slide), and the CMB decode's latch waits for the slide before the
+  // morph's source slide (the Cassini clip, the world black under it), read from funnelSeq at run time.
+  armAfterCover(router, () => (funnelSeq.at != null ? funnelSeq.at - 1 : null))
   trackSlides(router)   // the slide the deck came from (<Crossing :lead>)
   installGrains(registerBuilder)
   installKGrains(registerBuilder)   // Karjera's forms (setup/kgrains.js)
@@ -78,4 +79,6 @@ export default ({ app, router }) => {
   app.component('FillClock', FillClock)
   app.component('Count', Count)
   app.component('WebCues', WebCues)
+  app.component('FunnelMorph', FunnelMorph)
+  app.component('DownbeatCue', DownbeatCue)
 }

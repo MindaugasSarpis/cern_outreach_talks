@@ -17,14 +17,30 @@
 //     0.6 s, down over 6 s, the front at 80 units a second), on the world clock; the knots and strands
 //     take it, the haze a little, the warm gas not (buildCosmos marks each grain's kind);
 //   - the twinkle on the world clock and the engine's shared twinkle uniform (`space.steady`).
+//   - B3 (4 Dec, storyboard v2 beat 2.2): Act 2's morph. The grains carry the takeover web's morph
+//     (Karjera's takeover.js VERT, lines 281-316, and its disk check DISK_GLSL and diskCheck, lines
+//     258-271 and 432-445, copied here): `aTarget`, `aTcol`, `aOrder` from setup/funnel.js
+//     funnelSeq.targetsPolar, set by prepareCosmosMorph(); the `share` of the grains nearest the knot
+//     (200 000 at tier 0) fly into the funnel (`aMove` 1), the rest fade as the morph begins. The
+//     cosmos registers its points as funnelSeq.source, which drives `uMorph` and `uHand` (the hand-over
+//     to the funnel's own grains) in every mode, so a funnel that stands hides the cosmos however the
+//     slide was reached.
 import { Group, Points, BufferGeometry, BufferAttribute, ShaderMaterial, AdditiveBlending, Vector3, PerspectiveCamera } from 'three'
 import { stepper, sampleFrame, poseCamera, twinkleUniform } from 'slidev-addon-stage'
 import { POINT_GLSL, viewScale } from './view.js'
 import { useStageAudio } from './sfx.js'
+import { funnelSeq } from './funnel.js'
 
 const OFF = 1e9
 const SHARE = [1, 0.7, 0.4, 0.25]   // the share of `n` per quality tier, as <WebTakeover> had it
+const MOVERS = 200000   // B3: the grains nearest the knot that fly into the funnel at tier 0 (storyboard v2)
 let flarePending = 0
+let current = null      // B3: the built cosmos's morph preparation (prepareCosmosMorph)
+
+// B3: where each flying grain lands in the funnel, worked out once the funnel and the cosmos stand (again
+// if the CMB picture's colours arrived since: their disk grains take the map's colours). Returns whether
+// the targets are set. <FunnelMorph> calls it on the slides before the morph.
+export function prepareCosmosMorph() { return current ? current() : false }
 
 // a flare through the filaments, k its strength (1: the climax); picked up on the next frame
 export function flareCosmos(k = 1) { flarePending = k }
@@ -64,6 +80,37 @@ function buildCosmosObject(o, ctx) {
     if (!sample || !sample.n) sample = defaultSample()
     const c = buildCosmos(sample, { n, hub: o.hub, box: o.box })
     pts = makeCosmos(c, cam.matrixWorld, { gain, size })
+    // B3: the morph's source. The `movers` nearest the knot (by distance, c.dist) fly; their place in the
+    // history by that distance, their angle round the view axis (the camera's frame, about the knot)
+    const hub = o.hub || [0.5, 0.8, -34]
+    const movers = Math.min(c.n, Math.round((o.movers ?? MOVERS) * share))
+    let withPx = false
+    current = () => {
+      if (!pts || !funnelSeq.parts) return false
+      const px = !!funnelSeq.parts.diskPx
+      if (pts.userData.targets && (withPx || !px)) return true
+      // the movers: every grain within the movers-th smallest distance (a typed sort: ~20 ms, not a comparator's ~200)
+      const thr = movers < c.n ? Float32Array.from(c.dist).sort()[movers - 1] : Infinity
+      const order = []
+      for (let k = 0; k < c.n && order.length < movers; k++) if (c.dist[k] <= thr) order.push(k)
+      const rho = new Float32Array(movers), th = new Float32Array(movers)
+      order.forEach((k, i) => { rho[i] = c.dist[k]; th[i] = Math.atan2(c.pos[k * 3 + 1] - hub[1], c.pos[k * 3] - hub[0]) })
+      const tg = funnelSeq.targetsPolar(rho, th, movers)
+      if (!tg) return false
+      const g = pts.geometry
+      const aT = g.getAttribute('aTarget'), aC = g.getAttribute('aTcol'), aO = g.getAttribute('aOrder'), aM = g.getAttribute('aMove')
+      aM.array.fill(0)
+      order.forEach((k, i) => {
+        aT.array[k * 3] = tg.pos[i * 3]; aT.array[k * 3 + 1] = tg.pos[i * 3 + 1]; aT.array[k * 3 + 2] = tg.pos[i * 3 + 2]
+        aC.array[k * 3] = tg.col[i * 3]; aC.array[k * 3 + 1] = tg.col[i * 3 + 1]; aC.array[k * 3 + 2] = tg.col[i * 3 + 2]
+        aO.array[k] = tg.order[i]; aM.array[k] = 1
+      })
+      for (const a of [aT, aC, aO, aM]) a.needsUpdate = true
+      pts.material.uniforms.uAxisO.value.copy(tg.axisO); pts.material.uniforms.uAxisD.value.copy(tg.axisD)
+      pts.userData.targets = true; pts.userData.movers = movers; withPx = px
+      return true
+    }
+    funnelSeq.attachSource(pts)
     const dir = new Vector3()
     pts.userData.frame = (r, camera) => {
       const u = pts.material.uniforms
@@ -102,12 +149,12 @@ function buildCosmosObject(o, ctx) {
       u.uTime.value = t
       const e = fade * fade * (3 - 2 * fade)
       u.uFade.value = e
-      pts.visible = e > 0.001
+      pts.visible = e > 0.001 && u.uHand.value > 0.001   // (B3: and not yet gone into the funnel)
       if (flarePending) { u.uFlareT.value = t; u.uFlareK.value = flarePending; flarePending = 0 }
       if (u.uFlareT.value < OFF && t - u.uFlareT.value > 12) u.uFlareT.value = OFF   // the event ends: nothing carries on
     },
     api: { busy: () => fade > 0 && fade < 1, value: () => null },
-    dispose() { s.off() },
+    dispose() { s.off(); if (pts) funnelSeq.detachSource(pts); current = null },
   }
 }
 
@@ -250,25 +297,53 @@ void main() {
   float a = (1.0 - smoothstep(0.05, 0.5, d)) * vAlpha;
   gl_FragColor = vec4(pow(vColor * a, vec3(2.2)), 1.0);
 }`
+// (B3: Karjera's disk check, takeover.js 258-271) drawn without a depth test, the grains that land behind
+// the funnel's CMB disk (the Big Bang knot) would show through its middle; a grain behind the disk's
+// plane whose line of sight crosses the disk is dropped, as far as the disk stands (uOcc: diskCheck)
+const DISK_GLSL = /* glsl */ `
+uniform vec3 uDiskO, uDiskN; uniform float uDiskR, uOcc;
+float diskOcc(vec3 wp) {
+  if (uOcc <= 0.0) return 1.0;
+  float sc = dot(cameraPosition - uDiskO, uDiskN), sp = dot(wp - uDiskO, uDiskN);
+  if (sc <= 0.0 || sp >= 0.0) return 1.0;
+  vec3 h = cameraPosition + (sc / (sc - sp)) * (wp - cameraPosition);
+  return mix(1.0, smoothstep(uDiskR * 0.97, uDiskR * 1.03, length(h - uDiskO)), uOcc);
+}`
 const CVERT = /* glsl */ `
-attribute vec3 aColor; attribute float aSize, aSeed, aKind, aDist;
-uniform float uTime, uGain, uAway, uFade, uTwinkle, uFlareT, uFlareK;
+attribute vec3 aColor, aTarget, aTcol; attribute float aSize, aSeed, aKind, aDist, aOrder, aMove;
+uniform float uTime, uGain, uAway, uFade, uTwinkle, uFlareT, uFlareK, uMorph, uHand, uSwirl, uDense, uTGain;
+uniform vec3 uAxisO, uAxisD;
 varying vec3 vColor; varying float vAlpha;
 ${POINT_GLSL}
+${DISK_GLSL}
 void main() {
-  float on = clamp(uAway * 1.4 - aSeed * 0.4, 0.0, 1.0) * uFade;
+  // uHand: B3's hand-over to the funnel's own grains; the grains that do not fly fade as the morph begins
+  float on = clamp(uAway * 1.4 - aSeed * 0.4, 0.0, 1.0) * uFade * uHand * mix(1.0 - smoothstep(0.0, 0.25, uMorph), 1.0, aMove);
   if (on < 0.002) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vAlpha = 0.0; vColor = vec3(0.0); return; }
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  // B3, the morph (Karjera's takeover.js VERT): each flying grain goes to its place in the funnel, the knot
+  // first, turning a little round the funnel's axis on the way, and takes on the colour of where it lands
+  vec3 p = position; vec3 col = aColor * uGain; float k = 0.0;
+  if (uMorph > 0.0 && aMove > 0.5) {
+    k = clamp((uMorph - 0.45 * aOrder - 0.05 * aSeed) / 0.5, 0.0, 1.0);
+    k = k * k * (3.0 - 2.0 * k);
+    p = mix(position, aTarget, k);
+    vec3 o = p - uAxisO; float ang = uSwirl * sin(3.14159 * k);
+    p = uAxisO + o * cos(ang) + cross(uAxisD, o) * sin(ang) + uAxisD * dot(uAxisD, o) * (1.0 - cos(ang));
+    col = mix(col, aTcol * uTGain, smoothstep(0.3, 1.0, k));
+  }
+  float fly = sin(3.14159 * k);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   float tw = mix(0.9, 0.8 + 0.2 * sin(uTime * (0.6 + aSeed * 1.7) + aSeed * 50.0), uTwinkle);
   // the flare: a front from the knot at 80 units a second; each grain up in 0.6 s, down over 6 s
   float e = uTime - uFlareT - aDist / 80.0;
   float fl = uFlareK * aKind * smoothstep(0.0, 0.6, e) * (1.0 - smoothstep(0.6, 6.6, e));
-  float ps = uView * aSize * (1.0 + 0.2 * fl) * (72.0 / max(-mv.z, 0.1));
+  float ps = uView * aSize * (1.0 + 0.2 * fl) * (1.0 + 0.8 * fly) * (72.0 / max(-mv.z, 0.1));
   gl_PointSize = pointSize(ps, 40.0);
   float near = smoothstep(0.6, 1.5 + 5.0 * aSize, -mv.z);
-  vColor = aColor * uGain * (1.0 + 0.9 * fl);   // 1.6 washed the frame white under the bloom (4 Dec shots): the strands lit, not a haze
-  vAlpha = on * tw * coverage(ps) * near;
+  vColor = col * (1.0 + 0.9 * fl);   // 1.6 washed the frame white under the bloom (4 Dec shots): the strands lit, not a haze
+  // gathered into the funnel the grains crowd a smaller part of the frame: uDense keeps its light near the web's
+  vAlpha = on * tw * coverage(ps) * near * mix(1.0, uDense, k) * (1.0 + 0.4 * fly) * diskOcc((modelMatrix * vec4(p, 1.0)).xyz);
 }`
 export function makeCosmos(c, matrix, { gain = 1.3, size = 1 } = {}) {
   const geo = new BufferGeometry()
@@ -280,11 +355,19 @@ export function makeCosmos(c, matrix, { gain = 1.3, size = 1 } = {}) {
   geo.setAttribute('aSeed', new BufferAttribute(c.seed, 1))
   geo.setAttribute('aKind', new BufferAttribute(c.kind, 1))
   geo.setAttribute('aDist', new BufferAttribute(c.dist, 1))
+  // B3: where each grain lands in the funnel (prepareCosmosMorph), its colour there, its turn, whether it flies
+  geo.setAttribute('aTarget', new BufferAttribute(new Float32Array(c.n * 3), 3))
+  geo.setAttribute('aTcol', new BufferAttribute(new Uint8Array(c.n * 3), 3, true))
+  geo.setAttribute('aOrder', new BufferAttribute(new Float32Array(c.n), 1))
+  geo.setAttribute('aMove', new BufferAttribute(new Float32Array(c.n), 1))
   const mat = new ShaderMaterial({
     vertexShader: CVERT, fragmentShader: FRAG,
     uniforms: {
       uTime: { value: 0 }, uView: { value: 1 }, uGain: { value: gain }, uAway: { value: 0 }, uFade: { value: 0 },
       uTwinkle: twinkleUniform, uFlareT: { value: OFF }, uFlareK: { value: 0 },
+      uMorph: { value: 0 }, uHand: { value: 1 }, uSwirl: { value: 0.9 }, uDense: { value: 0.55 }, uTGain: { value: 1.25 },
+      uAxisO: { value: new Vector3() }, uAxisD: { value: new Vector3(0, 0, 1) },
+      uDiskO: { value: new Vector3() }, uDiskN: { value: new Vector3(0, 0, 1) }, uDiskR: { value: 1 }, uOcc: { value: 0 },
     },
     transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
   })
@@ -295,8 +378,26 @@ export function makeCosmos(c, matrix, { gain = 1.3, size = 1 } = {}) {
   pts.onBeforeRender = (r, scene, camera) => {
     mat.uniforms.uView.value = viewScale(r)
     pts.userData.frame?.(r, camera)
+    if (mat.uniforms.uMorph.value > 0) diskCheck(pts, funnelSeq.parts)
   }
   return pts
+}
+
+// (B3: Karjera's diskCheck, takeover.js 432-445) the CMB disk (funnel.js's parts.disk) for the grains'
+// disk check, every frame of the morph
+const _o = new Vector3(), _n = new Vector3()
+function diskCheck(pts, parts) {
+  const u = pts.material.uniforms, d = parts?.disk
+  if (!d || !d.parent) { u.uOcc.value = 0; return }
+  d.updateWorldMatrix(true, false)
+  d.getWorldPosition(_o)
+  _n.set(0, 0, 1).transformDirection(d.matrixWorld)
+  u.uDiskO.value.copy(_o); u.uDiskN.value.copy(_n)
+  u.uDiskR.value = parts.geom?.r0 ?? 1
+  // the disk as far as it is shown, and before it the web's own grains that make it: they land on the
+  // disk's plane early in the morph (funnelSeq.targets), and the Big Bang knot behind them showed through
+  const k = Math.min(1, Math.max(0, (u.uMorph.value - 0.35) / 0.35))
+  u.uOcc.value = Math.max(d.visible ? Math.min(1, d.material?.opacity ?? 1) : 0, k * k * (3 - 2 * k))
 }
 
 // ---- small helpers (Karjera's) ------------------------------------------------------

@@ -886,7 +886,13 @@
           "spread": 1.3,
           "radius": 0.55,
           "grains": 600,
-          "gluon": 380
+          "gluon": 380,
+          "colors": [
+            "#72e09c",
+            "#7fa6ff",
+            "#ff8378"
+          ],
+          "delay": 0.2
         }
       ]
     },
@@ -1018,6 +1024,18 @@
       "yaw": 0,
       "pitch": 60,
       "sway": 1.5
+    },
+    "proton": {
+      "station": "families",
+      "offset": [
+        3.8,
+        0,
+        0
+      ],
+      "dist": 7.7,
+      "yaw": 0,
+      "pitch": 0,
+      "sway": 0
     }
   }
 }
