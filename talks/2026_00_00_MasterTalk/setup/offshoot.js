@@ -4,6 +4,7 @@ import {
 } from 'three'
 import { onStep, stepOf } from 'slidev-addon-stage'
 import { POINT_GLSL, viewScale } from './view.js'
+import { glint } from './sfx.js'
 
 // The master deck's inventions under spine A (notes/master.md, 27 Oct): each one
 // grows out of the part of the route whose problem forced it. Innoday's `strands`
@@ -21,6 +22,11 @@ import { POINT_GLSL, viewScale } from './view.js'
 // the strand and the picture in one frame (27 Oct review: a StagePhoto place hands over to a
 // full-screen image on its slide, and the strand went out of frame).
 // Step 0 hidden, 1 shown (a 1.5 s fade on the engine clock).
+//
+// (Act 5, 4 Dec) `photo2`: a second picture at the same end (PET and Timepix, one strand from the detectors);
+// `photo.step` (default 1): the step from which the pictures show, so Act 5's first slide can show all six strands
+// with their pictures still to come (step 1), each invention slide raising its own to 2. A picture arriving in the
+// audience's window rings a soft glint (setup/sfx.js, on the stage's ctx.audio()) as it is two-thirds in.
 const gauss = () => { let s = 0; for (let i = 0; i < 4; i++) s += Math.random(); return (s - 2) / 1.2 }
 const VERT = /* glsl */ `
 attribute float aSeed, aKind;          // 0 a grain on the way, 1 a grain of the end cluster
@@ -94,46 +100,121 @@ function buildOffshoot(o, ctx) {
   pts.onBeforeRender = (r) => { mat.uniforms.uView.value = viewScale(r) }
   const g = new Group(); g.add(pts)
   g.position.set(o.pos?.[0] || 0, o.pos?.[1] || 0, o.pos?.[2] || 0)
-  let sheet = null
-  if (o.photo?.src) {
-    const w = o.photo.width ?? 4
+  const sheets = []
+  for (const ph of [o.photo, o.photo2]) {
+    if (!ph?.src) continue
+    let sheet = null
+    const w = ph.width ?? 4
     const sm = new MeshBasicMaterial({ transparent: true, opacity: 0, side: DoubleSide, depthWrite: false, toneMapped: false })
     sheet = new Mesh(new PlaneGeometry(w, w * 9 / 16), sm)
-    new TextureLoader().load(ctx.asset ? ctx.asset(o.photo.src) : o.photo.src, (tex) => {
+    new TextureLoader().load(ctx.asset ? ctx.asset(ph.src) : ph.src, (tex) => {
       tex.colorSpace = SRGBColorSpace; sm.map = tex; sm.needsUpdate = true
       // `crop: [x0, y0, x1, y1]`, shares of the image from its top left: the part shown
-      const [x0, y0, x1, y1] = o.photo.crop || [0, 0, 1, 1]
+      const [x0, y0, x1, y1] = ph.crop || [0, 0, 1, 1]
       tex.repeat.set(x1 - x0, y1 - y0); tex.offset.set(x0, 1 - y1)
       const im = tex.image; if (im?.width) sheet.scale.y = ((im.height * (y1 - y0)) / (im.width * (x1 - x0))) / (9 / 16)
     })
-    const at = o.photo.at || e
-    sheet.position.set(at[0], at[1], at[2]); sheet.rotation.y = ((o.photo.yaw ?? 0) * Math.PI) / 180
+    const at = ph.at || e
+    sheet.position.set(at[0], at[1], at[2]); sheet.rotation.y = ((ph.yaw ?? 0) * Math.PI) / 180
     sheet.renderOrder = 2
-    g.add(sheet)
+    g.add(sheet); sheets.push({ sheet, alpha: ph.alpha ?? 0.92 })
     // a faint light-blue edge behind it, so a dark picture (a CRT page) reads as a sheet
-    if (o.photo.edge !== false) {
+    if (ph.edge !== false) {
       const em = new MeshBasicMaterial({ color: new Color('#9cc4ff'), transparent: true, opacity: 0, side: DoubleSide, depthWrite: false, blending: AdditiveBlending })
       const edge = new Mesh(new PlaneGeometry(w * 1.05, w * 9 / 16 * 1.08), em)
       edge.position.z = -0.04; sheet.add(edge); sheet.userData.edge = edge
     }
   }
-  let goal = mat.uniforms.uOn.value, last = null
-  const off_ = onStep(o.name, (k) => { goal = (k ?? 0) >= 1 ? 1 : 0 })
+  const pstep = o.photo?.step ?? 1
+  let goal = mat.uniforms.uOn.value, last = null, pOn = (stepOf(o.name) ?? 0) >= pstep ? 1 : 0, pGoal = pOn, rang = pOn > 0
+  const off_ = onStep(o.name, (k) => { goal = (k ?? 0) >= 1 ? 1 : 0; pGoal = (k ?? 0) >= pstep ? 1 : 0 })
+  let last0 = null
   return {
     group: g, labels: [],
     // busy while it fades in or out (the flow itself never stops, as Innoday's strands)
-    api: { busy: () => Math.abs(goal - mat.uniforms.uOn.value) > 0.01 },
+    api: { busy: () => Math.abs(goal - mat.uniforms.uOn.value) > 0.01 || Math.abs(pGoal - pOn) > 0.01 },
     update(t) {
       const u = mat.uniforms
       if (last != null) u.uOn.value += Math.sign(goal - u.uOn.value) * Math.min(Math.abs(goal - u.uOn.value), (t - last) / 1.5)
       last = t; u.uTime.value = t
       pts.visible = u.uOn.value > 0.002 || goal > 0
-      if (sheet) { sheet.material.opacity = u.uOn.value * (o.photo.alpha ?? 0.92); sheet.visible = pts.visible; const ed = sheet.userData.edge; if (ed) ed.material.opacity = u.uOn.value * 0.22 }
+      if (last0 != null) pOn += Math.sign(pGoal - pOn) * Math.min(Math.abs(pGoal - pOn), (t - last0) / 1.5)
+      last0 = t
+      if (pGoal > 0 && pOn > 0.66 && !rang) { rang = true; if (o.glint !== false) glint(o.glint ?? 0.12) }
+      if (pGoal === 0 && pOn < 0.05) rang = false
+      const show = Math.min(u.uOn.value, pOn)
+      for (const { sheet, alpha } of sheets) { sheet.material.opacity = show * alpha; sheet.visible = show > 0.002; const ed = sheet.userData.edge; if (ed) ed.material.opacity = show * 0.22 }
     },
-    dispose() { off_(); geo.dispose(); mat.dispose(); if (sheet) { sheet.geometry.dispose(); sheet.material.map?.dispose(); sheet.material.dispose() } },
+    dispose() { off_(); geo.dispose(); mat.dispose(); for (const { sheet } of sheets) { sheet.geometry.dispose(); sheet.material.map?.dispose(); sheet.material.dispose() } },
   }
 }
 
 export function installOffshoot(registerBuilder) {
   registerBuilder('offshoot', buildOffshoot, { fields: ['pos', 'name'] })
+}
+
+// ---- ring (Act 5, 4 Dec) ----------------------------------------------------------------------------------------
+// The LHC the inventions leave from: a ring of grains streaming both ways round, two bright bunches meeting twice a
+// lap (the engine's `collider` drawn the same way, cut down), on the steps bus so it draws nothing off Act 5 (the
+// engine's collider has no step, and would light its grains on every slide, slide 3's budget among them).
+//   { type: ring-grains, name, pos, radius: 7, grains?: 24000 (the total), lap?: 8, width?: 0.16, size?: 1.2,
+//     alpha?: 0.6, color?: '#9cc4ff' }     step 0 hidden, 1 shown (a 1.5 s fade)
+const RING_VERT = /* glsl */ `
+attribute float aSeed, aDir, aKind;     // aKind 0 the stream, 1 a bunch
+attribute vec3 aOff;
+uniform float uTime, uR, uLap, uSize, uAlpha, uOn;
+uniform vec3 uColor, uWhite;
+varying vec3 vColor; varying float vAlpha;
+float hash(float n) { return fract(sin(n * 12.9898 + 78.233) * 43758.5453); }
+${POINT_GLSL}
+void main() {
+  float w = 6.2831853 / uLap;
+  float a = aKind < 0.5 ? aSeed * 6.2831853 + aDir * uTime * w * (0.35 + 0.3 * hash(aSeed * 3.0)) : aDir * uTime * w + aOff.x * 0.6;
+  float r = uR + aOff.y;
+  vec3 p = vec3(cos(a) * r, aOff.z, sin(a) * r);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float tw = 0.75 + 0.25 * sin(uTime * (1.3 + aSeed * 2.0) + aSeed * 50.0);
+  float size = uSize * (aKind > 0.5 ? 1.5 : (0.7 + 0.6 * hash(aSeed * 17.0)));
+  float ps = uView * size * tw * (72.0 / max(-mv.z, 0.1));
+  gl_PointSize = pointSize(ps, 40.0);
+  vColor = mix(uColor, uWhite, aKind > 0.5 ? 0.7 : 0.25 * hash(aSeed * 41.0));
+  vAlpha = uAlpha * (aKind > 0.5 ? 1.6 : 1.0) * tw * uOn * coverage(ps);
+}`
+function buildRing(o, ctx) {
+  const N = Math.round(o.grains ?? 24000), nb = Math.min(1200, Math.round(N * 0.05)), wdt = o.width ?? 0.16
+  const seed = new Float32Array(N), dir = new Float32Array(N), kind = new Float32Array(N), off = new Float32Array(N * 3)
+  for (let n = 0; n < N; n++) {
+    seed[n] = Math.random(); dir[n] = n % 2 ? 1 : -1; kind[n] = n < nb ? 1 : 0
+    off.set([n < nb ? gauss() * 0.4 : 0, gauss() * wdt, gauss() * wdt * 0.6], n * 3)
+  }
+  const geo = new BufferGeometry()
+  geo.setAttribute('position', new BufferAttribute(new Float32Array(N * 3), 3))
+  for (const [k, arr, sz] of [['aSeed', seed, 1], ['aDir', dir, 1], ['aKind', kind, 1], ['aOff', off, 3]]) geo.setAttribute(k, new BufferAttribute(arr, sz))
+  const mat = new ShaderMaterial({
+    vertexShader: RING_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 }, uView: { value: 1 }, uR: { value: o.radius ?? 7 }, uLap: { value: o.lap ?? 8 },
+      uSize: { value: o.size ?? 1.2 }, uAlpha: { value: o.alpha ?? 0.6 }, uOn: { value: (stepOf(o.name) ?? 0) >= 1 ? 1 : 0 },
+      uColor: { value: new Color(o.color || '#9cc4ff').convertLinearToSRGB() }, uWhite: { value: new Color(1, 1, 1) },
+    },
+  })
+  const pts = new Points(geo, mat); pts.frustumCulled = false
+  pts.onBeforeRender = (r) => { mat.uniforms.uView.value = viewScale(r) }
+  const g = new Group(); g.add(pts); g.position.set(o.pos?.[0] || 0, o.pos?.[1] || 0, o.pos?.[2] || 0)
+  let goal = mat.uniforms.uOn.value, last = null
+  const off_ = onStep(o.name, (k) => { goal = (k ?? 0) >= 1 ? 1 : 0 })
+  return {
+    group: g, labels: [],
+    api: { busy: () => Math.abs(goal - mat.uniforms.uOn.value) > 0.01 },
+    update(t) {
+      const u = mat.uniforms
+      if (last != null) u.uOn.value += Math.sign(goal - u.uOn.value) * Math.min(Math.abs(goal - u.uOn.value), (t - last) / 1.5)
+      last = t; u.uTime.value = t; pts.visible = u.uOn.value > 0.002 || goal > 0
+    },
+    dispose() { off_(); geo.dispose(); mat.dispose() },
+  }
+}
+export function installRing(registerBuilder) {
+  registerBuilder('ring-grains', buildRing, { fields: ['pos', 'name'] })
 }

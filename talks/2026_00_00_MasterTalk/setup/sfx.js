@@ -128,3 +128,68 @@ export function tick({ f = 4000, q = 1.2, dur = 0.012, gain = 0.1, x = 0 } = {})
   s.onended = () => { for (const n of [s, bp, g, p]) { try { n.disconnect() } catch { /* gone */ } } }
   return true
 }
+
+// ---- Act 5 (4 Dec) ----------------------------------------------------------------------------------------------
+// glint(level): a picture arriving at its strand's end (setup/offshoot.js): a soft struck pair in B (B4, F#5) with a
+// slow decay, under 2 kHz; low in level (the owner: low sounds, nothing high or loud).
+export function glint(level = 0.12) {
+  const a = audio(); if (!a) return false
+  if (typeof window !== 'undefined') window.__mtGlints = (window.__mtGlints || 0) + 1   // for the walk's check
+  const ac = a.context, t = ac.currentTime + 0.02
+  const g = ac.createGain(); g.gain.value = level
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2000; lp.Q.value = 0.5
+  g.connect(lp).connect(a.out)
+  const nodes = [g, lp]
+  for (const [f, v, d] of [[493.88, 0.5, 3.2], [739.99, 0.28, 2.4], [246.94, 0.22, 3.6]]) {
+    const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f
+    const e = ac.createGain(); e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(v, t + 0.012)
+    e.gain.exponentialRampToValueAtTime(0.0001, t + d)
+    o.connect(e).connect(g); o.start(t); o.stop(t + d + 0.05); nodes.push(o, e)
+  }
+  setTimeout(() => { for (const n of nodes) { try { n.disconnect() } catch { /* gone */ } } }, 4200)
+  return true
+}
+
+// drone(level) / droneOff(fade): Act 5's constant low drone under speech, one voice across its slides.
+// Provenance: talks/2026_10_23_Innoday/setup/Drone.vue (23 Oct; the owner, 22 Oct: "can we just have more constant
+// one"): a low E (41, 82, 123, 165 Hz) through a low-pass at 380 Hz and a little band-passed noise for air. Changed:
+// on the stage's ctx.audio() (no AudioContext of its own), and held across slides: a second `drone()` while it
+// plays only moves its level, and `droneOff` waits `wait` ms so the next slide's `drone()` cancels it (no dip).
+let D = null, offTimer = null, lastOn = -1e9
+export function drone(level = 0.22, fadeIn = 3) {
+  clearTimeout(offTimer); offTimer = null; lastOn = performance.now()
+  const a = audio(); if (!a) return false
+  const ac = a.context, t = ac.currentTime
+  if (D && D.ac === ac) { D.out.gain.cancelScheduledValues(t); D.out.gain.setValueAtTime(D.out.gain.value, t); D.out.gain.linearRampToValueAtTime(level, t + 1); return true }
+  const out = ac.createGain(); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(level, t + fadeIn)
+  out.connect(a.out)
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380; lp.Q.value = 0.7; lp.connect(out)
+  const nodes = [out, lp]
+  for (const [f, gv, type] of [[41.2, 0.5, 'sine'], [82.4, 0.32, 'triangle'], [123.5, 0.12, 'triangle'], [164.8, 0.06, 'sine']]) {
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = f
+    const v = ac.createGain(); v.gain.value = gv; o.connect(v).connect(lp); o.start(t); nodes.push(o, v)
+  }
+  const n = ac.createBuffer(1, ac.sampleRate * 20, ac.sampleRate), d = n.getChannelData(0)
+  let b = 0
+  for (let i = 0; i < d.length; i++) { b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 4 }
+  const src = ac.createBufferSource(); src.buffer = n; src.loop = true
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 220; bp.Q.value = 1.2
+  const ng = ac.createGain(); ng.gain.value = 0.05
+  src.connect(bp).connect(ng).connect(lp); src.start(t); nodes.push(src, bp, ng)
+  D = { ac, out, nodes }
+  if (typeof window !== 'undefined') window.__mtDrone = () => (D ? D.out.gain.value : 0)   // for the walk's check
+  return true
+}
+export function droneOff(fade = 1.5, wait = 250) {
+  clearTimeout(offTimer)
+  offTimer = setTimeout(() => {
+    offTimer = null
+    if (performance.now() - lastOn < wait + 60) return   // the next slide's drone() came first (leave after enter)
+    const v = D; D = null
+    if (!v) return
+    const t = v.ac.currentTime
+    v.out.gain.cancelScheduledValues(t); v.out.gain.setValueAtTime(v.out.gain.value, t); v.out.gain.linearRampToValueAtTime(0, t + fade)
+    for (const nd of v.nodes) { try { nd.stop?.(t + fade + 0.1) } catch { /* gone */ } }
+    setTimeout(() => { for (const nd of v.nodes) { try { nd.disconnect() } catch { /* gone */ } } }, (fade + 0.4) * 1000)
+  }, wait)
+}

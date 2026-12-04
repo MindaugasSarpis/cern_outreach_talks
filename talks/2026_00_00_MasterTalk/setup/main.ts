@@ -39,7 +39,7 @@ import FillClock from './FillClock.vue'
 import { installPiles } from './piles.js'
 import Count from './Count.vue'
 // the inventions under spine A: a strand from the part that forced each one to its picture (setup/offshoot.js)
-import { installOffshoot } from './offshoot.js'
+import { installOffshoot, installRing } from './offshoot.js'
 // Karjera's colour-charge particles: `triplet` (here also a meson, count 2) and its cover's `kpentaquark`
 import { installTriplet } from './triplet.js'
 import { installPentaquark } from './pentaquark.js'
@@ -60,6 +60,8 @@ import EndDrift from './EndDrift.vue'
 import AtClipEnd from './AtClipEnd.vue'
 import ClipCue from './ClipCue.vue'
 import HeartCue from './HeartCue.vue'
+import BlackDip from './BlackDip.vue'   // a fade through black for a change of place inside the world (Act 5, the Close)
+import Drone from './Drone.vue'   // Act 5's held drone (Innoday's, on ctx.audio(): setup/sfx.js)
 import FillTicks from './FillTicks.vue'
 import EVENT_LB from './data/event-lb.json'
 
@@ -84,6 +86,7 @@ export default ({ app, router }) => {
   installTriplet(registerBuilder)
   installPentaquark(registerBuilder)
   installOffshoot(registerBuilder)   // the inventions' strands (setup/offshoot.js)
+  installRing(registerBuilder)   // `ring-grains`, Act 5's LHC (setup/offshoot.js)
   installPentaquarkCC(registerBuilder)   // `pentaquark-cc`, Act 4's close-up (setup/pentaquarkcc.js, Tokyo's)
   installInteriors(registerBuilder)   // `interior`, Act 4's three pictures (setup/interiors.js, Tokyo's)
   installFunnel(registerBuilder)   // the Universe's history in grains (setup/funnel.js)
@@ -109,5 +112,7 @@ export default ({ app, router }) => {
   app.component('AtClipEnd', AtClipEnd)
   app.component('ClipCue', ClipCue)
   app.component('HeartCue', HeartCue)
+  app.component('Drone', Drone)
+  app.component('BlackDip', BlackDip)
   app.component('FillTicks', FillTicks)
 }
