@@ -177,6 +177,29 @@ the render slot): `bash videos/clips/way_in.sh <raw bank>/act3_way_in.mp4` from 
 the remux profile copies it to public/videos/. All three sources are CERN's: no credit line (house rule). Cut on \
 this machine, not on gdrive: never a plain videos:sync."""
 
+[[videos]]
+name     = "data2019e.mp4"
+profile  = "remux"   # the raw is the web encode itself (Licėjus' release videos-2026-12-02-licejus, downloaded 4 Dec)
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Act 4, beat 4.8 (4 Dec): the Tokyo talk's data take (34.2 s, 1080p50, its own sound) as Licėjus re-cut it on 1 Dec: \
+LHCb close at eye level, a person for scale, a collision (the smooth low hit on the crossing at 10.65 s), its grains \
+landing as the histogram of the J/ψ p mass (HEPData ins1728691, Table 3), the fit drawn in white and the three \
+narrow peaks lit. Started by <ClipCue> so its hit lands on a downbeat of starfire_bed_b. Not cut here: a copy of \
+Licėjus' release asset (Tokyo's takes.md and videos/clips/data_swoosh.py, Licėjus' videos/clips/lowbang.py made \
+it); never a plain videos:sync."""
+
+[[videos]]
+name     = "data_loopb.mp4"
+profile  = "remux"   # the raw is the web encode itself (Licėjus' release, downloaded 4 Dec)
+used_in  = ["deck"]
+loudnorm = false
+notes    = """\
+Act 4, beat 4.8: the histogram after data2019e.mp4's last frame, 12 s, a loop, no sound (Tokyo's: a light runs along \
+the fit every 6 s, the peaks breathe). <ClipLoop> starts it as the clip ends; <EndDrift> moves clip, loop and labels \
+together. A copy of Licėjus' release asset; never a plain videos:sync."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]
