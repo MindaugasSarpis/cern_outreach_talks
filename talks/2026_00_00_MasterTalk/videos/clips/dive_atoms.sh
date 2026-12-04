@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# act2_dive_atoms.mp4, Act 2's dive into atoms (MasterTalk B3, 4 Dec 2026; notes/storyboard-v2.md beat 2.4, "The clips").
+# act2_dive_atoms_clean.mp4 (act2_dive_atoms.mp4 until the B3 fix), Act 2's dive into atoms (MasterTalk B3, 4 Dec 2026; notes/storyboard-v2.md beat 2.4, "The clips").
 # From talks/2026_11_18_Tokyo/videos/finale/segments.sh (the take, the xfade inside the clip, x264 crf 17 with aq-mode 3
 # against blocking in the dark, the mux) and Tokyo's atoms_fast.mp4 recipe (its manifest: the library's atoms.mp4 sped
 # up with frames blended). One clip, 37.8 s at 50 fps:
 #   0-8.4 s    the take: deck slide 7's last pose before the CMB disk, held 1 s, then the dive to dist 0.6 over 6 s
 #              until the map fills the frame (videos/clips/dive_take.py's deck, slidev-stage-record --slides 4, d3d12);
 #   6.8-8.4 s  a 1.6 s dissolve inside the clip (xfade) into
-#   6.8-37.8 s CERN's "Voyage into the world of atoms" (2018, Daniel Dominguez; OPEN-VIDEO-2018-007-001; the library's
-#              atoms.mp4 is a re-export of it) from 70.0 s, the first frame where one atom (the carbon) fills the frame,
-#              to 116.5 s, before its fade to black, at 1.5x with frames blended (framerate=50); over its source
-#              101.5-107.5 s (clip 27.8-31.8 s) its grey ground, labels and scale bar fade to black round the proton
-#              and its quarks (dive_key.py), so the last frame is slide 9's still on the world's black.
+#   6.8-37.8 s CERN's "Voyage into the world of atoms - without labels -" (2018, Daniel Dominguez; OPEN-VIDEO-2018-007-003,
+#              the master from videos.cern.ch, 1080p25 H.264, 121.16 s; frame for frame the timing of the labelled
+#              OPEN-VIDEO-2018-007-001 that the library's atoms.mp4 re-exports: 0 frames apart, matched 4 Dec) from 70.0 s,
+#              the first frame where one atom (the carbon) fills the frame, to 116.5 s, before its fade to black, at
+#              1.5x with frames blended (framerate=50); over its source 101.5-107.5 s (clip 27.8-31.8 s) its grey ground
+#              and scale bar fade to black round the proton and its quarks (dive_key.py), so the last frame is slide 9's
+#              still on the world's black. (B3's first cut, act2_dive_atoms.mp4, used the labelled atoms.mp4: its
+#              "Proton 1fm" stood just before our 0.84 fm.)
 # The sound, mixed offline: riser.py (38 -> 66 Hz; low-passed at 500 Hz in the mix, so its noise band stays low) over the dive, 1.0-6.8 s, stopping
 # at the dissolve; lowbang.py without --boom, 8 dB down, its landing on the dissolve's middle frame (7.6 s); then
 # -16 LUFS (one measured gain), its peak printed (-3.6 dBFS on 4 Dec; the encode -16.1 LUFS). Played at :volume="0.5".
@@ -19,9 +22,10 @@
 set -euo pipefail
 T=$(pwd)
 S=${SCRATCH:-/tmp/mt-dive}; mkdir -p "$S"
-ATOMS=${ATOMS:-$HOME/claude_sessions/presentation_tools/videos/raw/atoms.mp4}
+# the source master sits in the main checkout's raw bank only (not symlinked: it is no manifest entry, videos:check would call it an orphan)
+ATOMS=${ATOMS:-$HOME/claude_sessions/outreach_talks/videos/raw/cern_open_video_2018_007_003_atoms_nolabels.mp4}
 TAKE=${TAKE:-$S/take/04.mp4}
-OUT=${OUT:-$T/../../videos/raw/act2_dive_atoms.mp4}
+OUT=${OUT:-$T/../../videos/raw/act2_dive_atoms_clean.mp4}
 FF=${FF:-ffmpeg}
 OFF=6.8; XF=1.6; DUR=37.8
 for step in "${@:-all}"; do
