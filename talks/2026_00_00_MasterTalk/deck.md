@@ -168,11 +168,14 @@ space:
   ambient: 0
   hum: false
   clock: music   # the world, the morph and the camera keep Starfire's time
-  path:   # from where slide 5's drift leaves it (a first key later than 0: the camera flies there); held while the web's grains pour in (the morph starts on the next heard downbeat, 0.3-3.3 s in, its grains in the funnel 5.4 s later); then out to the side as the funnel's own grains and its mesh land (9 s after the start: seen from the side, not end-on 60 units away), and low beside the mouth (Karjera's poses; storyboard v2's 12/16/24 s moved to 7/14/22, B3)
+  cameraRate: [[0, 1], [2, 1], [2.3, 0]]   # (4 Dec, visual fixes) the camera flies to the first key and waits there for the morph: <FunnelMorph> lets its clock run again on the morph's start (the next heard downbeat, 0.3-3.3 s in), so the keys below from 2.6 s count from the morph's start (about camera 2.15 s); any other arrival lets it run at once
+  path:   # from where slide 5's drift leaves it (a first key later than 0: the camera flies there); then, timed from the morph's start (M = 2.15 on the camera clock), out to the side while the grains fly (M + 3.5 s), beside the funnel's middle as its body lands (M + 6) and its mesh (M + 9), and low beside the mouth (Karjera's pose, M + 14), so the funnel forms seen from the side, as Innoday's did (B3's 7/14/22 s on the slide's clock reached the side only after the grains had landed, end-on and nearly black)
     - [2, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
-    - [7, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
-    - [14, { at: [30, 40, -116], dist: 50, yaw: -58, pitch: 12 }]
-    - [22, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
+    - [2.6, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
+    - [5.6, { at: [30, 40, -108], dist: 40, yaw: -35, pitch: 10 }]
+    - [8.2, { at: [30, 40, -119], dist: 30, yaw: -58, pitch: 9 }]
+    - [11.2, { at: [30, 39.5, -121], dist: 26, yaw: -70, pitch: 8 }]
+    - [16.2, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
 steps: { funnel: 1 }   # (B3 fix) mirrors <FunnelMorph>, which shows the funnel on 6 and 7 (funnel.js reads no step): so slidev-stage-check counts its 212 982 grains on these two slides only
 ---
 

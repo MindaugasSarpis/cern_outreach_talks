@@ -24,6 +24,11 @@ import { loadBars, heard, nextDownbeat } from './bars.js'
 //     number shown. Without music (no press yet, muted, the presenter's window) the morph starts `noMusic` s in.
 //   - The cosmos's targets are worked out under the Cassini slide (two before this one), where the world rests
 //     black under the clip, or on the way here if that slide was skipped.
+//   - The camera (4 Dec, visual fixes): the slide's `cameraRate` stops the camera clock once it has flown to the
+//     path's first key (2 s); the morph's start lets it go again (`window.__stage.space.setRate(1, { camera: 1 })`,
+//     the engine's documented handle), so the path's later keys count from the morph's start and the camera swings
+//     to the side while the grains fly, whatever the downbeat's wait. Every other arrival, and a run that does not
+//     start (no downbeat found, the slide left), lets it go at once; a guard lets it go `maxWait` + 1 s in anyway.
 // window.__mtMorph keeps what the last run measured (the downbeat, the music's clock at the call), window.__mtFunnel the
 // funnel's controller: the walk reads both.
 const props = defineProps({
@@ -47,11 +52,20 @@ const landed = ref(print())
 
 let cancels = [], timers = [], runId = 0
 function stop() { for (const c of cancels) c?.(); cancels = []; for (const t of timers) clearTimeout(t); timers = []; runId++ }
+// the camera clock, held by the slide's cameraRate at the path's first key, runs again (on this slide only; a
+// later slide sets its own rates). After the engine's own slide opening has set the slide's rates (ms).
+let releaseTimer = 0
+function release(ms = 0) {
+  clearTimeout(releaseTimer)
+  const go = () => { if (here()) globalThis.__stage?.space?.setRate?.(1, { over: 0.4, camera: 1 }) }
+  if (ms > 0) releaseTimer = setTimeout(go, ms); else go()
+}
 const prepare = () => { try { return prepareCosmosMorph() } catch (e) { console.warn('FunnelMorph:', e); return false } }
 
 function start(rec) {
   if (!here()) return
   rec.calledAt = musicClock(props.track); rec.started = performance.now()
+  release()
   prepare()
   funnelSeq.play()
   swell(props.swellLevel, 5.4, 3.6)
@@ -69,6 +83,7 @@ async function arm() {
   landed.value = false
   funnelSeq.hide()
   prepare()
+  release((props.maxWait + 1) * 1000 + 2000)   // the guard: never a camera held for good
   const g = await loadBars(props.bars)
   if (id !== runId || !here()) return
   const now = musicClock(props.track)
@@ -81,7 +96,7 @@ async function arm() {
   }
   const db = g.downbeats || []
   const pick = nextDownbeat(g, now, { lead: props.lead, maxWait: props.maxWait })
-  if (!pick) return
+  if (!pick) { release(); return }
   const [d, i] = pick
   const dl = db[i + props.land] ?? d + props.land * (g.bar || 3.0005)
   rec.downbeat = d; rec.heard = heard(g, d); rec.land = dl
@@ -112,6 +127,7 @@ function route(n) {
   if (n < p || n > p + props.span - 1) { funnelSeq.hide(); landed.value = false; return }
   if (n === p) {
     if (live() && prev === p - 1) { arm(); return }
+    release(300)
     funnelSeq.show(); landed.value = true; return
   }
   if (funnelSeq.mode !== 'playing') funnelSeq.show()   // the next slide: whole (a morph still under way finishes)
@@ -125,7 +141,7 @@ onMounted(() => {
   route(nav.currentSlideNo?.value ?? currentSlide())
 })
 watch(() => nav.currentSlideNo?.value, (n) => { if (!print() && n != null && n !== last) route(n) })
-onUnmounted(() => { stop(); clearTimeout(early); if (driving) funnelSeq.drivers-- })
+onUnmounted(() => { stop(); clearTimeout(early); clearTimeout(releaseTimer); if (driving) funnelSeq.drivers-- })
 </script>
 
 <template><div class="funnel-morph"><template v-if="landed"><slot /></template></div></template>
