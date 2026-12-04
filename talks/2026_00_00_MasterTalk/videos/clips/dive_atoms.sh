@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# act2_dive_atoms_clean.mp4 (act2_dive_atoms.mp4 until the B3 fix), Act 2's dive into atoms (MasterTalk B3, 4 Dec 2026; notes/storyboard-v2.md beat 2.4, "The clips").
+# act2_dive_atoms_clean2.mp4 (act2_dive_atoms_clean.mp4 until 4 Dec's visual fixes, act2_dive_atoms.mp4 until the B3 fix), Act 2's dive into atoms (MasterTalk B3, 4 Dec 2026; notes/storyboard-v2.md beat 2.4, "The clips").
 # From talks/2026_11_18_Tokyo/videos/finale/segments.sh (the take, the xfade inside the clip, x264 crf 17 with aq-mode 3
 # against blocking in the dark, the mux) and Tokyo's atoms_fast.mp4 recipe (its manifest: the library's atoms.mp4 sped
 # up with frames blended). One clip, 37.8 s at 50 fps:
@@ -12,12 +12,14 @@
 #              the first frame where one atom (the carbon) fills the frame, to 116.5 s, before its fade to black, at
 #              1.5x with frames blended (framerate=50); over its source 101.5-107.5 s (clip 27.8-31.8 s) its grey ground
 #              and scale bar fade to black round the proton and its quarks (dive_key.py), so the last frame is slide 9's
-#              still on the world's black. (B3's first cut, act2_dive_atoms.mp4, used the labelled atoms.mp4: its
+#              still on the world's black. CERN's scale bar ("1m … 1fm") along the bottom is filled from the ground round
+#              it on every frame of the section (dive_bar.py, a mask made once from the source; 4 Dec's visual fixes:
+#              it read as a UI ruler under our 0.1 nm; act2_dive_atoms_clean.mp4 kept it until the key). (B3's first cut, act2_dive_atoms.mp4, used the labelled atoms.mp4: its
 #              "Proton 1fm" stood just before our 0.84 fm.)
 # The sound, mixed offline: riser.py (38 -> 66 Hz; low-passed at 500 Hz in the mix, so its noise band stays low) over the dive, 1.0-6.8 s, stopping
 # at the dissolve; lowbang.py without --boom, 8 dB down, its landing on the dissolve's middle frame (7.6 s); then
 # -16 LUFS (one measured gain), its peak printed (-3.6 dBFS on 4 Dec; the encode -16.1 LUFS). Played at :volume="0.5".
-#   usage: dive_atoms.sh STEP...   (in the talk directory; steps: take, atoms, sound, join, still; or all)
+#   usage: dive_atoms.sh STEP...   (in the talk directory; steps: take, atoms (with the bar's mask), sound, join, still; or all)
 #   SCRATCH (default /tmp/mt-dive), ATOMS (the library raw), TAKE (the take's 04.mp4), OUT (the raw bank's file)
 set -euo pipefail
 T=$(pwd)
@@ -25,7 +27,7 @@ S=${SCRATCH:-/tmp/mt-dive}; mkdir -p "$S"
 # the source master sits in the main checkout's raw bank only (not symlinked: it is no manifest entry, videos:check would call it an orphan)
 ATOMS=${ATOMS:-$HOME/claude_sessions/outreach_talks/videos/raw/cern_open_video_2018_007_003_atoms_nolabels.mp4}
 TAKE=${TAKE:-$S/take/04.mp4}
-OUT=${OUT:-$T/../../videos/raw/act2_dive_atoms_clean.mp4}
+OUT=${OUT:-$T/../../videos/raw/act2_dive_atoms_clean2.mp4}
 FF=${FF:-ffmpeg}
 OFF=6.8; XF=1.6; DUR=37.8
 for step in "${@:-all}"; do
@@ -38,7 +40,11 @@ take|all)
   node_modules/.bin/slidev-stage-record "$S/take-site" "$S/take" --slides 4 --hold 2 --fps 50
   ;;&
 atoms|all)
+  # the bar's mask: its pixels in frames over plain grey ground (and where the hatch has grown to), from the source
+  for t in 70 72 75 85 90 95 101 105 107; do "$FF" -v error -y -ss $t -i "$ATOMS" -frames:v 1 "$S/bar_$t.png"; done
+  python3 videos/clips/dive_bar.py mask "$S/bar_mask.png" "$S"/bar_[0-9]*.png
   "$FF" -v error -y -ss 70 -t 46.5 -i "$ATOMS" -an -vf "setpts=(PTS-STARTPTS)/1.5,framerate=fps=50,format=rgb24" -f rawvideo - \
+    | python3 videos/clips/dive_bar.py fill 1920 1080 "$S/bar_mask.png" \
     | python3 videos/clips/dive_key.py 1920 1080 50 21.0 25.0 958 537 402 \
     | "$FF" -v error -y -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 50 -i - -c:v libx264 -preset medium -crf 8 -pix_fmt yuv444p "$S/atoms_key.mp4"
   ;;&

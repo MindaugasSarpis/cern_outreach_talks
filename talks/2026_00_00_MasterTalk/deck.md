@@ -235,12 +235,12 @@ space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false } 
 steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's span), for the check's count
 ---
 
-<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003) from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
+<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003), its scale bar filled from the ground round it (4 Dec), from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
 <img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
-<VideoPlayer src="act2_dive_atoms_clean.mp4" :volume="0.5" />
+<VideoPlayer src="act2_dive_atoms_clean2.mp4" :volume="0.5" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start resync tail="audio/starfire_act2.m4a" />
 
-<div class="nums scrim stack" style="--d1: 0s">
+<div class="nums soft stack" style="--d1: 0s">   <!-- (4 Dec, visual fixes) `soft`, not `scrim`: the scrim's oval smudged the animation's grey ground behind 0.1 nm -->
   <AtClip :at="8.4" :until="13.4"><p><b>0.1</b><span>nm</span></p></AtClip>
   <AtClip :at="30"><p><b>0.84</b><span>fm</span></p></AtClip>
 </div>
@@ -249,7 +249,7 @@ steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's 
 
 <!--
 Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 8.4-13.4 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 30 s, as the grey ground fades round the proton.
-Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; the version without labels, OPEN-VIDEO-2018-007-003) from the carbon atom through the nucleus to a proton and its quarks; only its scale bar is on the frames.
+Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; the version without labels, OPEN-VIDEO-2018-007-003) from the carbon atom through the nucleus to a proton and its quarks; no words or scale bar on the frames.
 Sources: CODATA 2022 (NIST): the Bohr radius, the proton rms charge radius.
 
 (~1.5 min)

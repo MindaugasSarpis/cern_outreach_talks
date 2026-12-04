@@ -16,6 +16,9 @@ html[data-stage] .nums.scrim::before { content: ''; position: absolute; inset: -
 /* The ground comes with the first number: an <AtClip> holds no <p> until its time code, so the scrim stays off until then (3 Dec: on slide 2 it showed from entry, 56 s early). */
 html[data-stage] .nums.scrim:has(p)::before { opacity: 1; }
 html[data-stage] .nums.scrim p { text-shadow: 0 0 18px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.9); }
+/* No ground, a close shadow only (4 Dec, visual fixes): over a light picture (slide 8's grey ground behind 0.1 nm) the
+   scrim's dark oval printed a blurred smudge; the glyphs' own shadow keeps them legible there. */
+html[data-stage] .nums.soft p { text-shadow: 0 0 8px rgba(0, 2, 6, 0.7), 0 1px 3px rgba(0, 2, 6, 0.85); }
 /* A ladder of numbers that give way to each other (<AtClip :until>, 4 Dec): every one in the same place, the one
    leaving fading while the next comes in, so the block does not jump. */
 html[data-stage] .nums.stack { display: grid; align-items: end; }

@@ -133,8 +133,11 @@ the cosmic web, NCSA AVL ("Cosmic Bubble Bath"), NSF."""
 # act2_dive_atoms.mp4 (from the labelled animation: its "Proton 1fm" stood just before the slide's 0.84 fm), left this
 # manifest in the B3 fix the same day; its asset stays on the release (no prune) and its entry is in git (303f1c7).
 
+# act2_dive_atoms_clean.mp4 (the B3 fix's cut: CERN's scale bar on its frames until the fade) left this manifest on 4 Dec
+# (visual fixes) for act2_dive_atoms_clean2.mp4; its asset stays on the release (no prune), its entry in git (52a9aca).
+
 [[videos]]
-name    = "act2_dive_atoms_clean.mp4"
+name    = "act2_dive_atoms_clean2.mp4"
 profile = "remux"
 used_in = ["deck"]
 notes   = """\
@@ -147,9 +150,10 @@ terms; its master from videos.cern.ch, fetched 4 Dec into the raw bank as \
 cern_open_video_2018_007_003_atoms_nolabels.mp4, sha256 fae031b66c22c626...) from its 70.0 s (the carbon \
 atom filling the frame) to 116.5 s (before its fade), at 1.5x with frames blended; over its 101.5-107.5 s \
 (clip 27.8-31.8 s) its grey ground and scale bar fade to black round the proton and its quarks \
-(videos/clips/dive_key.py), so its last frame is public/figures/act2_quarks_last.jpg (slide 9's takeover) \
-and its first public/figures/act2_dive_first.jpg (under the player on slide 8). No words on its frames; its \
-scale bar (tick labels) until the fade. Sound: riser.py over the dive (1.0-6.8 s, low-passed at 500 Hz), \
+(videos/clips/dive_key.py), and before that CERN's scale bar ("1m ... 1fm") is filled from the ground round it \
+on every frame (videos/clips/dive_bar.py: one mask from the source, 4 Dec's visual fixes), so its last frame is public/figures/act2_quarks_last.jpg (slide 9's takeover) \
+and its first public/figures/act2_dive_first.jpg (under the player on slide 8). No words and no scale bar on its \
+frames. Sound: riser.py over the dive (1.0-6.8 s, low-passed at 500 Hz), \
 lowbang.py without --boom, 8 dB down, landing at 7.6 s (the dissolve's middle); played at :volume="0.5". \
 Recipe (in the talk directory, each step in the render slot): `bash videos/clips/dive_atoms.sh take atoms \
 sound join still` writes this raw into the main checkout's videos/raw/ (symlinked from the worktree's), \
