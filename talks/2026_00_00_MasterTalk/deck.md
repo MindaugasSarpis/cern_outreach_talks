@@ -243,8 +243,8 @@ space:
     - [24, { at: [-600, 120, -30], dist: 30, yaw: 0, pitch: 0 }]
 ---
 
-<!-- Act 1, slide 9: the web's last frame (the clip's own, notes/act1.md (d)) breaks into grains: the engine's <StageTakeover> (rc.2). The still, never the clip: the venue zip opens over file://. n, size and gain tuned 3 Dec for this frame (the best of 22 tries by SSIM of the grains against the still: 0.53 at 1920×1080, 0.61 at 480×270); 500 000 grains, under the ~600 000 a slide. -->
-<StageTakeover src="figures/act1_web_last.jpg" :n="500000" :size="2.2" :gain="0.42" alt="The cosmic web" />
+<!-- Act 1, slide 9: the web's last frame (the clip's own, notes/act1.md (d)) breaks into grains: the engine's <StageTakeover>, `look="world"` since rc.5 (rc.2's bright cloud in the world, the switch from the still visible: the owner's choice A, 4 Dec). The still, never the clip: the venue zip opens over file://. n, size and gain tuned 3 Dec on rc.2 for this frame (the best of 22 tries by SSIM of the grains against the still: 0.53 at 1920×1080, 0.61 at 480×270); 500 000 grains, under the ~600 000 a slide. -->
+<StageTakeover src="figures/act1_web_last.jpg" look="world" :n="500000" :size="2.2" :gain="0.42" alt="The cosmic web" />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.4" start />
 
 <div class="nums scrim" style="--d1: 1s">
