@@ -1,0 +1,306 @@
+// The cosmic web round the zoom's last frame, as a world object: the `cosmos` builder.
+//
+// Provenance: buildCosmos and makeCosmos are copied from
+// talks/2026_10_26_UzsikraukKarjerai/setup/takeover.js (lines 141–414, commit 9ee4187, 24 Oct 2026;
+// this talk's setup/takeover.js is the same file), copied 4 Dec 2026 for MasterTalk's Act 1
+// (notes/storyboard-v2.md, "The setup/ files", decision 4). What changed in the copy:
+//   - it is a builder (registerBuilder('cosmos')) standing in a space.json station, not a child of
+//     <WebTakeover>'s grains, so it outlives the takeover's slide: Act 2's morph (B3) takes its grains
+//     after the Cassini block;
+//   - the frame it reads its colours from is sampled by the engine's sampleFrame (40 000 grains are
+//     all buildCosmos reads), and it is placed from the object's `pose` (the engine's poseCamera)
+//     instead of the live camera at the moment of the takeover;
+//   - steps on the bus (`name`): 0 hidden (fades out over 1 s), 1 shown and coming in as the camera
+//     leaves the pose the frame was made from (the takeover's slide), 2 shown whole, fading in over
+//     1.5 s from hidden (back at the web, Act 2's morph's source);
+//   - flareCosmos(k): a flare runs out from the frame's knot through the filaments (each grain up in
+//     0.6 s, down over 6 s, the front at 80 units a second), on the world clock; the knots and strands
+//     take it, the haze a little, the warm gas not (buildCosmos marks each grain's kind);
+//   - the twinkle on the world clock and the engine's shared twinkle uniform (`space.steady`).
+import { Group, Points, BufferGeometry, BufferAttribute, ShaderMaterial, AdditiveBlending, Vector3, PerspectiveCamera } from 'three'
+import { stepper, sampleFrame, poseCamera, twinkleUniform } from 'slidev-addon-stage'
+import { POINT_GLSL, viewScale } from './view.js'
+import { useStageAudio } from './sfx.js'
+
+const OFF = 1e9
+const SHARE = [1, 0.7, 0.4, 0.25]   // the share of `n` per quality tier, as <WebTakeover> had it
+let flarePending = 0
+
+// a flare through the filaments, k its strength (1: the climax); picked up on the next frame
+export function flareCosmos(k = 1) { flarePending = k }
+
+export function installCosmos(registerBuilder) {
+  registerBuilder('cosmos', buildCosmosObject, { fields: ['src', 'pose'] })
+}
+
+// space.json: { type: 'cosmos', name, src, pose: { at, dist, yaw, pitch }, hub, box, n, size, gain, grains }
+function buildCosmosObject(o, ctx) {
+  useStageAudio(ctx)   // the talk's sound effects play through the stage's output (setup/sfx.js)
+  const group = new Group()
+  const name = String(o.name ?? 'cosmos')
+  const s = stepper(name)
+  const tier = ctx.tier ?? 0
+  const share = SHARE[Math.min(SHARE.length - 1, tier)]
+  const n = Math.round((o.n ?? 280000) * share)
+  const size = (o.size ?? 1) / Math.sqrt(share)
+  const gain = o.gain ?? 1.3
+  // the camera the frame was made from: its place, its look and its matrix
+  const pose = o.pose || { at: [0, 0, 0], dist: 18, yaw: 0, pitch: 0 }
+  const P0 = poseCamera(pose)
+  const look = new Vector3().fromArray(pose.at)
+  const cam = new PerspectiveCamera(50, 16 / 9, 0.1, 400)
+  cam.position.copy(P0); cam.lookAt(look); cam.updateMatrixWorld()
+  const D0 = look.clone().sub(P0).normalize()
+  let pts = null, fade = 0, lastT = null, from0 = false, placed = false
+  const target = () => (s.step > 0 ? 1 : 0)
+
+  const url = (src) => (src.startsWith('/') || /^(https?|blob|data):/.test(src)) ? (ctx.asset ? ctx.asset(src) : src) : (import.meta.env?.BASE_URL || '/') + src
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = url(String(o.src))
+  img.decode().catch(() => null).then(() => {
+    let sample = null
+    try { if (img.naturalWidth) sample = sampleFrame(img, { n: 40000, w: 960, h: 540, gamma: 1.0 }) } catch { /* a tainted canvas (file://): the default colours */ }
+    if (!sample || !sample.n) sample = defaultSample()
+    const c = buildCosmos(sample, { n, hub: o.hub, box: o.box })
+    pts = makeCosmos(c, cam.matrixWorld, { gain, size })
+    const dir = new Vector3()
+    pts.userData.frame = (r, camera) => {
+      const u = pts.material.uniforms
+      if (s.step >= 2) { u.uAway.value = 1; return }
+      // seen from the frame's viewpoint the picture stays the picture: in as the camera leaves it
+      const a = camera.position.distanceTo(P0) / 6 + Math.acos(Math.min(1, Math.max(-1, camera.getWorldDirection(dir).dot(D0)))) / 0.15
+      const x = Math.min(1, a)
+      u.uAway.value = x * x * (3 - 2 * x)
+    }
+    group.add(pts)
+  })
+
+  return {
+    group,
+    update(t) {
+      // the builder's group stands at its station; the cosmos is placed in the world's own frame
+      if (!placed && group.parent) {
+        group.parent.updateWorldMatrix(true, false)
+        const w = new Vector3().setFromMatrixPosition(group.parent.matrixWorld)
+        group.position.set(-w.x, -w.y, -w.z)
+        placed = true
+      }
+      const dt = lastT == null ? 0 : Math.max(0, Math.min(0.25, t - lastT))
+      lastT = t
+      if (s.fresh) {
+        s.fresh = false
+        if (s.step >= 2 && s.prev === 0) { fade = 0; from0 = true }   // back at the web: up from black
+        else if (s.step === 1) { fade = 1; from0 = false }            // the takeover's slide: there at once (hidden at the pose)
+      }
+      const goal = target()
+      if (fade < goal) fade = Math.min(goal, fade + dt / (from0 ? 1.5 : 0.3))
+      else if (fade > goal) fade = Math.max(goal, fade - dt / 1.0)
+      if (fade >= 1) from0 = false
+      if (!pts) return
+      const u = pts.material.uniforms
+      u.uTime.value = t
+      const e = fade * fade * (3 - 2 * fade)
+      u.uFade.value = e
+      pts.visible = e > 0.001
+      if (flarePending) { u.uFlareT.value = t; u.uFlareK.value = flarePending; flarePending = 0 }
+      if (u.uFlareT.value < OFF && t - u.uFlareT.value > 12) u.uFlareT.value = OFF   // the event ends: nothing carries on
+    },
+    api: { busy: () => fade > 0 && fade < 1, value: () => null },
+    dispose() { s.off() },
+  }
+}
+
+// cool blues and whites, warm orange gas: the frame's palette, for a frame that cannot be read
+function defaultSample() {
+  const n = 2000, col = new Float32Array(n * 3), lum = new Float32Array(n)
+  for (let k = 0; k < n; k++) {
+    const warm = k % 5 === 0, l = (k % 97) / 97
+    const c = warm ? [1, 0.55 + 0.2 * l, 0.25] : [0.55 + 0.4 * l, 0.65 + 0.3 * l, 1]
+    col.set(c, k * 3); lum[k] = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+  }
+  return { n, col, lum, uv: new Float32Array(n * 2) }
+}
+
+// ---- the cosmos round the frame: a procedural cosmic web in the frame's colours ------
+// (Karjera's comment, unchanged.) The frame shows one node of the web; the flight needs the web all
+// round it. Clusters (nodes) stand at random in a box round the frame, their masses from a steep
+// power law (a few rich, most small), the frame's own knot one of the richest; each is joined to its
+// nearest neighbours by filaments, the rich ones to more. A filament is a bowed, slightly wavy
+// strand, denser toward the clusters at its ends, as rich as its two clusters, inside a faint sheath
+// of gas; the clusters are bright cuspy knots; warm clumps of gas sit along the strands, as the
+// frame's orange does. Colours are the frame's own grains': the cool ones for the strands and the
+// knots (the brightest for the cores), the warm ones for the gas. Built in the camera's frame at the
+// takeover's pose (x right, y up, the camera at the origin looking down −z), in camera units;
+// makeCosmos places it in the world. Here each grain also carries its kind (1 strand or knot, 0.35
+// haze, 0 warm gas: what a flare lights) and its distance from the knot (when the flare reaches it).
+export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110, 90], [-62, 62], [-190, 30]], spacing = 24, seed = 7 } = {}) {
+  const rnd = mulberry(seed)
+  const cool = [], warm = []
+  for (let k = 0; k < Math.min(s.n, 40000); k++) {
+    const r = s.col[k * 3], g = s.col[k * 3 + 1], b = s.col[k * 3 + 2]
+    ;(r > b * 1.05 ? warm : cool).push([s.lum[k], r, g, b])
+  }
+  cool.sort((a, b) => a[0] - b[0]); warm.sort((a, b) => a[0] - b[0])
+  if (!cool.length) cool.push([1, 0.7, 0.8, 1])
+  if (!warm.length) warm.push(...cool)
+  const pick = (list, lo, hi) => list[Math.min(list.length - 1, Math.floor((lo + (hi - lo) * rnd()) * list.length))]
+  const gvec = (sg) => [gaussR(rnd) * sg, gaussR(rnd) * sg, gaussR(rnd) * sg]
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+  const tanH = Math.tan(25 * Math.PI / 180)
+  const richness = (q) => {
+    const d = Math.hypot(q[0] - hub[0], q[1] - hub[1], q[2] - hub[2])
+    let w = 0.25 + 0.75 * Math.exp(-d / 60)
+    const z = -q[2]
+    if (z > 10 && z < 58 && Math.abs(q[0]) < tanH * 1.78 * z && Math.abs(q[1]) < tanH * z) w *= 0.45
+    return w
+  }
+  const vol = box.reduce((v, [a, b]) => v * (b - a), 1), nn = Math.round(vol / spacing ** 3)
+  const nodes = [{ p: hub.slice(), m: 12, hub: true }]
+  for (let i = 0; i < nn; i++) {
+    const p = box.map(([a, b]) => a + rnd() * (b - a))
+    if (Math.hypot(p[0] - hub[0], p[1] - hub[1], p[2] - hub[2]) < spacing * 0.6) continue
+    nodes.push({ p, m: Math.min(25, Math.pow(1 - rnd(), -1 / 1.2)) })
+  }
+  const edges = [], seen = new Set()
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i], k = a.hub ? 7 : a.m > 6 ? 4 : a.m > 2 ? 3 : 2
+    const near = []
+    for (let j = 0; j < nodes.length; j++) {
+      if (j === i) continue
+      const b = nodes[j], d = Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2])
+      if (d < spacing * 2.2) near.push([d, j])
+    }
+    near.sort((x, y) => x[0] - y[0])
+    for (const [d, j] of near.slice(0, k)) {
+      const key = i < j ? i * 100000 + j : j * 100000 + i
+      if (seen.has(key)) continue
+      seen.add(key)
+      const b = nodes[j], un = [0, 1, 2].map((q) => (b.p[q] - a.p[q]) / d)
+      let b1 = cross(un, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5]); const l1 = Math.hypot(...b1) || 1; b1 = b1.map((x) => x / l1)
+      edges.push({ a, b, d, un, b1, b2: cross(un, b1), bow: (0.05 + 0.12 * rnd()) * d, wav: 0.035 * d * rnd(), ph: rnd() * 6.283, st: Math.sqrt(a.m * b.m) })
+    }
+  }
+  const chooser = (items, wt) => {
+    const cum = new Float64Array(items.length + 1)
+    items.forEach((it, i) => { cum[i + 1] = cum[i] + Math.max(0, wt(it)) })
+    return () => {
+      const t = rnd() * cum[items.length]; let lo = 0, hi = items.length - 1
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid + 1] < t) lo = mid + 1; else hi = mid }
+      return items[lo]
+    }
+  }
+  const at = (e, f) => {
+    const sn = Math.sin(Math.PI * f), bw = e.bow * sn, wv = e.wav * Math.sin(2 * Math.PI * f + e.ph)
+    return [0, 1, 2].map((i) => e.a.p[i] + e.un[i] * e.d * f + e.b1[i] * bw + e.b2[i] * wv)
+  }
+  const mid = (e) => at(e, 0.5)
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n), sd = new Float32Array(n)
+  const kind = new Float32Array(n), dist = new Float32Array(n)
+  let m = 0
+  const put = (q, c, sz, kd) => {
+    if (m >= n) return
+    pos[m * 3] = q[0]; pos[m * 3 + 1] = q[1]; pos[m * 3 + 2] = q[2]
+    col[m * 3] = c[1]; col[m * 3 + 1] = c[2]; col[m * 3 + 2] = c[3]
+    size[m] = sz; sd[m] = rnd(); kind[m] = kd
+    dist[m] = Math.hypot(q[0] - hub[0], q[1] - hub[1], q[2] - hub[2]); m++
+  }
+  const want = { fil: Math.round(n * 0.52), node: Math.round(n * 0.18), haze: Math.round(n * 0.2) }
+  const strandW = (e) => e.d * Math.pow(e.st, 1.3) * richness(mid(e))
+  const pickE = chooser(edges, strandW)
+  const filAt = []
+  for (let got = 0; got < want.fil && edges.length; got++) {
+    const e = pickE(), u = rnd(), wa = e.a.m / (e.a.m + e.b.m)
+    const f = rnd() < wa ? 0.5 * Math.pow(u, 1.6) : 1 - 0.5 * Math.pow(u, 1.6)
+    const sn = Math.sin(Math.PI * f)
+    const o = gvec((0.08 + 0.05 * Math.min(4, e.st)) * (1.3 - 0.6 * sn))
+    const q = at(e, f), r = [q[0] + o[0], q[1] + o[1], q[2] + o[2]]
+    const hot = Math.min(1, e.st / 8)
+    put(r, pick(cool, 0.45 + 0.35 * hot, 0.8 + 0.2 * hot), 0.9 * (0.7 + 0.6 * rnd()), 1)
+    if ((got & 7) === 0) filAt.push(r)
+  }
+  const knots = nodes.filter((x) => !x.hub)
+  const pickN = chooser(knots, (x) => Math.pow(x.m, 1.15) * richness(x.p))
+  for (let got = 0; got < want.node && knots.length; got++) {
+    const x = pickN(), sg = 0.35 * Math.pow(x.m, 0.45) * Math.pow(rnd(), 1.5)
+    const o = gvec(sg)
+    put([x.p[0] + o[0], x.p[1] + o[1], x.p[2] + o[2]], pick(cool, 0.7 + 0.1 * Math.min(1, x.m / 10), 1), 0.9 * (0.7 + 0.6 * rnd()), 1)
+  }
+  for (let got = 0; got < want.haze && edges.length; got++) {
+    const e = pickE(), f = rnd(), o = gvec(0.8 + 0.12 * e.d * rnd())
+    const q = at(e, f)
+    put([q[0] + o[0], q[1] + o[1], q[2] + o[2]], pick(cool, 0.02, 0.45), 1.3 * (0.7 + 0.6 * rnd()), 0.35)
+  }
+  while (m < n && filAt.length) {
+    const c0 = filAt[Math.floor(rnd() * filAt.length)], R = 0.5 + 1.3 * rnd() * rnd(), k = 30 + Math.floor(80 * rnd())
+    const tint = pick(warm, 0.15, 0.95)
+    for (let j = 0; j < k && m < n; j++) {
+      const o = gvec(R * 0.55)
+      put([c0[0] + o[0], c0[1] + o[1], c0[2] + o[2]], rnd() < 0.8 ? tint : pick(warm, 0.1, 0.9), 1.0 * (0.7 + 0.6 * rnd()), 0)
+    }
+  }
+  return { n: m, pos: pos.subarray(0, m * 3), col: col.subarray(0, m * 3), size: size.subarray(0, m), seed: sd.subarray(0, m), kind: kind.subarray(0, m), dist: dist.subarray(0, m) }
+}
+
+// ---- drawing: grains of light (Karjera's FRAG and CVERT; the flare and the shared twinkle added) ----
+const FRAG = /* glsl */ `
+varying vec3 vColor; varying float vAlpha;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  float a = (1.0 - smoothstep(0.05, 0.5, d)) * vAlpha;
+  gl_FragColor = vec4(pow(vColor * a, vec3(2.2)), 1.0);
+}`
+const CVERT = /* glsl */ `
+attribute vec3 aColor; attribute float aSize, aSeed, aKind, aDist;
+uniform float uTime, uGain, uAway, uFade, uTwinkle, uFlareT, uFlareK;
+varying vec3 vColor; varying float vAlpha;
+${POINT_GLSL}
+void main() {
+  float on = clamp(uAway * 1.4 - aSeed * 0.4, 0.0, 1.0) * uFade;
+  if (on < 0.002) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vAlpha = 0.0; vColor = vec3(0.0); return; }
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float tw = mix(0.9, 0.8 + 0.2 * sin(uTime * (0.6 + aSeed * 1.7) + aSeed * 50.0), uTwinkle);
+  // the flare: a front from the knot at 80 units a second; each grain up in 0.6 s, down over 6 s
+  float e = uTime - uFlareT - aDist / 80.0;
+  float fl = uFlareK * aKind * smoothstep(0.0, 0.6, e) * (1.0 - smoothstep(0.6, 6.6, e));
+  float ps = uView * aSize * (1.0 + 0.2 * fl) * (72.0 / max(-mv.z, 0.1));
+  gl_PointSize = pointSize(ps, 40.0);
+  float near = smoothstep(0.6, 1.5 + 5.0 * aSize, -mv.z);
+  vColor = aColor * uGain * (1.0 + 0.9 * fl);   // 1.6 washed the frame white under the bloom (4 Dec shots): the strands lit, not a haze
+  vAlpha = on * tw * coverage(ps) * near;
+}`
+export function makeCosmos(c, matrix, { gain = 1.3, size = 1 } = {}) {
+  const geo = new BufferGeometry()
+  const pos = new Float32Array(c.n * 3), v = new Vector3()
+  for (let k = 0; k < c.n; k++) { v.fromArray(c.pos, k * 3).applyMatrix4(matrix); v.toArray(pos, k * 3) }
+  geo.setAttribute('position', new BufferAttribute(pos, 3))
+  geo.setAttribute('aColor', new BufferAttribute(c.col, 3))
+  geo.setAttribute('aSize', new BufferAttribute(size === 1 ? c.size : c.size.map((x) => x * size), 1))
+  geo.setAttribute('aSeed', new BufferAttribute(c.seed, 1))
+  geo.setAttribute('aKind', new BufferAttribute(c.kind, 1))
+  geo.setAttribute('aDist', new BufferAttribute(c.dist, 1))
+  const mat = new ShaderMaterial({
+    vertexShader: CVERT, fragmentShader: FRAG,
+    uniforms: {
+      uTime: { value: 0 }, uView: { value: 1 }, uGain: { value: gain }, uAway: { value: 0 }, uFade: { value: 0 },
+      uTwinkle: twinkleUniform, uFlareT: { value: OFF }, uFlareK: { value: 0 },
+    },
+    transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
+  })
+  const pts = new Points(geo, mat)
+  pts.frustumCulled = false
+  pts.visible = false
+  pts.name = 'cosmos'
+  pts.onBeforeRender = (r, scene, camera) => {
+    mat.uniforms.uView.value = viewScale(r)
+    pts.userData.frame?.(r, camera)
+  }
+  return pts
+}
+
+// ---- small helpers (Karjera's) ------------------------------------------------------
+function mulberry(a) {
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+}
+function gaussR(rnd) { const u = Math.max(1e-9, rnd()), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) }

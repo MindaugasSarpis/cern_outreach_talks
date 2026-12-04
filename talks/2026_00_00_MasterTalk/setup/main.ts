@@ -9,17 +9,20 @@ import Clock from './Clock.vue'
 import AtClip from './AtClip.vue'
 import Crossing from './Crossing.vue'
 // Inherited 26 Oct from Užsikrauk karjerai, the newest copies (the toolkit takes them over in
-// v0.11): the opening's cosmic web as a picture that breaks into grains (<WebTakeover>,
-// takeover.js), the funnel those grains make (funnel.js; here shown on its own slide only),
-// the latch that keeps the funnel's CMB decode off the cover (afterCover.js), <AfterFlight>,
-// and Innoday's music player with Starfire's bed (<Soundtrack>, `+` / `-` from soundLevel.js).
+// v0.11): the funnel those grains make (funnel.js; here shown on its own slide only),
+// the latch that keeps the funnel's CMB decode off the cover (afterCover.js) and <AfterFlight>.
 import { installFunnel, funnelSeq } from './funnel.js'
 import { armAfterCover } from './afterCover.js'
-import WebTakeover from './WebTakeover.vue'
 import AfterFlight from './AfterFlight.vue'
-import Soundtrack from './Soundtrack.vue'
-import { installSoundKeys } from './soundLevel.js'
 import { trackSlides } from './slideNav.js'
+// Act 1 rebuilt as one flow (4 Dec, notes/storyboard-v2.md): the cosmic web round the zoom's last
+// frame as a world object (setup/cosmos.js, `cosmos`, station `web`), the web slide's cues (the swell
+// as the still breaks, the flare on the music's climax: setup/WebCues.vue) and the talk's sound
+// effects on the stage's output (setup/sfx.js). The music is the engine's <StageSoundtrack>, and the
+// engine's master control owns `+` `-` `0`: <WebTakeover>, Soundtrack.vue and soundLevel.js stay in
+// git unregistered (storyboard decision 12; the Licėjus failure "+- also didn't work").
+import { installCosmos } from './cosmos.js'
+import WebCues from './WebCues.vue'
 // Karjera's forms on the kit's step bus (setup/kgrains.js: `khistogram`, `path`, `map`, …),
 // and <FillClock>, the days or years of data on a plot as its grains land
 import { installKGrains } from './kgrains.js'
@@ -64,16 +67,15 @@ export default ({ app, router }) => {
   installPentaquark(registerBuilder)
   installOffshoot(registerBuilder)   // the inventions' strands (setup/offshoot.js)
   installFunnel(registerBuilder)   // the Universe's history in grains (setup/funnel.js)
+  installCosmos(registerBuilder)   // the web round the zoom's last frame (setup/cosmos.js)
   installOpening({ app, registerBuilder, event: EVENT_LB })
   installRoute(registerBuilder)   // the data's route, the grid, the dot (setup/route.js)
   setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))   // the detector's hits: the grains our tracks pass through
   app.component('Clock', Clock)
   app.component('AtClip', AtClip)
   app.component('Crossing', Crossing)
-  app.component('WebTakeover', WebTakeover)
   app.component('AfterFlight', AfterFlight)
-  app.component('Soundtrack', Soundtrack)
   app.component('FillClock', FillClock)
   app.component('Count', Count)
-  installSoundKeys()
+  app.component('WebCues', WebCues)
 }

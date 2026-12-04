@@ -337,6 +337,65 @@
       ]
     },
     {
+      "id": "web",
+      "pos": [
+        30,
+        40,
+        -70
+      ],
+      "look": {
+        "target": [
+          30,
+          40,
+          -70
+        ],
+        "dist": 18,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "cosmos",
+          "name": "cosmos",
+          "src": "figures/act1_web_last.jpg",
+          "pose": {
+            "at": [
+              30,
+              40,
+              -70
+            ],
+            "dist": 18,
+            "yaw": 0,
+            "pitch": 0
+          },
+          "hub": [
+            0.5,
+            0.8,
+            -34
+          ],
+          "box": [
+            [
+              -110,
+              90
+            ],
+            [
+              -62,
+              62
+            ],
+            [
+              -190,
+              30
+            ]
+          ],
+          "n": 280000,
+          "size": 1.55,
+          "gain": 2.6,
+          "grains": 280000
+        }
+      ]
+    },
+    {
       "id": "funnel",
       "pos": [
         30,

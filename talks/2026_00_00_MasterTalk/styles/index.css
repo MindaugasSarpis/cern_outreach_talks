@@ -16,6 +16,10 @@ html[data-stage] .nums.scrim::before { content: ''; position: absolute; inset: -
 /* The ground comes with the first number: an <AtClip> holds no <p> until its time code, so the scrim stays off until then (3 Dec: on slide 2 it showed from entry, 56 s early). */
 html[data-stage] .nums.scrim:has(p)::before { opacity: 1; }
 html[data-stage] .nums.scrim p { text-shadow: 0 0 18px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.9); }
+/* A ladder of numbers that give way to each other (<AtClip :until>, 4 Dec): every one in the same place, the one
+   leaving fading while the next comes in, so the block does not jump. */
+html[data-stage] .nums.stack { display: grid; align-items: end; }
+html[data-stage] .nums.stack p { grid-area: 1 / 1; }
 @keyframes nums-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* The running clock (setup/clock.js): one element outside the slides. */
@@ -75,6 +79,8 @@ html[data-stage] .nums.tr { left: auto; right: 56px; bottom: auto; top: 56px; te
 /* A still that fills the slide (3 Dec): Act 1's first frame, and the one still that stands for an
    act not built yet (design §5). No text on it; the world rests underneath. */
 html[data-stage] .act-still { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* a clip's first frame as a still under its player (4 Dec): what shows until the clip's picture is in, in the player's own place (z 0, before it in the slide) */
+html[data-stage] .act-under { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
 /* A picture shown whole (3 Dec): centred on black, scaled to the slide's height, never cropped
    (Opportunity's last frame, whose black lower quarter is part of it). */
