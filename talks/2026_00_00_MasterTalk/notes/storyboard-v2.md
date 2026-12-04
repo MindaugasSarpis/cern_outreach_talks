@@ -570,3 +570,53 @@ nothing thrown but the headless "Wake Lock permission request denied", and media
 
 **Open after B3.** Back from the credits the bed stays off (StageSoundtrack's `start` begins only on a forward
 arrival). Plates for 6–11 after the rc.6 pin. `dive_take.py` finds slide 7's last key by its time (`- [30, …`).
+
+### B3 fix round 1, 4 Dec (the coordinator's six fixes)
+
+**The world holds only Acts 1–2.** `public/data/space.json` keeps the stations `web`, `funnel` and `families` and the
+pose `proton` (`hero: web`); the pilot's eight others and the pose `whole` wait unchanged in `notes/space.later.json`,
+its header naming which hidden slides and acts need each. `plugins: [lhcb]` left the deck (no geometry fetch at
+build), `stage:check --types` is `funnel,triplet,cosmos`. The ambient dust is `density: 0.1` (12 544 grains, not
+123 904: every slide of Acts 1–2 has `ambient: 0`, so none of it shows). The funnel is named and slides 6 and 8 set
+`steps: { funnel: 1 }` / `{ funnel: 0 }` so the check counts it on 6–7 only (funnel.js reads no step).
+
+| slide | rc.6 stage:check (tier 0) | live, on a local build (vertices of every visible Points, max of 1.5–12 s) |
+|---|---|---|
+| 1, 2, 4, 8, 11 | 12 544 (dust); 11: 13 744 with the two triplets | 17 104 |
+| 3 | **592 544** (takeover 300 000, cosmos 280 000, dust) | 597 134 outside the seamless cross-fade; during it (≈3.5–5.5 s) both takeover sets are submitted, 897 134 vertices, the engine drawing at most `n` of them |
+| 5 | 292 544 (cosmos) | 297 104 |
+| 6 | 505 526 (cosmos, funnel, dust) | 230 086 standing; **510 086** through the morph |
+| 7 | 225 526 | 230 086 |
+| 9 | 312 544 (takeover) | 317 134 |
+| 10 | 13 744 | 17 104 |
+
+**The dive re-cut from CERN's version without labels**, `act2_dive_atoms_clean.mp4` (a new name; the first cut's
+asset stays on the release, its manifest entry left): OPEN-VIDEO-2018-007-003's master from videos.cern.ch (1080p25
+H.264, 121.16 s, 572 MB; in the main checkout's raw bank as `cern_open_video_2018_007_003_atoms_nolabels.mp4`, not
+symlinked into the worktree's: no manifest entry, videos:check would call it an orphan). Its frames keep the labelled
+version's timing to the frame (a luma signature, 0 frames apart), so the recipe is unchanged; only the scale bar is on
+its frames until the key takes it. 1890 frames, 6.8 Mbit/s, −16.1 LUFS, peak −3.6 dBFS, 32 177 218 bytes; published
+with `--only`. Gates: the still against its last frame **0.9932**, the under-still against frame 0 0.9875. Joins on a
+local build: 7 → 8 **0.943** at the press (0.958 without the number's corner; 0.893 half a second in), 8 → 9 **0.954**
+(0.959), slide 9 at 0.5 s against the still 0.995.
+
+**Music on a back arrival.** Slides 3 and 5–10 carry `resync tail="<the same file>"` on their `<StageSoundtrack>`:
+opened with nothing playing (a step back from the credits, from Cassini), the slide starts its track from the top.
+Walked: back 11 → 10 the bed plays from 0 s at 0.2, 9 at 0.3, … 6 → 5 at 0.3.
+
+**rc.6.** Both addons pinned v1.0.0-rc.6 (the lock's 2705aa12 tarball blocks kept with `gitHosted: true, path:
+/packages/stage` as main has them; `pnpm install --frozen-lockfile` clean). Slide 3 is `look="seamless"` with
+`:n="300000" :size="2.84" :gain="0.5"`; its path holds the pose 0–3 s (the dissolve is 0.45 + 2.4 s) in place of
+B2's `cameraRate` hold, every later key 3 s later. At the pose, at the dissolve's end (2.95 s after the press from
+slide 2), the grains against the still on screen SSIM **0.975**, against the still file 0.963 (the number's corner
+left out; rc.6's own reading at 300 000: 0.964); mean luma 37.5 against the still's 35.2. Turned (14 s, 20 s) the
+picture's border thins out grain by grain: no straight edge on the shots. The cross-fade measured: the world set
+comes in at 3.5–5.5 s (`uDepart` 0.19 at 4 s, 1 by 6 s), and from then the overlay set is hidden.
+
+The morph on rc.6: +17.6 ms after its downbeat (+14.2 and +0.7 ms in the runs before); slide 9's chord +7.0 ms.
+
+**Open after the fix round (for the engine, before the plates).** `slidev-stage-shots` photographs slide 3 black on
+rc.6's `look="seamless"` (mean luma 2.7, the number alone; settled at 92.9 engine-s), reproduced alone (`shots.mjs
+<site> <out> --slides 3`), while a live browser on the same build shows the web there (mean luma 41.8 at 85, 92 and
+96 s; the world set drawn, `uDepart` 0.92, the overlay set hidden). The edge's fraying was checked on Playwright frames
+(14 s, 20 s), not on the review shot. The plates' recorder may meet the same: check slide 3's plate before publishing it.

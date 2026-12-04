@@ -29,7 +29,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   early next year"; "so we have time for iterations" (owner, 3 Dec). Screen
   1920x1080 (design, section 7).
 - How it is built: act by act on engine v1 (toolkit `presentation_tools`, pinned
-  `v1.0.0-rc.5`): each act's engine pieces and slides together, deployed for
+  `v1.0.0-rc.6` since 4 Dec): each act's engine pieces and slides together, deployed for
   the owner's reaction before the next act (owner, 3 Dec).
 - The acts (design section 4; minutes are targets, about 90 in all):
 
@@ -214,7 +214,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   joins; the engine's master `+` `-` `0`. Lint 0/0, `pnpm talk check` ok, review shots of slides 1–6, a
   Playwright walk 1→5 and back on a local build. Plates not recorded (after the rc.6 pin), nothing published.
   Next: B3, Act 2 (slides 6–10).
-- 4 Dec, B3: Act 2 built (`notes/storyboard-v2.md`, "Built (B3)"); not deployed. 6 the web's grains pour into the
+- 4 Dec, B3: Act 2 built (`notes/storyboard-v2.md`, "Built (B3)"); not deployed. (Fix round 1 the same day, below.) 6 the web's grains pour into the
   funnel on Starfire's heard downbeat (`<FunnelMorph>`: 200 000 cosmos grains fly, the mesh and 13 800 000 000 years
   three bars later with a low settle), 7 down the funnel to the CMB disk (380 000 years), 8 `act2_dive_atoms.mp4`
   (37.8 s: a take of this deck diving into the disk, a dissolve inside the clip into CERN's "Voyage into the world of
@@ -224,6 +224,16 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   funnel un-parked: no slide-number literal left in setup/. Lint 0/0, `pnpm talk check` ok, review shots, a Playwright
   walk 1→11 and back to 5 and direct loads of 1–11; the morph lands 7.7 ms after its downbeat. Plates not recorded
   (after the rc.6 pin). Next: the owner's reaction to Acts 1–2; rc.6; plates 1, 3, 5–11.
+- 4 Dec, B3 fix round 1 (the coordinator's three fixes): space.json holds only Acts 1–2's stations (the rest in
+  `notes/space.later.json`, `plugins: [lhcb]` out), so every visible slide lights ≤ 600 000 grains at tier 0 (per
+  slide in "Built (B3)"); the dive re-cut from CERN's version without labels as `act2_dive_atoms_clean.mp4` (published
+  with `--only`; the old asset stays on the release); slides 3 and 5–10 start their own music on a back arrival
+  (`resync tail=`). Lint, check, review of the changed slides and the walk again. In the same round both addons
+  pinned v1.0.0-rc.6; slide 3's takeover `look="seamless"` (300 000, size 2.84, gain 0.5) with a path that holds the
+  pose 3 s; the ambient dust thinned to 12 544 grains (`density: 0.1`, none of it shown in Acts 1–2), so rc.6's
+  stage:check (which counts the takeover) reads at most 592 544 grains (slide 3). Plates not recorded (next step).
+  Open: rc.6's shots tool photographs slide 3 black under `seamless` (live it shows the web): for Tools, and check
+  slide 3's plate before publishing it (storyboard v2, "B3 fix round 1").
 
 ## Arc
 
@@ -355,7 +365,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `setup/DownbeatCue.vue` (B3): on slide 9, steps, a sound (`converge`) and its slot on the first heard downbeat at
   least `after` s in. `setup/bars.js`: a bars file's downbeats and `nextDownbeat()`.
 - `videos/clips/dive_atoms.sh`, `dive_take.py`, `dive_key.py`, `riser.py`, `lowbang.py` (B3): slide 8's clip
-  (manifest `act2_dive_atoms.mp4`; the take deck, the key to black, the sound). `space.json`: the named pose
+  (manifest `act2_dive_atoms_clean.mp4` since the fix round; the take deck, the key to black, the sound). `space.json`: the named pose
   `proton`; the baryon's colours follow the clip's quarks, `delay` 0.2.
 - Pictures in templates are written `src="/figures/…"` (4 Dec). Before rc.4 the venue build pointed
   root-absolute `/figures` paths above the zip folder and the slide went black over file://, so the
@@ -366,9 +376,15 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `pnpm talk record mastertalk --plates`, publish with `--only`); the dive's take deck (`videos/clips/dive_take.py`)
   records its own slide 4 and finds deck slide 7's last key by its time (`- [30, …`). The slides' `steps:` and paths
   are per slide, no numbers.
-- `package.json`: both addons pinned v1.0.0-rc.5 (4 Dec); `stage:check --types
-  lhc-collision,stream,grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark,cosmos`
-  (`cosmos` 4 Dec; the shared builder and this talk's registered builders; keep it equal to package.json).
+- `package.json`: both addons pinned v1.0.0-rc.6 (4 Dec, the B3 fix round; the lock's 2705aa12 blocks kept as main has them, `path: /packages/stage`; the frozen install clean); `stage:check --types funnel,triplet,cosmos` since the B3
+  fix (4 Dec): only what slides 1–11 build. Act 3 restores the full list with the stations: `lhc-collision,stream,
+  grid,spark,funnel,khistogram,map,path,floor,lineup,offshoot,triplet,kpentaquark,cosmos`.
+- `public/data/space.json` holds only `web`, `funnel` and `families` (and the pose `proton`), `hero: web`, since the
+  B3 fix (4 Dec): the other eight stations (`peak`, `opening`, `stream`, `grid`, `trial`, `europe`, `store`, `paper`)
+  and the pose `whole` are in `notes/space.later.json`, unchanged, its header naming which hidden slides and acts need
+  each; `hero` was `peak`. `plugins: [lhcb]` left the deck's `stage:` block with them (no geometry fetch at build);
+  `setLhcbTracks` in main.ts stays. Act 3 merges them back, with the plugin and the types above. The hidden slides
+  build without them (stage:check skips hidden slides).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -520,9 +536,10 @@ The owner's decisions, dated, newest last.
       the funnel is about 210 px wide and the mesh landed unseen. Undo: the keys on slide 6 (12 / 16 / 24 s).
   14. The dive clip is 37.8 s, not ≈45: the take 8.4 s, the animation from its carbon atom (70.0 s) to 116.5 s at
       1.5×. Undo: an earlier start in `dive_atoms.sh` (66 s: the molecules), or 1.25×.
-  15. The animation's grey ground, labels and scale bar fade to black over clip 27.8–31.8 s (`dive_key.py`), so
-      slide 9's grains stand on the world's black and its "Proton 1fm" is gone before our 0.84 fm. Undo: drop the
-      key from the atoms step (CERN also has a version without labels, OPEN-VIDEO-2018-007-003, not fetched).
+  15. The animation's grey ground and scale bar fade to black over clip 27.8–31.8 s (`dive_key.py`), so slide 9's
+      grains stand on the world's black. Since the fix round the clip is cut from CERN's version without labels
+      (OPEN-VIDEO-2018-007-003, `act2_dive_atoms_clean.mp4`): no "Proton 1fm" beside our 0.84 fm. Undo: drop the key
+      from the atoms step; `ATOMS=` the library's labelled atoms.mp4 for the labels.
   16. The atoms animation is CERN's, so no credit line (house rule), though the brief listed one. Undo: a line on
       the credits slide.
   17. Slide 9's picture lies in the triplet's plane (`near` 7.2, `far` 8.2, `turned: cloud`): in the default depth
@@ -532,6 +549,23 @@ The owner's decisions, dated, newest last.
   19. 0.84 fm appears at 30 s of the clip (as the labels fade), 0.1 nm at 8.4–13.4 s. Undo: the `AtClip`s on slide 8.
   20. The credits stand at slide 10's last pose (the recipes resting behind at dim 0.7), not the web's. Undo: the
       credits' `space`.
+- 2026-12-04, B3 fix round 1 (the coordinator's rulings), with their undos:
+  21. space.json builds only the stations slides 1–11 use; the pilot's eight others wait in `notes/space.later.json`
+      with `plugins: [lhcb]` and the full stage:check types. Undo: merge the file's `stations` and `poses` back,
+      `hero: peak`, the plugin and the types.
+  22. A slide of Act 1's web and Act 2 (3, 5–10) starts its own track from the top on a back arrival with nothing
+      playing (`<StageSoundtrack … resync tail="…same file…">`, the engine's "opened here with nothing playing,
+      `tail`"): back from the credits the bed returns. Undo: drop `resync tail=` on those slides.
+  23. Slide 3 is rc.6's `look="seamless"` (invisible switch, then the bright cloud; the border frays turned). Its path
+      holds the pose 0–3 s in place of B2's `cameraRate [[0,0],[4,0],[6,1]]`, every later key 3 s later (11, 18, 25,
+      32, 39, 49, 63, 93 s). Undo: `look="world"`, the old keys and the cameraRate.
+  24. The ambient dust at `density: 0.1` (12 544 grains, not 123 904): every slide of Acts 1–2 has `ambient: 0`, so
+      none of it shows, and slide 3's takeover and cosmos (580 000) fit under 600 000 with it. The coordinator's
+      options were a thinner cosmos, lighter dust or a lower takeover n; the dust costs no picture. Undo: drop
+      `density` (Act 3, whose stations show the dust, puts it back).
+  25. The funnel object is named `funnel` and slides 6 and 8 declare `steps: { funnel: 1 }` / `{ funnel: 0 }`: funnel.js
+      reads no step (FunnelMorph drives it), the steps mirror it so the check counts its 212 982 grains on 6–7 only.
+      Undo: drop the two `steps` and the object's `grains` and `name`.
 
 ## To lift into the engine
 
@@ -544,8 +578,8 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
 - `setup/sfx.js`: the effects voices (`swell`, `settle`, `converge`) on `ctx.audio()`, next to the collision's
   sound in `stage/sound.js`; and a way for a slide component to reach `ctx.audio()` without a builder.
 - `setup/AtClip.vue` with `:until`: numbers at a clip's time codes (with `music.accent` for the music's).
-- `setup/WebCues.vue`'s guard: a `music.accent` call that checks its slide and the clip (rc.6 fixes the early
-  call on a stopped track).
+- `setup/WebCues.vue`'s guard: a `music.accent` call that checks its slide and the clip (rc.6, pinned 4 Dec, fixes
+  the early call on a held track; the guard stays harmless).
 - `setup/FunnelMorph.vue` with the adapted `setup/funnel.js` (and the cosmos's morph in `setup/cosmos.js`): a grain
   morph from one world object into another, started on a music downbeat the bars file marks heard, landing three
   bars later; the target slide found from the component's own slide; a source driven in every mode so direct loads
