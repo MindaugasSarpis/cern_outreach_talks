@@ -35,8 +35,10 @@ info: |
   „Age of Wonder“'s middle; Act 4, The answer (the readout, the two triggers, the
   data centre and the grid, the open data, how you know, 1964, the 2019 peaks
   with our collision's dot, the Dalitz plot, the pentaquark's heartbeats, its
-  three interiors) on a later section of the Starfire bed; the later acts'
-  slides wait hidden after the credits.
+  three interiors) on a later section of the Starfire bed; Act 5, What it gave
+  (the LHC's ring and six strands to six inventions, on a drone), and the
+  Close (the road round Europe, the dive to Vilnius, the flag, the recorded
+  close and "Thank you" out of a collision on Starfire); then the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
@@ -821,40 +823,202 @@ Sources: LHCb, PRL 122 (2019) 222001; S. Dubynskiy and M. B. Voloshin, PLB 666 (
 (~2 min)
 -->
 ---
-class: credits-page
-transition: fade
-space: { at: [380, -412.2, 0], dist: 18.5, yaw: 0, pitch: 28, sway: 0, dim: 0.7, ambient: 0, hum: false }   # (Act 4) the three interiors resting behind the page, where slide 27's orbit ends (was the whole detector, Act 3's decision 42): no flight to a page not shown in the room
-steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 1 }
+space:
+  dim: 0
+  ambient: 0
+  hum: false
+  sway: 0.5
+  path:
+    - [0.6, { at: [380, -412.2, 0], dist: 18.5, yaw: 360, pitch: 28 }]   # slide 27's last pose, held while the picture goes to black (<BlackDip>)
+    - [1.5, { at: [500, -411.5, 0], dist: 38, yaw: -20, pitch: 50 }]    # unseen, under the black: CERN's ring (station gave)
+    - [40, { at: [500, -411.5, 0], dist: 34, yaw: 25, pitch: 42 }]      # a slow turn above the ring and its six strands
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, lhcring: 1, gweb: 1, gtouch: 1, ghadron: 1, gpet: 1, gwr: 1, gcold: 1 }
 ---
 
+<!-- Beat 5.1: a fade through black (a change of place: from inside a particle back to CERN's ring): the LHC in grains, its two beams running both ways, and six strands of grains flowing out of it to six empty ends where the inventions will stand. No bed from here: the constant low drone (Innoday's, setup/Drone.vue, on ctx.audio()) under the speech. -->
+<BlackDip />
+<Drone />
 <Clock off />
 
-<div class="credits credit">
-  zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
-  cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
-  Cassini: NASA/JPL-Caltech, "Cassini's Grand Finale" (2017; film by Erik Wernquist, music by Cristian Sandquist) ·
-  CMB: Planck 2018 SMICA-noSZ map, ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured) ·
-  LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0) ·
-  globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
-  collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
-  J/ψ p spectrum and Dalitz plot: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
-  music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
-</div>
-
 <!--
-The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). Act 4 adds the 2019 paper's spectrum and Dalitz plot (CC BY 4.0, the bins from HEPData, CC0) and the data take's human model (CC0, credited as Tokyo did); the Gell-Mann and Zweig portraits and scans wait on their licence (Open for the owner, item 9). The later acts' lines come back with their slides.
+Picture: the LHC as a ring of grains, its two beams running both ways and two bunches meeting twice a lap; six strands of grains flow out of it, each from the part of the machine whose problem forced an invention (the information, the control room, the beams, the detectors, the timing, the cold magnets), each ending in a small cluster.
+Sources: storyboard v2, Act 5 (the inventions; facts on the next slides).
 
-(~0 min)
+(~1 min)
 -->
 
 ---
-hide: true
-space: { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60, sway: 0, dim: 0.05, flight: 1.3, ambient: 0 }   # Karjera's slide 13 (23–25 Oct): the Europe pose its names are projected from
+space: { at: at-web, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { gweb: 2 }
+---
+
+<!-- Beat 5.2: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>1990</b><span>first website</span></p>
+</div>
+
+<!-- facts: gave-www-proposal-lhc, gave-www-next-server, gave-www-first-site-date, gave-www-first-site-text -->
+
+<!--
+Picture: the strand from the ring's information side to the NeXT computer that served the first website, with its 'This machine is a server. DO NOT POWER IT DOWN!!' sticker (CERN, 6 Dec 1990). CERN made the web (the proposal 1989, the first browser, server and site by Christmas 1990), not the internet.
+Sources: home.cern, "The birth of the web"; CERN Web@30 timeline (December 1990). Photo: Patrice Loïez/CERN, CC BY-SA 4.0 (CDS CERN-CO-0108006-1).
+
+(~2 min)
+-->
+
+---
+space: { at: at-touch, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { gtouch: 2 }
+---
+
+<!-- Beat 5.3: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>1972</b><span>touchscreen</span></p>
+</div>
+
+<!-- facts: ktbest-touchscreen, gave-touch-stumpe-1972, gave-touch-sps-1976, gave-touch-johnson-1965 -->
+
+<!--
+Picture: the strand from the control room's side to Bent Stumpe holding one of his CERN touchscreen panels beside a smartphone (2016). The SPS's control room needed more buttons than its desks held: Stumpe's 1972 proposal, a capacitive screen of programmable buttons, in the SPS's consoles by 1976. Not the first touchscreen: E. A. Johnson (UK) described a capacitive one in 1965; CERN's was among the first.
+Sources: CERN Courier and CERN KT (the facts above); Johnson, Electronics Letters 1 (1965) 219. Photo: Sophia Elizabeth Bennett/CERN, CC BY 4.0 (Wikimedia Commons).
+
+(~2 min)
+-->
+
+---
+space: { at: at-hadron, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { ghadron: 2 }
+---
+
+<!-- Beat 5.4: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>10 000</b><span>patients</span></p>
+</div>
+
+<!-- facts: hadron-therapy-10000-patients-2020, gave-hadron-pimms, gave-hadron-medaustron-2000 -->
+
+<!--
+Picture: the strand from the beams' side to MedAustron's synchrotron, a treatment centre's accelerator built on CERN's PIMMS design. The four European ion-therapy centres linked to PIMMS (CNAO, MedAustron; HIT and MIT, from GSI's line) had treated more than 10 000 patients by 2020.
+Sources: the facts above. Photo: MedAustron's synchrotron (CERN, CDS CERN-HOMEWEB-PHO-2021-020-1).
+
+(~2 min)
+-->
+
+---
+space: { at: at-pet, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { gpet: 2 }
+---
+
+<!-- Beat 5.5: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>1977</b><span>PET</span></p>
+  <p><b>2006</b><span>Timepix</span></p>
+</div>
+
+<!-- facts: gave-pet-mouse-1977, ktbest-pet-1977, gave-timepix-2006, gave-timepix-artemis, lhcb-velopix -->
+
+<!--
+Picture: the strand from the detectors' side to two pictures: a PET-CT scanner (left; the first PET image at CERN, of a mouse, early summer 1977: PET was not invented at CERN, but CERN's detector and reconstruction work fed it) and NASA's Artemis rocket (right; Timepix, 2006, from CERN's hybrid pixel chips, counts radiation on Artemis; LHCb's VELO reads out with VeloPix, built on Timepix3).
+Sources: the facts above. Photos: a PET-CT scanner room at CERMEP, Lyon, by Romainbehar, CC0 (Wikimedia Commons); Artemis, NASA (public domain).
+
+(~2.5 min)
+-->
+
+---
+space: { at: at-wr, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { gwr: 2 }
+---
+
+<!-- Beat 5.6: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>2008</b><span>White Rabbit</span></p>
+</div>
+
+<!-- facts: gave-white-rabbit-2008, gave-white-rabbit, gave-white-rabbit-users -->
+
+<!--
+Picture: the strand from the timing's side to a White Rabbit switch (open hardware, CERN OHL) with its fibres: begun at CERN in 2008 to keep the accelerators' devices in step to under a nanosecond, now used beyond CERN (the facts above).
+Sources: the facts above. Photo: CERN KT (KTTGROUP-PHO-TECH-2024-003-45).
+
+(~1.5 min)
+-->
+
+---
+space: { at: at-cold, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+steps: { gcold: 2 }
+---
+
+<!-- Beat 5.7: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<Drone />
+<Clock off />
+
+<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+  <p><b>20 kA</b><span>superconducting line</span></p>
+</div>
+
+<!-- facts: hllhc-mgb2-line-2014, gave-cryo-lhc -->
+
+<!--
+Picture: the strand from the cold magnets' side to CERN's MgB₂ superconducting line in its test stand: built for the HL-LHC, in early 2014 it carried a record 20 kA at 24 K; the same technology went into a line tested with Airbus.
+Sources: the facts above. Photo: Maximilien Brice/CERN.
+
+(~1.5 min)
+-->
+
+---
+space:
+  dim: 0
+  ambient: 0
+  hum: false
+  sway: 0.3
+  path:
+    - [0, { at: [500, -410.5, 0], dist: 30, yaw: 110, pitch: 22 }]
+    - [5, { at: [500, -410.5, 0], dist: 40, yaw: 70, pitch: 34 }]
+    - [60, { at: [500, -410.5, 0], dist: 46, yaw: -40, pitch: 40 }]   # once a third round, every strand and picture in the frame
+---
+
+<!-- Beat 5.8: the whole set in one frame: the camera draws back and goes slowly round the ring, every strand flowing and every picture standing at its end. The drone fades on leaving. -->
+<Drone />
+<Clock off />
+
+<!--
+Picture: the LHC's ring, its six strands and the seven pictures at their ends (the first web server, Stumpe's touchscreen, MedAustron's synchrotron, a PET scanner and Artemis, a White Rabbit switch, the MgB₂ line), seen whole from above as the camera turns.
+Sources: those of slides 29–34.
+
+(~1.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0.05
+  ambient: 0
+  path:
+    - [0.6, { at: [500, -410.5, 0], dist: 46, yaw: -40, pitch: 40 }]       # slide 35's last pose, held while the picture goes to black
+    - [1.5, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }]    # unseen: Karjera's slide 13, the Europe pose its names are projected from
+steps: { lhcring: 0, gweb: 0, gtouch: 0, ghadron: 0, gpet: 0, gwr: 0, gcold: 0 }
 clicks: 5
 ---
 
-<!-- Part III's Vilnius (master.md 19), from Užsikrauk karjerai's slides 13–14: the speaker's road round Europe, Vilnius → CERN → Glasgow → CERN → Ireland → Vilnius → Heidelberg → CERN → Bonn → CERN → Vilnius → Manchester → CERN, in 5 clicks; the trail in the master's light blue (gold in Karjera). -->
+<!-- Beat C.1 (1 of 2), from Užsikrauk karjerai's slides 13–14: a fade through black (a change of place), then the speaker's road round Europe, Vilnius → CERN → Glasgow → CERN → Ireland → Vilnius → Heidelberg → CERN → Bonn → CERN → Vilnius → Manchester → CERN, in 5 clicks; the trail in light blue. Starfire from its quiet opening (the bed's first second), started inside the press. -->
+<BlackDip />
 <StageSteps :set="{ route: 1, lietuva: 0, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" :clicks="{ 1: { route: 3 }, 2: { route: 5 }, 3: { route: 7 }, 4: { route: 9 }, 5: { route: 10 } }" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
 <Clock off />
 
 <div class="city late" style="left: 742px; top: 153px; animation-delay: 1.9s">Vilnius</div>
@@ -864,21 +1028,23 @@ clicks: 5
 <div v-click="3" class="city step" style="left: 500px; top: 285px; --step-delay: 0.15s">Heidelberg</div>
 <div v-click="4" class="city step" style="left: 337px; top: 180px; --step-delay: 0.15s">Bonn</div>
 
-<!-- facts: lhcb-vilnius-joined -->
+<!-- facts: lhcb-vilnius-joined, sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn -->
 
 <!--
-Message: the people behind the dot: the speaker's road through LHCb's institutes, out from Vilnius and back.
-Picture: Europe's outline in grains from above; the route draws from Vilnius to CERN, then one leg pair per click (Glasgow, Ireland, Heidelberg, Bonn); each place named as the trail reaches it. The owner's slots to tell are his (Karjera's notes).
+Picture: Europe's outline in grains from above; the route draws from Vilnius to CERN, then one leg pair a click (Glasgow, Ireland, Heidelberg, Bonn), each place named as the trail reaches it.
+Sources: Užsikrauk karjerai's slide 13 (Natural Earth outlines).
 
-(~0.6 min)
+(~1 min)
 -->
 
 ---
-hide: true
 space: { path: [[0, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }], [4.4, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }], [8.2, { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62 }]], sway: 0.3, dim: 0.35, ambient: 0 }   # Karjera's slide 14: holds the Europe view while the last legs draw (Manchester), then dives to Vilnius
 ---
 
+<!-- Beat C.1 (2 of 2): the last legs draw (Manchester, 2 s in), the names go at 4.4 s, the camera dives to Vilnius and Lithuania's outline comes up; LHCb Vilnius, since 2024. -->
 <StageSteps :set="{ route: 14, lietuva: 1, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" :clip-at="0" />
 <Clock off />
 
 <div class="city held" style="left: 742px; top: 153px">Vilnius</div>
@@ -890,13 +1056,105 @@ space: { path: [[0, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }],
 <div class="city held manc" style="left: 282px; top: 113px">Manchester</div>
 <div class="city dive" style="left: 718px; top: 230px">Vilnius</div>
 
+<div class="nums" style="--d1: 9.4s">
+  <p><b>2024</b><span>LHCb Vilnius</span></p>
+</div>
+
 <!-- facts: lhcb-vilnius-joined -->
 
 <!--
-Message: home: the group in Vilnius, where the open data's analysis that ends this story was done.
-Picture: the last legs draw (Manchester, 2 s in), the names go at 4.4 s, the camera dives to Vilnius and Lithuania's outline comes up.
+Picture: the last legs draw (Manchester), the names go, the camera dives to Vilnius and Lithuania's outline comes up; 2024, the year LHCb's Collaboration Board accepted Vilnius University as an LHCb institute (2 Sept 2024).
+Sources: lhcb-vilnius-joined (LHCb Collaboration Board, 2 Sept 2024).
 
-(~0.65 min)
+(~1 min)
+-->
+
+---
+space: { path: [[3, { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip
+---
+
+<!-- Beat C.2: the SciFi module, its cold box with the light injection system, a laser writing the Lithuanian flag (Užsikrauk karjerai's lis_flag_50.mp4, 16.4 s, silent; its last frame is the recorded close's first). A change of place from the map (Vilnius to the detector's module): the clip fades in. Starfire goes on. -->
+<VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" :clip-at="0" />
+<Clock off />
+
+<div class="nums" style="--d1: 2s">
+  <p><span>SciFi</span></p>
+</div>
+
+<!-- facts: lhcb-scifi, lhcb-scifi-lis, lhcb-vilnius-scifi-lis -->
+
+<!--
+Picture: a Blender render after the SciFi drawing (not a photograph): the whole module panning down, its cold box outlined (~7 s), the flag written on it by the light injection system's laser (12–16 s): the part of LHCb the Vilnius group works on (its service task: the SciFi and its light injection system).
+Sources: the facts above; the clip: Innoday's render, cut by Užsikrauk karjerai.
+
+(~0.5 min)
+-->
+
+---
+space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the take
+---
+
+<!-- Beat C.3: the recorded close (mt_close.mp4, 75 s, with its sound mixed offline): it starts on the flag clip's last frame; the flag's grains fall into LHCb's point cloud, the camera draws back past a 1.83 m person, LHCb's collision crosses on Starfire's 1:37.38 arrival (18.75 s), the crossings come faster until the detector glows, then the climb out of the cavern to the LHC and the FCC rings, 27 km and 90.7 km. Užsikrauk karjerai's live close recorded on its own pin with English labels (notes/storyboard-v2.md, "Built (Act 5, Close)"). No advance-on-end: it holds on its last frame. -->
+<VideoPlayer src="mt_close.mp4" :controls="false" :volume="0.5" transition="cut" />
+<Clock off />
+
+<!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis -->
+
+<!--
+Picture: one take: the flag's frame breaks into grains in LHCb's SciFi and shrinks as the camera draws back through the detector, its real geometry in grains, a 1.83 m person beside it; a real LHCb collision crosses at 18.75 s on Starfire's arrival, a low hit under it; the crossings come faster until the detector glows evenly; the camera climbs out beside Point 8's shaft to the map above it: the LHC (27 km) with its two beams and the proposed FCC (90.7 km, about 200 m down; the depths drawn about 20 times deeper than true so the two levels read), the rings labelled, turning slowly.
+Sources: the facts above (the FCC feasibility study, 31 Mar 2025: 90.7 km). The take: Užsikrauk karjerai's slide 16 on its v0.8.3 pin; the map: OpenStreetMap (ODbL), as Innoday's.
+
+(~2 min)
+-->
+
+---
+space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }
+---
+
+<!-- Beat C.4: the same take after its click (mt_close_thanks.mp4, 43 s, its sound mixed offline): the camera to the FCC's middle, a CMS collision crossing on Starfire's 2:54.85 downbeat (0.70 s), its debris gathering into "Thank you", the grains drifting, some orbiting the word, a few streaming out and back; then its loop (<ClipLoop>, mt_close_loop.mp4). A cut from the close's last frame (the same take, the camera's flight to the word cut off: its first 1.8 s). -->
+<VideoPlayer src="mt_close_thanks.mp4" :controls="false" :volume="0.55" transition="fade" />
+<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="mt_close_loop.mp4" muted loop />) -->
+<ClipLoop src="mt_close_loop.mp4" />
+<Clock off />
+
+<!-- facts: cern-fcc-study -->
+
+<!--
+Picture: a CMS collision (CERN Open Data, record 300) crosses over the FCC's middle and its tracks' grains gather into "Thank you"; the grains go on moving (a sixth orbit the word on tilted ellipses, a tenth stream out as sparks and come back); then the loop.
+
+(~1 min)
+-->
+
+---
+class: credits-page
+transition: fade
+space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }   # (Close) the world black under the close's loop, which plays behind the page
+steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<VideoPlayer src="mt_close_loop.mp4" muted loop :controls="false" transition="fade" />
+<Clock off />
+
+<div class="credits credit">
+  zoom: the speaker's SpaceEngine edit (spaceengine.org) · Earth imagery: Google Earth; Landsat / Copernicus; Airbus, CNES / Airbus, Maxar Technologies ·
+  cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
+  Cassini: NASA/JPL-Caltech, "Cassini's Grand Finale" (2017; film by Erik Wernquist, music by Cristian Sandquist) ·
+  CMB: Planck 2018 SMICA-noSZ map, ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured) ·
+  LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0) ·
+  globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
+  collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
+  J/ψ p spectrum and Dalitz plot: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
+  first web server: Patrice Loïez/CERN, CC BY-SA 4.0 · touchscreen: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · PET-CT scanner: Romainbehar, CC0 · Artemis: NASA (public domain) ·
+  Europe and Lithuania: Natural Earth (public domain) · the close's map: © OpenStreetMap contributors (ODbL) · CMS collision: CERN Open Data, record 300 (CC0) · SciFi module and the close: after Innoday and Užsikrauk karjerai (Blender; LHCb geometry above) ·
+  music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
+</div>
+
+<!--
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). Act 4 adds the 2019 paper's spectrum and Dalitz plot (CC BY 4.0, the bins from HEPData, CC0) and the data take's human model (CC0, credited as Tokyo did); the Gell-Mann and Zweig portraits and scans wait on their licence (Open for the owner, item 9). Act 5 adds its four non-CERN photos (the first web server's CC BY-SA 4.0, Stumpe's CC BY 4.0, the scanner's CC0, NASA's); MedAustron's synchrotron, the White Rabbit switch and the MgB₂ line are CERN's (no line). The Close adds the map outlines (Natural Earth), the close's accelerator map (OpenStreetMap, ODbL, as Innoday's), the CMS event (CC0). The page plays the close's loop behind it.
+
+(~0 min)
 -->
 
 ---
@@ -1032,71 +1290,4 @@ the group if they agree (storyboard, "For the owner to judge").
 Sources: those of stations 2–10 (the numbers said here are theirs).
 
 (~2.5 min)
--->
-
----
-hide: true
-space: { at: [-0.8, -398.0, 0.9], dist: 15.5, yaw: -15, pitch: 5, flight: 2.2, dim: 0, ambient: 0, hum: false }   # wide: the VELO lower right, the strand climbing to the picture upper left (27 Oct review: the place's front view hid both)
----
-
-<!-- Spine A's inventions, PROTOTYPE 1 of 2 (dense: over the lit detector), for the owner before any other invention is built: a strand of grains grows out of the VELO's pixels to the Timepix chip's best-known use (setup/offshoot.js, `timepix` at the opening station). Innoday's Timepix slide's picture. -->
-<Crossing name="crossing" :lead="40" />
-<StageSteps :set="{ dot: 0, det: 1, timepix: 1, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums" style="--d1: 2.6s">
-  <p><b>2006</b><span>Timepix</span></p>
-</div>
-
-<!-- facts: gave-timepix-artemis, ktbest-advacam, gave-timepix-2006, lhcb-velopix -->
-
-<!--
-Message: the hybrid pixel chips CERN's collaborations made for particle tracking (the Medipix family) gave Timepix (2006), which now flies on NASA's Artemis to count radiation; and it came back: the VELO's own chip, VeloPix, is built on Timepix3. The strand leaves the VELO as that family's place in LHCb, a simplification the notes say once (Open for the owner).
-Picture: a strand of light-blue grains grows from the VELO at the vertex up to a slow cluster where the picture stands as a sheet in the world; one wide frame holds the VELO, the strand and the picture; "2006 Timepix" low left. The detector stays lit behind.
-Sources: the facts above (Innoday's notes hold them). Picture credit: NASA (public domain).
-
-(~0.5 min)
--->
-
----
-hide: true
-space: { at: [113.5, -394.8, 1.8], dist: 19, yaw: -20, pitch: 8, flight: 2.2, dim: 0, ambient: 0, hum: false }   # wide: CERN's store lower right, the strand climbing to the page upper left
----
-
-<!-- Spine A's inventions, PROTOTYPE 2 of 2 (sparse: the grid round CERN's store): a strand grows out of CERN's store to the first website, the problem the data's sharing forced (setup/offshoot.js, `web` at the grid station). Karjera's picture. -->
-<StageSteps :set="{ dot: 0, det: 0, data: 4, grid: 2, web: 1 }" />   <!-- grid 2: the sites without the thread to Vilnius, so one strand leaves the store -->
-<Clock off />
-
-<div class="nums" style="--d1: 2.6s">
-  <p><b>1990</b><span>first website</span></p>
-</div>
-
-<!-- facts: gave-www-proposal-lhc, gave-www-next-server, gave-www-first-site-date, gave-www-first-site-text, gave-www-pellow-1991 -->
-
-<!--
-Message: sharing the data of a lab spread over the world was the problem the web was made for, at CERN: the first website went up in 1990.
-Picture: a strand of grains grows out of CERN's store at the grid's centre to the first website's page standing as a sheet in the world; one wide frame holds the store, the strand and the page; "1990 first website" low left.
-Sources: home.cern, "The birth of the web" and info.cern.ch (the facts above). The picture: a capture of info.cern.ch (CERN; no credit).
-
-(~0.5 min)
--->
-
----
-hide: true
-space: { at: [0, 4.2, 0], dist: 52, yaw: 18, pitch: 10, dim: 0, ambient: 0 }   # the pull-back's last pose, resting under the clip
----
-
-<!-- Part V's flag (master.md 27): the library's lis_flag.mp4 (Innoday's render, 20 s, silent): the whole SciFi module, its cold box with the light injection system, a laser writing the Lithuanian flag. The recorded close follows it once v0.11's recorded mode is out (the Scheduler, 27 Oct). -->
-<VideoPlayer src="lis_flag.mp4" muted :controls="false" transition="fade" />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: lhcb-scifi, lhcb-scifi-lis, lhcb-vilnius-scifi-lis -->
-
-<!--
-Message: the part of LHCb the group in Vilnius works on: the SciFi tracker's light injection system.
-Picture: a Blender render after the SciFi drawing (not a photograph): the module panning down, the cold box outlined (~7 s), the flag written on it (12–17.6 s), held on its last frame.
-Source: Innoday's notes (lis_flag.mp4 in its manifest).
-
-(~0.4 min)
 -->
