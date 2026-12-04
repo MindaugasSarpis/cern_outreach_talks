@@ -129,6 +129,30 @@ The raw is cut on this machine, not on gdrive: never a plain videos:sync. \
 Credits: the zoom, the speaker's SpaceEngine edit; Google Earth and its imagery providers; \
 the cosmic web, NCSA AVL ("Cosmic Bubble Bath"), NSF."""
 
+# Act 2 (4 Dec 2026, B3, notes/storyboard-v2.md beat 2.4): the dive into atoms, one clip.
+
+[[videos]]
+name    = "act2_dive_atoms.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+Act 2, the dive into atoms (37.8 s, 50 fps, H.264 high, x264 CRF 17 slow, aq-mode 3, at most 8 Mbit/s; \
+AAC 192k at -16 LUFS): 0-8.4 s a take of this deck (videos/clips/dive_take.py: deck slide 7's last pose \
+before the CMB disk, held 1 s, then the camera dives to dist 0.6 over 6 s; slidev-stage-record, d3d12, \
+1080p50), dissolving over 6.8-8.4 s (xfade inside the clip) into CERN's "Voyage into the world of atoms" \
+(2018, animation by Daniel Dominguez, CERN; OPEN-VIDEO-2018-007-001, copyright CERN, CERN's terms, \
+videos.cern.ch; the library's atoms.mp4 is a 2026 re-export of it, "released/atoms.mov (outreach)") from \
+its 70.0 s (the carbon atom filling the frame) to 116.5 s (before its fade), at 1.5x with frames blended; \
+over its 101.5-107.5 s (clip 27.8-31.8 s) its grey ground, labels and scale bar fade to black round the \
+proton and its quarks (videos/clips/dive_key.py), so its last frame is public/figures/act2_quarks_last.jpg \
+(slide 9's takeover) and its first public/figures/act2_dive_first.jpg (under the player on slide 8). Its \
+labels until then are the animation's own (English: "Carbon 67pm", "Electron orbitals", "Nucleus", \
+"Protons", "Neutrons", "Proton 1fm"). Sound: riser.py over the dive (1.0-6.8 s), lowbang.py without \
+--boom, 8 dB down, landing at 7.6 s (the dissolve's middle); played at :volume="0.5". \
+Recipe (in the talk directory, each step in the render slot): `bash videos/clips/dive_atoms.sh take atoms \
+sound join still` writes this raw into the main checkout's videos/raw/ (symlinked from the worktree's), \
+the remux profile copies it to public/videos/. Cut on this machine, not on gdrive: never a plain videos:sync."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]
