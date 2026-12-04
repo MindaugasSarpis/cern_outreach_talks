@@ -707,3 +707,58 @@ Seen in the shots: the way in's frames (the ring, the two zoom-dissolves, the bo
 bunches as streaks (the pipe itself hardly shows at this scale); the crossing's fan; LHCb's grains lit, the floor's grid,
 the cradles and the person at the muon wall's foot (the detector first read too dim at alpha 0.4: now 0.85); the vertex's
 glow bright on the left of 14; the globe with Europe's institutes lit. Not seen: the act in motion as a whole, by ear.
+
+## Built (Act 4), 4 Dec: The answer
+
+Deck slides 17–27, the credits 28 (decisions 47–62 in CLAUDE.md). Music: `starfire_bed_b.m4a` (videos/music/starfire_act4.py:
+the bed from downbeat 78, bed 234.860 s, the first AGAIN part, to downbeat 300, three times, 33.3 min, the bed's gain); slide 17
+starts it inside the press (`:clip-at="0"`), 18–27 carry `start resync tail` and a re-arm line; the credits let it fade.
+
+| # | Beat | What | Join in | Number (fact) | Min |
+|---|---|---|---|---|---|
+| 17 | 4.1 | the whole detector (`lhcb`), our hits white (`det: 2`), the collision's own tracks stopped; the hits leave as the stream; clock µs | **SC** from 16's reel (the world already at `lhcb` under it) | 4 TB/s (`lhcb-run3-readout-4tbs`) | 2 |
+| 18 | 4.2 | HLT1: the gate, ours passes; clock ms | **CM** | 500 GPUs, 30 → 1 MHz | 2 |
+| 19 | 4.3 | the buffer's disc and HLT2; clock h | **CM** | 30 PB, 10 GB/s (`lhcb-trigger-5tbs-10gbs`; 80 hours said) | 2 |
+| 20 | 4.4 | the store, the sites (click 1), the thread to Vilnius (click 2); clock years | **CM** | 1 EB, 170 sites | 2.5 |
+| 21 | 4.5 | in close on one 1 TB sphere, back to the pile of 800 | **CM** (80 units) | 800 TB (`lhcb-run1-full-release-2023`) | 2 |
+| 22 | 4.6 | Karjera's trial, two clicks; each landing a tick (`<FillTicks>`) | **CM** (flight) | 4 days, 100 days | 2 |
+| 23 | 4.7 | Gell-Mann, Zweig, their passages; `kpentaquark` gathering | **CM** (flight) | 1964 | 2 |
+| 24 | 4.8 | `data2019e.mp4` (34.2 s, its hit on a downbeat by `<ClipCue>`), its loop and drift; ticks, MeV, three names, our dot at 4437.5 MeV | **FB**-like: the clip fades in over the papers going black (a change of place) | 246 000 Λb⁰, 7.3 σ | 3.5 |
+| 25 | 4.9 | `<Dalitz3D>` (own canvas, axes GeV²) | page fade (the same decays, a second plot) | — | 2.5 |
+| 26 | 4.10 | `pentaquark-cc` close up (pose `pq`), four heartbeats on the bed's beats (`<HeartCue>`) | page fade (the plot's canvas out, the particle gathering): not the storyboard's MO | 5 quarks | 1.5 |
+| 27 | 4.11 | the particle fades as the camera draws back over the three `interior`s, then once round them in 96 s | **CM** | — | 2 |
+| 28 | | credits over the interiors (dim 0.7) | page fade | — | 0 |
+
+About 24 min by the notes' minutes. The world: stations `stream` (x 49), `grid` (127), `store` (200, y −412), `trial` (260),
+`paper` (310), `answer` (380; the particle 7.5 above the three); a camera move of 50–80 units between each.
+
+Grains (stage:check counts at most ~593k on any slide, slide 3; it cannot count `stream`, `interior`, `pentaquark-cc`,
+`khistogram`, `kpentaquark`, `grid`, `page`, `label`, whose `grains` option is a per-part size, so these are sums by hand):
+17 ≈ 524k (the dense detector 446 400, its cradles, cavern and person 51 000, the stream ≈ 14 500, the dust 12 544; the
+collision's 82 624 fade out over its stop); 18–20 under ≈ 80k if the detector at step 0 draws nothing, as its event latch should (the stream or the grid with the dust and the always-counted
+cradles, cavern and person); 21–23 under ≈ 70k; 24–25 the world dark; 26 ≈ 205k (the particle 97 600, the three interiors
+43 720, the cradles et al., the dust); 27 and 28 ≈ 107k.
+
+Measured on a local build (d3d12, 1920×1080; the walk's scripts in /tmp/mt4, not kept):
+
+- The clip's hit on its downbeat: 148 ms late before the fix (the player starts ≈ 0.14 s after `play()`); with the rate nudge
+  (×1.011–1.013 until the hit) 24 ms and 18 ms late (a press into 24, then a step back and forward). The downbeats picked (bed
+  file 39.0 s, 102.0 s) were on the grid, not in a heard stretch (`maxWait` 6.6 s chose the grid's).
+- The heartbeats: beats 141.024, 142.524, 144.024, 147.025 s of the music; heard at +6, +15, +1, +19 ms.
+- Joins (SSIM of the outgoing slide's last frame against the next at 0.08 / 0.6 / 2.1 s; luma 0–255): 16→17 0.23 / 0.23 / 0.21
+  (the reel's rendered detector to the grains detector: a change of picture, as 16→17 of Act 3's credits was 0.07); 20→21
+  0.94 / 0.87 / 0.82; 21→22 0.99 / 0.96 / 0.97; 23→24 0.48 / 0.36 / 0.35 (luma 46.9 → 27.9, the clip on its first frame);
+  24→25 0.52 / 0.50 / 0.40; 25→26 0.98 / 0.66 / 0.37; 26→27 0.53 / 0.33 / 0.31; 27→28 0.92 / 0.65 / 0.56.
+- Music by slide on the walk: `starfire_bed_b` on 17–27 at 0.3, 0.3, 0.3, 0.32, 0.32, 0.26, 0.3, 0.26, 0.32, 0.3, 0.36; none on
+  the credits. Back 27→16: `starfire_bed_b` throughout (restarted from its top on 27, nothing playing after the credits);
+  a second walk 18→15: Act 4's bed on 17 and 16, `wonder_act3` on 15 (Act 3's re-arm; the reel's slide 16 has none).
+- Direct loads of 17–28: each in its own state, the bed at its level, no error but Chromium's Wake Lock refusal; luma 16–54.
+- Fixed during the walk: the pose `answer` shared its name with the station, and `at: answer` went to the station's look (the
+  particle at the frame's top edge): the pose is `pq`. Slide 21's piles took no list step from the frontmatter (`scale: [0, 1]`):
+  `<StageSteps :set>` now (the pile of 800 gathers by 4 s, the camera on it by 13 s). Slide 24's two numbers moved top right
+  (low left they crossed the 4300 tick under the drift).
+
+Seen in the shots: the detector with the white hits and the stream leaving it; the two gates; the buffer's ring; the store and
+the sites; the sphere and the pile; the toy plot; the portraits, passages and the five quarks; the take's histogram with the
+names, MeV and our dot on the Pc(4440)⁺ flank; the Dalitz columns rising; the pentaquark close; the three interiors; the credits.
+Not seen: the act in motion as a whole, by ear; the grid's click 2 thread in a still; the Dalitz plot's end labels.

@@ -262,6 +262,17 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   slide's level). Lint 0/0, check ok. Not deployed.
   Plates not recorded (one pass at the end of the deck). Next: the owner's reaction; Act 4.
 
+- 4 Dec, Act 4 built, not deployed (`notes/storyboard-v2.md`, "Built (Act 4)"; decisions 47–62). Deck slides 17–27 before the
+  credits (28): 17 the readout (4 TB/s), 18 HLT1 (500 GPUs, 30 → 1 MHz), 19 the buffer and HLT2 (30 PB, 10 GB/s), 20 the
+  data centre and the grid (1 EB, 170 sites, the thread to Vilnius), 21 the open data (1 TB → 800 TB), 22 how you know
+  (4 days, 100 days), 23 1964, 24 the 2019 peaks (`data2019e.mp4` and its loop, published with `--only`; our dot; 246 000
+  Λb⁰, 7.3 σ), 25 the Dalitz plot, 26 the pentaquark and its heartbeats (5 quarks), 27 its three interiors; Act 4's bed
+  `starfire_bed_b.m4a`. About 24 min by the notes. Lint 0/0, `pnpm talk check` ok (at most ~593k grains a slide by
+  stage:check's count, slide 3); review shots of every slide; a Playwright walk 16→28 and back to 16 on a local build: the
+  clip's hit 18–24 ms after its downbeat, the heartbeats 1–19 ms after theirs, every slide 17–28 loaded directly with its
+  own state and no error but the Wake Lock message. Plates not recorded (one pass at the end of the deck). Next: the owner's
+  reaction; Act 5.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
@@ -283,8 +294,10 @@ Act 1's numbers and fact ids are in the deck (slides 2–4) and `notes/storyboar
 | 1 MHz | HLT1 output | arXiv:2408.03881 | 2026-10-18 | lhcb-run3-hlt1-1mhz-out | OK |
 | 500 GPUs | HLT1 cards | arXiv:2606.14480 | 2026-10-18 | lhcb-hlt1-500-cards-89khz | OK |
 | 80 hours | buffer capacity at 1 MHz (a capacity, not a wait) | arXiv:2305.10515 | 2026-10-18 | lhcb-buffer-80-hours | OK |
-| open-data volume (station 8) | which figure: 800 TB, 1 PB or 4 PB | lhcb-run1-volume-sources-differ | | | CHECK |
-| 2019 bins licence | HEPData ins1728691 Table 2 | hepdata.net | | | CHECK (expected CC0) |
+| 800 TB (open data, slide 21) | LHCb's whole Run 1 data, opened 20 Dec 2023: the official figure (others: 900 TB reconstructed, over 1 PB with everything) | lhcb-outreach.web.cern.ch, 2023/12/20 | 2026-12-04 | lhcb-run1-full-release-2023, lhcb-run1-volume-sources-differ | OK (decision 49) |
+| 2019 bins licence | HEPData ins1728691 Table 3 (the data take's bins) | hepdata.net | | | CC0 credited (HEPData's terms, as the brief states; not re-read 4 Dec) |
+| 4 TB/s · 30 PB · 10 GB/s · 1 EB · 170 sites | readout; buffer; to storage; CERN's stored data; WLCG sites | the facts' sources | 2026-10 / 12 | lhcb-run3-readout-4tbs, lhcb-trigger-5tbs-10gbs, cern-exabyte, cern-wlcg | OK |
+| 5 quarks · 246 000 Λb⁰ · 7.3 σ · 1964 | Act 4's | PRL 122 (2019) 222001; Phys. Lett. 8 (1964) 214 | 2026-10 | lhcb-pentaquark-2019, lhcb-pentaquark-2019-yield, quark-model-1964-papers | OK |
 
 ## Talk-owned code
 
@@ -412,6 +425,10 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   plates' `NN` now name slides 11–17 differently again (11 the way in, 12–15 the world, 16 the reel, 17 the credits): the
   one plate pass at the end of the deck re-records them; until then `11-plate.mp4` … `17-plate.mp4` on the release are
   stale for these slides.
+  Act 4 (4 Dec) adds none in setup/: `<ClipCue>`, `<HeartCue>` and `<FillTicks>` act on their own slide; the walk's
+  numbers (17–28) are in /tmp only. The notes say "slide 24" (the 2019 peaks) in slide 22's and 25's comments; the
+  plates `NN-plate.mp4` for 17–28 do not exist yet (one plate pass at the end of the deck), and `17-plate.mp4` on the
+  release is the old credits'.
 - `package.json`: both addons pinned v1.0.0-rc.7 (4 Dec, Act 3; the lock's 2705aa12 block kept as main has it, `path: /packages/stage`; the frozen install clean); before it v1.0.0-rc.6 (4 Dec, the B3 fix round; the lock's 2705aa12 blocks kept as main has them, `path: /packages/stage`; the frozen install clean); `stage:check --types funnel,triplet,cosmos` since the B3
   fix (4 Dec): only what slides 1–11 build. Since Act 3 (4 Dec) the full list and `collab-globe`.
 - Act 3 (4 Dec): `setup/CrossingCue.vue` (slide 13): the bunches cross on a heard downbeat of `wonder_act3` (music.accent on
@@ -434,6 +451,21 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   each; `hero` was `peak`. `plugins: [lhcb]` left the deck's `stage:` block with them (no geometry fetch at build);
   `setLhcbTracks` in main.ts stays. Act 3 merges them back, with the plugin and the types above. The hidden slides
   build without them (stage:check skips hidden slides).
+- Act 4 (4 Dec), copied with a provenance header each (all from talks/2026_11_18_Tokyo/setup/ at 238c22d, identical in
+  talks/2026_12_02_Licejus/setup/, unless named): `setup/pentaquarkcc.js` (`pentaquark-cc`, the bus and drawing from
+  kgrains.js, no tick of its own), `setup/interiors.js` (`interior`, with a step by `name`: 0 hidden, ≥ 1 shown, 1.5 s
+  fades), `setup/Dalitz3D.vue` (axes named GeV²; `public/data/dalitz-2019.json`, `public/figures/dalitz_end.jpg`),
+  `setup/ClipLoop.vue`, `setup/EndDrift.vue`, `setup/AtClipEnd.vue`; `styles/index.css` `.spec-axis`, `.spec-names`
+  (Tokyo's) and `.our-dot` (the collision's dot over the take's end, 4437.5 MeV at x 509.2, y 76 in slide units). The
+  talk's own: `setup/ClipCue.vue` (a clip's baked hit on a heard downbeat: the clip held on frame 0, played at the
+  downbeat minus the hit by music.accent; `window.__mtClip`), `setup/HeartCue.vue` (four heartbeats on the bed's beats,
+  a duck; `window.__mtHeart`), `setup/FillTicks.vue` (a tick per landed grain of a `khistogram`, from Karjera's DataSfx;
+  not `LandingTicks`, which Slidev's icon resolver reads as `la:nding-ticks`), `setup/sfx.js` `heartbeat()` (Tokyo's
+  heartbeat.js, one a call) and `tick()` (Karjera's DataSfx click), both on `ctx.audio()`; `setup/kgrains.js`
+  `material(…, { crisp })` (Tokyo's); `setup/piles.js` registers `store-floor`. `videos/music/starfire_act4.py`
+  (`public/audio/starfire_bed_b.m4a` and its bars). Clips `data2019e.mp4` and `data_loopb.mp4`: Licėjus' release assets,
+  copied into the raw bank and published here with `--only`. space.json: `stream`, `grid`, `store`, `trial`, `paper`
+  back from notes/space.later.json (moved, decision 48) and the new `answer`; the pose `pq` (the pentaquark close up; a pose named as its station, `answer`, resolved to the station).
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -689,6 +721,58 @@ The owner's decisions, dated, newest last.
   46. Slide 11 starts its bed with `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so in the first
       walk Act 2's Starfire went on under all of Act 3; with clip-at 0 the entry fades Starfire out (1.2 s) and starts
       `wonder_act3` inside the press. Undo: `start`, with a slide of no music between the acts.
+- 2026-12-04, Act 4 (the builder's calls under the AFK protocol, "Just push to completion of a presentable version, we will
+  then iterate" (owner, 4 Dec); the owner can overrule each), with alternatives and undos:
+  47. Act 4's music is `starfire_bed_b.m4a` (videos/music/starfire_act4.py): the Starfire bed from its downbeat 78 (bed
+      234.860 s, where the walk's first AGAIN part begins: the piece's quiet opening material) to downbeat 300 (bed 900.970 s,
+      the next AGAIN start, the same music), three times over, 33.3 min, the bed's own gain. Act 2 opens on a SECOND part's
+      breakdown, so Act 4's opening does not repeat it; the piece's crescendo, 1:37 arrival and first climax are not in the
+      bed, so the close keeps them. Heard downbeats: 81.0–222.0 s, 303.0–444.1 s, 525.1–666.1 s of each 666.1 s copy.
+      Alternatives: from a later SECOND part (bed 525.9 s, the breakdown Act 2 opens on); `wonder_act3.m4a` on. Undo: the
+      `src` on slides 17–27.
+  48. The stations Act 4 brings back from notes/space.later.json move: `stream` and `grid` 9 units downstream (x 49 and 127),
+      out of the detector now in true proportions (decision 37); `store` (x 200), `trial` (260) and `paper` (310) beside
+      the grid at y −412, so each join is a camera move of 50–80 units (was 1 400–2 500 units through the other acts'
+      stations); a new station `answer` (x 380): Tokyo's `pentaquark-cc` (`pqcc`) 7.5 units above Tokyo's three
+      `interior`s (`inside`). The grid's first-website offshoot waits for Act 5. Undo: the positions in space.later.json.
+  49. The open-data volume on screen is 800 TB (`lhcb-run1-full-release-2023`, LHCb's 20 Dec 2023 release, the official
+      figure; `lhcb-run1-volume-sources-differ`): the Run 1 data our 2012 collision is in. One slide: in close on the 1 TB
+      sphere, back to the pile of 800. Alternatives: 900 TB (reconstructed), over 1 PB (with everything), the pilot's
+      800 → 4 000 TB (ntupling service, Run 2) → > 100 000 TB piles. Undo: the hidden 4 PB and 100 PB slides from git
+      (cd13453) and the store's balls 2–3.
+  50. The Dalitz plot (slide 25) is Tokyo's `<Dalitz3D>` on its own canvas over the dark world, not a world builder; the join
+      into the pentaquark is a page fade (the plot's canvas out, the particle gathering), not a grain morph. Alternative: port
+      it to a builder whose bands' grains gather into the particle (the storyboard's MO; a day's work). Undo: none needed;
+      the port replaces the tag.
+  51. The 2019 peaks (slide 24) are Tokyo's data take as Licėjus re-cut it (`data2019e.mp4`, its smooth low hit) with its
+      loop and drift, not the live `histogram` with `focus`: reliable, with its own sound, at no grain cost; our collision is
+      an HTML dot falling into its bin (4437.5 MeV) over the loop, placed on the clip's last frame. Alternative: the pilot's
+      stations 9–10 (live histogram and `spark`, hidden after the credits, in the stretched frame). Undo: those slides.
+  52. `<ClipCue>` holds the take on its first frame for up to a bar and starts it so its hit (10.65 s) lands on a downbeat
+      of the bed (music.accent); once the clip runs, its rate is set (±6 %, pitch kept, back to 1 at the hit) to take up the
+      player's start latency (0.14 s in the walk: the hit 148 ms late without it, 18–24 ms with it). Alternative: start on entry, the hit anywhere in the bar. Undo: drop the tag and
+      `:autoplay="false"`.
+  53. The buffer slide (19) shows 30 PB and 10 GB/s; the storyboard's 80 hours is said, not shown (a capacity beside a
+      clock in hours reads as a wait). Undo: a third `<p>` with 80 hours.
+  54. The grid slide (20) shows 1 EB and, on click 1, 170 sites (`cern-wlcg`; was 42 countries); click 2 lights the thread to
+      Vilnius with no number (the pilot's 100 000 files go with the open data's story, said). The readout (17) shows 4 TB/s
+      alone (the pilot's 3 % dropped). Undo: the pilot's spans (git cd13453).
+  55. Slide 17 stops the collision's own tracks (`<Crossing stop>`): its hits stay lit in the detector (`det: 2`) and leave as
+      the stream's first packet; the slide lights about 525 000 grains, not about 607 000. Undo: drop the tag.
+  56. The pilot's "cut three" (Stonkus' 16 400 Λb⁰) and the pull-back stay hidden: the storyboard's Act 4 has neither.
+  57. The four heartbeats (slide 26) fall on the bed's beats, 2, 2 and 4 beats apart (slowing), the first on a heard downbeat
+      at least 4 s in (`<HeartCue>`), not Tokyo's 1.3 s gaps growing 1.12×. Undo: Tokyo's `heartbeat(0.9, 4)` on a timer.
+  58. The pentaquark stands above the three interiors: slide 27 draws back and up over them as it fades (a camera move),
+      then the 96 s orbit. Undo: the station's `pqcc` pos and slide 27's first keys.
+  59. The credits stand at the interiors (dim 0.7), where slide 27's orbit ends (was the whole detector, decision 42); the fade
+      through black into Act 5 (CERN's ring) is built with Act 5. Undo: the credits' `space`.
+  60. setup/piles.js registers `store-floor`, not `floor` (the kit's lhcb plugin owns `floor`, the cavern; Act 3's concern 7).
+      Undo: the name in piles.js and space.json.
+  61. The Dalitz plot's axes are named by their unit, GeV² (docs/talk-quality.md), not m²(K⁻p) and m²(J/ψp); the 2019
+      spectrum's by MeV. The speaker names the pairs. Undo: the two `lab()` lines in setup/Dalitz3D.vue, the `<b>`.
+  62. Act 3's slides 12–15 carry a second `<StageSoundtrack src="audio/wonder_act3.m4a" … :clip-at="0">` that re-arms Act 3's
+      bed when stepped back into from Act 4 (as Act 2's do); slide 16 (the reel) does not (on a clip slide `clip-at` waits for
+      the clip), so a step back plays Act 4's bed under the reel until 15. Undo: drop the four lines.
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -715,6 +799,15 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
   `videos/clips/way_in.sh`'s zoom-dissolves (zoompan on a 2× upscale, xfade) as a recipe beside Licėjus' and Karjera's; a
   stage:check `steps` mirror for forms driven on their own bus (the collision, the funnel); the person for scale as a shipped
   emblem asset.
+
+- Act 4 (4 Dec): `setup/ClipCue.vue` (a recorded clip's baked hit put on a music downbeat: the generic form of
+  CrossingCue) and `setup/HeartCue.vue` (a few accents on the bed's beats with a duck) next to `music.accent`; `sfx.js`'s
+  `heartbeat` and `tick` with the other voices; `setup/FillTicks.vue` (a plot's landing patter, Karjera's and this talk's);
+  Tokyo's `ClipLoop`, `EndDrift`, `AtClipEnd` (Tokyo, Licėjus and this talk hold copies) as kit components; `Dalitz3D` as a
+  world builder (a 2D histogram in columns whose grains can morph into another form); `pentaquark-cc` and `interior` with the
+  hadron plugin's forms, on the steps bus; `kpentaquark` and `pentaquark-cc` are two copies of one form; a `grains` count
+  that stage:check reads apart from a builder's own `grains` option (`stream`, `interior` and `pentaquark-cc` use `grains`
+  as a per-part size, so the check cannot be told their totals).
 
 ## Open for the owner
 
