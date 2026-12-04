@@ -32,7 +32,11 @@ info: |
   dive into an atom, the proton, the two recipes) follows on Starfire; the
   Act 3, The machine (the way in, the beam pipe, the crossing on a downbeat,
   LHCb in its real geometry, the globe of institutes, LHCb's people) follows on
-  „Age of Wonder“'s middle; the later acts' slides wait hidden after the credits.
+  „Age of Wonder“'s middle; Act 4, The answer (the readout, the two triggers, the
+  data centre and the grid, the open data, how you know, 1964, the 2019 peaks
+  with our collision's dot, the Dalitz plot, the pentaquark's heartbeats, its
+  three interiors) on a later section of the Starfire bed; the later acts'
+  slides wait hidden after the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
@@ -361,6 +365,7 @@ steps: { det: 0, globe: 0, crossing: 1 }
 <!-- Beat 3.2, the pilot's station 2 (18 Oct) in Act 3: the two bunches run in from both ends of the beam pipe (the shared lhc-collision, this talk's 2012 event, now in LHCb's true proportions: scale 1.2, stretch 1) and stop short of each other; the camera comes out of the pipe to its side and holds while the numbers come. The collision's swell starts with the run (components/lhc-opening/sound.js). -->
 <Crossing name="crossing" start />
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" start resync tail="audio/wonder_act3.m4a" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock :from="-25" unit="ns" />
 
 <div class="nums" style="--d1: 6s; --d2: 7.2s; --d3: 8.4s">
@@ -398,6 +403,7 @@ steps: { det: 0, globe: 0 }
 <!-- Beat 3.3: the crossing. <CrossingCue> (setup/CrossingCue.vue) picks the bed's next heard downbeat at least 2.4 s ahead and, 1.5 s before it (music.accent on the audio clock), lets the bunches run in so they cross on it: the collision's thump with the downbeat, the bed ducked from a bar before; then time nearly stops (bullet time, the camera orbiting), and after 3.5 s the debris flies out through the detector. The clock: −25 ns to 0 at the crossing, 63 ns as the debris reaches the last muon station. -->
 <CrossingCue />
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" start resync tail="audio/wonder_act3.m4a" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock :from="-25" unit="ns" />
 
 <div class="nums" style="--d1: 13s; --d2: 14.2s">
@@ -432,6 +438,7 @@ steps: { det: 1, globe: 0 }
 <!-- Beat 3.4: LHCb in its real geometry (the kit's lhcb plugin, `src: lhcb-dense`, 446 400 grains from LHCb's DD4hep description via HSF Phoenix; true proportions, scale 1.2 and stretch 1, as Innoday's close) lights behind a front running out from the collision, part by part; the cavern's floor, the cradles the sub-detectors stand on, and a 1.83 m person in grains at the muon wall's foot (Innoday's, 22 Oct) come with it; the camera pulls back through it. -->
 <Crossing name="crossing" :lead="40" />
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" start resync tail="audio/wonder_act3.m4a" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock :from="63" unit="ns" />
 
 <div class="nums" style="--d1: 17s; --d2: 18.2s">
@@ -465,6 +472,7 @@ steps: { det: 0, globe: 1 }
 
 <!-- Beat 3.5: the globe of LHCb's institutes (setup/globe.js, Innoday's builder, 22 Oct): the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest, forming from 5.5 s as the camera arrives. -->
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" start resync tail="audio/wonder_act3.m4a" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock off />
 
 <div class="nums" style="--d1: 10s">
@@ -499,10 +507,324 @@ Source: the library's lhcb.mp4 (CERN), cut as OpenData's and Karjera's.
 -->
 
 ---
+space:
+  dim: 0
+  ambient: 0
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: lhcb }]
+    - [8, { at: [21, -402, 0], dist: 18, yaw: -40, pitch: 10 }]
+steps: { crossing: 0, det: 2, data: 1, grid: 0, scale: 0, 'scale:labels': 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, globe: 0 }   # (Act 4) the collision's own tracks fade (<Crossing stop>): its hits stay lit in the detector (det 2), and leave it as the stream
+---
+
+<!-- ACT 4, "The answer" (notes/storyboard-v2.md beat 4.1; built 4 Dec, "Built (Act 4)"): subject continuity from slide 16's reel, which ends on the detector: the world stands at the same whole detector (pose `lhcb`). The grains our tracks passed through turn white, the rest dims, and the hits leave downstream as the first packet of the stream (setup/route.js `stream`, the pilot's station 5, moved 9 units downstream for the detector's true proportions). Act 4's bed starts inside the press: `starfire_bed_b.m4a`, a later section of the Starfire bed (videos/music/starfire_act4.py), so Act 2's opening does not repeat. -->
+<Crossing name="crossing" stop />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
+<Clock :from="1" :to="900" :run="105" unit="µs" />
+
+<div class="nums" style="--d1: 9.5s">
+  <p><b>4</b><span>TB/s</span></p>
+</div>
+
+<!-- facts: lhcb-run3-readout-4tbs -->
+
+<!--
+Picture: the whole detector as slide 16's reel left it; our collision's hits white, the rest dimming; the camera moves downstream as the hits leave the detector, the stream of crossings behind them. The clock runs in µs without stopping on a value (no public source gives the readout's latency).
+Source: LHCb, EPJ Web Conf. 251 (2021) 04009 (4 TB/s on average in Run 3, the whole detector read out for every crossing).
+
+(~2 min)
+-->
+
+---
+space:
+  dim: 0
+  ambient: 0
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: [21, -402, 0], dist: 18, yaw: -40, pitch: 10 }]
+    - [4, { at: [39, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
+steps: { crossing: 0, det: 0, data: 2, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.2, the pilot's station 6: HLT1, the first cut. At the gate the crossings burst into dust, about one in thirty passes, and ours (the white packet) stays lit just past it. -->
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />   <!-- re-arms Act 4's bed when stepped back into from a later act (as Act 2's slides do) -->
+<Clock :from="1" :to="900" :run="120" unit="ms" />
+
+<div class="nums" style="--d1: 5.5s; --d2: 6.7s">
+  <p><b>500</b><span>GPUs</span></p>
+  <p><b>30 → 1</b><span>MHz</span></p>
+</div>
+
+<!-- facts: lhcb-hlt1-500-cards-89khz, lhcb-run3-hlt1-1mhz-out, lhcb-hlt1-30mhz -->
+
+<!--
+Picture: the stream of crossings through the first gate; most burst into dust, ours passes. The clock runs on in ms.
+Sources: arXiv:2606.14480 (about 500 GPU cards in HLT1); arXiv:2408.03881 (HLT1 output about 1 MHz); LHCb Starterkit (30 MHz of non-empty crossings).
+
+(~2 min)
+-->
+
+---
+space:
+  dim: 0
+  ambient: 0
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: [39, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
+    - [5, { at: [65.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
+steps: { crossing: 0, det: 0, data: 3, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.3, the pilot's station 7: the buffer (the disc round the lane) and HLT2, the second cut, the same gesture as the first. -->
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
+<Clock :from="1" :to="48" :run="110" unit="h" />
+
+<div class="nums" style="--d1: 6s; --d2: 7.2s">
+  <p><b>30</b><span>PB</span></p>
+  <p><b>10</b><span>GB/s</span></p>
+</div>
+
+<!-- facts: lhcb-trigger-5tbs-10gbs, lhcb-buffer-80-hours, lhcb-upgrade1-trigger -->
+
+<!--
+Picture: the survivors wait in the disk buffer, then the second gate; ours passes again. The clock turns to hours: the final decision comes hours to days later. The buffer holds about 80 hours of HLT1's output (a capacity, not a wait), said, not shown: beside a clock in hours it would read as a wait (Decisions).
+Sources: arXiv:2412.05041 (30 PB buffer, 10 GB/s to storage, one byte in 500; hours to days); arXiv:2305.10515 (80 hours at 1 MHz).
+
+(~2 min)
+-->
+
+---
+clicks: 2
+space:
+  dim: 0
+  ambient: 0.06
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: [65.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
+    - [3.5, { at: [104, -400, 0], dist: 12, yaw: -36, pitch: 12 }]
+    - [8, { at: [127, -404.5, 0], dist: 30, yaw: -30, pitch: 18 }]
+steps: { crossing: 0, det: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.4, the pilot's station 8: the stream ends in CERN's store (data 4); the 42 countries' sites and their threads (grid 2, click 1); the thread to Vilnius turns white (grid 3, click 2). -->
+<StageSteps :set="{ data: 4, grid: 1 }" :clicks="{ 1: { grid: 2 }, 2: { grid: 3 } }" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
+<Clock :keys="[[0, 0], [25, 11]]" unit="years" />
+
+<div class="nums" style="--d1: 8.5s; --d2: 0.4s">
+  <p><b>1</b><span>EB</span></p>
+  <p v-click="1"><b>170</b><span>sites</span></p>
+</div>
+
+<!-- facts: cern-exabyte, cern-wlcg, lhcb-open-data -->
+
+<!--
+Picture: the store gathers as the stream ends in it; click 1, the sites and their threads; click 2, the thread to Vilnius white. The clock turns to years: recorded 2012, released 2023 (11 years). "1 EB" is all of CERN's stored LHC data, not LHCb's alone.
+Sources: home.cern, December 2025 (one exabyte); home.cern, the Worldwide LHC Computing Grid (over 170 sites in 42 countries).
+
+(~2.5 min)
+-->
+
+---
+space:
+  dim: 0.15
+  ambient: 0
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: [127, -404.5, 0], dist: 30, yaw: -30, pitch: 18 }]
+    - [6, { at: [203.2, -411.9, 6.0], dist: 2.4, yaw: -10, pitch: 8 }]
+    - [10, { at: [203.2, -411.9, 6.0], dist: 2.4, yaw: -10, pitch: 8 }]
+    - [14, { at: [198.3, -411.4, 5.0], dist: 10, yaw: -10, pitch: 8 }]
+steps: { crossing: 0, det: 0, data: 0, grid: 3, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.5: the open data as a pile of 1 TB spheres (OpenData's piles as Karjera last had them, setup/piles.js; the store station moved beside the grid, `store-floor` 30 units): in close on one sphere ("1 TB"), held while it is named, then back to the pile of 800 as the count runs. One figure for the open-data volume: 800 TB, the official one (Decisions). -->
+<StageSteps :set="{ scale: [0, 1], 'scale:labels': 1 }" />   <!-- the piles' steps as lists go through <StageSteps> (the frontmatter's `steps:` showed the label but gathered no pile in the walk) -->
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
+<Clock off />
+
+<div class="nums" style="--d1: 11s">
+  <p><b><Count name="open" :from="0" :to="800" :delay="11000" /></b><span>TB</span></p>
+</div>
+
+<!-- facts: lhcb-run1-full-release-2023, lhcb-run1-volume-sources-differ, lhcb-open-data, lhcb-pentaquark-2015-run1-data -->
+
+<!--
+Picture: from the grid the camera comes in close on one sphere, a terabyte, then draws back to the pile of 800 such spheres: LHCb's whole Run 1 data, opened to anyone in December 2023, the data our 2012 collision is in. Sources differ on its volume (800 TB official; 900 TB reconstructed; over 1 PB with everything): the screen shows 800 TB.
+Source: LHCb, "LHCb releases the entire Run 1 dataset", 20 December 2023 (about 800 TB).
+
+(~2 min)
+-->
+
+---
+clicks: 2
+space: { at: [260, -409.6, 0], dist: 19.8, yaw: 0, pitch: 3, sway: 0.4, dim: 0.05, ambient: 0, flight: 5 }   # the trial station beside the store (Karjera's pose, moved)
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, 'scale:labels': 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.6, how you know (Užsikrauk karjerai's trial, 8f8eef8^): 140 dots in four days make a bump (th1); click 1 lights its bin; click 2, 3 500 dots in 100 days (th2): the bump is gone. Each grain's landing a tiny tick (<FillTicks>, Karjera's DataSfx's data voice on the stage's output). -->
+<StageSteps :set="{ th1: 1, th2: 0 }" :clicks="{ 1: { th1: 2 }, 2: { th1: 0, th2: 1 } }" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" :clip-at="0" />
+<FillTicks name="th1" :n="140" />
+<FillTicks name="th2" :n="350" :gain="0.06" />
+<Clock off />
+
+<AfterFlight :delay="4.6"><div v-click.hide="2" class="nums" style="--d1: 0s"><p><FillClock name="th1" :to="4" unit="day,days" :fill="7" /></p></div></AfterFlight>
+<div v-click="2" class="nums" style="--d1: 0.6s"><p><FillClock name="th2" :to="100" unit="day,days" :at="2" :delay="0.6" :fill="12" /></p></div>
+
+<!-- facts: particle-decay-reconstructed-mass, theta-toy-140-entries, chance-bumps-shrink-with-data, poisson-fluctuation-sqrt-n, theta-plus-2003-false-alarm, theta-plus-leps-japan-19-events, theta-plus-clas-2006-null -->
+
+<!--
+Picture: a toy mass plot fills grain by grain as its days tick (140 entries, 4 days); click 1 lights the bump's bin; click 2 empties it and a second plot fills with 3 500 entries in 100 days, flat where the bump was. The toy is shaped on the Θ⁺ of 2003 (LEPS, 19 events), which later data (CLAS, 2006) did not confirm. This slide introduces the mass plot the 2019 peaks are read on (slide 24).
+Sources: the facts above (Karjera's notes hold the toy's construction).
+
+(~2 min)
+-->
+
+---
+space: { at: paper, dim: 0.06, ambient: 0, flight: 5 }   # Tokyo's slide 7, the paper station moved beside the trial
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 1, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.7, 1964: the two papers that allow five quarks (Tokyo's portraits and passages, kit `page`s) and beside them Karjera's colour-charge pentaquark (`kpentaquark`, uudc c̄) gathering. -->
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
+<Clock off />
+
+<div class="nums tr" style="--d1: 2s">
+  <p><b>1964</b><span>quarks</span></p>
+</div>
+
+<!-- facts: quark-model-1964-papers, pentaquark-idea-1964 -->
+
+<!--
+Picture: Gell-Mann's and Zweig's portraits with their papers' passages (both allow four quarks and an antiquark); beside them the five-quark particle in colour charge gathering.
+Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). The portraits' and scans' licence: Open for the owner (item 9).
+
+(~2 min)
+-->
+
+---
+space: { path: [[3, { at: pq }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to the pentaquark's pose (slide 26)
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.8: Tokyo's data take as Licėjus re-cut it (data2019e.mp4, 34.2 s, its own sound: the smooth low hit on the crossing at 10.65 s): LHCb close at eye level with a person for scale, a collision, its grains landing as the 2019 J/ψ p mass histogram, the fit in white, three narrow peaks. <ClipCue> starts it so that its hit lands on a downbeat of the bed (it waits on its first frame for up to a bar). As it ends its loop takes over and the picture drifts (<ClipLoop>, <EndDrift>, Tokyo's). Over the settled end: the axis's ticks and unit, the peaks' names, and our 2012 collision's dot falling into its bin at 4437.5 MeV. A change of place from the papers: the clip fades in over the world going black. No advance-on-end. -->
+<VideoPlayer src="data2019e.mp4" :controls="false" :autoplay="false" transition="fade" />
+<ClipCue :hit="10.65" />
+<!-- (for videos:check, which reads a clip's use from a player tag: <VideoPlayer src="data_loopb.mp4" muted loop />) -->
+<ClipLoop src="data_loopb.mp4" />
+<EndDrift :at="[50, 42]" :zoom="1.3" :sway="4.5" :period="20" :seconds="100" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" start resync tail="audio/starfire_bed_b.m4a" />
+<Clock off />
+<AtClipEnd :lead="5"><div class="spec-axis"><i style="left: 283.6px">4300</i><i style="left: 447.7px">4400</i><i style="left: 611.7px">4500</i><b>MeV</b></div></AtClipEnd>
+<AtClipEnd :lead="4"><div class="spec-names"><i class="c" style="left: 300px; top: 112px">P<sub>c</sub>(4312)<sup>+</sup></i><i class="r" style="left: 498px; top: 44px">P<sub>c</sub>(4440)<sup>+</sup></i><i class="l" style="left: 556px; top: 22px">P<sub>c</sub>(4457)<sup>+</sup></i></div></AtClipEnd>
+<AtClipEnd :lead="3"><i class="our-dot" /></AtClipEnd>
+<AtClipEnd :lead="1"><div class="nums tr" style="--d1: 2s; --d2: 3.2s"><p><b>246 000</b><span>Λ<sub>b</sub><sup>0</sup></span></p><p><b>7.3</b><span>σ</span></p></div></AtClipEnd>
+
+<!-- facts: lhcb-pentaquark-2019-yield, lhcb-pentaquark-2019, lambda-b-contains-b, lhcb-pentaquark-2015 -->
+
+<!--
+Picture: data2019e.mp4 (34.2 s): LHCb close at eye level, a person for scale, a collision (the low hit on a downbeat of the bed), its grains landing as the histogram of the J/ψ p mass, the fit drawn in white and the three narrow peaks lit; then the loop, slowly turning, with the ticks (4300, 4400, 4500 MeV), the three names and a white dot, our collision (m(J/ψ p̄) = 4437.5 MeV, record 28040), falling into its bin. Our dot is a candidate from our own selection, 2012 data; the plot is the 2019 spectrum (246 000 Λb⁰ decays, Run 1 and 2015–2016); about half the candidates at its mass are random combinations.
+Sources: LHCb, PRL 122 (2019) 222001 (Pc(4312)⁺ at 7.3σ; 246 000 Λb⁰ → J/ψ p K⁻); HEPData ins1728691, Table 3 (the bins); CERN Open Data record 28040.
+
+(~3.5 min)
+-->
+
+---
+transition: fade
+space: { at: pq, sway: 0, dim: 1, ambient: 0, hum: false }   # the world dark behind the plot's own canvas
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.9: the same 2019 decays as a Dalitz plot built up in 3D (Tokyo's <Dalitz3D>, its own canvas over the dark world: decision 50): seen from above the candidates fall in, then it tilts, the columns rise to their counts, the P_c bands light with their names, and it turns. The page fades from the histogram's loop to it: two plots of the same decays. -->
+<Dalitz3D />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
+<Clock off />
+
+<!-- facts: lhcb-pentaquark-2019 -->
+
+<!--
+Picture: each 2019 candidate a point placed by two masses squared (GeV², on both axes: across the kaon with the proton, up the J/ψ with the proton); the tall ridge is the Λ(1520); the band across, P_c(4440)⁺ and P_c(4457)⁺, the fainter band below P_c(4312)⁺, lit toward white where m(K⁻p) > 1.9 GeV (colour only: every height is its count). The speaker introduces the plot's two axes as it builds (talk-quality, rigour).
+Source: LHCb, PRL 122 (2019) 222001, the Dalitz-plot figure (CC BY 4.0), digitised into 200 × 200 cells (counts approximate: ~252 000 against ~246 000), shown as 100 × 100 columns, height √count.
+
+(~2.5 min)
+-->
+
+---
+transition: fade
+space: { at: pq, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark close up, above the three interiors (out of frame below)
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 1, inside: 1 }
+---
+
+<!-- Beat 4.10: the pentaquark close up (Tokyo's cover particle, `pentaquark-cc`, u u d c c̄ in colour charge, its quarks moving inside it) gathers as the Dalitz plot dissolves; four heartbeats on the bed's beats (<HeartCue>: the first on a heard downbeat ≥ 4 s in, then 2, 2 and 4 beats later), Act 4's last accent. -->
+<HeartCue />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
+<Clock off />
+
+<div class="nums" style="--d1: 3s">
+  <p><b>5</b><span>quarks</span></p>
+</div>
+
+<!-- facts: lhcb-pentaquark-2019, proton-neutron-three-quarks -->
+
+<!--
+Picture: the pentaquark, two up quarks, a down, a charm and an anticharm, in colour charge: five balls with gluon curls between them, the sea's pairs and a skin, turning; four slow heartbeats on the music's beats.
+Source: LHCb, PRL 122 (2019) 222001.
+
+(~1.5 min)
+-->
+
+---
+space:
+  dim: 0.15
+  ambient: 0
+  hum: false
+  sway: 0
+  path:
+    - [0, { at: pq }]
+    - [6, { at: [380, -412.2, 0], dist: 18.5, yaw: 0, pitch: 28 }]
+    - [18, { at: [380, -412.2, 0], dist: 18.5, yaw: 45, pitch: 28 }]
+    - [30, { at: [380, -412.2, 0], dist: 18.5, yaw: 90, pitch: 28 }]
+    - [42, { at: [380, -412.2, 0], dist: 18.5, yaw: 135, pitch: 28 }]
+    - [54, { at: [380, -412.2, 0], dist: 18.5, yaw: 180, pitch: 28 }]
+    - [66, { at: [380, -412.2, 0], dist: 18.5, yaw: 225, pitch: 28 }]
+    - [78, { at: [380, -412.2, 0], dist: 18.5, yaw: 270, pitch: 28 }]
+    - [90, { at: [380, -412.2, 0], dist: 18.5, yaw: 315, pitch: 28 }]
+    - [102, { at: [380, -412.2, 0], dist: 18.5, yaw: 360, pitch: 28 }]
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 1 }
+---
+
+<!-- Beat 4.11: what it could be inside (Tokyo's `interior` ×3, setup/interiors.js): the pentaquark fades as the camera draws back and up over the three, then goes once round them in 96 s, 28° above. The bed goes on; it fades on the credits. -->
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.36" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.36" :clip-at="0" />
+<Clock off />
+
+<!-- facts: lhcb-pentaquark-2019, pc-hadrocharmonium-picture -->
+
+<!--
+Picture: three pictures of how the five quarks may be bound, named under them: a molecule (a baryon and a meson, each in its own skin, circling, exchanging grains), compact (five quarks in one skin), hadroquarkonium (a tight c c̄ core inside the three light quarks' cloud).
+Sources: LHCb, PRL 122 (2019) 222001; S. Dubynskiy and M. B. Voloshin, PLB 666 (2008) 344; M. I. Eides, V. Yu. Petrov and M. V. Polyakov, PRD 93 (2016) 054039.
+
+(~2 min)
+-->
+---
 class: credits-page
 transition: fade
-space: { at: lhcb, sway: 0, dim: 0.7, ambient: 0, hum: false }   # (Act 3) the whole detector resting behind the page, where slide 16's reel left the world (was slide 10's recipes, B3 decision 20): no flight to a page not shown in the room
-steps: { cosmos: 0, det: 1, globe: 0 }
+space: { at: [380, -412.2, 0], dist: 18.5, yaw: 0, pitch: 28, sway: 0, dim: 0.7, ambient: 0, hum: false }   # (Act 4) the three interiors resting behind the page, where slide 27's orbit ends (was the whole detector, Act 3's decision 42): no flight to a page not shown in the room
+steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 1 }
 ---
 
 <Clock off />
@@ -515,299 +837,14 @@ steps: { cosmos: 0, det: 1, globe: 0 }
   LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0) ·
   globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
   collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
+  J/ψ p spectrum and Dalitz plot: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
   music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
 </div>
 
 <!--
-The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). The later acts' lines come back with their slides.
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). Act 4 adds the 2019 paper's spectrum and Dalitz plot (CC BY 4.0, the bins from HEPData, CC0) and the data take's human model (CC0, credited as Tokyo did); the Gell-Mann and Zweig portraits and scans wait on their licence (Open for the owner, item 9). The later acts' lines come back with their slides.
 
 (~0 min)
--->
-
----
-hide: true
-space: { at: paper, dim: 0.06, ambient: 0 }   # Tokyo's slide 7
----
-
-<StageSteps :set="{ pq5: 1, meson: 0, baryon: 0, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums tr" style="--d1: 2s">
-  <p><b>1964</b><span>quarks</span></p>
-</div>
-
-<!-- facts: quark-model-1964-papers, pentaquark-idea-1964 -->
-
-<!--
-Message: the quark idea came in 1964 from Gell-Mann and, independently, Zweig at CERN; both papers already allow four quarks and an antiquark, a pentaquark. Whether one exists took the rest of the century, and a false alarm (next).
-Picture: Tokyo's two portraits with their papers' passages, and beside them Karjera's cover particle (uudc c̄ in colour charge, setup/pentaquark.js) gathering.
-Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). The portraits' and scans' licence is open (Tokyo's Figures; Open for the owner).
-
-(~1.5 min)
--->
-
----
-hide: true
-space:
-  at: [12, -402, 0]
-  dist: 17
-  yaw: -42
-  pitch: 10
-  dim: 0
-  ambient: 0
-  hum: false
-  path:
-    - [0, { at: [4.0, -400.8, 0], dist: 19, yaw: -20, pitch: 12 }]
-    - [3, { at: [5.5, -400, 0], dist: 17, yaw: -24, pitch: 11 }]
-    - [9, { at: [12, -402, 0], dist: 17, yaw: -42, pitch: 10 }]
----
-
-<Crossing name="crossing" :lead="40" />
-<StageSteps :set="{ dot: 0, det: 2, data: 1, grid: 0, timepix: 0 }" />
-<Clock :from="1" :to="900" :run="105" unit="µs" />
-
-<div class="nums" style="--d1: 9.5s; --d2: 10.7s">
-  <p><b>4</b><span>TB/s</span></p>
-  <p><b>3</b><span>%</span></p>
-</div>
-
-<!-- facts: lhcb-run3-readout-4tbs, internet-intl-bandwidth-2022 -->
-
-<!--
-Station 5, the readout (7:15–9:00): hits become bytes.
-
-Message: every crossing is read out whole, and that is a flood of data.
-
-Say: "Every place a particle touched is now a number. LHCb reads out the
-whole detector for every crossing, thirty million times a second: about four
-terabytes every second. That is about three percent of all the internet
-traffic that crosses the world's borders, from one experiment."
-
-The grains our tracks passed through (its hits) turn white, the rest of the
-detector dims, and the hits leave downstream; the stream of crossings starts.
-The clock runs on in µs without stopping on a value: no public source gives
-the readout's latency (storyboard, "The clock").
-
-Sources: arXiv:2105.04031 (4 TB/s average in Run 3); TeleGeography 2022
-(997 Tbps of international bandwidth: 4 TB/s is 32 Tbps, about 3 %).
-
-(~1.75 min)
--->
-
----
-hide: true
-space:
-  at: [30, -401.5, 0]
-  dist: 10
-  yaw: -35
-  pitch: 8
-  dim: 0
-  ambient: 0
-  hum: false
-  path:
-    - [0, { at: [12, -402, 0], dist: 17, yaw: -42, pitch: 10 }]
-    - [4, { at: [30, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
----
-
-<StageSteps :set="{ dot: 0, det: 0, data: 2, grid: 0 }" />
-<Clock :from="1" :to="900" :run="120" unit="ms" />
-
-<div class="nums" style="--d1: 5.5s; --d2: 6.7s">
-  <p><b>500</b><span>GPUs</span></p>
-  <p><b>30 → 1</b><span>MHz</span></p>
-</div>
-
-<!-- facts: lhcb-hlt1-500-cards-89khz, lhcb-run3-hlt1-1mhz-out, lhcb-hlt1-30mhz -->
-
-<!--
-Station 6, HLT1, cut one (9:00–11:00).
-
-Message: the first cut keeps one crossing in thirty, and ours survives.
-
-Say: "Nobody can store that. So the first filter runs on about five hundred
-graphics cards, the same chips as in a gaming PC, and looks at every crossing
-in real time. Of thirty million a second, it keeps about one million. Ours is
-one of them."
-
-The trigger's gesture, the first of three: at the gate the crossings burst
-into dust, about one in thirty passes, and ours (the white packet) stays lit
-just past it. The clock runs on in ms without stopping on a value.
-
-Sources: arXiv:2606.14480 (about 500 GPU cards in HLT1); arXiv:2408.03881
-(HLT1 output about 1 MHz); LHCb Starterkit (30 MHz of non-empty crossings).
-
-(~2 min)
--->
-
----
-hide: true
-space:
-  at: [56.5, -401.5, 0]
-  dist: 17
-  yaw: -40
-  pitch: 12
-  dim: 0
-  ambient: 0
-  hum: false
-  path:
-    - [0, { at: [30, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
-    - [5, { at: [56.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
----
-
-<StageSteps :set="{ dot: 0, det: 0, data: 3, grid: 0 }" />
-<Clock :from="1" :to="48" :run="110" unit="h" />
-
-<div class="nums" style="--d1: 6s; --d2: 7.2s; --d3: 8.4s">
-  <p><b>30</b><span>PB</span></p>
-  <p><b>10</b><span>GB/s</span></p>
-  <p><b>1 in 500</b><span>bytes</span></p>
-</div>
-
-<!-- facts: lhcb-trigger-5tbs-10gbs, lhcb-buffer-80-hours, lhcb-upgrade1-trigger -->
-
-<!--
-Station 7, the buffer and HLT2, cut two (11:00–13:00): the same gesture.
-
-Message: the survivors wait on disk while the detector is calibrated, then a
-second, slower cut decides; one byte in five hundred is kept.
-
-Say: "What survives waits in a buffer of thirty petabytes of disk, for hours,
-sometimes days, while we calibrate the detector precisely. Then the second
-filter looks at each crossing in full detail. In the end LHCb writes about ten
-gigabytes a second to storage: of every five hundred bytes the detector
-produced, one is kept. Ours, again, is that one."
-
-The disc round the lane is the disk buffer; the second gate is the same
-gesture as the first. The clock turns to hours: the final decision comes
-hours to days later (the buffer could hold about 80 hours at 1 MHz: a
-capacity, not a wait).
-
-Sources: arXiv:2412.05041 (30 PB buffer, 10 GB/s to storage, one byte in
-500; hours to days); arXiv:2305.10515 (80 hours at 1 MHz).
-
-(~2 min)
--->
-
----
-hide: true
-clicks: 2
-space:
-  at: [118, -404.5, 0]
-  dist: 30
-  yaw: -30
-  pitch: 18
-  dim: 0
-  ambient: 0.06
-  hum: false
-  path:
-    - [0, { at: [56.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
-    - [3.5, { at: [95, -400, 0], dist: 12, yaw: -36, pitch: 12 }]
-    - [8, { at: [118, -404.5, 0], dist: 30, yaw: -30, pitch: 18 }]
----
-
-<StageSteps :set="{ dot: 0, det: 0, data: 4, grid: 1 }" :clicks="{ 1: { grid: 2 }, 2: { grid: 3 } }" />
-<Clock :keys="[[0, 0], [25, 11]]" unit="years" />
-
-<div class="nums" style="--d1: 8.5s; --d2: 0.4s; --d3: 0.4s">
-  <p><b>1</b><span>EB</span></p>
-  <p v-click="1"><b>42</b><span>countries</span></p>
-  <p v-click="2"><b>100 000</b><span>files</span></p>
-</div>
-
-<!-- facts: cern-exabyte, cern-wlcg, lhcb-open-data, lhcb-run1-release-sarpis, sarpis-interview-run1-1-5-years, lhcb-run1-volume-sources-differ -->
-
-<!--
-Station 8, the data centre, the grid and the open data (13:00–15:30).
-
-Message: the kept data are stored for decades, shared across the world, and
-then opened to everyone; Vilnius did that last step.
-
-Say: "The data that survive go to CERN's data centre. In December last year
-CERN passed one exabyte of stored data, a million terabytes, mostly on
-magnetic tape. [click] From there they go out to the computing grid: more than
-170 sites in 42 countries share the work. [click] And then, years later, the
-data are opened to anyone. Our collision was recorded in 2012. Here in
-Vilnius we prepared LHCb's whole Run 1 data for release: more than a hundred
-thousand files, found, checked and copied one by one, a year and a half of
-work. In December 2023 it went public, and our collision with it."
-
-The store gathers as the stream ends in it; click 1: the 42 sites and their
-threads; click 2: the thread to Vilnius turns white. The clock turns to years:
-recorded 2012, released 2023 (11 years). "1 EB" is all of CERN's stored LHC
-data, not LHCb's alone. The open-data volume differs by source (800 TB
-official, over 1 PB with everything, 100 000+ files): the screen shows the
-files.
-
-Sources: home.cern, December 2025 (one exabyte); WLCG (170 sites, 42
-countries); Vilnius University (Run 1 release: over 100 000 files);
-VU Library interview, 5 March 2026 (a year and a half).
-
-(~2.5 min)
--->
-
----
-hide: true
-space: { path: [[3, { at: [2603.2, 0.1, 6.0], dist: 2.4, yaw: -10, pitch: 8 }], [7.5, { at: [2603.2, 0.1, 6.0], dist: 2.4, yaw: -10, pitch: 8 }], [11.5, { at: [2598.3, 0.6, 5.0], dist: 10, yaw: -10, pitch: 8 }]], dim: 0.15, ambient: 0 }   # Karjera's (23 Oct): in close on the 1 TB sphere, held while it is named, then back to the 800 pile
----
-
-<!-- Part III's open data (master.md 18): OpenData's piles as Karjera last had them (bc19a39^, its slides 15–17), the open data white and all of LHCb's blue (gold in both talks). One sphere is 1 TB. -->
-<StageSteps :set="{ scale: [0, 1], 'scale:labels': 1, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums" style="--d1: 8s">
-  <p><b><Count name="open" :from="0" :to="800" :delay="8000" /></b><span>TB</span></p>
-</div>
-
-<!-- facts: laptop-stack-over-1km-worked, lhcb-run1-full-release-2023, sarpis-interview-run1-1-5-years, lhcb-pentaquark-2015-run1-data, lhcb-open-data -->
-
-<!--
-Message: data you can hold: one sphere is a terabyte; the pile is the 800 TB of Run 1 that LHCb opened in 2023, the data the 2015 pentaquarks were found in.
-Picture: in close on the 1 TB sphere (named "1 TB"), then drawn back to the pile of 800 such spheres as the count runs to 800 TB. The Run 1 volume differs between sources (Figures: CHECK); the notes keep "about 800 TB".
-
-(~0.6 min)
--->
-
----
-hide: true
-space: { at: [2591.5, 2.0, 1.5], dist: 20.8, yaw: 54.8, pitch: 2.8, flight: 5, dim: 0.15, ambient: 0 }   # OpenData's 4 PB pose (its slide 8)
----
-
-<StageSteps :set="{ scale: [0, 1, 2], 'scale:labels': 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums" style="--d1: 5.2s">
-  <p><b><Count name="open" :from="800" :to="4000" :delay="5200" :ms="900" /></b><span>TB open data</span></p>
-</div>
-
-<!-- facts: lhcb-ntupling-service-4pb, lhcb-open-data -->
-
-<!--
-Message: what LHCb has opened to anyone: about 4 000 TB, through its ntupling service.
-Picture: five copies of the pile merge into one of 4 000 spheres; the count runs from 800 to 4 000 TB.
-
-(~0.4 min)
--->
-
----
-hide: true
-space: { at: [2570.5, 6.5, -7], dist: 65, yaw: 21.8, pitch: 7.1, sway: 4, dim: 0.15, ambient: 0 }   # OpenData's 100 PB pose (its slide 9), Karjera's x
----
-
-<StageSteps :set="{ scale: [0, 1, 2, 3], 'scale:labels': 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums" style="--d1: 2.4s">
-  <p><b>&gt;&thinsp;<Count name="lhcb" :from="0" :to="100000" :delay="2400" /></b><span>TB all LHCb data</span></p>
-</div>
-
-<!-- facts: lhcb-data-100pb, lhcb-data-total-2026, laptop-stack-over-1km-worked, lhcb-ntupling-service-4pb, lhcb-open-data-policy -->
-
-<!--
-Message: all the data LHCb has collected, more than 100 000 TB (a stack of 1 TB laptops over a kilometre high); the white pile in front is open.
-Picture: the camera pulls far back; a blue pile of 100 000 spheres rises behind the white one; "> 100 000 TB" counts up (a lower bound: LHCb's 100 PB is its March 2025 figure).
-Sources: B. Couturier, ISGC 2025; LHCb, arXiv:2504.00610 (the open data policy).
-
-(~0.45 min)
 -->
 
 ---
@@ -860,29 +897,6 @@ Message: home: the group in Vilnius, where the open data's analysis that ends th
 Picture: the last legs draw (Manchester, 2 s in), the names go at 4.4 s, the camera dives to Vilnius and Lithuania's outline comes up.
 
 (~0.65 min)
--->
-
----
-hide: true
-space: { at: [1500, 2.4, 0], dist: 19.8, yaw: 0, pitch: 3, sway: 0.4, dim: 0.05, ambient: 0 }   # Karjera's trial slide (24 Oct, before it was cut there for time), its pose
-clicks: 2
----
-
-<!-- Part IV's "how you know" (master.md 20), from Užsikrauk karjerai's history (8f8eef8^, its slide 11): 140 dots in four days make a bump (th1); click 1 lights its bin; click 2, 3 500 dots in 100 days (th2): the bump is gone. In the master's blues. -->
-<StageSteps :set="{ th1: 1, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" :clicks="{ 1: { th1: 2 }, 2: { th1: 0, th2: 1 } }" />
-<Clock off />
-
-<AfterFlight :delay="4.6"><div v-click.hide="2" class="nums" style="--d1: 0s"><p><FillClock name="th1" :to="4" unit="day,days" :fill="7" /></p></div></AfterFlight>
-<div v-click="2" class="nums" style="--d1: 0.6s"><p><FillClock name="th2" :to="100" unit="day,days" :at="2" :delay="0.6" :fill="12" /></p></div>
-
-<!-- facts: particle-decay-reconstructed-mass, theta-toy-140-entries, chance-bumps-shrink-with-data, poisson-fluctuation-sqrt-n, theta-plus-2003-false-alarm, theta-plus-leps-japan-19-events, theta-plus-clas-2006-null -->
-
-<!--
-Message: how you know you have found something: a bump in four days of data can be chance; with a hundred days a chance bump goes away and a real one stays. The audience judges the first plot before the second.
-Picture: a toy mass plot fills grain by grain as its days tick (140 entries, 4 days); click 1 lights the bump's bin; click 2 empties it and a second plot fills with 3 500 entries in 100 days, flat where the bump was. The toy is shaped on the Θ⁺ of 2003 (LEPS, 19 events), which later data (CLAS, 2006) did not confirm.
-Sources: the facts above (Karjera's notes hold the toy's construction).
-
-(~1.6 min)
 -->
 
 ---
