@@ -620,3 +620,38 @@ rc.6's `look="seamless"` (mean luma 2.7, the number alone; settled at 92.9 engin
 <site> <out> --slides 3`), while a live browser on the same build shows the web there (mean luma 41.8 at 85, 92 and
 96 s; the world set drawn, `uDepart` 0.92, the overlay set hidden). The edge's fraying was checked on Playwright frames
 (14 s, 20 s), not on the review shot. The plates' recorder may meet the same: check slide 3's plate before publishing it.
+
+## Fixed (visual), 4 Dec: the review of Acts 1–2 and the owner's preview
+
+The visual review of 4 Dec (Playwright frames at 1920×1080, d3d12) and the owner's two notes on the preview ("I don't
+hear age of wonder, just some effects zooming… only on the 3rd slide"; "the web has a weird bulge, it should be more
+uniform"). Every number below is measured the review's way: timed frames of a walk on the dev server (slide 3 entered
+from the zoom's end with the music at 254 s; slides 6–10 walked on from slide 5 after 14 s of Starfire), mean luma and
+the share of pixels at luma ≥ 200. "Before" is HEAD 607791d (slide 3 re-shot, the same numbers as the review's) and the
+review's own frames for 6–10.
+
+| finding | before | after | what changed |
+|---|---|---|---|
+| slide 2: „Age of Wonder“ silent | the track begun from an animation frame once the clip reported 0 s (`:clip-at="0"`); a refused `play()` waits for the next press (slide 3) | playing 0.3 s after the 1 → 2 press (Chromium, autoplay policy document-user-activation-required, a Pages-base build) | `start` on slide 2's `<StageSoundtrack>` |
+| H1 slide 3, ≥ 200 at 20 / 30 / 42 / 50 s | 4.8 / 4.4 / 7.6 / 3.9 % | 0.65 / 0.49 / 0.97 / 0.79 % | the takeover's world set `gain` 0.5 → 0.3, its depth `near` 12, `far` 90 (was 14–46); the uniform web; the flare 1 + 0.6 fl (was 0.9), size 1 + 0.15 fl (was 0.2), its front 40 units/s (was 80) |
+| H1 the hand-over at the pose (SSIM, 2.95 s against 0.1 s, the number's corner left out) | 0.973 | 0.967 | (under `seamless` `gain`, `size` are the world set's; the pose is the overlay's) |
+| H1 the cross-fade (mean luma, 2.95 → 4.5 s) | 36 → 55 (lights up) | 36 → 28 | |
+| the flare (mean luma 27 → 30 s) | 34 → 72 (the whole frame) | 11 → 32 (the strands) | |
+| slide 3's number | up 1–60 s over the flight | 1–12 s (`<AtClip :at="-2" :until="9" still>`) | |
+| the web's bulge (world space, 280 000 grains) | voxel CoV 1.95; 3×3×3 regions CoV 0.40, densest 2.02× the mean; within 20 units of the knot 2.67× | 1.02; 0.21, 1.54×; 1.36× | `buildCosmos`: no falloff from the knot, no thinned cone, a jittered 24-unit lattice of nodes, masses 1–4 (was a power law to 25), the hub 3.5 with 4 strands (was 12 with 7) |
+| the web on screen (16×9 tiles of mean luma, CoV) | slide 3 20 / 30 / 42 s 1.07 / 0.68 / 1.16; slide 6 at 1 s 1.16 | 1.14 / 0.74 / 1.56; 1.15 | (on screen the picture's cloud, now among a dimmer web, sets the spread; the screen metric does not see a bulge in depth) |
+| H2 slide 6: the longest stretch under mean luma 8 | ≈ 7 s (8–14 s at 2.7–6.1) | none (lowest 8.6, at 1 s, the web before the morph) | the camera clock waits at the path's first key (`cameraRate [[0,1],[2,1],[2.3,0]]`) and `<FunnelMorph>` lets it run on the morph's start (`window.__stage.space.setRate(1, { camera: 1 })`); the keys from 2.6 s count from the morph's start |
+| H2 the funnel legible | ≈ 22 s | ≈ 6 s (the morph on the downbeat at 1.1 s; the funnel's body seen from the side at 6–8 s, the mesh and the number at 10 s) | keys M+3.5 [30,40,−108] d40 y−35 p10, M+6 [30,40,−119] d30 y−58 p9, M+9 [30,39.5,−121] d26 y−70 p8, M+14 Karjera's pose |
+| M2 slide 7 at 16 / 20 / 22 / 24 s | 57 / 87 / 96 / 82 mean; 4.5 / 8.5 / 7.1 / 3.7 % | 27 / 41 / 48 / 50; 0.12 / 0.27 / 0.36 / 0.46 % | the funnel's new `inside` 0.65 (space.json, setup/funnel.js): its grains' light inside the tube, full again within 11 units of the CMB disk |
+| the flight's last frame (7 → 8 join, SSIM against the clip's frame 0) | 0.982 | 0.983 | unchanged: `inside` is 1 at the last pose |
+| M3a slide 8: CERN's scale bar | on the frames ≈ 7–28 s | gone | `act2_dive_atoms_clean2.mp4`: `videos/clips/dive_bar.py` fills the bar from the ground round it (one mask from the source) before `dive_key.py`; 37.8 s, 6.9 Mbit/s, −16.1 LUFS, peak −3.6 dBFS; published with `--only`; the old asset stays |
+| M3a the gates | still 0.9932, under-still 0.9875 | still 0.9932, under-still 0.9875 (the new still against the old 0.9954); 8 → 9 at the press 0.962 (0.961 before); slide 9 at 0.2 s against the still 0.995 | |
+| M3b slide 8's 0.1 nm | a dark oval on the grey | no ground, a close shadow (`.nums.soft`) | |
+| M4 slide 10 at 5 s | mean 1.9, 0.0 % | mean 9.8, 0.8 %; the baryon about 45 % of the frame's height, the meson about 20 % | dist 10 → 8 (drift to 8.6, yaw 4); the triplets 2 400 grains a quark (was 600), gluons 1 600 / 1 500 (was 420 / 380); the credits at the new last pose |
+| music across 2 → 3, no seek (the zoom and the music at 8× together, then 1×) | the review's one restart came in a walk with five seeks | one element, one `play()`: 259.3 s at the press, 262.2 s at +0.1 s, 301.7 s at +40 s | nothing to change: slide 3's `resync tail=` continues a playing track |
+
+Grains by rc.6's check: slide 3 592 544, 6 505 526, 9 312 544, 10 17 344 (the check counts a triplet's `grains`
+once; drawn: about 15 100 for the two). Slide 9's baryon is denser too: at 6 s 1.8 % ≥ 200 (the quarks' cores).
+
+Not fixed here: L2 (the under-still after a seek), L4–L6, M5 (the plates: after rc.7). WebKit was not checked: Playwright's
+webkit is installed but the host lacks its libraries.

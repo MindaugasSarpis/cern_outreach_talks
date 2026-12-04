@@ -234,6 +234,15 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   stage:check (which counts the takeover) reads at most 592 544 grains (slide 3). Plates not recorded (next step).
   Open: rc.6's shots tool photographs slide 3 black under `seamless` (live it shows the web): for Tools, and check
   slide 3's plate before publishing it (storyboard v2, "B3 fix round 1").
+- 4 Dec, visual fixes (the visual review of Acts 1–2 and the owner's two notes on the preview; numbers before and after
+  in `notes/storyboard-v2.md`, "Fixed (visual)"); not deployed. Slide 2 starts „Age of Wonder“ on the press (`start`,
+  not `:clip-at`: the owner heard it only from slide 3). The generated web is uniform (no bulge at the knot). Slide 3:
+  the takeover's world set at gain 0.3 and 12–90 units deep, no white slab (≤ 1 % of the frame at luma ≥ 200 at 20–50 s,
+  was 4–8 %), the flare along the strands, the number 1–12 s. Slide 6: the camera waits for the morph and swings to the
+  side while the grains land (no dark stretch; the funnel reads by ≈ 6 s, was ≈ 22 s). Slide 7: no burn-out (0.3 %, was
+  8.3 %). Slide 8: `act2_dive_atoms_clean2.mp4` without CERN's scale bar (published with `--only`; the old asset stays),
+  0.1 nm without the scrim's smudge. Slide 10: the two recipes closer and denser. Lint 0/0, `pnpm talk check` ok, review
+  shots, timed Playwright frames of 3, 6–10. Plates not recorded (after rc.7).
 
 ## Arc
 
@@ -358,14 +367,19 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   and angle), `place()` split out of `targets()`, STEPS 0–5.4 / 4.4–7.0 / 5.2–7.6 / 7.0–9.0 s (the mesh on the third
   Starfire downbeat), `sync()` keyed on the hash and `at`, an empty draw range while hidden.
 - `setup/cosmos.js` (B3): the morph in the grains' shader (Karjera's takeover.js VERT, its disk check and
-  `diskCheck`), `prepareCosmosMorph()` (the 200 000 nearest the knot fly, `MOVERS`), `uHand`.
+  `diskCheck`), `prepareCosmosMorph()` (200 000 fly, `MOVERS`: the nearest the knot until 4 Dec, since then those in view from slide 5's pose first), `uHand`.
 - `setup/FunnelMorph.vue` (B3): on slide 6, the morph on the next heard downbeat of `starfire_act2` (`music.accent`),
   the settle and its slot (the number) three bars later; whole on any other arrival; `window.__mtMorph`,
   `window.__mtFunnel` for the walk. `:span` 3 in the dive's take deck.
+- Visual fixes (4 Dec): `<FunnelMorph>` lets slide 6's camera clock run on the morph's start (`release()`,
+  `window.__stage.space.setRate(1, { camera: 1 })`; any other arrival at once, a guard after `maxWait` + 1 s);
+  `funnel.js` reads `inside` (its grains' light inside the tube); `styles/index.css` `.nums.soft` (numbers with a close
+  shadow, no ground).
 - `setup/DownbeatCue.vue` (B3): on slide 9, steps, a sound (`converge`) and its slot on the first heard downbeat at
   least `after` s in. `setup/bars.js`: a bars file's downbeats and `nextDownbeat()`.
-- `videos/clips/dive_atoms.sh`, `dive_take.py`, `dive_key.py`, `riser.py`, `lowbang.py` (B3): slide 8's clip
-  (manifest `act2_dive_atoms_clean.mp4` since the fix round; the take deck, the key to black, the sound). `space.json`: the named pose
+- `videos/clips/dive_atoms.sh`, `dive_take.py`, `dive_key.py`, `riser.py`, `lowbang.py` (B3), `dive_bar.py` (4 Dec, the scale bar
+  filled from the ground round it, one mask from the source): slide 8's clip
+  (manifest `act2_dive_atoms_clean2.mp4` since the visual fixes, `act2_dive_atoms_clean.mp4` in the fix round; the take deck, the key to black, the sound). `space.json`: the named pose
   `proton`; the baryon's colours follow the clip's quarks, `delay` 0.2.
 - Pictures in templates are written `src="/figures/…"` (4 Dec). Before rc.4 the venue build pointed
   root-absolute `/figures` paths above the zip folder and the slide went black over file://, so the
@@ -566,6 +580,27 @@ The owner's decisions, dated, newest last.
   25. The funnel object is named `funnel` and slides 6 and 8 declare `steps: { funnel: 1 }` / `{ funnel: 0 }`: funnel.js
       reads no step (FunnelMorph drives it), the steps mirror it so the check counts its 212 982 grains on 6–7 only.
       Undo: drop the two `steps` and the object's `grains` and `name`.
+
+- 2026-12-04, visual fixes (the coordinator's brief on the visual review and the owner's preview notes; the owner can
+  overrule each), with their undos:
+  26. Slide 2's `<StageSoundtrack>` is `start`, not `:clip-at="0"` (the music begins on the press's arrival; `space.recorded`
+      keeps the clip on its time). Undo: `:clip-at="0"`.
+  27. The generated web is uniform: no richness falloff from the knot, no thinned cone, nodes on a jittered 24-unit
+      lattice with masses 1–4; slide 6's morph takes the grains in view from slide 5's pose first. Undo: `buildCosmos`
+      and `prepareCosmosMorph` in setup/cosmos.js from b28a62e^.
+  28. Slide 3's takeover `:gain="0.3" :near="12" :far="90"` (was gain 0.5, depth 14–46); the flare 1 + 0.6 fl, size
+      1 + 0.15 fl, front 40 units/s (was 0.9, 0.2, 80). Undo: the props; the three numbers in cosmos.js's shader.
+  29. Slide 3's number shows 1–12 s (`<AtClip :at="-2" :until="9" still>`), not through the flight. Undo: the plain `<p>`
+      with `--d1: 1s`.
+  30. Slide 6's camera waits at its first key for the morph (`cameraRate`) and `<FunnelMorph>` lets it run on the
+      morph's start through `window.__stage.space.setRate`; keys M+3.5 / 6 / 9 / 14 s to the side. Undo: drop the
+      `cameraRate` and `release()` calls; the keys 2 / 7 / 14 / 22 s.
+  31. The funnel's `inside` 0.65 dims its grains while the camera is inside the tube, more than 11 units from the CMB
+      disk (slide 7). Undo: drop `inside` from space.json.
+  32. Slide 8 plays `act2_dive_atoms_clean2.mp4` (the scale bar filled, `dive_bar.py`); its numbers on `.nums.soft`,
+      not `.scrim`. Undo: `act2_dive_atoms_clean.mp4` (on the release, entry in 52a9aca) and the class.
+  33. Slide 10 at dist 8 → 8.6 (was 10 → 11), the credits at its last pose; the triplets 2 400 grains a quark, gluons
+      1 600 / 1 500 (was 600, 420 / 380). Undo: the keys, the credits' `space`, the four numbers in space.json.
 
 ## To lift into the engine
 
