@@ -14,7 +14,7 @@
 //     leaves the pose the frame was made from (the takeover's slide), 2 shown whole, fading in over
 //     1.5 s from hidden (back at the web, Act 2's morph's source);
 //   - flareCosmos(k): a flare runs out from the frame's knot through the filaments (each grain up in
-//     0.6 s, down over 6 s, the front at 80 units a second), on the world clock; the knots and strands
+//     0.6 s, down over 6 s, the front at 40 units a second since 4 Dec's visual fixes, 80 before), on the world clock; the knots and strands
 //     take it, the haze a little, the warm gas not (buildCosmos marks each grain's kind);
 //   - the twinkle on the world clock and the engine's shared twinkle uniform (`space.steady`).
 //   - B3 (4 Dec, storyboard v2 beat 2.2): Act 2's morph. The grains carry the takeover web's morph
@@ -342,13 +342,14 @@ void main() {
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   float tw = mix(0.9, 0.8 + 0.2 * sin(uTime * (0.6 + aSeed * 1.7) + aSeed * 50.0), uTwinkle);
-  // the flare: a front from the knot at 80 units a second; each grain up in 0.6 s, down over 6 s
-  float e = uTime - uFlareT - aDist / 80.0;
+  // the flare: a front from the knot at 40 units a second (80 until 4 Dec's visual fixes: a whole-frame pump,
+  // not light seen travelling); each grain up in 0.6 s, down over 6 s
+  float e = uTime - uFlareT - aDist / 40.0;
   float fl = uFlareK * aKind * smoothstep(0.0, 0.6, e) * (1.0 - smoothstep(0.6, 6.6, e));
-  float ps = uView * aSize * (1.0 + 0.2 * fl) * (1.0 + 0.8 * fly) * (72.0 / max(-mv.z, 0.1));
+  float ps = uView * aSize * (1.0 + 0.15 * fl) * (1.0 + 0.8 * fly) * (72.0 / max(-mv.z, 0.1));
   gl_PointSize = pointSize(ps, 40.0);
   float near = smoothstep(0.6, 1.5 + 5.0 * aSize, -mv.z);
-  vColor = col * (1.0 + 0.9 * fl);   // 1.6 washed the frame white under the bloom (4 Dec shots): the strands lit, not a haze
+  vColor = col * (1.0 + 0.6 * fl);   // 1.6 washed the frame white under the bloom (4 Dec shots); 0.9 with size 1.2 pumped the whole frame (luma 18 -> 87, visual review 4 Dec): the strands lit, not a haze
   // gathered into the funnel the grains crowd a smaller part of the frame: uDense keeps its light near the web's
   vAlpha = on * tw * coverage(ps) * near * mix(1.0, uDense, k) * (1.0 + 0.4 * fly) * diskOcc((modelMatrix * vec4(p, 1.0)).xyz);
 }`

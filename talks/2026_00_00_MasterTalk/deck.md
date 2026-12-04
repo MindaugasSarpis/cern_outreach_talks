@@ -98,13 +98,13 @@ transition: fade   # 3 → 4: a fade through black, a real change of place (stor
 steps: { cosmos: 1 }   # the generated web round the frame, coming in as the camera leaves the picture's viewpoint (setup/cosmos.js)
 ---
 
-<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). -->
-<StageTakeover src="figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.5" alt="The cosmic web" />
+<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). Visual fixes, 4 Dec: under `seamless` `gain` and `size` are the world grains' only (the pose is the overlay's, the still), and at 0.5 the world set burnt into a white slab seen from the side (4-8 % of the frame at luma >= 200; Innoday's and Karjera's web 0.02-0.42 %); gain 0.3 and the picture's depth 12-90 camera units (near 12, far 90; was 14-46) make it a deeper, dimmer cloud: 0.5-1.0 % at 20-50 s (with the uniform web), the hand-over at the pose SSIM 0.967. -->
+<StageTakeover src="figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.3" :near="12" :far="90" alt="The cosmic web" />
 <StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" resync tail="audio/wonder_out.m4a" />
 <WebCues />
 
-<div class="nums scrim" style="--d1: 1s">
-  <p><b>46 000 000 000</b><span>light-years</span></p>
+<div class="nums scrim" style="--d1: 0s">   <!-- (4 Dec, visual fixes) up 1-12 s while the picture's pose holds and the camera sets out, gone before the flight (talk-quality 4.4: the camera holds still while text is up); AtClip without a clip runs on the slide's time less 3 s -->
+  <AtClip :at="-2" :until="9" still><p><b>46 000 000 000</b><span>light-years</span></p></AtClip>
 </div>
 
 <!-- facts: observable-universe-radius-46-gly -->
