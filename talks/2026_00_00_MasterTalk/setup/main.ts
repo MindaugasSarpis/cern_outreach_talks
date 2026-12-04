@@ -27,6 +27,10 @@ import WebCues from './WebCues.vue'
 import FunnelMorph from './FunnelMorph.vue'
 // slide 9's cue: the proton's triplet and its chord on a downbeat after the takeover (setup/DownbeatCue.vue)
 import DownbeatCue from './DownbeatCue.vue'
+// Act 3 (4 Dec): the crossing on the bed's downbeat (setup/CrossingCue.vue) and the globe of LHCb's institutes
+// (setup/globe.js, Innoday's `collab-globe`, steps on the kit's bus)
+import CrossingCue from './CrossingCue.vue'
+import { installGlobe } from './globe.js'
 // Karjera's forms on the kit's step bus (setup/kgrains.js: `khistogram`, `path`, `map`, …),
 // and <FillClock>, the days or years of data on a plot as its grains land
 import { installKGrains } from './kgrains.js'
@@ -69,10 +73,10 @@ export default ({ app, router }) => {
   installOffshoot(registerBuilder)   // the inventions' strands (setup/offshoot.js)
   installFunnel(registerBuilder)   // the Universe's history in grains (setup/funnel.js)
   installCosmos(registerBuilder)   // the web round the zoom's last frame (setup/cosmos.js)
+  installGlobe(registerBuilder)   // `collab-globe`, Act 3's globe of institutes (setup/globe.js)
   installOpening({ app, registerBuilder, event: EVENT_LB })
   installRoute(registerBuilder)   // the data's route, the grid, the dot (setup/route.js)
-  // the detector's hits: the grains our tracks pass through. (B3 fix: `plugins: [lhcb]` and the `opening` station wait in
-  // notes/space.later.json until Act 3; this call only sets the plugin's track list and is harmless without them.)
+  // the detector's hits: the grains our tracks pass through (the kit's lhcb plugin, `plugins: [lhcb]`; Act 3's `opening` station)
   setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))
   app.component('Clock', Clock)
   app.component('AtClip', AtClip)
@@ -83,4 +87,5 @@ export default ({ app, router }) => {
   app.component('WebCues', WebCues)
   app.component('FunnelMorph', FunnelMorph)
   app.component('DownbeatCue', DownbeatCue)
+  app.component('CrossingCue', CrossingCue)
 }

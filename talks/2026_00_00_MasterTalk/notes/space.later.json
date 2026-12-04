@@ -10,7 +10,8 @@
     "readout, HLT1, buffer and HLT2 slides, Act 4; `grid` (the grid and the first-website offshoot) the data centre and",
     "first-website slides, Acts 4 and 5; `trial` (khistogram th1, th2) the 'how you know' slides, Act 4; `europe` (the map,",
     "Lithuania, the route; the pose `whole`) the Europe route and the dive to Vilnius, the close; `store` (floor, lineup)",
-    "the open-data piles, Act 4; `paper` (Gell-Mann and Zweig) the 1964 slide, Act 4."
+    "the open-data piles, Act 4; `paper` (Gell-Mann and Zweig) the 1964 slide, Act 4.",
+    "4 Dec 2026 (Act 3): `opening` went back into public/data/space.json, changed there (true proportions, scale 1.2 and stretch 1.0, the dense geometry, Innoday's cavern and person); its 18 Oct form is in git (a1a5e20)."
   ],
   "hero": "peak",
   "stations": [
@@ -111,97 +112,6 @@
               "glide": 4.5
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "opening",
-      "pos": [
-        0,
-        -400,
-        0
-      ],
-      "look": {
-        "target": [
-          0,
-          -400,
-          0
-        ],
-        "dist": 6,
-        "yaw": 60,
-        "pitch": 6,
-        "sway": 0
-      },
-      "objects": [
-        {
-          "type": "lhc-collision",
-          "name": "crossing",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "tone": "#9cc4ff",
-          "muonTone": "#cfe2ff",
-          "splashTone": "#5b93ff",
-          "bunchColor": "#cfe6ff"
-        },
-        {
-          "type": "detector",
-          "name": "det",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "src": "lhcb",
-          "parts": "lhcb",
-          "sweep": 3.5,
-          "alpha": 0.32,
-          "size": 1.3,
-          "color": "#5b93ff",
-          "hot": "#ffffff",
-          "out": [
-            16,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "offshoot",
-          "name": "timepix",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "from": [
-            1.1,
-            1.3,
-            0
-          ],
-          "to": [
-            -5.2,
-            2.7,
-            1.95
-          ],
-          "color": "#cfe2ff",
-          "alpha": 0.75,
-          "size": 1.3,
-          "photo": {
-            "src": "figures/hero_artemis.jpg",
-            "width": 5,
-            "at": [
-              -5.2,
-              4.4,
-              1.9
-            ],
-            "yaw": -15
-          },
-          "lift": -0.12,
-          "node": 260,
-          "nodeRadius": 0.28,
-          "nodeAlpha": 0.8
         }
       ]
     },
@@ -687,7 +597,7 @@
             {
               "n": 1,
               "color": "#eef4ff",
-              "label": "1\u00a0TB",
+              "label": "1 TB",
               "at": [
                 3.2,
                 0.1,
@@ -706,7 +616,7 @@
             {
               "n": 4000,
               "color": "#eef4ff",
-              "label": "4\u00a0PB",
+              "label": "4 PB",
               "at": [
                 0,
                 1.86,
@@ -746,7 +656,7 @@
             {
               "n": 100000,
               "color": "#5b93ff",
-              "label": "100\u00a0PB",
+              "label": "100 PB",
               "at": [
                 -9.5,
                 5.23,

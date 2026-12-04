@@ -17,6 +17,7 @@ stage:
   palette: { base: blue, bg: '#000206' }   # a true black ground, as OpenData's
   sound: { hum: false, flight: false, clip: false }   # no hum, no transition sounds (house rule); the talk's own effects (setup/sfx.js) and the collision's play
   options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }   # maxBufferWidth: a Retina laptop draws at most 1920 wide (Innoday, the M2); density 0.1 (B3 fix): the ambient dust is 12 544 grains, not 123 904 (352²), since every slide of Acts 1-2 shows none of it (`ambient: 0`) and slide 3's 580 000 must stay under 600 000 with it; Act 3 puts it back to 1
+  plugins: [lhcb]           # (Act 3, 4 Dec) LHCb's geometry (`src: lhcb-dense`), the cavern's floor and cradles, the person (emblem)
   check: { lang: en }       # the Shift+C check in English; stage.sound.labels left at the engine's English default
   motion: floor             # under reduced motion the world runs, floored; without WebGL2 the slides' recorded plates play (root CLAUDE.md)
 title: MasterTalk
@@ -29,13 +30,16 @@ info: |
   web the camera flies through; Cassini at Saturn; back at the web, where Act
   2, In, begins. Act 2 (the web pouring into the funnel, down to the CMB, the
   dive into an atom, the proton, the two recipes) follows on Starfire; the
-  later acts' slides wait hidden after the credits.
+  Act 3, The machine (the way in, the beam pipe, the crossing on a downbeat,
+  LHCb in its real geometry, the globe of institutes, LHCb's people) follows on
+  „Age of Wonder“'s middle; the later acts' slides wait hidden after the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
 duration: 90min           # the seminar (design, 3 Dec)
 sources: notes
 layout: default
+steps: { crossing: 0 }   # (Act 3) for stage:check's count only: the collision (`crossing`, 82 624 grains) draws nothing until slide 12 starts it on its own bus (components/lhc-opening/bus.js); slide 12 declares `crossing: 1` (as decision 25's funnel)
 space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }   # the takeover's pose from the first frame (Karjera's frame: the web, the funnel and the morph line up); the world black: "no blue in the back"
 ---
 
@@ -308,13 +312,193 @@ Picture: the two ways quarks make particles: a quark and an antiquark (a meson, 
 -->
 
 ---
-class: credits-page
-transition: fade
-space: { at: [135, 300, 0], dist: 8.6, yaw: 4, pitch: 4, sway: 0, dim: 0.7, ambient: 0, hum: false }   # the two recipes resting behind the page, where slide 10's drift ends: no flight to a page not shown in the room
-steps: { cosmos: 0 }
+transition: fade   # 10 → 11: a fade through black, a real change of place (storyboard FB: from inside a proton to Geneva)
+space: { path: [[3, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to slide 12's first pose, inside the beam pipe looking along it
+steps: { meson: 0, baryon: 0, det: 0, globe: 0 }
 ---
 
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
+<!-- ACT 3, "The machine" (notes/storyboard-v2.md beat 3.1; built 4 Dec, "Built (Act 3)"): act3_way_in.mp4, one clip (33.2 s, videos/clips/way_in.sh) with its joins inside it: CERN from above and the LHC ring drawn over the fields (CERN's own names on it), a zoom-dissolve at LHCb's point into the real tunnel, a zoom-dissolve at the tunnel's vanishing point into CERN's dipole cutaway, which ends square on one beam pipe; the camera goes on into its bore until its dark fills the frame and fades to black. Silent; „Age of Wonder“'s middle (Act 3's bed, wonder_act3.m4a) starts on the press. No advance-on-end: the black waits for the press. -->
+<VideoPlayer src="act3_way_in.mp4" muted :controls="false" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so Act 2's Starfire (slide 10) went on under Act 3 (the walk, 4 Dec); with clip-at 0 the entry fades the other track out (1.2 s) and starts this one inside the press (rc.7) -->
+<Clock off />
+
+<div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s); time codes read off the clip's frames -->
+  <AtClip :at="8.6" :until="11.4"><p><b>27</b><span>km</span></p></AtClip>
+  <AtClip :at="22" :until="30"><p><b>−271.3</b><span>°C</span></p></AtClip>
+</div>
+
+<!-- facts: lhc-geneva-27km-100m-four-experiments, cern-lhc-cold -->
+
+<!--
+Numbers: the LHC's ring, 27 km round, 100 m under the fields near Geneva; its superconducting magnets at 1.9 K (−271.3 °C).
+Picture: CERN from above (the library's cern_overview_short.mp4, CERN), the tunnel (CERN-FOOTAGE-2022-013-001, from 2:35), an LHC dipole cut open to its two beam pipes (CERN-VIDEO-2019-050-008, its first 10.8 s), then into one pipe's bore. CERN's burned-in names (CERN, LHC, the four experiments) and the dipole's small labels are kept, as ruled on 27 Oct.
+Sources: home.cern, "The Large Hadron Collider".
+
+(~2.5 min: the clip runs 33 s)
+-->
+
+---
+transition: fade   # 11 → 12: dark to dark (storyboard DD): the clip's black, then the world opening inside the pipe
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  rate: [[0, 1.4], [1.78, 1.4], [2.58, 0]]   # the pilot's run-in (18 Oct): the bunches run in and stop about 0.27 world-s short of each other
+  cameraRate: [[0, 1], [5.5, 1], [6, 0]]
+  path:   # inside the pipe looking along the beam (where the clip's bore left the eye), then out to the side, the pipe across the frame
+    - [0, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]
+    - [5, { at: [0, -400.55, 0], dist: 5.5, yaw: 0, pitch: 4 }]
+steps: { det: 0, globe: 0, crossing: 1 }
+---
+
+<!-- Beat 3.2, the pilot's station 2 (18 Oct) in Act 3: the two bunches run in from both ends of the beam pipe (the shared lhc-collision, this talk's 2012 event, now in LHCb's true proportions: scale 1.2, stretch 1) and stop short of each other; the camera comes out of the pipe to its side and holds while the numbers come. The collision's swell starts with the run (components/lhc-opening/sound.js). -->
+<Crossing name="crossing" start />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" start resync tail="audio/wonder_act3.m4a" />
+<Clock :from="-25" unit="ns" />
+
+<div class="nums" style="--d1: 6s; --d2: 7.2s; --d3: 8.4s">
+  <p><b>25</b><span>ns</span></p>
+  <p><b>2 500</b><span>bunches</span></p>
+  <p><b>160 000 000 000</b><span>protons</span></p>
+</div>
+
+<!-- facts: cern-lhc-collisions, lhc-bunch-milky-way -->
+
+<!--
+Numbers: about 2 500 bunches in each beam, up to 160 billion protons in a bunch, two bunches meeting every 25 ns. The clock in the corner: 25 ns before the crossing.
+Sources: home.cern, "The Large Hadron Collider".
+
+(~2 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  rate: 0         # world and camera held where slide 12 left them, until <CrossingCue> lets them go on the music
+  cameraRate: 0
+  path:   # the pilot's crossing (18 Oct), its seconds now from the release (the crossing at 1.5 s, on a downbeat)
+    - [0, { at: [0, -400.55, 0], dist: 5.5, yaw: 0, pitch: 4 }]
+    - [1.5, { at: [0, -400, 0], dist: 2.3, yaw: 16, pitch: 6 }]
+    - [5, { at: [0, -400, 0], dist: 2.0, yaw: -24, pitch: 13 }]
+    - [7.5, { at: [2.4, -400.6, 0], dist: 6.0, yaw: -30, pitch: 12 }]
+    - [10, { at: [3.4, -400.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
+steps: { det: 0, globe: 0 }
+---
+
+<!-- Beat 3.3: the crossing. <CrossingCue> (setup/CrossingCue.vue) picks the bed's next heard downbeat at least 2.4 s ahead and, 1.5 s before it (music.accent on the audio clock), lets the bunches run in so they cross on it: the collision's thump with the downbeat, the bed ducked from a bar before; then time nearly stops (bullet time, the camera orbiting), and after 3.5 s the debris flies out through the detector. The clock: −25 ns to 0 at the crossing, 63 ns as the debris reaches the last muon station. -->
+<CrossingCue />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" start resync tail="audio/wonder_act3.m4a" />
+<Clock :from="-25" unit="ns" />
+
+<div class="nums" style="--d1: 13s; --d2: 14.2s">
+  <p><b>65</b><span>particles</span></p>
+  <p><b>30 000 000</b><span>crossings/s</span></p>
+</div>
+
+<!-- facts: lhcb-hlt1-30mhz, lhcb-muon-m5-18p8m -->
+
+<!--
+Numbers: the 65 particles of this collision (its good tracks); 30 million crossings a second with collisions in them at LHCb (Run 3).
+The event: CERN Open Data record 28040 (LHCb 2012, 8 TeV, DIMUON stream, CC0), run 124143, event 39463039, 29 July 2012; an anti-Λb⁰ → J/ψ p̄ K⁺ candidate, our own selection (setup/main.ts).
+Sources: CERN Open Data record 28040; LHCb Starterkit, Run 3 data flow; arXiv:1005.2585 (M5 at 18.8 m, the clock's 63 ns).
+
+(~2.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # from where slide 13 left the camera, back through the detector as its parts light, to the whole of it with the cavern's floor and a person at the muon wall's foot; then a slow turn toward side on
+    - [0, { at: [3.4, -400.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
+    - [8, { at: [9, -401.2, 0], dist: 20, yaw: -26, pitch: 12 }]
+    - [16, { at: [11.5, -401.5, 0], dist: 27, yaw: -20, pitch: 9 }]
+    - [70, { at: [11.5, -401.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+steps: { det: 1, globe: 0 }
+---
+
+<!-- Beat 3.4: LHCb in its real geometry (the kit's lhcb plugin, `src: lhcb-dense`, 446 400 grains from LHCb's DD4hep description via HSF Phoenix; true proportions, scale 1.2 and stretch 1, as Innoday's close) lights behind a front running out from the collision, part by part; the cavern's floor, the cradles the sub-detectors stand on, and a 1.83 m person in grains at the muon wall's foot (Innoday's, 22 Oct) come with it; the camera pulls back through it. -->
+<Crossing name="crossing" :lead="40" />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" start resync tail="audio/wonder_act3.m4a" />
+<Clock :from="63" unit="ns" />
+
+<div class="nums" style="--d1: 17s; --d2: 18.2s">
+  <p><b>100</b><span>m</span></p>
+  <p><b>18.8</b><span>m</span></p>
+</div>
+
+<!-- facts: lhcb-100m-below-ground, lhcb-muon-m5-18p8m, lhcb-detector-size -->
+
+<!--
+Numbers: LHCb stands 100 m below ground near Ferney-Voltaire; the last muon station is 18.8 m from the collision.
+Picture: LHCb's Run 3 geometry as grains, coloured by sub-detector (white and light blue), lit from the collision outward; the person is 1.83 m.
+Sources: home.cern, "LHCb"; X. Cid Vidal for LHCb, arXiv:1005.2585 (M5 at 18.8 m).
+
+(~5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # up from the detector, looking down on it as it goes, then on to the globe above, which forms as the camera arrives
+    - [0, { at: [11.5, -401.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+    - [4, { at: [11, -396, 0], dist: 46, yaw: -8, pitch: 62 }]
+    - [9, { at: [10, -336, 0], dist: 13, yaw: 0, pitch: 0 }]
+    - [60, { at: [10, -336, 0], dist: 12.4, yaw: 4, pitch: 2 }]
+steps: { det: 0, globe: 1 }
+---
+
+<!-- Beat 3.5: the globe of LHCb's institutes (setup/globe.js, Innoday's builder, 22 Oct): the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest, forming from 5.5 s as the camera arrives. -->
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" start resync tail="audio/wonder_act3.m4a" />
+<Clock off />
+
+<div class="nums" style="--d1: 10s">
+  <p><b>1 891</b><span>members</span></p>
+</div>
+
+<!-- facts: lhcb-collaboration-sep-2026 -->
+
+<!--
+Number: the LHCb collaboration, September 2026: 1 891 members from 112 institutes in 28 countries.
+Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the brightest; coastlines and land from Natural Earth.
+Sources: T. Gershon, LHCb report to CERN's Scientific Policy Committee, 22 Sept 2026; CERN Greybook.
+
+(~3 min)
+-->
+
+---
+space: { path: [[3, { at: lhcb }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the reel the world cuts, unseen, to the whole detector (Act 4's first pose, storyboard SC): the reel ends on the detector
+steps: { globe: 0, det: 1 }
+---
+
+<!-- Beat 3.6: LHCb's people, the reel Karjera and OpenData cut from the library's lhcb.mp4 (39 s): from the shafts above the cavern down to the detector. Muted: its score's licence is not cleared (storyboard v2); the bed goes on under it at 0.4. The `lhcb_thanks` reel the owner named is WorldOfParticles' (2:28, ending on "Thanks", its music's terms not stated), so not used (Decisions). No advance-on-end. -->
+<VideoPlayer src="lhcb.mp4" muted />
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.4" start resync tail="audio/wonder_act3.m4a" />
+<Clock off />
+
+<!--
+Picture: the LHCb reel (39 s, muted): the shafts, the cavern, the detector; the speaker names the collaboration over it. The world waits behind it on the whole detector, where Act 4 opens.
+Source: the library's lhcb.mp4 (CERN), cut as OpenData's and Karjera's.
+
+(~2 min)
+-->
+
+---
+class: credits-page
+transition: fade
+space: { at: lhcb, sway: 0, dim: 0.7, ambient: 0, hum: false }   # (Act 3) the whole detector resting behind the page, where slide 16's reel left the world (was slide 10's recipes, B3 decision 20): no flight to a page not shown in the room
+steps: { cosmos: 0, det: 1, globe: 0 }
+---
+
 <Clock off />
 
 <div class="credits credit">
@@ -322,11 +506,14 @@ steps: { cosmos: 0 }
   cosmic web: NCSA Advanced Visualization Lab ("Cosmic Bubble Bath", NSF) ·
   Cassini: NASA/JPL-Caltech, "Cassini's Grand Finale" (2017; film by Erik Wernquist, music by Cristian Sandquist) ·
   CMB: Planck 2018 SMICA-noSZ map, ESA and the Planck Collaboration, CC BY-NC 3.0 IGO (reprojected, smoothed, recoloured) ·
+  LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0) ·
+  globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
+  collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
   music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
 </div>
 
 <!--
-The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–10 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). The later acts' lines come back with their slides.
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). The later acts' lines come back with their slides.
 
 (~0 min)
 -->
@@ -351,259 +538,6 @@ Picture: Tokyo's two portraits with their papers' passages, and beside them Karj
 Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). The portraits' and scans' licence is open (Tokyo's Figures; Open for the owner).
 
 (~1.5 min)
--->
-
----
-hide: true
-space: { at: opening, dim: 1, ambient: 0, hum: false }
----
-
-<!-- Inherited 26 Oct from Karjera (its slides 5–7, as OpenData's way in): CERN from above, the library clip cern_overview_short.mp4 (11 s, no sound), the LHC ring drawn over the fields. Its exit="push" went on 4 Dec (storyboard v2: no push, no dust); Act 3 joins these three as one clip, act3_way_in.mp4. -->
-<VideoPlayer src="cern_overview_short.mp4" />
-<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: cern-largest-particle-physics-lab, lhc-geneva-27km-100m-four-experiments -->
-
-<!--
-Message: where that one point came from: CERN near Geneva, and 100 m under its fields the 27 km ring.
-Picture: CERN from above (11 s), the LHC ring drawn over the fields with its four experiments named; it holds its last frame; at the press the camera pushes into the ring.
-Sources: home.cern, "The Large Hadron Collider".
-
-(~0.1 min: the clip runs 11 s)
--->
-
----
-hide: true
-space: { at: opening, dim: 1, ambient: 0, hum: false }
----
-
-<!-- The real LHC tunnel, CERN-FOOTAGE-2022-013-001, Karjera's 18 s cut (videos/manifest.toml), muted under the music (Karjera, 25 Oct). Its exit="push" went on 4 Dec. -->
-<VideoPlayer src="cern_footage_2022_013_001_1080p_lhc.mp4" muted />
-<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<div class="nums scrim" style="--d1: 1.6s">   <!-- the scrim: the tunnel wall behind the number is pale concrete (review 26 Oct) -->
-  <p><b>27</b><span>km</span></p>
-</div>
-
-<!-- facts: lhc-geneva-27km-100m-four-experiments, cern-lhc-speed, cern-lhc-collisions, lhc-ls3-restart-2028 -->
-
-<!--
-Message: the LHC's ring, 27 km round, 100 m under the border; when it runs, protons fly in it at almost the speed of light.
-Picture: the real tunnel, the magnets on the right, "27 km" low on the left. At the press after its end the camera goes on into the magnet. Tense: the LHC is in Long Shutdown 3 since 29 June 2026, back in 2028.
-Source: CERN-FOOTAGE-2022-013-001 (CERN); home.cern.
-
-(~0.1 min: the clip runs 18 s)
--->
-
----
-hide: true
-space: { at: opening, dim: 1, ambient: 0, hum: false }
----
-
-<!-- The LHC dipole, CERN-VIDEO-2019-050-008, Karjera's first 10.8 s (videos/manifest.toml): a cutaway of the blue cryostat into the two beam pipes, its small English/French labels kept. Silent. It lands where the tunnel's push went in; the beam pipe follows. -->
-<VideoPlayer src="cern_video_2019_050_008.mp4" muted :controls="false" />
-<StageSoundtrack src="audio/starfire_bed.m4a" tail="audio/starfire_bed.m4a" :level="0.36" start keys />
-<StageSteps :set="{ jp: 0, dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: lhc-two-beam-pipes-opposite, cern-lhc-magnets, cern-lhc-cold -->
-
-<!--
-Message: inside the ring two beams fly in opposite directions in two pipes; 1 232 superconducting dipoles bend them round at −271 °C.
-Picture: CERN's animation of an LHC dipole: the cryostat cut open, then the two beam pipes (10.8 s, silent). The beam pipe station follows, inside one of them.
-Sources: home.cern, "The Large Hadron Collider"; CERN-VIDEO-2019-050-008 (CERN).
-
-(~0.15 min: the clip runs 10.8 s)
--->
-
----
-hide: true
-space:
-  at: [0, -400.55, 0]
-  dist: 5.5
-  yaw: 0
-  pitch: 4
-  dim: 0
-  ambient: 0
-  hum: false
-  rate: [[0, 1.4], [1.78, 1.4], [2.58, 0]]
-  cameraRate: [[0, 1], [4.5, 1], [5, 0]]   # the camera stops once its path has landed: world and camera still, the hold the numbers are read in
-  path:
-    - [0, { at: [0, -400, 0], dist: 7, yaw: 40, pitch: 5 }]
-    - [4, { at: [0, -400.55, 0], dist: 5.5, yaw: 0, pitch: 4 }]
----
-
-<Crossing name="crossing" start />
-<StageSteps :set="{ dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock :from="-25" unit="ns" />
-
-<div class="nums" style="--d1: 4.5s; --d2: 5.7s; --d3: 6.9s">
-  <p><b>25</b><span>ns</span></p>
-  <p><b>2 500</b><span>bunches</span></p>
-  <p><b>160 000 000 000</b><span>protons</span></p>
-</div>
-
-<!-- facts: cern-lhc-collisions, lhc-bunch-milky-way -->
-
-<!--
-Message: protons travel in bunches, and the bunches meet every 25 ns.
-
-Say: "We start inside the beam pipe of the LHC. The protons travel in
-bunches: about 2 500 of them in each beam, and up to 160 billion protons in
-each bunch. Two bunches meet in the middle of LHCb every 25 nanoseconds.
-The clock in the corner is our time: 25 nanoseconds before the crossing."
-
-The two bunches run in from both ends of the pipe and stop (rate 0) about
-10 m apart, a little before they meet; the camera settles square to the beam
-line, the pipe across the frame, and the three numbers come up while it
-holds.
-
-Sources: home.cern, "The Large Hadron Collider" (about 2 500 bunches per beam,
-up to 1.6×10¹¹ protons per bunch, 25 ns apart).
-
-(~1.75 min)
--->
-
----
-hide: true
-space:
-  at: [3.4, -400.9, 0]
-  dist: 8.4
-  yaw: -32
-  pitch: 13
-  dim: 0
-  ambient: 0
-  hum: false
-  rate: [[0, 0.35], [0.7, 0.35], [1.5, 0.03], [5, 0.03], [5.8, 2.2], [8.5, 1]]
-  cameraRate: 1
-  path:
-    - [0, { at: [0, -400.55, 0], dist: 5.5, yaw: 0, pitch: 4 }]
-    - [1.5, { at: [0, -400, 0], dist: 2.3, yaw: 16, pitch: 6 }]
-    - [5, { at: [0, -400, 0], dist: 2.0, yaw: -24, pitch: 13 }]
-    - [7.5, { at: [2.4, -400.6, 0], dist: 6.0, yaw: -30, pitch: 12 }]
-    - [10, { at: [3.4, -400.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
----
-
-<Crossing name="crossing" :lead="3.05" />
-<StageSteps :set="{ dot: 0, det: 0, data: 0, grid: 0 }" />
-<Clock :keys="[[0, -25], [1.5, 0], [5.8, 0], [8.5, 63]]" unit="ns" />
-
-<div class="nums" style="--d1: 10.5s; --d2: 11.7s">
-  <p><b>65</b><span>particles</span></p>
-  <p><b>30 000 000</b><span>crossings/s</span></p>
-</div>
-
-<!-- facts: lhcb-hlt1-30mhz, lhcb-muon-m5-18p8m -->
-
-<!--
-Message: this is our collision: 65 particles fly out of it, and crossings
-like it happen thirty million times a second.
-
-Say: "Here they cross. The world almost stops, so we can look. This is a
-real collision, recorded by LHCb on 29 July 2012. Sixty-five particles fly
-out of it, through the whole detector. Four of them matter to us, and we
-will follow them. The fastest of it reaches the far
-end, nearly 19 metres away, in 63 nanoseconds. This happens thirty million times
-every second."
-
-Bullet time at the crossing (rate 0.03, the camera orbiting on its own
-clock), then the fly-out. The clock runs from −25 ns to 0 at the crossing,
-holds in the freeze, and counts to 63 ns as the debris reaches the last muon
-station (18.8 m, light time).
-
-The event: CERN Open Data record 28040 (LHCb 2012, 8 TeV, magnet down,
-DIMUON stream, CC0), run 124143, event 39463039, 29 July 2012, 03:10:40 UTC;
-one collision, 92 reconstructed tracks, 65 of them good (ghost probability
-≤ 0.4; the number on screen, as the opening counts). It holds an anti-Λb⁰ →
-J/ψ(μ⁺μ⁻) p̄ K⁺ candidate (our own selection on the stripping's detached J/ψ:
-m(J/ψ p̄ K⁺) 5628 MeV, m(J/ψ p̄) 4437.5 MeV, a 3.6 mm flight). A candidate,
-not a certain Λb⁰: about half of the candidates in its mass window are
-random combinations. In 2012 a crossing held fewer collisions than today
-(Run 3: about five).
-
-Sources: CERN Open Data record 28040 (the event); LHCb Starterkit, Run 3
-data flow (30 MHz of non-empty crossings); X. Cid
-Vidal for LHCb, arXiv:1005.2585 (M5 at 18.8 m; kept in Upgrade I,
-arXiv:2305.10515).
-
-(~1.75 min)
--->
-
----
-hide: true
-space:
-  at: [4.0, -400.8, 0]
-  dist: 19
-  yaw: -20
-  pitch: 12
-  dim: 0
-  ambient: 0
-  hum: false
-  path:
-    - [0, { at: [3.4, -400.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
-    - [7, { at: [4.0, -400.8, 0], dist: 19, yaw: -20, pitch: 12 }]
----
-
-<Crossing name="crossing" :lead="40" />
-<StageSteps :set="{ dot: 0, det: 1, data: 0, grid: 0 }" />
-<Clock :from="63" unit="ns" />
-
-<div class="nums" style="--d1: 7.5s; --d2: 8.7s">
-  <p><b>5.1</b><span>mm</span></p>
-  <p><b>11 000</b><span>km</span></p>
-</div>
-
-<!-- facts: lhcb-velo-distance, lhcb-scifi, lhcb-muon-m5-18p8m -->
-
-<!--
-Station 4, the detector (storyboard 4:45–7:15).
-
-Message: the particles have crossed a whole detector in 63 nanoseconds, and
-every layer of it measured them.
-
-Say: "In those 63 nanoseconds our particles crossed LHCb, all twenty metres
-of it. First the VELO: silicon sensors just 5.1 millimetres from the beams,
-which see where each particle was born. Then the magnet, which bends them so
-we can weigh them, and the tracker behind it, built from more than 11 000
-kilometres of plastic fibre. Then the calorimeters stop most of them, and only
-the muons reach the last walls, nineteen metres out."
-
-The detector is LHCb's real Run 3 geometry (the kit's lhcb plugin, `src:
-lhcb`: grains baked from HSF Phoenix's LHCb.glb, from LHCb's DD4hep
-description, fetched from slidev-videos' geometry-lhcb release), drawn
-stretched across the beam as the event is (2.4×, as LHCb's event displays
-do). It lights up behind a front that runs from the vertex to the last muon
-station. The clock holds at 63 ns, the light time to M5.
-
-Sources: LHCb VELO Upgrade (5.1 mm, lhcb-velo-distance); LHCb SciFi (over
-11 000 km of fibre, lhcb-scifi); X. Cid Vidal for LHCb, arXiv:1005.2585 (M5
-at 18.8 m).
-
-(~2.5 min)
--->
-
----
-hide: true
-space: { at: opening, dim: 1, ambient: 0, hum: false }
----
-
-<!-- Part II's people (master.md 12): the LHCb reel, Karjera's and OpenData's cut of the library's lhcb.mp4 (39 s, its own music): from the shafts above the cavern down to the detector. No advance-on-end. -->
-<VideoPlayer src="lhcb.mp4" :volume="0.7" />
-<StageSteps :set="{ dot: 0, det: 1, data: 0, grid: 0 }" />
-<Clock off />
-
-<!-- facts: lhcb-100m-below-ground -->
-
-<!--
-Message: the detector the collision just crossed, and the people who built it and run it.
-Picture: the LHCb reel (39 s, music), from the shafts down to the detector in its cavern; the speaker names the collaboration over it. The world rests at the crossing behind the clip; the readout station follows.
-Source: the library's lhcb.mp4 (CERN), cut as OpenData's and Karjera's.
-
-(~0.1 min: the clip runs 39 s)
 -->
 
 ---

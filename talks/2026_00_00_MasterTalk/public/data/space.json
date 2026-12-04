@@ -152,6 +152,224 @@
           "delay": 0.2
         }
       ]
+    },
+    {
+      "id": "opening",
+      "pos": [
+        0,
+        -400,
+        0
+      ],
+      "look": {
+        "target": [
+          0,
+          -400,
+          0
+        ],
+        "dist": 6,
+        "yaw": 60,
+        "pitch": 6,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "lhc-collision",
+          "name": "crossing",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "tone": "#9cc4ff",
+          "muonTone": "#cfe2ff",
+          "splashTone": "#5b93ff",
+          "bunchColor": "#cfe6ff",
+          "scale": 1.2,
+          "stretch": 1.0,
+          "grains": 82624
+        },
+        {
+          "type": "detector",
+          "name": "det",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "src": "lhcb-dense",
+          "parts": "lhcb",
+          "sweep": 3.5,
+          "alpha": 0.85,
+          "size": 1.2,
+          "color": "#5b93ff",
+          "hot": "#ffffff",
+          "out": [
+            16,
+            0,
+            0
+          ],
+          "scale": 1.2,
+          "stretch": 1.0,
+          "near": {
+            "size": 48,
+            "from": 2.5,
+            "to": 7
+          }
+        },
+        {
+          "type": "offshoot",
+          "name": "timepix",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "from": [
+            1.1,
+            1.3,
+            0
+          ],
+          "to": [
+            -5.2,
+            2.7,
+            1.95
+          ],
+          "color": "#cfe2ff",
+          "alpha": 0.75,
+          "size": 1.3,
+          "photo": {
+            "src": "figures/hero_artemis.jpg",
+            "width": 5,
+            "at": [
+              -5.2,
+              4.4,
+              1.9
+            ],
+            "yaw": -15
+          },
+          "lift": -0.12,
+          "node": 260,
+          "nodeRadius": 0.28,
+          "nodeAlpha": 0.8
+        },
+        {
+          "type": "supports",
+          "name": "cradles",
+          "of": "det",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "floor": -6.72,
+          "grains": 18000,
+          "alpha": 0.3,
+          "size": 1.2,
+          "color": "#6fa4ff",
+          "parts": [
+            [
+              3.32,
+              9.12,
+              4.0,
+              -3.61
+            ],
+            [
+              9.36,
+              11.32,
+              3.6,
+              -2.92
+            ],
+            [
+              11.44,
+              14.16,
+              5.4,
+              -4.48
+            ],
+            [
+              15.02,
+              18.07,
+              4.6,
+              -4.1
+            ]
+          ],
+          "frame": "legs"
+        },
+        {
+          "type": "floor",
+          "name": "cavern",
+          "of": "det",
+          "pos": [
+            13,
+            -6.72,
+            12
+          ],
+          "step": 2,
+          "grains": 24000,
+          "alpha": 0.9,
+          "color": "#7f9fd8",
+          "area": [
+            44,
+            48
+          ],
+          "size": 1.4
+        },
+        {
+          "type": "emblem",
+          "name": "person",
+          "of": "det",
+          "pos": [
+            19.8,
+            -5.62,
+            7.92
+          ],
+          "width": 0.66,
+          "yaw": 0,
+          "src": "figures/person_grains.png",
+          "mode": "alpha",
+          "grains": 9000,
+          "size": 1.1,
+          "alpha": 0.75,
+          "dur": 3.5
+        }
+      ]
+    },
+    {
+      "id": "globe",
+      "pos": [
+        10,
+        -336,
+        0
+      ],
+      "look": {
+        "dist": 13,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "collab-globe",
+          "name": "globe",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "src": "data/globe.json",
+          "radius": 3.8,
+          "tilt": 26,
+          "roll": -8,
+          "lon": 22,
+          "spin": 0.3,
+          "spacing": 0.2,
+          "size": 0.5,
+          "color": "#9cc4ff",
+          "hot": "#dfe8ff",
+          "lit": "#ffffff",
+          "grains": 46000,
+          "delay": 5.5
+        }
+      ]
     }
   ],
   "poses": {
@@ -166,6 +384,16 @@
       "yaw": 0,
       "pitch": 0,
       "sway": 0
+    },
+    "lhcb": {
+      "at": [
+        11.5,
+        -401.5,
+        0
+      ],
+      "dist": 28,
+      "yaw": -24,
+      "pitch": 10
     }
   }
 }
