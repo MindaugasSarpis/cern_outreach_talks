@@ -253,8 +253,13 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   check` ok, most grains on a slide 592 568 (14) by stage:check's rule; review shots of 2, 10–17; a Playwright walk 9→17
   and back on a local build: the crossing 6.5 ms before its downbeat (12.1 ms on a direct load), 11→12 SSIM 0.988 at 0.08 s
   (dark to dark, luma 0.39 → 0.27), every slide 11–17 loaded directly with its own state and no error but the Wake Lock
-  message. Open: the credits read black in both long walks after the reel had ended (two shorter probes show them at luma
-  8–10: see the 4 Dec rc.5 open item above); slide 14's vertex glow; going back from Act 3 into Act 2 keeps Act 3's bed.
+  message. Open: slide 14's vertex glow.
+- 4 Dec, Act 3 fix round (the coordinator's two): the credits' text came 6 s late (`.credit`'s `animation: nums-in 1.5s ease
+  6s`), so a stepped-to last page read blank for 6–7.5 s (also the rc.5 open item's zip "blank credits"); now 0.3 s + 1.2 s.
+  A walk 1→17 by presses, then 17→16→17 twice: the credits' world at luma 9.9–10.2 from 80 ms, its text in by 1.5 s each
+  time (no hidden ancestor), the direct load the same. Act 2's slides 5–10 carry a second `<StageSoundtrack … :clip-at="0">`
+  that restarts Starfire when stepped back into from Act 3 (walk 16→5: wonder_act3 on 11–16, starfire_act2 on 10–5 at each
+  slide's level). Lint 0/0, check ok. Not deployed.
   Plates not recorded (one pass at the end of the deck). Next: the owner's reaction; Act 4.
 
 ## Arc

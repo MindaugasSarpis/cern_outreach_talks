@@ -158,6 +158,7 @@ steps: { cosmos: 2 }   # the generated web whole, up from black over 1.5 s: Act 
 
 <!-- Beat 2.1: back at the web after Cassini, the generated web drifting. Act 2's music starts here: the Starfire bed from its downbeat 27 (bed 81.8 s, public/audio/starfire_act2.m4a), so the morph on the next slide lands on downbeats the music marks (heard from 12 s in; storyboard v2, B2). -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <!--
 Picture: the generated web round the zoom's last frame, in the frame's colours (slide 3's builder, setup/).
@@ -185,6 +186,7 @@ steps: { funnel: 1 }   # (B3 fix) mirrors <FunnelMorph>, which shows the funnel 
 
 <!-- Beat 2.2: the web's grains pour into the funnel. <FunnelMorph> (setup/FunnelMorph.vue) starts funnel.js's morph on Starfire's next heard downbeat (music.accent on the audio clock): the 200 000 cosmos grains nearest the web's knot fly into the funnel's shape, the knot first (the Big Bang, the CMB disk, then the bell to the mouth), the other 80 000 fade; the funnel's own grains resolve, then its mesh lands three bars later with a low settle (setup/sfx.js), and the number appears. Reached any other way (a jump, a step back) the funnel stands whole. -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <div class="nums scrim" style="--d1: 0s">
   <FunnelMorph><p><b>13 800 000 000</b><span>years</span></p></FunnelMorph>
@@ -217,6 +219,7 @@ steps: { cosmos: 0 }   # the web has gone into the funnel
 
 <!-- Beat 2.3: down the funnel to the CMB disk; the number at 31 s, once the camera stands before the disk. The next slide's clip starts on this slide's last frame (a take recorded from this deck, videos/clips/dive_atoms.sh). -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <AfterFlight :delay="31">
 <div class="nums scrim" style="--d1: 0s">
@@ -243,6 +246,7 @@ steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's 
 <img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
 <VideoPlayer src="act2_dive_atoms_clean2.mp4" :volume="0.5" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <div class="nums soft stack" style="--d1: 0s">   <!-- (4 Dec, visual fixes) `soft`, not `scrim`: the scrim's oval smudged the animation's grey ground behind 0.1 nm -->
   <AtClip :at="8.4" :until="13.4"><p><b>0.1</b><span>nm</span></p></AtClip>
@@ -275,6 +279,7 @@ space:
 <!-- Beat 2.5: the clip's last frame (its own, SSIM gated) becomes 300 000 grains (the engine's <StageTakeover>, the overlay look: from the pose the grains are the still, an invisible switch). On the first heard downbeat after the dissolve (<DownbeatCue>, music.accent) the baryon `triplet` gathers where the clip's quarks were, three low tones glide into one chord (setup/sfx.js converge), and the numbers come; then the camera pulls back and turns. The picture's grains lie in the triplet's plane (near 7.2, far 8.2: the triplet stands 7.7 from the pose), so the picture's quarks stay under the triplet's as the camera moves (in the default 14-46 depth they stood apart: six quarks on screen); `turned: cloud` lets its dimmer grains go dark as the camera turns, so the proton's skin and the triplet remain. -->
 <StageTakeover src="figures/act2_quarks_last.jpg" :n="300000" :near="7.2" :far="8.2" turned="cloud" alt="A proton and its three quarks" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <div class="nums scrim" style="--d1: 0s; --d2: 5s">
   <DownbeatCue :after="2.85" :set="{ baryon: 1 }" sound="converge"><p><b>3</b><span>quarks</span></p><p><b>1</b><span>%</span></p></DownbeatCue>
@@ -304,6 +309,7 @@ steps: { meson: 1, baryon: 1 }
 
 <!-- Beat 2.6: the two recipes, a quark and an antiquark (a meson) beside the three quarks of the proton (a baryon), Karjera's `triplet` builder at Tokyo's families station. The bed rides down; Act 2 ends here. -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.2" start resync tail="audio/starfire_act2.m4a" />
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.2" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <!--
 Picture: the two ways quarks make particles: a quark and an antiquark (a meson, left), three quarks (a baryon, right), each in colour charge.

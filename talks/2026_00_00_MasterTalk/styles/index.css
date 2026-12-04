@@ -44,7 +44,7 @@ html[data-stage] .nums.stack p { grid-area: 1 / 1; }
 html[data-stage] .credit {
   position: absolute; right: 28px; bottom: 18px; z-index: 30; max-width: 62%; pointer-events: none; text-align: right;
   font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 9px; line-height: 1.35; color: rgba(207, 214, 255, 0.55);
-  opacity: 0; animation: nums-in 1.5s ease 6s forwards;
+  opacity: 0; animation: nums-in 1.2s ease 0.3s forwards;   /* (4 Dec, Act 3) was 6 s late: stepped to, the last page showed no credits for 6-7.5 s (the zip's "blank credits"); a deck ends on its credits */
 }
 
 /* City names on the Europe map (Karjera's .city, 26 Oct, at a projector's size): positions
