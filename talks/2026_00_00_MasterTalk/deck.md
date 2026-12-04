@@ -292,9 +292,9 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  path:   # a 3 s flight from wherever slide 9 left the camera to the two recipes side by side (the meson left, the baryon right), then a slow drift
-    - [3, { at: [135, 300, 0], dist: 10, yaw: 0, pitch: 3 }]
-    - [60, { at: [135, 300, 0], dist: 11, yaw: 6, pitch: 4 }]
+  path:   # a 3 s flight from wherever slide 9 left the camera to the two recipes side by side (the meson left, the baryon right), then a slow drift; (4 Dec, visual fixes) dist 8, not 10, so each form stands about a third of the frame high and the baryon's right quark stays inside the frame (6.5 cut it) (at 10 the act ended on two small dim clusters, mean luma 1.9)
+    - [3, { at: [135, 300, 0], dist: 8, yaw: 0, pitch: 3 }]
+    - [60, { at: [135, 300, 0], dist: 8.6, yaw: 4, pitch: 4 }]
 steps: { meson: 1, baryon: 1 }
 ---
 
@@ -310,7 +310,7 @@ Picture: the two ways quarks make particles: a quark and an antiquark (a meson, 
 ---
 class: credits-page
 transition: fade
-space: { at: [135, 300, 0], dist: 11, yaw: 6, pitch: 4, sway: 0, dim: 0.7, ambient: 0, hum: false }   # the two recipes resting behind the page, where slide 10's drift ends: no flight to a page not shown in the room
+space: { at: [135, 300, 0], dist: 8.6, yaw: 4, pitch: 4, sway: 0, dim: 0.7, ambient: 0, hum: false }   # the two recipes resting behind the page, where slide 10's drift ends: no flight to a page not shown in the room
 steps: { cosmos: 0 }
 ---
 
