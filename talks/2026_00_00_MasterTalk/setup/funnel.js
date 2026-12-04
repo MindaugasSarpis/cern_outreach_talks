@@ -422,6 +422,15 @@ function buildFunnel(o, ctx) {
     // toward white, so it dims with the angle and keeps its colours
     const face = Math.abs(sAx) / Math.max(Math.hypot(sAx, off), 1e-3)
     mat.uniforms.uDisk.value = 0.6 + 0.4 * face
+    // (MasterTalk, 4 Dec visual fixes) `inside`: the grains' light while the camera flies down the inside of the
+    // funnel, among the galaxies and the first stars (the flight on slide 7 burnt white there: 8 % of the frame at
+    // luma >= 200), full again within 11 units of the CMB disk, so the flight's last frame (the dive's first) keeps its light
+    const ins = o.inside ?? 1
+    if (ins !== 1) {
+      const inTube = sAx > 0 && sAx < L + 2 && off < mouth * 1.2 ? 1 : 0
+      const u = Math.min(1, Math.max(0, (sAx - 11) / 4)), far = u * u * (3 - 2 * u)
+      mat.uniforms.uAlpha.value = (o.alpha ?? 0.6) * (1 - (1 - ins) * inTube * far)
+    }
   }
 
   // The CMB as a picture (owner, 9 Oct: "a real image of cmb at that plane

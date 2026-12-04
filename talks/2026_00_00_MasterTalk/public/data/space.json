@@ -92,7 +92,8 @@
           "cmbDiskSmall": "figures/cmb_disk_1024.jpg",
           "cmbTint": 0.5,
           "cmbSheet": 0.6,
-          "grains": 212982
+          "grains": 212982,
+          "inside": 0.65
         }
       ]
     },
