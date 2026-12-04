@@ -762,3 +762,68 @@ Seen in the shots: the detector with the white hits and the stream leaving it; t
 the sites; the sphere and the pile; the toy plot; the portraits, passages and the five quarks; the take's histogram with the
 names, MeV and our dot on the Pc(4440)⁺ flank; the Dalitz columns rising; the pentaquark close; the three interiors; the credits.
 Not seen: the act in motion as a whole, by ear; the grid's click 2 thread in a still; the Dalitz plot's end labels.
+
+## Built (Act 5, Close), 4 Dec: What it gave, and the close
+
+Deck slides 28–40, the credits 41 (decisions 63–74 in CLAUDE.md). The seminar runs from start to end: 41 slides, about
+81.5 min by the notes' minutes (72 on the slides' notes plus the three clip slides' 4.5, 2.5 and 2.5), against 90.
+
+| # | Beat | What | Join in | Number (fact) | Min |
+|---|---|---|---|---|---|
+| 28 | 5.1 | the LHC as a ring of grains (`ring-grains`, station `gave` [500, −412, 0]), six strands to empty ends; the drone starts | **FB** (`<BlackDip>`: the interiors to black, the camera cut under it, the ring) | — | 1 |
+| 29 | 5.2 | the strand from the information side to the first web server (NeXT, 1990) | **CM** (60° round the ring) | 1990 first website | 2 |
+| 30 | 5.3 | the control room's strand to Stumpe with his touchscreen panel | **CM** | 1972 touchscreen (Johnson 1965 in the notes) | 2 |
+| 31 | 5.4 | the beams' strand to MedAustron's synchrotron | **CM** | 10 000 patients | 2 |
+| 32 | 5.5 | the detectors' strand to two pictures: a PET-CT room and Artemis | **CM** | 1977 PET, 2006 Timepix | 2.5 |
+| 33 | 5.6 | the timing's strand to a White Rabbit switch | **CM** | 2008 White Rabbit | 1.5 |
+| 34 | 5.7 | the cold magnets' strand to the MgB₂ line | **CM** | 20 kA superconducting line | 1.5 |
+| 35 | 5.8 | the ring, six strands and seven pictures, the camera drawing back and turning | **CM** | — | 1.5 |
+| 36 | C.1 | Karjera's road round Europe, 5 clicks; Starfire's opening (`starfire_bed.m4a` from 0, 0.3) | **FB** (`<BlackDip>`) | — | 1 |
+| 37 | C.1 | the last legs, the dive to Vilnius, Lithuania's outline | **CM** | 2024 LHCb Vilnius | 1 |
+| 38 | C.2 | `lis_flag_50.mp4`: the SciFi module, its cold box, the flag | the clip fades in over the map (a change of place) | SciFi (a name) | 0.5 |
+| 39 | C.3 | `mt_close.mp4`, 75 s: the flag's grains into LHCb, a person, the collision on Starfire's arrival, the climb to the LHC (27 km) and the FCC (90.7 km) | **TK** (the take starts on the flag's last frame; a cut) | 27 km, 90.7 km | 2 |
+| 40 | C.4 | `mt_close_thanks.mp4`, 43 s: a CMS collision on the 2:54.85 downbeat, "Thank you" out of its debris; then `mt_close_loop.mp4` | the clip fades in (the take's camera flight cut off) → **LP** | — | 1 |
+| 41 | C.5 | the credits over the same loop | page fade | — | 0 |
+
+The close is Karjera's live close recorded on its own v0.8.3 pin from a scratch copy (Licėjus' recipe; English labels,
+the word "Thank you", Licėjus' after-gather motion rebuilt, the collision at 2.6× and the camera at 18), with Licėjus'
+close6 and close_thanks6 mixes copied onto it (decision 71).
+
+Grains: Act 5's slides light the ring (24 000), six strands (11 160) and the dust (12 544), with the always-counted
+cradles, cavern and person under ≈ 100k by hand (stage:check: at most ~593k on any slide, slide 3, unchanged); the road and the dive Karjera's map and route (about 60k); 38–41 clips.
+
+Measured (local build, d3d12, 1920×1080; the walk's script /tmp/mtc/walk.mjs, not kept):
+
+- The close's sound against its picture (in the file): Starfire's 1:37.38 arrival at 18.758 s of mt_close.mp4 (the mix
+  correlated with `starfire_finale.m4a`, whose arrival is its 16.02 s: offset 2.738 s); the low hit enters at 18.76 s (the
+  riser's notch at 18.74 s, the hit −19 → −13 dB by 18.80 s, 20 ms windows): 0–20 ms after the arrival. The picture's light
+  rises from 19.00 s (the frame's centre, luma 33 → 37 by 19.16 s), 0.24 s after it; Licėjus put the crossing at 18.75 s.
+- The thanks: Starfire's 2:54.85 downbeat at 0.70 s of mt_close_thanks.mp4 (close_thanks6's mix); the hit enters 0.70–0.72 s
+  (−24 → −16 dB); the collision's flash, the frame's largest luma rise, at 0.72 s: 20 ms after the downbeat. The take
+  against Licėjus' close: SSIM 0.986 at 18.7 and 19.0 s, 0.988 at 12 and 30 s (the same frames but the labels).
+- Clip joins in the files (SSIM, 640 px): the flag's last frame → the close's first 0.976; the thanks' last → the loop's
+  first 0.982; the loop's last → its first 0.966; the close's last → the thanks' first 0.41 (a fade).
+- Joins on the walk (the outgoing slide's last frame against the next at 0.08 / 0.6 / 2.1 s): 27→28 0.80 / 0.37 / 0.36 (the
+  black dip; luma 28.7 → 18.8 at 0.6 s); 28→29 0.98 / 0.90 / 0.11; 29→30 0.97 / 0.83 / 0.45; 30→31 0.96 / 0.84 / 0.52;
+  31→32 0.96 / 0.86 / 0.47; 32→33 0.94 / 0.75 / 0.39; 33→34 0.95 / 0.79 / 0.55; 34→35 0.36 / 0.36 / 0.39 (the pull-back
+  starts at its first key); 35→36 0.66 / 0.34 / 0.30 (the black dip); 36→37 0.97 / 0.91 / 0.70; 37→38 0.50 / 0.32 / 0.35
+  (the clip fading in); 38→39 0.93 / 0.98 / 0.26 (the take on the flag's frame, then breaking into grains); 39→40 0.45 /
+  0.43 / 0.41 (the fade); 40→41 0.46 / 0.51 / 0.53 (the loop under the credits).
+- Sound on the walk: the drone on 28–35 at 0.22 (one voice, no dip between slides), off on 36; a glint as each of 29–34's
+  pictures came (six); `starfire_bed.m4a` at 0.3 on 36–38; none of the deck's music on 39–41 (the clips carry theirs); back
+  41→27: the clips on 40 and 39, the Close's bed on 38–36, the drone on 35–28, Act 4's bed on 27 at 0.36.
+- The close clip ended at 75 s and held its last frame; the thanks clip ended at 43 s and its loop took over; the credits
+  page plays the loop.
+- Direct loads of 28–41: each in its own state (the ring and its pictures, the map, the clips running), no error but the
+  Wake Lock refusal; no drone or glint before a press (no audio context yet, as designed).
+- Fixed during the walk: the NeXT's and the White Rabbit switch's white photos bloomed (luma 61 on 29 at 2.1 s): their sheets
+  at alpha 0.62 and 0.7.
+- Fixed in the review: `<BlackDip>`'s layer ran 98 px past the frame (inset −60 px; the shots' overflow check failed 28 and
+  36): inset 0. Slide 35's pull-back ends at 36 units, not 46 (the set filled a quarter of the frame). The credits page's
+  loop is dimmed to 0.32 so the tiny print reads over the word and the ring.
+- Seen in the shots (review, 41 frames, all settled, no page error): the ring and its six empty strands; each picture at its
+  strand's end with its number low left (1990 first website, 1972 touchscreen, 10 000 patients, 1977 PET and 2006 Timepix,
+  2008 White Rabbit, 20 kA superconducting line); the whole set; the road (Vilnius, CERN); the dive with 2024 LHCb Vilnius;
+  the module with SciFi; the take's first frame (the flag); the thanks' collision; the credits over the dimmed loop with the
+  word. In the takes' frames: the rings labelled "LHC 27 km" and "FCC 90.7 km", "Thank you" under the CMS collision. Not
+  seen or heard: the act in motion by ear (the drone's and glints' levels), the plates.

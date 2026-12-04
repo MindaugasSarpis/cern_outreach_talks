@@ -273,6 +273,17 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   own state and no error but the Wake Lock message. Plates not recorded (one pass at the end of the deck). Next: the owner's
   reaction; Act 5.
 
+- 4 Dec, Acts 5 and Close built; the seminar complete, not deployed (`notes/storyboard-v2.md`, "Built (Act 5, Close)";
+  decisions 63–74). Deck slides 28–35 Act 5 (the LHC ring in grains and six strands to the first web server, the
+  touchscreen, hadron therapy, PET and Timepix, White Rabbit, the superconducting line; then all of them in one frame; the
+  drone, no bed), 36–40 the Close (Karjera's road and dive to Vilnius on Starfire's opening, `lis_flag_50.mp4`, the recorded
+  close `mt_close.mp4` with Starfire's arrival on LHCb's collision, `mt_close_thanks.mp4` with "Thank you" on the 2:54.85
+  downbeat and its loop), the credits 41 over the loop; four clips published with `--only`. 41 slides, about 81.5 min by
+  the notes. Lint 0/0, `pnpm talk check` ok (at most ~593k grains a slide, slide 3); review shots of the new slides; a
+  Playwright walk 27→41 and back to 27: the close's hit 0–20 ms after Starfire's arrival and the thanks' flash 20 ms after
+  its downbeat (in the files), the flag → close join SSIM 0.98 at 0.6 s, every slide 28–41 loaded directly with its own
+  state. Plates not recorded (one plate pass for the whole deck follows). Next: the owner's reaction; the plate pass.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
@@ -429,6 +440,10 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   numbers (17–28) are in /tmp only. The notes say "slide 24" (the 2019 peaks) in slide 22's and 25's comments; the
   plates `NN-plate.mp4` for 17–28 do not exist yet (one plate pass at the end of the deck), and `17-plate.mp4` on the
   release is the old credits'.
+  Act 5 and the Close (4 Dec) add none in setup/: the offshoots, the ring, the drone and BlackDip act on step names and their
+  own slide. The notes say "slides 29–34" in slide 35's comment. The deck now runs 1–41 (28–35 Act 5, 36–40 the Close, 41
+  the credits); the plates for 28–41 do not exist (one plate pass at the end of the deck), and `28-plate.mp4` on the release
+  (if any) is not this order's. The close's take records Karjera's slide 16 (its own numbering, in the manifest's notes).
 - `package.json`: both addons pinned v1.0.0-rc.7 (4 Dec, Act 3; the lock's 2705aa12 block kept as main has it, `path: /packages/stage`; the frozen install clean); before it v1.0.0-rc.6 (4 Dec, the B3 fix round; the lock's 2705aa12 blocks kept as main has them, `path: /packages/stage`; the frozen install clean); `stage:check --types funnel,triplet,cosmos` since the B3
   fix (4 Dec): only what slides 1–11 build. Since Act 3 (4 Dec) the full list and `collab-globe`.
 - Act 3 (4 Dec): `setup/CrossingCue.vue` (slide 13): the bunches cross on a heard downbeat of `wonder_act3` (music.accent on
@@ -466,6 +481,18 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   (`public/audio/starfire_bed_b.m4a` and its bars). Clips `data2019e.mp4` and `data_loopb.mp4`: Licėjus' release assets,
   copied into the raw bank and published here with `--only`. space.json: `stream`, `grid`, `store`, `trial`, `paper`
   back from notes/space.later.json (moved, decision 48) and the new `answer`; the pose `pq` (the pentaquark close up; a pose named as its station, `answer`, resolved to the station).
+- Act 5 and the Close (4 Dec): `setup/offshoot.js` (spine A's strand) takes `photo2` (a second picture at one end: PET and
+  Timepix), `photo.step` (the pictures show from that step: the strands on at 1, each picture at 2) and rings `glint()` as a
+  picture arrives; its `ring-grains` builder is Act 5's LHC (a stepped cut-down `collider`: the engine's has no step and would
+  light its grains on every slide). `setup/sfx.js` `glint()` and `drone()` / `droneOff()` (Innoday's Drone.vue voice on
+  `ctx.audio()`, held across consecutive slides; `window.__mtDrone`, `window.__mtGlints` for the walk); `setup/Drone.vue`
+  (provenance header: Innoday's); `setup/BlackDip.vue` (a fade through black on arrival, the camera's path cutting under it,
+  for a change of place inside the world). space.json: the station `gave` ([500, −412, 0]: `ring-grains` `lhcring`, six
+  offshoots `gweb` … `gcold` round it 60° apart), the poses `at-web` … `at-cold`, and `europe` back from
+  notes/space.later.json unchanged; the hidden prototypes' `timepix` offshoot at `opening` removed. Photos copied from
+  Innoday's public/figures (downscaled to 1600 px): `hero_next`, `hero_stumpe`, `hero_hadron`, `hero_pet`, `white_rabbit`,
+  `hero_cold` (`hero_artemis` was here). Clips: `lis_flag_50.mp4` (Karjera's, from the repo raw bank), `mt_close.mp4`,
+  `mt_close_thanks.mp4`, `mt_close_loop.mp4` (recorded here: the manifest's notes), published with `--only`.
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -773,6 +800,50 @@ The owner's decisions, dated, newest last.
   62. Act 3's slides 12–15 carry a second `<StageSoundtrack src="audio/wonder_act3.m4a" … :clip-at="0">` that re-arms Act 3's
       bed when stepped back into from Act 4 (as Act 2's do); slide 16 (the reel) does not (on a clip slide `clip-at` waits for
       the clip), so a step back plays Act 4's bed under the reel until 15. Undo: drop the four lines.
+  Act 5 and the Close (4 Dec; the owner: "Just push to completion of a presentable version, we will then iterate"; AFK):
+  63. Act 5's strands are spine A's `offshoot`s (the hidden prototypes' builder) from a talk-owned ring (`ring-grains`) at a
+      new station `gave`, each ending in its photo as a sheet in the world, seen in a wide pose that holds the ring's part,
+      the strand and the picture (the 27 Oct review: a StagePhoto place hands over to a full-screen image and the strand
+      went out of frame). Alternative: Innoday's `strands` with StagePhoto places (the photo fills the frame on arrival,
+      ~86k grains a picture). Undo: the station `gave`, its poses and slides 28–35.
+  64. All six inventions are kept, none cut (13.5 min by the notes with 5.1 and 5.8, about 60k grains a slide): the first web
+      server, the touchscreen, hadron therapy, PET and Timepix (two pictures on the detectors' strand), White Rabbit, the
+      superconducting line, in that order round the ring, 60° apart, so each move is one step round it. Alternative: the four
+      strongest (web, touchscreen, hadron therapy, PET/Timepix). Undo: drop a slide and its offshoot.
+  65. The six strands come on with 5.1 (empty ends); each picture comes on its own slide (step 2) with a soft glint (B4, F♯5,
+      B3, level 0.12, on ctx.audio()) and stays. Alternative: strands one by one. Undo: slide 28's steps; offshoot `glint: false`.
+  66. 5.8, "the whole route in one frame", is the ring with its six strands and seven pictures seen whole as the camera draws
+      back and turns, not every station of the deck lit at once (the dense detector, 446k, and the cosmos, 280k, together pass
+      600k). Alternative: a far pose over the whole world with only light forms lit. Undo: slide 35's path.
+  67. The joins into Act 5 (27→28) and into the Close (35→36) are fades through black (`<BlackDip>`: 0.7 s down, 0.9 s held,
+      1.6 s up), the camera's path cutting under the black: both are real changes of place, and a flight of 120 or 700 units
+      would be an empty flight. Alternative: the dim at 1 for a slide (a black slide). Undo: the tag and the paths' first keys.
+  68. Act 5 has no music: Innoday's constant drone (its voice moved into sfx.js on ctx.audio(), held across 28–35 with no dip,
+      faded over 1.5 s on 36) at Innoday's 0.22; its loudness was not measured against the storyboard's −29 LUFS. Undo: drop
+      the `<Drone />` tags.
+  69. Act 5's numbers: 1990 first website; 1972 touchscreen (the notes say it was not the first: E. A. Johnson, 1965);
+      10 000 patients; 1977 PET and 2006 Timepix; 2008 White Rabbit; 20 kA superconducting line (the storyboard's
+      `gave-cryo-lhc` holds no figure for the line: the MgB₂ line's 2014 record, `hllhc-mgb2-line-2014`). Undo: the `.nums`.
+  70. The Close's road and dive are Karjera's slides 13–14, live (the hidden copies, unhidden; `europe` back in space.json), on
+      `starfire_bed.m4a` from its start (the quiet opening) at 0.3; the dive adds 2024 LHCb Vilnius. The flag is
+      `lis_flag_50.mp4` (Karjera's cut, whose last frame is the take's first), not the library's `lis_flag.mp4`, and it fades
+      in over the map (a change of place) rather than the storyboard's RT (no take starts on the dive's last frame).
+      Undo: the slides' tags; the library clip in the player.
+  71. The recorded close is Karjera's live close (its slide 16 and its click) recorded on that deck's v0.8.3 pin from a scratch
+      copy, Licėjus' recipe: the ring labels in English (LHC 27 km, FCC 90.7 km), the 100 m and ~200 m labels gone, the person
+      at weight 0.3, the word "Thank you", and Licėjus' after-gather motion rebuilt in the word shader (its 1 Dec scratch code
+      was not kept). The sound is Licėjus' close6 and close_thanks6 mixes copied as they are: the take matches close6 frame for
+      frame (SSIM 0.986 at the collision), so Starfire's 1:37.38 arrival, the riser and the low hit land where Licėjus measured
+      them. Alternative: this deck's own world (the rc.7 lhcb plugin, `<StageDepthGrains>` for the flag, Karjera's accel map
+      ported) recorded with a new offline mix (Licėjus' riser.py and lowbang.py): a day's work. Undo: the manifest's entries.
+  72. The close arrives by a cut on the flag's last frame (the take starts on it); the thanks clip fades in from the close's
+      last frame (Licėjus' way: the click take from 1.8 s, the camera's flight to the word cut off); the thanks clip's loop
+      takes over as it ends (`<ClipLoop>`), and the credits page plays the same loop. Undo: the players' `transition`.
+  73. Starfire ends with the thanks clip's own mix (out over 40–43 s); the loop and the credits are silent, not "Starfire to
+      its end". Alternative: a `<StageSoundtrack>` of the downbeat file's tail on 40–41. Undo: none needed.
+  74. Removed hidden slides: the two inventions prototypes (now Act 5), the hidden road and dive (now 36–37) and the hidden
+      flag (now 38, with Karjera's cut); the `timepix` offshoot at `opening`. The pilot's stations 9–11 stay hidden after the
+      credits (decision 56). Undo: git 182fa52.
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -809,6 +880,13 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
   that stage:check reads apart from a builder's own `grains` option (`stream`, `interior` and `pentaquark-cc` use `grains`
   as a per-part size, so the check cannot be told their totals).
 
+- Act 5 and the Close (4 Dec): `setup/BlackDip.vue` (a fade through black with the camera cut under it: a `space` option,
+  `cut: { at, down, hold, up }`, would serve every deck); `ring-grains` (a `step` for the engine's `collider` and every form);
+  `offshoot` with pictures (Innoday's `strands` and spine A's strand as one kit builder, StagePhoto places at its ends as an
+  option); `drone()` held across slides (Innoday's Drone) as a stage sound next to the hum; Karjera's `word` with the
+  after-gather motion (a word out of a collision) and the close's `accel` map as kit forms; the scratch-copy recipe (an older
+  deck's slide recorded on its own pin) in the recorder's README.
+
 ## Open for the owner
 
 Kept current; each item is also under Decisions or in `notes/master.md`. Storyboard v2's own five questions (Cassini after the web, Opportunity back, advance-on-end from the
@@ -844,6 +922,13 @@ the owner".
    The line is Margolis's interpretation, so it is "as people put it", not "it said".
    Why ask: on screen, 45 km breaks the act's growing ladder (12 756 km → 384 400 km → 228 000 000 km →
    45 km → 1 400 000 000 km). The sols option, or no number at all, keeps the ladder.
+
+13. (Act 5 and the Close, 4 Dec) `assets/photos/photos.toml` has no record for two of Act 5's photos, both Innoday's: the
+   Artemis launch (credited NASA, public domain; Innoday names NASA/Michael DeMocker) and the MgB₂ line (Maximilien
+   Brice/CERN, credited as CERN's). The other five are there (first web server, Stumpe, MedAustron, the PET-CT room, the
+   White Rabbit switch).
+14. The close is Karjera's take with Licėjus' sound: not this deck's own LHCb (decision 71). Its rings read "LHC 27 km" and
+   "FCC 90.7 km"; the depths are drawn about 20 times deeper than true. Nobody has heard Act 5's drone or glints yet.
 
 ## Verify
 
