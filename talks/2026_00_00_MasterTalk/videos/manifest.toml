@@ -101,6 +101,33 @@ cross-fade, the score kept and faded out over the last 2 s. 1920x810 (scope), as
 # act1_zoom_* cuts, act1_mars_curiosity.mp4 and act1_webb_cliffs.mp4 left this manifest the same
 # day; their assets stay on the release (no prune) and their entries are in git (b9ca11c).
 
+[[videos]]
+name    = "act1_zoom_out.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+Act 1, the zoom as one cut (4:13.45, 60 fps): from FTMC in Saulėtekis out over Vilnius, the \
+clouds, the Earth, the Sun's glare, the stars streaking, the Milky Way whole, other galaxies, \
+the dark flight (204-225.6 s) and the cosmic web (from 225.7 s; the NCSA Advanced \
+Visualization Lab's "Cosmic Bubble Bath", as Innoday and Karjera credit it). The owner's \
+SpaceEngine edit spaceengine/nftmc_zoom.mp4 (1080p60 HEVC, 4:27.6), source 0-253.45 s \
+(frames 0-15206), real speed, video only: the edit's music has no checked licence. Google \
+Earth's logo is on its frames to ~29.9 s and the imagery providers are named in the footage \
+("Landsat / Copernicus" ~0:20, "Airbus, CNES / Airbus, Maxar Technologies" ~0:26); no other \
+text. Its last frame is public/figures/act1_web_last.jpg (source 253.433 s), its first \
+public/figures/act1_zoom_first.jpg. Its sound is a synthesised low hum (zoom_hum_out.py: \
+~41 Hz and harmonics, nothing above ~400 Hz, swells at the changes of scale, near silence \
+over the dark flight, a low swell on the web), -16 LUFS; played at :volume="0.25" under \
+„Age of Wonder“ (public/audio/wonder_out.m4a). \
+Recipe (from the worktree root, in the render slot): `pnpm talk render -- bash -c 'cd \
+talks/2026_00_00_MasterTalk && bash videos/clips/zoom_out.sh <raw bank>/act1_zoom_out.mp4'` \
+writes the raw (x264 CRF 14 slow, -map_metadata -1, no timecode track, the hum AAC 256k; \
+4 Dec into the main checkout's videos/raw/, symlinked from the worktree's), then `pnpm talk \
+render -- pnpm -C talks/2026_00_00_MasterTalk videos:encode -- --only act1_zoom_out.mp4`. \
+The raw is cut on this machine, not on gdrive: never a plain videos:sync. \
+Credits: the zoom, the speaker's SpaceEngine edit; Google Earth and its imagery providers; \
+the cosmic web, NCSA AVL ("Cosmic Bubble Bath"), NSF."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]
