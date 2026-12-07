@@ -11,10 +11,13 @@ import { installKGrains } from './kgrains.js'
 import { installPentaquark } from './pentaquark.js'
 import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
+// LPPM's own: `lis-pulse`, the light injection system's packets along its fibre (slide 8)
+import { installLisPulse } from './lispulse.js'
 
 export default ({ app }) => {
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installGlobe(registerBuilder)
+  installLisPulse(registerBuilder)
   app.component('BlackDip', BlackDip)
 }

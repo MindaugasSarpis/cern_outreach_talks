@@ -31,7 +31,7 @@ duration: 15min
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, scifi: 0, lis: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, scifi: 0, lis: 0, pulse: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark (station cover, at the origin) in the right half
 ---
 
@@ -165,4 +165,29 @@ Clip: a Blender render of one SciFi module, 16,4 s, silent: the camera pans down
 Sources: lhcb-scifi-lis, lhcb-vilnius-scifi-lis.
 
 (~0.7 min)
+-->
+
+---
+clicks: 1
+space:
+  sway: 0.6
+  dim: 0
+  ambient: 0
+  path:   # from the clip's black to the module's end, the light injection block in front
+    - [0, { at: [601.14, 0.03, 0.95], dist: 9, yaw: 120, pitch: 18 }]
+    - [5, { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14 }]
+steps: { lis: 1, pulse: 1 }
+---
+
+<!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 2.5 s. The one word: LIS. -->
+<StageSteps :clicks="{ 1: { pulse: 2 } }" />
+<div class="world-name" style="left: 140px; top: 120px">LIS</div>
+
+<!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
+
+<!--
+Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake/lis_module.py` in LDFK) as grains; white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
+Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
+
+(~1.5 min)
 -->
