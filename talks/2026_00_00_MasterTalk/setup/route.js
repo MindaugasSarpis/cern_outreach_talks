@@ -32,17 +32,27 @@ function geometry(n, attrs) {
 // ---- stream ----------------------------------------------------------------------------
 //   { type: stream, name, pos, from: x, to: x (along the object's x), gates: [x, …], keep?: [share, …],
 //     packets?: 320, grains?: 22, speed?: 7 (units/s), lane?: 1.1 (radius), ours: [x per step],
-//     glide?: 3.5, buffer?: { at: x, r: 3.2, grains: 5000 }, color?, hot? }
+//     glide?: 3.5, buffer?: { at: x, r: 3.2, grains: 5000, slow?: share of the speed, hold?: 2 }, color?, hot? }
 // Step 0 hides it, 1 runs it, 1 + k turns gate k on (and the gates before it).
 const STREAM_VERT = PLACE + /* glsl */ `
 attribute float aPhase, aKeep1, aKeep2, aSeed;
 attribute vec3 aOff;
-uniform float uShow, uFrom, uTo, uSpeed, uG1, uG2, uG1T, uG2T, uSize, uAlpha;
+uniform float uShow, uFrom, uTo, uSpeed, uG1, uG2, uG1T, uG2T, uSize, uAlpha, uBufA, uBufB, uBufK;
 uniform vec3 uColor;
 void main() {
   if (uShow < 0.01) { hide(); return; }
   float L = uTo - uFrom;
-  float s = mod(uTime * uSpeed + aPhase * L, L);
+  float s;
+  // (MasterTalk, 7 Dec) the buffer holds what HLT1 kept: those packets slow to uBufK of the speed between uBufA and
+  // uBufB (the disc's span), so they gather there and wait, then go on to the second gate at full speed. Each such
+  // packet's cycle is longer by the time it waits; the others run as before.
+  if (aKeep1 > 0.5 && uBufB > uBufA) {
+    float a = uBufA - uFrom, w = uBufB - uBufA, slow = w / uBufK - w, Lt = L + slow;
+    float st = mod(uTime * uSpeed + aPhase * Lt, Lt);
+    s = st < a ? st : (st < a + w / uBufK ? a + (st - a) * uBufK : st - slow);
+  } else {
+    s = mod(uTime * uSpeed + aPhase * L, L);
+  }
   float x = uFrom + s;
   vec3 p = vec3(x, 0.0, 0.0) + aOff;
   float a = uAlpha * uShow * smoothstep(0.0, 2.0, s) * (1.0 - smoothstep(L - 3.0, L, s));
@@ -102,6 +112,9 @@ function buildStream(o, ctx) {
   const mat = material(STREAM_VERT, {
     ...shared, uFrom: { value: o.from }, uTo: { value: o.to }, uSpeed: { value: o.speed ?? 7 },
     uG1: { value: gates[0] }, uG2: { value: gates[1] ?? 1e6 }, uSize: { value: o.size ?? 0.9 }, uAlpha: { value: o.alpha ?? 0.5 }, uColor: { value: color },
+    // (7 Dec) the buffer's hold: `buffer.hold` units either side of its middle, `buffer.slow` the speed there (0 or no buffer: none)
+    uBufA: { value: o.buffer?.slow ? o.buffer.at - (o.buffer.hold ?? 2) : 0 }, uBufB: { value: o.buffer?.slow ? o.buffer.at + (o.buffer.hold ?? 2) : 0 },
+    uBufK: { value: Math.max(0.01, o.buffer?.slow ?? 1) },
   })
   const u = mat.uniforms
   {

@@ -54,7 +54,7 @@ import { installPentaquark } from './pentaquark.js'
 // (<HeartCue>), the grains' landing ticks (<FillTicks>)
 import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
 import { installInteriors } from './interiors.js'
-import Dalitz3D from './Dalitz3D.vue'
+// import Dalitz3D from './Dalitz3D.vue'   // (7 Dec) the Dalitz plot's slide cut (decision 87); the file stays in git, unregistered
 import ClipLoop from './ClipLoop.vue'
 import EndDrift from './EndDrift.vue'
 import AtClipEnd from './AtClipEnd.vue'
@@ -63,6 +63,7 @@ import HeartCue from './HeartCue.vue'
 import BlackDip from './BlackDip.vue'   // a fade through black for a change of place inside the world (Act 5, the Close)
 import Drone from './Drone.vue'   // Act 5's held drone (Innoday's, on ctx.audio(): setup/sfx.js)
 import FillTicks from './FillTicks.vue'
+import ClickPose from './ClickPose.vue'   // (7 Dec) a camera move on a click (the merged trigger slide)
 import EVENT_LB from './data/event-lb.json'
 
 // The MasterTalk's pieces, registered before the stage boots: the histogram
@@ -107,7 +108,6 @@ export default ({ app, router }) => {
   app.component('FunnelMorph', FunnelMorph)
   app.component('DownbeatCue', DownbeatCue)
   app.component('CrossingCue', CrossingCue)
-  app.component('Dalitz3D', Dalitz3D)
   app.component('ClipLoop', ClipLoop)
   app.component('EndDrift', EndDrift)
   app.component('AtClipEnd', AtClipEnd)
@@ -116,4 +116,5 @@ export default ({ app, router }) => {
   app.component('Drone', Drone)
   app.component('BlackDip', BlackDip)
   app.component('FillTicks', FillTicks)
+  app.component('ClickPose', ClickPose)
 }

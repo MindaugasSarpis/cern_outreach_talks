@@ -1,5 +1,6 @@
 <script setup>
-import { onSlideEnter, useSlideContext } from '@slidev/client'
+import { watch } from 'vue'
+import { onSlideEnter, useSlideContext, useNav } from '@slidev/client'
 import { setClock } from './clock.js'
 
 // <Clock :from="-25" :to="0" unit="ns" :run="20" />, <Clock :keys="[[0, -25], [1.5, 0]]" unit="ns" />,
@@ -15,12 +16,25 @@ const props = defineProps({
   digits: { type: Number, default: 0 },
   off: { type: Boolean, default: false },
   keys: { type: Array, default: null },
+  // (7 Dec) `click`: set from that click of the slide on, not on its arrival (the merged trigger slide: ms for HLT1,
+  // then hours for HLT2 on its click)
+  click: { type: Number, default: 0 },
 })
-const { $renderContext } = useSlideContext()
+const { $renderContext, $page } = useSlideContext()
+const nav = useNav()
+const steering = () => ['slide', 'presenter'].includes($renderContext?.value)
+const set = () => setClock({ ...props, to: props.to ?? props.from })
 onSlideEnter(() => {
-  if (!['slide', 'presenter'].includes($renderContext?.value)) return
-  setClock({ ...props, to: props.to ?? props.from })
+  if (!steering()) return
+  if (props.click > 0 && (nav.clicks?.value || 0) < props.click) return
+  set()
 })
+if (props.click > 0) {
+  watch(() => [nav.currentSlideNo?.value, nav.clicks?.value], ([n, k], old) => {
+    if (!steering() || n !== ($page?.value ?? $page)) return
+    if ((k || 0) >= props.click && (old?.[1] || 0) < props.click && old?.[0] === n) set()
+  })
+}
 </script>
 
 <template><span class="clock-step" aria-hidden="true" /></template>

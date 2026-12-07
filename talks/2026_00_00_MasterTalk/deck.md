@@ -45,7 +45,7 @@ htmlAttrs:
 duration: 90min           # the seminar (design, 3 Dec)
 sources: notes
 layout: default
-steps: { crossing: 0 }   # (Act 3) for stage:check's count only: the collision (`crossing`, 82 624 grains) draws nothing until slide 12 starts it on its own bus (components/lhc-opening/bus.js); slide 12 declares `crossing: 1` (as decision 25's funnel)
+steps: { crossing: 0 }   # (Act 3) for stage:check's count only: the collision (`crossing`, 82 624 grains) draws nothing until the beam pipe's slide (11 since 7 Dec) starts it on its own bus (components/lhc-opening/bus.js); that slide declares `crossing: 1` (as decision 25's funnel)
 space: { path: [[0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]], sway: 0, dim: 0, ambient: 0, hum: false }   # the takeover's pose from the first frame (Karjera's frame: the web, the funnel and the morph line up); the world black: "no blue in the back"
 ---
 
@@ -304,13 +304,13 @@ Picture: the two ways quarks make particles: a quark and an antiquark (a meson, 
 
 ---
 transition: fade   # 10 → 11: a fade through black, a real change of place (storyboard FB: from inside a proton to Geneva)
-space: { path: [[3, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to slide 12's first pose, inside the beam pipe looking along it
+space: { path: [[3, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to the beam pipe slide's first pose, inside the beam pipe looking along it
 steps: { meson: 0, baryon: 0, det: 0, globe: 0 }
 ---
 
 <!-- ACT 3, "The machine" (notes/storyboard-v2.md beat 3.1; built 4 Dec, "Built (Act 3)"): act3_way_in.mp4, one clip (33.2 s, videos/clips/way_in.sh) with its joins inside it: CERN from above and the LHC ring drawn over the fields (CERN's own names on it), a zoom-dissolve at LHCb's point into the real tunnel, a zoom-dissolve at the tunnel's vanishing point into CERN's dipole cutaway, which ends square on one beam pipe; the camera goes on into its bore until its dark fills the frame and fades to black. Silent; „Age of Wonder“'s middle (Act 3's bed, wonder_act3.m4a) starts on the press. No advance-on-end: the black waits for the press. -->
 <VideoPlayer src="act3_way_in.mp4" muted :controls="false" />
-<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so Act 2's Starfire (slide 10) went on under Act 3 (the walk, 4 Dec); with clip-at 0 the entry fades the other track out (1.2 s) and starts this one inside the press (rc.7) -->
+<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so Act 2's Starfire (the recipes' slide) went on under Act 3 (the walk, 4 Dec); with clip-at 0 the entry fades the other track out (1.2 s) and starts this one inside the press (rc.7) -->
 <Clock off />
 
 <div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s); time codes read off the clip's frames -->
@@ -370,7 +370,7 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  rate: 0         # world and camera held where slide 12 left them, until <CrossingCue> lets them go on the music
+  rate: 0         # world and camera held where the beam pipe's slide left them, until <CrossingCue> lets them go on the music
   cameraRate: 0
   path:   # the pilot's crossing (18 Oct), its seconds now from the release (the crossing at 1.5 s, on a downbeat)
     - [0, { at: [0, -400.55, 0], dist: 5.5, yaw: 0, pitch: 4 }]
@@ -408,7 +408,7 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  path:   # from where slide 13 left the camera, back through the detector as its parts light, to the whole of it with the cavern's floor and a person at the muon wall's foot; then a slow turn toward side on
+  path:   # from where the crossing's slide left the camera, back through the detector as its parts light, to the whole of it with the cavern's floor and a person at the muon wall's foot; then a slow turn toward side on
     - [0, { at: [3.4, -400.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
     - [8, { at: [9, -401.2, 0], dist: 20, yaw: -26, pitch: 12 }]
     - [16, { at: [11.5, -401.5, 0], dist: 27, yaw: -20, pitch: 9 }]
@@ -466,7 +466,7 @@ space:
 steps: { crossing: 0, det: 2, data: 1, grid: 0, scale: 0, 'scale:labels': 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, globe: 0 }   # (Act 4) the collision's own tracks fade (<Crossing stop>): its hits stay lit in the detector (det 2), and leave it as the stream
 ---
 
-<!-- ACT 4, "The answer" (notes/storyboard-v2.md beat 4.1; built 4 Dec, "Built (Act 4)"): subject continuity from slide 16's reel, which ends on the detector: the world stands at the same whole detector (pose `lhcb`). The grains our tracks passed through turn white, the rest dims, and the hits leave downstream as the first packet of the stream (setup/route.js `stream`, the pilot's station 5, moved 9 units downstream for the detector's true proportions). Act 4's bed starts inside the press: `starfire_bed_b.m4a`, a later section of the Starfire bed (videos/music/starfire_act4.py), so Act 2's opening does not repeat. -->
+<!-- ACT 4, "The answer" (notes/storyboard-v2.md beat 4.1; built 4 Dec, "Built (Act 4)"): subject continuity from the reel on the slide before, which ends on the detector: the world stands at the same whole detector (pose `lhcb`). The grains our tracks passed through turn white, the rest dims, and the hits leave downstream as the first packet of the stream (setup/route.js `stream`, the pilot's station 5, moved 9 units downstream for the detector's true proportions). Act 4's bed starts inside the press: `starfire_bed_b.m4a`, a later section of the Starfire bed (videos/music/starfire_act4.py), so Act 2's opening does not repeat. -->
 <Crossing name="crossing" stop />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
 <Clock :from="1" :to="900" :run="105" unit="µs" />
@@ -478,72 +478,37 @@ steps: { crossing: 0, det: 2, data: 1, grid: 0, scale: 0, 'scale:labels': 0, th1
 <!-- facts: lhcb-run3-readout-4tbs -->
 
 <!--
-Picture: the whole detector as slide 16's reel left it; our collision's hits white, the rest dimming; the camera moves downstream as the hits leave the detector, the stream of crossings behind them. The clock runs in µs without stopping on a value (no public source gives the readout's latency).
+Picture: the whole detector as the reel left it; our collision's hits white, the rest dimming; the camera moves downstream as the hits leave the detector, the stream of crossings behind them. The clock runs in µs without stopping on a value (no public source gives the readout's latency).
 Source: LHCb, EPJ Web Conf. 251 (2021) 04009 (4 TB/s on average in Run 3, the whole detector read out for every crossing).
 
 (~2 min)
 -->
 
 ---
-space:
-  dim: 0
-  ambient: 0
-  hum: false
-  sway: 0
-  path:
-    - [0, { at: [21, -402, 0], dist: 18, yaw: -40, pitch: 10 }]
-    - [4, { at: [39, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
+clicks: 1
+space: { at: hlt1, flight: 3.5, sway: 0, dim: 0, ambient: 0, hum: false }   # (7 Dec) in close behind our packet as it glides to the first gate (the glide 3.5 s, the flight 3.5 s); on the click <ClickPose> follows it through the buffer and the second gate (named poses `hlt1`, `hlt2`, space.json)
 steps: { crossing: 0, det: 0, data: 2, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
 ---
 
-<!-- Beat 4.2, the pilot's station 6: HLT1, the first cut. At the gate the crossings burst into dust, about one in thirty passes, and ours (the white packet) stays lit just past it. -->
+<!-- Beats 4.2 and 4.3, the pilot's stations 6 and 7, one slide since 7 Dec (the same gesture twice): HLT1, the first cut: at the gate the crossings burst into dust, about one in thirty passes, and ours (the white packet) stays lit just past it, the camera close behind it. Click: the second step, ours glides on into the buffer (the disc round the lane, where the packets HLT1 kept slow down and gather: route.js `buffer.slow`) and through HLT2, the second gate; the camera follows it (<ClickPose>) and the clock turns from ms to hours. One number on screen. -->
+<StageSteps :clicks="{ 1: { data: 3 } }" />
+<ClickPose :at="1" pose="hlt2" :flight="3.5" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />   <!-- re-arms Act 4's bed when stepped back into from a later act (as Act 2's slides do) -->
 <Clock :from="1" :to="900" :run="120" unit="ms" />
+<Clock :click="1" :from="1" :to="48" :run="110" unit="h" />
 
-<div class="nums" style="--d1: 5.5s; --d2: 6.7s">
-  <p><b>500</b><span>GPUs</span></p>
+<div class="nums" style="--d1: 5s">
   <p><b>30 → 1</b><span>MHz</span></p>
 </div>
 
-<!-- facts: lhcb-hlt1-500-cards-89khz, lhcb-run3-hlt1-1mhz-out, lhcb-hlt1-30mhz -->
+<!-- facts: lhcb-hlt1-500-cards-89khz, lhcb-run3-hlt1-1mhz-out, lhcb-hlt1-30mhz, lhcb-trigger-5tbs-10gbs, lhcb-buffer-80-hours, lhcb-upgrade1-trigger -->
 
 <!--
-Picture: the stream of crossings through the first gate; most burst into dust, ours passes. The clock runs on in ms.
-Sources: arXiv:2606.14480 (about 500 GPU cards in HLT1); arXiv:2408.03881 (HLT1 output about 1 MHz); LHCb Starterkit (30 MHz of non-empty crossings).
+Picture: the stream of crossings through the first gate; most burst into dust, ours passes, the camera just behind it. The clock runs on in ms. Click: the survivors gather in the disk buffer, then the second gate; ours passes again. The clock turns to hours: the final decision comes hours to days later. Said, not shown (7 Dec, one number a slide): about 500 GPU cards run HLT1; the buffer holds 30 PB, about 80 hours of HLT1's output (a capacity, not a wait); 10 GB/s go to storage.
+Sources: arXiv:2606.14480 (about 500 GPU cards in HLT1); arXiv:2408.03881 (HLT1 output about 1 MHz); LHCb Starterkit (30 MHz of non-empty crossings); arXiv:2412.05041 (30 PB buffer, 10 GB/s to storage, one byte in 500; hours to days); arXiv:2305.10515 (80 hours at 1 MHz).
 
-(~2 min)
--->
-
----
-space:
-  dim: 0
-  ambient: 0
-  hum: false
-  sway: 0
-  path:
-    - [0, { at: [39, -401.5, 0], dist: 10, yaw: -35, pitch: 8 }]
-    - [5, { at: [65.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
-steps: { crossing: 0, det: 0, data: 3, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
----
-
-<!-- Beat 4.3, the pilot's station 7: the buffer (the disc round the lane) and HLT2, the second cut, the same gesture as the first. -->
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
-<Clock :from="1" :to="48" :run="110" unit="h" />
-
-<div class="nums" style="--d1: 6s; --d2: 7.2s">
-  <p><b>30</b><span>PB</span></p>
-  <p><b>10</b><span>GB/s</span></p>
-</div>
-
-<!-- facts: lhcb-trigger-5tbs-10gbs, lhcb-buffer-80-hours, lhcb-upgrade1-trigger -->
-
-<!--
-Picture: the survivors wait in the disk buffer, then the second gate; ours passes again. The clock turns to hours: the final decision comes hours to days later. The buffer holds about 80 hours of HLT1's output (a capacity, not a wait), said, not shown: beside a clock in hours it would read as a wait (Decisions).
-Sources: arXiv:2412.05041 (30 PB buffer, 10 GB/s to storage, one byte in 500; hours to days); arXiv:2305.10515 (80 hours at 1 MHz).
-
-(~2 min)
+(~3.5 min)
 -->
 
 ---
@@ -553,28 +518,26 @@ space:
   ambient: 0.06
   hum: false
   sway: 0
-  path:
-    - [0, { at: [65.5, -401.5, 0], dist: 17, yaw: -40, pitch: 12 }]
+  path:   # (7 Dec) no key at 0: the camera flies on from wherever the trigger slide's click left it (pose `hlt2`), after our packet to the store
     - [3.5, { at: [104, -400, 0], dist: 12, yaw: -36, pitch: 12 }]
     - [8, { at: [127, -404.5, 0], dist: 30, yaw: -30, pitch: 18 }]
 steps: { crossing: 0, det: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
 ---
 
-<!-- Beat 4.4, the pilot's station 8: the stream ends in CERN's store (data 4); the 42 countries' sites and their threads (grid 2, click 1); the thread to Vilnius turns white (grid 3, click 2). -->
+<!-- Beat 4.4, the pilot's station 8: the stream ends in CERN's store (data 4); the 42 countries' sites and their threads (grid 2, click 1; their number said, not shown since 7 Dec: one number a slide); the thread to Vilnius turns white (grid 3, click 2). The clock: off (7 Dec; it ran 0 → 11 years here, passing "5 years" while the data had only reached the grid; the 11 years stand on the open-data slide, where they belong: recorded 2012, released 2023). -->
 <StageSteps :set="{ data: 4, grid: 1 }" :clicks="{ 1: { grid: 2 }, 2: { grid: 3 } }" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
-<Clock :keys="[[0, 0], [25, 11]]" unit="years" />
+<Clock off />
 
-<div class="nums" style="--d1: 8.5s; --d2: 0.4s">
+<div class="nums" style="--d1: 8.5s">
   <p><b>1</b><span>EB</span></p>
-  <p v-click="1"><b>170</b><span>sites</span></p>
 </div>
 
 <!-- facts: cern-exabyte, cern-wlcg, lhcb-open-data -->
 
 <!--
-Picture: the store gathers as the stream ends in it; click 1, the sites and their threads; click 2, the thread to Vilnius white. The clock turns to years: recorded 2012, released 2023 (11 years). "1 EB" is all of CERN's stored LHC data, not LHCb's alone.
+Picture: the store gathers as the stream ends in it; click 1, the sites and their threads (over 170 sites, said); click 2, the thread to Vilnius white. "1 EB" is all of CERN's stored LHC data, not LHCb's alone.
 Sources: home.cern, December 2025 (one exabyte); home.cern, the Worldwide LHC Computing Grid (over 170 sites in 42 countries).
 
 (~2.5 min)
@@ -598,7 +561,7 @@ steps: { crossing: 0, det: 0, data: 0, grid: 3, th1: 0, th2: 0, pq5: 0, pqcc: 0,
 <StageSteps :set="{ scale: [0, 1], 'scale:labels': 1 }" />   <!-- the piles' steps as lists go through <StageSteps> (the frontmatter's `steps:` showed the label but gathered no pile in the walk) -->
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
-<Clock off />
+<Clock :from="11" unit="years" />   <!-- (7 Dec) the running clock's last value: our 2012 collision, released with Run 1 in December 2023 -->
 
 <div class="nums" style="--d1: 11s">
   <p><b><Count name="open" :from="0" :to="800" :delay="11000" /></b><span>TB</span></p>
@@ -608,39 +571,13 @@ steps: { crossing: 0, det: 0, data: 0, grid: 3, th1: 0, th2: 0, pq5: 0, pqcc: 0,
 
 <!--
 Picture: from the grid the camera comes in close on one sphere, a terabyte, then draws back to the pile of 800 such spheres: LHCb's whole Run 1 data, opened to anyone in December 2023, the data our 2012 collision is in. Sources differ on its volume (800 TB official; 900 TB reconstructed; over 1 PB with everything): the screen shows 800 TB.
-Source: LHCb, "LHCb releases the entire Run 1 dataset", 20 December 2023 (about 800 TB).
+Source: LHCb, "LHCb releases the entire Run 1 dataset", 20 December 2023 (about 800 TB). The clock: 11 years, our collision's 2012 to the release in 2023.
 
 (~2 min)
 -->
 
 ---
-clicks: 2
-space: { at: [260, -409.6, 0], dist: 19.8, yaw: 0, pitch: 3, sway: 0.4, dim: 0.05, ambient: 0, flight: 5 }   # the trial station beside the store (Karjera's pose, moved)
-steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, 'scale:labels': 0, pq5: 0, pqcc: 0, inside: 0 }
----
-
-<!-- Beat 4.6, how you know (Užsikrauk karjerai's trial, 8f8eef8^): 140 dots in four days make a bump (th1); click 1 lights its bin; click 2, 3 500 dots in 100 days (th2): the bump is gone. Each grain's landing a tiny tick (<FillTicks>, Karjera's DataSfx's data voice on the stage's output). -->
-<StageSteps :set="{ th1: 1, th2: 0 }" :clicks="{ 1: { th1: 2 }, 2: { th1: 0, th2: 1 } }" />
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" start resync tail="audio/starfire_bed_b.m4a" />
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" :clip-at="0" />
-<FillTicks name="th1" :n="140" />
-<FillTicks name="th2" :n="350" :gain="0.06" />
-<Clock off />
-
-<AfterFlight :delay="4.6"><div v-click.hide="2" class="nums" style="--d1: 0s"><p><FillClock name="th1" :to="4" unit="day,days" :fill="7" /></p></div></AfterFlight>
-<div v-click="2" class="nums" style="--d1: 0.6s"><p><FillClock name="th2" :to="100" unit="day,days" :at="2" :delay="0.6" :fill="12" /></p></div>
-
-<!-- facts: particle-decay-reconstructed-mass, theta-toy-140-entries, chance-bumps-shrink-with-data, poisson-fluctuation-sqrt-n, theta-plus-2003-false-alarm, theta-plus-leps-japan-19-events, theta-plus-clas-2006-null -->
-
-<!--
-Picture: a toy mass plot fills grain by grain as its days tick (140 entries, 4 days); click 1 lights the bump's bin; click 2 empties it and a second plot fills with 3 500 entries in 100 days, flat where the bump was. The toy is shaped on the Θ⁺ of 2003 (LEPS, 19 events), which later data (CLAS, 2006) did not confirm. This slide introduces the mass plot the 2019 peaks are read on (slide 24).
-Sources: the facts above (Karjera's notes hold the toy's construction).
-
-(~2 min)
--->
-
----
-space: { at: paper, dim: 0.06, ambient: 0, flight: 5 }   # Tokyo's slide 7, the paper station moved beside the trial
+space: { at: paper, dim: 0.06, ambient: 0, flight: 5 }   # Tokyo's slide 7, the paper station beside the store (7 Dec: x 260, before the trial)
 steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 1, pqcc: 0, inside: 0 }
 ---
 
@@ -663,7 +600,33 @@ Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). T
 -->
 
 ---
-space: { path: [[3, { at: pq }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to the pentaquark's pose (slide 26)
+clicks: 2
+space: { at: [310, -409.6, 0], dist: 19.8, yaw: 0, pitch: 3, sway: 0.4, dim: 0.05, ambient: 0, flight: 5 }   # the trial station beside the store (Karjera's pose, moved; 7 Dec: after the papers, at x 310, the papers' old place)
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, 'scale:labels': 0, pq5: 0, pqcc: 0, inside: 0 }
+---
+
+<!-- Beat 4.6, how you know (Užsikrauk karjerai's trial, 8f8eef8^; since 7 Dec after 1964 and before the 2019 peaks, modelled on 2003's Θ⁺: a bump that went away with more data): 140 dots in four days make a bump (th1); click 1 lights its bin; click 2, 3 500 dots in 100 days (th2): the bump is gone. Each grain's landing a tiny tick (<FillTicks>, Karjera's DataSfx's data voice on the stage's output). -->
+<StageSteps :set="{ th1: 1, th2: 0 }" :clicks="{ 1: { th1: 2 }, 2: { th1: 0, th2: 1 } }" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" start resync tail="audio/starfire_bed_b.m4a" />
+<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.26" :clip-at="0" />
+<FillTicks name="th1" :n="140" />
+<FillTicks name="th2" :n="350" :gain="0.06" />
+<Clock off />
+
+<AfterFlight :delay="4.6"><div v-click.hide="2" class="nums" style="--d1: 0s"><p><FillClock name="th1" :to="4" unit="day,days" :fill="7" /></p></div></AfterFlight>
+<div v-click="2" class="nums" style="--d1: 0.6s"><p><FillClock name="th2" :to="100" unit="day,days" :at="2" :delay="0.6" :fill="12" /></p></div>
+
+<!-- facts: particle-decay-reconstructed-mass, theta-toy-140-entries, chance-bumps-shrink-with-data, poisson-fluctuation-sqrt-n, theta-plus-2003-false-alarm, theta-plus-leps-japan-19-events, theta-plus-clas-2006-null -->
+
+<!--
+Picture: a toy mass plot fills grain by grain as its days tick (140 entries, 4 days); click 1 lights the bump's bin; click 2 empties it and a second plot fills with 3 500 entries in 100 days, flat where the bump was. The toy is shaped on the Θ⁺ of 2003 (LEPS, 19 events), which later data (CLAS, 2006) did not confirm. This slide introduces the mass plot the 2019 peaks are read on (the next slide).
+Sources: the facts above (Karjera's notes hold the toy's construction).
+
+(~2 min)
+-->
+
+---
+space: { path: [[3, { at: pq }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world black under the clip; the camera cut, unseen, to the pentaquark's pose (the next slide)
 steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
 ---
 
@@ -690,33 +653,12 @@ Sources: LHCb, PRL 122 (2019) 222001 (Pc(4312)⁺ at 7.3σ; 246 000 Λb⁰ → J
 -->
 
 ---
-transition: fade
-space: { at: pq, sway: 0, dim: 1, ambient: 0, hum: false }   # the world dark behind the plot's own canvas
-steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
----
-
-<!-- Beat 4.9: the same 2019 decays as a Dalitz plot built up in 3D (Tokyo's <Dalitz3D>, its own canvas over the dark world: decision 50): seen from above the candidates fall in, then it tilts, the columns rise to their counts, the P_c bands light with their names, and it turns. The page fades from the histogram's loop to it: two plots of the same decays. -->
-<Dalitz3D />
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
-<StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
-<Clock off />
-
-<!-- facts: lhcb-pentaquark-2019 -->
-
-<!--
-Picture: each 2019 candidate a point placed by two masses squared (GeV², on both axes: across the kaon with the proton, up the J/ψ with the proton); the tall ridge is the Λ(1520); the band across, P_c(4440)⁺ and P_c(4457)⁺, the fainter band below P_c(4312)⁺, lit toward white where m(K⁻p) > 1.9 GeV (colour only: every height is its count). The speaker introduces the plot's two axes as it builds (talk-quality, rigour).
-Source: LHCb, PRL 122 (2019) 222001, the Dalitz-plot figure (CC BY 4.0), digitised into 200 × 200 cells (counts approximate: ~252 000 against ~246 000), shown as 100 × 100 columns, height √count.
-
-(~2.5 min)
--->
-
----
-transition: fade
+transition: fade   # (7 Dec, the Dalitz plot cut) the page fades from the 2019 spectrum's loop to the world: a change of place, from the plot to the particle
 space: { at: pq, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark close up, above the three interiors (out of frame below)
 steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 1, inside: 1 }
 ---
 
-<!-- Beat 4.10: the pentaquark close up (Tokyo's cover particle, `pentaquark-cc`, u u d c c̄ in colour charge, its quarks moving inside it) gathers as the Dalitz plot dissolves; four heartbeats on the bed's beats (<HeartCue>: the first on a heard downbeat ≥ 4 s in, then 2, 2 and 4 beats later), Act 4's last accent. -->
+<!-- Beat 4.10: the pentaquark close up (Tokyo's cover particle, `pentaquark-cc`, u u d c c̄ in colour charge, its quarks moving inside it) gathers as the 2019 spectrum's loop fades (7 Dec: the Dalitz plot between them cut); four heartbeats on the bed's beats (<HeartCue>: the first on a heard downbeat ≥ 4 s in, then 2, 2 and 4 beats later), Act 4's last accent. -->
 <HeartCue />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" start resync tail="audio/starfire_bed_b.m4a" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
@@ -775,7 +717,7 @@ space:
   hum: false
   sway: 0.5
   path:
-    - [0.6, { at: [380, -412.2, 0], dist: 18.5, yaw: 360, pitch: 28 }]   # slide 27's last pose, held while the picture goes to black (<BlackDip>)
+    - [0.6, { at: [380, -412.2, 0], dist: 18.5, yaw: 360, pitch: 28 }]   # the interiors' slide's last pose, held while the picture goes to black (<BlackDip>)
     - [1.5, { at: [500, -411.5, 0], dist: 38, yaw: -20, pitch: 50 }]    # unseen, under the black: CERN's ring (station gave)
     - [40, { at: [500, -411.5, 0], dist: 34, yaw: 25, pitch: 42 }]      # a slow turn above the ring and its six strands
 steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, lhcring: 1, gweb: 1, gtouch: 1, ghadron: 1, gpet: 1, gwr: 1, gcold: 1 }
@@ -956,7 +898,7 @@ space:
   ambient: 0
   hum: false
   path:
-    - [0.6, { at: [500, -410.5, 0], dist: 32, yaw: -60, pitch: 80 }]   # slide 34's last pose, held while the picture goes to black (<BlackDip>)
+    - [0.6, { at: [500, -410.5, 0], dist: 32, yaw: -60, pitch: 80 }]   # the inventions' overview's last pose, held while the picture goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]                # unseen, under the black: before the globe, which hangs 40 units above the Europe map (station `globe`, 7 Dec)
     - [6, { at: globe, dist: 13, yaw: 0, pitch: 0 }]                    # in to the globe as it forms, Europe at its middle
     - [60, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]

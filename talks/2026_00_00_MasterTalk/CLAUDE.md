@@ -966,6 +966,29 @@ The owner's decisions, dated, newest last.
       the globe a separate object above the map (not Europe's grains turning into the map: the globe is 3.8 units
       across, the map's Europe about 40). Alternative: a scaled globe whose Europe lands on the map (90 units radius,
       grain sizes and spin to retune): more than this pass. Undo: aec58ce (deck slides 15, 36; space.json `globe`).
+  85. (B5) Act 4's order: 1964 (19) → "how you know" (20) → the 2019 peaks (21). The toy already reads as 2003's Θ⁺: a
+      bump in 140 entries over 4 days (LEPS-like, 19 events), gone in 3 500 entries over 100 days; its notes now point at
+      the next slide. The stations `paper` and `trial` swapped places (paper x 260, trial x 310, as decision 48 moved
+      them), so the camera keeps going forward: store → papers → trial → (black) → the clip. Alternative: keep the
+      stations and fly back 50 units. Undo: 9d38478 (deck slides 19–20, space.json `paper`, `trial`).
+  86. (B6) The data chain, one number a slide: 4 TB/s (15), 30 → 1 MHz (16), 1 EB (17), 800 TB (18). HLT1 and the
+      buffer with HLT2 are one slide (16, `clicks: 1`): the camera flies in close behind our packet as it glides to the
+      first gate (named pose `hlt1`, dist 5; was dist 10 from the side), and on the click `<ClickPose>` (new,
+      setup/ClickPose.vue) follows it through the buffer to the second gate (pose `hlt2`, a three-quarter view), while
+      the clock turns from ms to hours (`<Clock :click="1">`, new prop). The buffer now reads as one: the packets HLT1
+      kept slow to 0.06 of the speed across the disc's span (route.js `buffer.slow`, `hold` 2.2 units) and gather there
+      before the second gate. Off the screen, said (the notes keep them): 500 GPUs, 30 PB, 10 GB/s, and the grid's 170
+      sites. The grid's running clock (0 → 11 years over 25 s, "5 years" while the data had only reached the grid) is
+      off; the open data slide shows the clock at 11 years (2012 to the 2023 release). The engine's `space.stops` was
+      not used: a stop hides the slide's layout (the number) and a `path` overrides its pose. Walk: HLT1's gate fills
+      most of the frame with ours white at its middle (was a few pixels), the clock 16 → 46 ms, then 2 → 4 h after the
+      click. Alternative: one timed path through both gates without a click. Undo: 9d38478 (deck slides 16–19,
+      setup/route.js, setup/Clock.vue, space.json `stream`, the poses).
+  87. (B7) The Dalitz plot's slide is cut (one plot of the same decays for this audience): deleted, not hidden (the
+      hidden slides after the credits are the pilot's stations, decision 56). `<Dalitz3D>` is unregistered in
+      setup/main.ts (the file and `public/data/dalitz-2019.json` stay in git). The 2019 spectrum's loop now fades
+      straight into the pentaquark (a page fade: from the plot to the particle). The credits drop "Dalitz plot". Undo:
+      9d38478 (the slide between the peaks and the pentaquark, main.ts).
 
 ## To lift into the engine
 
