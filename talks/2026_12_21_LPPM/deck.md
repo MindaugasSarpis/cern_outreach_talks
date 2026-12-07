@@ -61,3 +61,55 @@ Sources: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources.
 
 (~2.5 min)
 -->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  path:
+    - [0.6, { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2 }]   # the cover's pose, held while the page goes to black (<BlackDip>)
+    - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
+    - [6, { at: globe, dist: 13, yaw: 0, pitch: 0 }]            # in to the globe as it forms, Europe at its middle
+    - [60, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
+steps: { pq: 0, globe: 1 }
+---
+
+<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest (lifted from MasterTalk's globe of institutes, Innoday's builder). MasterTalk's member count is not shown (no numbers on screen). -->
+<BlackDip />
+
+<!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute -->
+
+<!--
+Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the last and brightest; coastlines and land from Natural Earth.
+Sources: T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112 institutes, 28 countries); the LHCb Collaboration Board, 2 Sept 2024 (Vilnius University accepted); LHCb's report to the RRB, April 2025.
+
+(~1.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # held on the globe under the black, then LHCb lit part by part; the cavern's floor and a person at the muon wall's foot; a slow turn toward side on
+    - [0.6, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
+    - [1.5, { at: [403.4, -0.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
+    - [8, { at: [409, -1.2, 0], dist: 20, yaw: -26, pitch: 12 }]
+    - [16, { at: [411.5, -1.5, 0], dist: 27, yaw: -20, pitch: 9 }]
+    - [70, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+steps: { globe: 0, det: 1 }
+---
+
+<!-- LHCb in its real geometry (the kit's lhcb plugin, `src: lhcb-dense`, true proportions, scale 1.2), the cavern's floor, the cradles, and a 1.83 m person in grains at the muon wall's foot (lifted from MasterTalk's LHCb in its cavern, without its collision, clock and music). A change of place from the globe: a fade through black. -->
+<BlackDip />
+
+<!-- facts: lhcb-collaboration-sep-2026 -->
+
+<!--
+Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoenix), coloured by sub-detector; the person is 1.83 m tall. MasterTalk's 100 m and 18.8 m are not shown (no numbers on screen).
+Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem.
+
+(~1.5 min)
+-->
