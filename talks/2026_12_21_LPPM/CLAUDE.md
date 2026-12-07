@@ -1,0 +1,93 @@
+# LHCb Week and the LHCb Vilnius group (talks/2026_12_21_LPPM)
+
+The notes for this talk. Sessions read this file first, then the root
+CLAUDE.md. Keep it current: Status after each deploy, Decisions as the owner
+makes them, Figures as they are checked. The repo is public: private context
+(mail, contacts, drafts the owner shared) goes to
+~/.local/share/outreach_talks/briefs/lppm.md, never here.
+
+## Brief
+
+- Event: the Sixth Lithuanian Particle Physics Meeting (LPPM2026), https://indico.cern.ch/e/LPPM2026.
+  The programme has short overviews of the Lithuanian particle physics consortium, LHCb Week in
+  Vilnius and Lithuania's bid for full CERN membership (its own slot), and short scientific talks.
+- Date and slot: Mon 2026-12-21, afternoon session; talk ~15 min (questions in or out: asked).
+- Venue and screen: room D401, NFTMC (Saulėtekio al. 3, Vilnius), hybrid with remote participants
+  on Zoom. Default: the web deck on the room's Windows PC, shared to Zoom; 16:9.
+- Audience: particle physicists with Lithuanian connections, undergraduates to professors. They
+  know the physics; the talk tells the community story (LHCb Week, the group).
+- Language: English for slides and notes (`lang: en`); chat with the owner in English.
+- The owner's ask (7 Dec): introduce LHCb Week and the LHCb Vilnius group, a short talk of
+  ~15 min, "not too many numbers".
+- Look: slidev-addon-stage on toolkit v1.0.0-rc.7 (rc.8 to follow); palette classic. Few
+  slides, each a picture with at most one number; one flow, no dust or pixel transitions.
+- Over Zoom: light music and clips; a static PDF and the venue zip as fallbacks (LDFK, 2 Dec:
+  Teams sharing lagged and echoed).
+- Reuse, with provenance, never editing the other talks' directories: Innoday's LHCb point
+  cloud with the 1.83 m person; the globe of LHCb institutes with Vilnius last (`setup/globe.js`);
+  Karjera's road round Europe to Vilnius; the SciFi module and `lis_flag_50.mp4`; LDFK's LHCb
+  Week stills (`lw_*.jpg`) and group portraits (`public/team/`).
+- Facts bank, first: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources (the attendance
+  forecasts disagree), lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-vilnius-racz,
+  lhcb-vilnius-scifi-lis, lhcb-vilnius-students, lhcb-vilnius-work, lhcb-collaboration-sep-2026.
+- Private context (the invitation, contacts): `~/.local/share/outreach_talks/briefs/lppm.md`.
+
+Open questions (asked 7 Dec 2026; defaults in brackets):
+
+1. Is ~15 min with questions or without? [15 min of talk, questions after]
+2. Room PC or the owner's laptop, and who shares to Zoom? [web deck on the room's Windows PC,
+   shared from it; the zip on a stick, the PDF as the last fallback]
+3. Which LHCb Week photos and which group photos; has each person shown agreed? [LDFK's
+   aftermovie stills and the portraits LDFK used, if the owner confirms consent]
+4. Anything on the CERN membership bid? [nothing: it has its own slot; at most one line
+   pointing to it]
+5. The one thing to leave with? [Vilnius is now an LHCb institute with a young group that
+   hosted LHCb Week; students can join]
+6. Music: one bed, or silent over Zoom? [silent in the deck, one short clip with sound at most]
+
+## Status
+
+- Branch `talk/lppm`, worktree `.claude/worktrees/lppm` (`pnpm talk open lppm`)
+- URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_21_LPPM/
+- 7 Dec 2026: scaffolded (`pnpm talk new`, stage, classic), pinned to v1.0.0-rc.7 (the
+  lockfile keeps the other talks' `path: /packages/stage` keys); `pnpm talk check lppm` ok.
+  Brief filled; the questions above went to the owner. Blocked on the answers. Next: the
+  story brainstorm with the owner, then the outline (`pnpm talk map`). Bump to rc.8 when Home says.
+- Not deployed yet. `pnpm talk deploy` records each deploy in
+  `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
+
+## Arc
+
+One line per slide: what it shows, what is said, how long.
+
+1. Cover:
+
+## Figures
+
+Every number on a slide, with its source. Search the facts bank first
+(`pnpm talk facts search <words>`); cite its ids in the slide notes as
+`<!-- facts: id1, id2 -->`.
+
+| Value | Claim | Source (URL) | Accessed | Fact id | OK / CHECK |
+| ----- | ----- | ------------ | -------- | ------- | ---------- |
+
+## Talk-owned code
+
+Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
+A piece a second talk needs moves to the shared kit instead of being copied.
+
+## Decisions
+
+The owner's decisions, dated, newest last.
+
+- 2026-12-07 (session): toolkit v1.0.0-rc.7, the new engine, as MasterTalk; rc.8 (clip-first
+  loading, a Safari audio unlock) when Home releases it. Undo: `pnpm talk pin lppm <ref>`.
+- 2026-12-07 (session): palette `classic` for the scaffold; open to change in the brainstorm.
+
+## Verify
+
+```bash
+pnpm talk check lppm     # videos:check, stage:check, a build into /tmp/talk-lppm/site
+pnpm talk review lppm    # check, then shots of the changed slides and a contact sheet
+pnpm talk ready lppm     # before the venue: lint --release, check, shots, preflight, venue --dry-run
+```
