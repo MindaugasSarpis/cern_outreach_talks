@@ -940,6 +940,13 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
   after-gather motion (a word out of a collision) and the close's `accel` map as kit forms; the scratch-copy recipe (an older
   deck's slide recorded on its own pin) in the recorder's README.
 
+- 2026-12-07 (owner, through Home): the zoom's nebula in the SpaceEngine recapture is the Pillars of
+  Creation (owner: "Pillars"), not Orion; the recapture is rendered at a fixed 60 fps, which removes the
+  source's judder (its last ~28 s and ~1:49-1:50). Nothing is re-cut until the capture arrives; then
+  `act1_zoom_out.mp4` is cut again under a new name and the two stills (`act1_zoom_first.jpg`,
+  `act1_web_last.jpg`) are re-exported from it. Undo: keep `act1_zoom_out.mp4`.
+- 2026-12-07: the complete seminar deployed as 20ed6dd (Pages run 47799259845): 41 slides, about 81.5 min.
+
 ## Open for the owner
 
 One list (final pass, 4 Dec): every question still open from the act reports, storyboard v2's own five and the items
