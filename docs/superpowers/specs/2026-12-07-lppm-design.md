@@ -33,10 +33,16 @@ excited about LHCb in Lithuania".
 
 ## Constraints
 
-- Delivery: the room machine at NFTMC (Windows PC, GPU unknown), shared to Zoom with "Optimize
-  for video clip" on (the owner: "machine and zoom but optimized for video sharing"). Zoom
-  then favours frame rate over sharpness: slow camera moves and large pictures survive; thin
-  grains and small faces blur.
+- Delivery: the owner's Mac (the owner, 7 Dec: "It will be my mac"), on the room's projector,
+  and the same Mac shares to Zoom with "Optimize for video clip" and "Share sound" on (the
+  owner: "optimized for video sharing"). Zoom then favours frame rate over sharpness: slow
+  camera moves and large pictures survive; thin grains and small faces blur. The Mac runs the
+  world and Zoom's encoder at once, so the world's load is kept under the house budget.
+- The Mac lessons: Chrome, not Safari; the projector's HDMI chosen as the sound output before
+  the deck opens (Licėjus, 2 Dec); `maxBufferWidth: 1920` (Innoday, a Retina laptop); the
+  heaviest slide rehearsed on the Mac from the venue zip, start to end and back, logged in
+  Status (Užsikrauk karjerai, 26 Oct). The only sound is a clip's (a `<video>` element), not
+  Web Audio music, so the Licėjus failure (silent music, clips audible) does not apply.
 - Engine: slidev-addon-stage v1.0.0-rc.7, then rc.8 (clip-first loading, a Safari audio unlock)
   when Home releases it. 16:9, `lang: en`.
 - House rules: pictures and numbers only (here: pictures and names only), the cover's plain
@@ -85,15 +91,16 @@ Only the aftermovie's soundtrack (slide 2). `stage.sound` all off; no `StageSoun
 PC runs Chromium-class browsers anyway). Zoom needs "Share sound" ticked; that goes in the
 venue checklist under Status.
 
-## Zoom and the room machine
+## Zoom and the Mac
 
 - Grain sizes and exposure raised over MasterTalk's where a slide reads as mush in a Zoom-like
   test (a 1280×720, 15–30 fps, ~1.5 Mbps H.264 re-encode of `pnpm talk record`'s MP4s).
 - Camera moves slow and continuous; holds while names are up.
 - Plates for every world slide (`pnpm talk record lppm --plates`), so a machine without WebGL
   still shows the flow.
-- The rehearsal of the heaviest slide (6, LHCb) on the room machine or one like it is logged in
-  Status before the day (house rule, "The show machine").
+- The heaviest slide (6, LHCb, about 450k grains) gets the Mac rehearsal with Zoom sharing on
+  (house rule, "The show machine"); if it stutters, slide 6 becomes a recorded clip of itself
+  (Innoday's `drop` precedent), the default for a heavy slide anyway.
 
 ## Facts
 
@@ -110,6 +117,7 @@ on what the picture is, the sources, and `(~N min)`.
   and photos; nothing on the membership bid; no number on screen; no music but the aftermovie;
   reuse the point cloud, the globe, the road and the SciFi/LIS clip (7 Dec, Brief answers).
 - Approach A, the film first (7 Dec).
+- The presenting machine is his Mac (7 Dec).
 - The aim: the room "very excited about LHCb in Lithuania" (7 Dec).
 
 ## Left to the builder
@@ -117,6 +125,10 @@ on what the picture is, the sources, and `(~N min)`.
 - How the lifted code lands in this talk (copy MasterTalk's `globe.js`, `route.js` and the
   route's data; the `lhcb` plugin is the kit's), and how slide 2's last frame hands to slide 3
   (a hold, then the fade through black).
+- Who is on slide 8 (the session's call, 7 Dec, the owner not having answered): the current
+  members, former members left out, LDFK's 2027 step with Gustė and the empty places kept (with
+  no words on screen they are what says "students can join"); everyone shown agreed as for
+  LDFK, to be confirmed by the owner when he sees the slide.
 - The hex team's layout at 16:9 and its timing; names in English (LDFK's roles were Lithuanian
   and are dropped: names only).
 - Grain sizes, poses and timings for the Zoom test.

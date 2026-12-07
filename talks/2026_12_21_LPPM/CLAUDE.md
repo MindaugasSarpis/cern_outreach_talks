@@ -13,7 +13,7 @@ makes them, Figures as they are checked. The repo is public: private context
   Vilnius and Lithuania's bid for full CERN membership (its own slot), and short scientific talks.
 - Date and slot: Mon 2026-12-21, afternoon session; talk ~15 min (questions in or out: asked).
 - Venue and screen: room D401, NFTMC (Saulėtekio al. 3, Vilnius), hybrid with remote participants
-  on Zoom. Default: the web deck on the room's Windows PC, shared to Zoom; 16:9.
+  on Zoom. The owner's Mac on the projector, sharing to Zoom (optimized for video); 16:9.
 - Audience: particle physicists with Lithuanian connections, undergraduates to professors. They
   know the physics; the talk tells the community story (LHCb Week, the group).
 - Language: English for slides and notes (`lang: en`); chat with the owner in English.
@@ -95,6 +95,11 @@ The owner's decisions, dated, newest last.
   6. No number on screen, at all.
   7. No music; the aftermovie's own soundtrack is the only sound.
   8. Reuse the point cloud, the globe, Karjera's road and the SciFi/LIS clip: yes.
+- 2026-12-07, the owner: the purpose, "just be very excited about lhcb in lithuania"; the story
+  is approach A, the film first (`docs/superpowers/specs/2026-12-07-lppm-design.md`); the
+  presenting machine is his Mac ("It will be my mac").
+- 2026-12-07 (session, the owner not having answered): slide 8 shows the current members, the
+  former ones left out, with LDFK's 2027 step and its empty places. Undo: edit the team list.
 
 ## Verify
 
