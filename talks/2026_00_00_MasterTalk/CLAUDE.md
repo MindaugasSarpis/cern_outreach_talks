@@ -29,7 +29,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   early next year"; "so we have time for iterations" (owner, 3 Dec). Screen
   1920x1080 (design, section 7).
 - How it is built: act by act on engine v1 (toolkit `presentation_tools`, pinned
-  `v1.0.0-rc.6` since 4 Dec): each act's engine pieces and slides together, deployed for
+  `v1.0.0-rc.7` since 4 Dec): each act's engine pieces and slides together, deployed for
   the owner's reaction before the next act (owner, 3 Dec).
 - The acts (design section 4; minutes are targets, about 90 in all):
 
@@ -292,6 +292,11 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   breaking into grains, the credits shown over the loop; uploaded to videos-2026-00-00-mastertalk and linked by
   `videos/venue.json` (decision 78). Then `pnpm talk lint` and `pnpm talk ready`. Next: the owner's reaction ("Open for
   the owner" below), then `pnpm talk deploy mastertalk` under the standing rule.
+
+- 7 Dec: deployed 20ed6dd, the complete seminar (Pages run 47799259845, green; the URL returns 200; a walk of the
+  live deck 1→41 without a failed request): 41 slides, about 81.5 min. Parked on two things from the owner: his
+  review of the deck, and his SpaceEngine recapture of the zoom (decision 80, with its capture brief). Moved on 7 Dec:
+  decision 80 and this line had been filed under "To lift into the engine".
 
 ## Arc
 
@@ -897,6 +902,30 @@ The owner's decisions, dated, newest last.
       content fingerprint after those edits instead of recording 31 plates again for an hour. Check:
       `git diff 9c57cc7 HEAD --stat -- talks/2026_00_00_MasterTalk` lists only CLAUDE.md, venue.json and plates.json.
       Undo: re-record (`pnpm talk record mastertalk --plates`).
+  80. (7 Dec, owner through Home) The zoom's nebula in the SpaceEngine recapture is the Pillars of Creation (owner:
+      "Pillars"), not Orion; the recapture is rendered at a fixed 60 fps, which removes the source's judder (its last
+      ~28 s, 3:45 to the end, where frames advance every 2–3 frames, and ~1:49–1:50). Nothing is re-cut until the
+      capture arrives; then `act1_zoom_out.mp4` is cut again under a new name and the two stills
+      (`act1_zoom_first.jpg`, `act1_web_last.jpg`) are re-exported from its first and last frames. Undo: keep
+      `act1_zoom_out.mp4`.
+      **Capture brief** (sent to the owner on 7 Dec):
+      - Content: the current route from FTMC out to the cosmic web, with a Saturn flyby and the Pillars of Creation
+        (M16, the Eagle Nebula) added. The Google Earth opening stays, with its attribution, as now.
+      - Frame rate: a fixed 60 fps from SpaceEngine's frame-by-frame video export, not a real-time screen capture; no
+        dropped or doubled frames.
+      - Resolution: 1920×1080 at least; a 3840×2160 master is better (the web copy is encoded here).
+      - End frame: the cosmic web, framed like the current cut's last frame (`act1_web_last.jpg`, source frame
+        15 206, 253.433 s), held still for at least the last 2 s. It need not match the old frame exactly: the
+        takeover's still is re-exported from the new clip's last frame.
+      - Timing: the web's first frame about 3:45–3:47 into the edit (now 225.7 s), so „Age of Wonder“'s arrival
+        (piece 230.0 s, offset 3.0 s) lands on it. If the additions move the web later, the music's offset moves
+        with it.
+      - Length: up to about 4:45 (the current cut is 4:13.45, 15 207 frames).
+      - Sound: none in the export; the hum and the music are added here.
+      - Format and name: H.264 MP4 at 50 Mbit/s or more for 1080p, or ProRes 422 HQ `.mov`, named
+        `nftmc_zoom_v2.mp4` (or `.mov`), in the main checkout's `videos/raw/spaceengine/` beside `nftmc_zoom.mp4`
+        (the current raw: HEVC 1920×1080 at 60 fps, 4:27.6, 67 Mbit/s, with an audio track that is not used).
+
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -939,13 +968,6 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
   option); `drone()` held across slides (Innoday's Drone) as a stage sound next to the hum; Karjera's `word` with the
   after-gather motion (a word out of a collision) and the close's `accel` map as kit forms; the scratch-copy recipe (an older
   deck's slide recorded on its own pin) in the recorder's README.
-
-- 2026-12-07 (owner, through Home): the zoom's nebula in the SpaceEngine recapture is the Pillars of
-  Creation (owner: "Pillars"), not Orion; the recapture is rendered at a fixed 60 fps, which removes the
-  source's judder (its last ~28 s and ~1:49-1:50). Nothing is re-cut until the capture arrives; then
-  `act1_zoom_out.mp4` is cut again under a new name and the two stills (`act1_zoom_first.jpg`,
-  `act1_web_last.jpg`) are re-exported from it. Undo: keep `act1_zoom_out.mp4`.
-- 2026-12-07: the complete seminar deployed as 20ed6dd (Pages run 47799259845): 41 slides, about 81.5 min.
 
 ## Open for the owner
 
