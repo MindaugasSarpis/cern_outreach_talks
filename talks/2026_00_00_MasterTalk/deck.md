@@ -203,7 +203,7 @@ space:
 steps: { cosmos: 0 }   # the web has gone into the funnel
 ---
 
-<!-- Beat 2.3: down the funnel to the CMB disk; the number at 31 s, once the camera stands before the disk. The next slide's clip starts on this slide's last frame (a take recorded from this deck, videos/clips/dive_atoms.sh). -->
+<!-- Beat 2.3: down the funnel to the CMB disk; the number at 31 s, once the camera stands before the disk. Since 7 Dec the next slide fades through black into CERN's animation from its first frame (decision 93). -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
@@ -224,29 +224,30 @@ Sources: ESA, Planck and the cosmic microwave background.
 -->
 
 ---
+transition: fade   # 6 → 7 (7 Dec, the owner: "transition to slide 8 I didn't understand, should start from the beginning of that clip"): a fade through black from the CMB disk into CERN's animation from its own first frame
 space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the clip the world cuts to the proton's pose (the clip's quarks are where the triplet will stand), black
 steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's span), for the check's count
 ---
 
-<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from the funnel flight's last pose (slide 6 since 7 Dec; slide 7 when it was recorded) into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003), its scale bar filled from the ground round it (4 Dec), from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
-<img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
-<VideoPlayer src="act2_dive_atoms_clean2.mp4" :volume="0.5" />
+<!-- Beat 2.4 (7 Dec, decision 93): CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003) from its own first frame to 116.5 s, at 1x (videos/clips/atoms_voyage.sh): a photo of a person, then down through skin, the carbon atom, the nucleus, a proton and its quarks; CERN's scale bar filled from the ground, its grey ground fading to black round the proton over 101.5-107.5 s, so the last frame is slide 8's still (SSIM 0.993 against act2_quarks_last.jpg). Silent: Starfire plays on. Its first frame stands under the player (.act-under), so its arrival shows no black. Before 7 Dec: act2_dive_atoms_clean2.mp4 (videos/clips/dive_atoms.sh: a take diving into the CMB disk, then CERN's from the carbon atom at 1.5x). -->
+<img class="act-under" data-full-bleed src="/figures/act2_voyage_first.jpg" alt="" />
+<VideoPlayer src="act2_atoms_voyage.mp4" muted />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start resync tail="audio/starfire_act2.m4a" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <div class="nums soft stack" style="--d1: 0s">   <!-- (4 Dec, visual fixes) `soft`, not `scrim`: the scrim's oval smudged the animation's grey ground behind 0.1 nm -->
-  <AtClip :at="8.4" :until="13.4"><p><b>0.1</b><span>nm</span></p></AtClip>
-  <AtClip :at="30"><p><b>0.84</b><span>fm</span></p></AtClip>
+  <AtClip :at="72" :until="77"><p><b>0.1</b><span>nm</span></p></AtClip>
+  <AtClip :at="107.5"><p><b>0.84</b><span>fm</span></p></AtClip>
 </div>
 
 <!-- facts: atom-size-0-1-nm-bohr-radius, proton-charge-radius-0-84-fm-codata-2022 -->
 
 <!--
-Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 8.4-13.4 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 30 s, as the grey ground fades round the proton.
-Picture: the dive into the CMB disk (this deck, recorded), then CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; the version without labels, OPEN-VIDEO-2018-007-003) from the carbon atom through the nucleus to a proton and its quarks; no words or scale bar on the frames.
+Numbers, by the clip's time: an atom's size (about 0.1 nm; hydrogen's is twice the Bohr radius, 0.106 nm) 72-77 s, while the carbon atom fills the frame; the proton's charge radius (0.84 fm, CODATA 2022) from 107.5 s, the proton on black.
+Picture: CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez; the version without labels, OPEN-VIDEO-2018-007-003) from its first frame, a person, through skin and the carbon atom to the nucleus, a proton and its quarks; no words or scale bar on the frames.
 Sources: CODATA 2022 (NIST): the Bohr radius, the proton rms charge radius.
 
-(~1.5 min)
+(~2.5 min: the clip runs 1:56)
 -->
 
 ---
@@ -309,24 +310,26 @@ space: { path: [[3, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]], sway: 0,
 steps: { meson: 0, baryon: 0, det: 0, globe: 0 }
 ---
 
-<!-- ACT 3, "The machine" (notes/storyboard-v2.md beat 3.1; built 4 Dec, "Built (Act 3)"): act3_way_in.mp4, one clip (33.2 s, videos/clips/way_in.sh) with its joins inside it: CERN from above and the LHC ring drawn over the fields (CERN's own names on it), a zoom-dissolve at LHCb's point into the real tunnel, a zoom-dissolve at the tunnel's vanishing point into CERN's dipole cutaway, which ends square on one beam pipe; the camera goes on into its bore until its dark fills the frame and fades to black. Silent; „Age of Wonder“'s middle (Act 3's bed, wonder_act3.m4a) starts on the press. No advance-on-end: the black waits for the press. -->
-<VideoPlayer src="act3_way_in.mp4" muted :controls="false" />
+<!-- ACT 3, "The machine" (since 7 Dec, decision 94: act3_way_in_vac.mp4, 69.3 s, videos/clips/way_in_vac.sh): act3_way_in.mp4's first 31.84 s unchanged (CERN from above and the ring with CERN's own names, a zoom-dissolve into the tunnel, a zoom-dissolve into the dipole cutaway, into one beam pipe's bore), then a dissolve into CERN's "Vacuum Anim [inside a beam pipe]" (CERN-VIDEO-2019-050-008, the scene after its dipole) with its captions, labels, readouts and gauge panel removed (vac_clean.py): the pipe full of air molecules (33-40.5 s), pumping, cool-down and the gas freezing onto the cold walls at 2x (37-58.8 s), the pipe empty from 53.4 s, the beam's bunches through it from 59.3 s, a push into the pipe's open end on the beam line (65.2 s) fading to black (68.0-68.8 s): dark to dark into the beam pipe slide. Silent; „Age of Wonder“'s middle (Act 3's bed) starts on the press. No advance-on-end. -->
+<VideoPlayer src="act3_way_in_vac.mp4" muted :controls="false" />
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so Act 2's Starfire (the recipes' slide) went on under Act 3 (the walk, 4 Dec); with clip-at 0 the entry fades the other track out (1.2 s) and starts this one inside the press (rc.7) -->
 <Clock off />
 
-<div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s); time codes read off the clip's frames -->
+<div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s), 10⁻¹⁰ mbar while the beam runs through the emptied pipe (59.3-65 s, 7 Dec); time codes read off the clip's frames -->
   <AtClip :at="8.6" :until="11.4"><p><b>27</b><span>km</span></p></AtClip>
   <AtClip :at="22" :until="30"><p><b>−271.3</b><span>°C</span></p></AtClip>
+  <AtClip :at="59.3" :until="65"><p><b>10<sup>−10</sup></b><span>mbar</span></p></AtClip>
 </div>
 
-<!-- facts: lhc-geneva-27km-100m-four-experiments, cern-lhc-cold -->
+<!-- facts: lhc-geneva-27km-100m-four-experiments, cern-lhc-cold, lhc-vacuum-moon -->
 
 <!--
 Numbers: the LHC's ring, 27 km round, 100 m under the fields near Geneva; its superconducting magnets at 1.9 K (−271.3 °C).
 Picture: CERN from above (the library's cern_overview_short.mp4, CERN), the tunnel (CERN-FOOTAGE-2022-013-001, from 2:35), an LHC dipole cut open to its two beam pipes (CERN-VIDEO-2019-050-008, its first 10.8 s), then into one pipe's bore. CERN's burned-in names (CERN, LHC, the four experiments) and the dipole's small labels are kept, as ruled on 27 Oct.
 Sources: home.cern, "The Large Hadron Collider".
 
-(~2.5 min: the clip runs 33 s)
+(~3 min: the clip runs 69 s)
+Vacuum: the beam pipes at 10⁻¹⁰ to 10⁻¹¹ mbar, almost as rarefied as the Moon's surface (home.cern, "A vacuum as empty as interstellar space"); the clip's second half is CERN's own animation of the pump-down (CERN-VIDEO-2019-050-008).
 -->
 
 ---

@@ -1051,6 +1051,27 @@ The owner's decisions, dated, newest last.
       76 → 29, the frame's share at luma ≥ 240 0.79 → 0.56 %. The tracks lighter (the collision's `tone` #cfe2ff, was
       #9cc4ff; `muonTone` #e6efff, was #cfe2ff; also on slides 11–12), the cavern's floor at alpha 0.45 (was 0.9).
       Undo: 8b4e578 (space.json `opening`).
+  93. (7 Dec, the owner: "transition to slide 8 I didn't understand, should start from the beginning of that clip"; he chose
+      "CERN clip from its start" over keeping the dive or a loading fix) Deck slide 7 (was 8) plays CERN's "Voyage into the
+      world of atoms" (without labels, OPEN-VIDEO-2018-007-003) from its own first frame to 116.5 s at 1x as
+      `act2_atoms_voyage.mp4` (videos/clips/atoms_voyage.sh, voyage_bar.py; silent, 116.5 s, 6.3 Mbit/s), arriving by a
+      fade through black from the CMB disk (`transition: fade`: a real change of place). Its last frame matches slide 8's
+      still (SSIM 0.993), so the proton's takeover is unchanged. 0.1 nm at 72-77 s, 0.84 fm from 107.5 s. The slide
+      runs ~2.5 min (was 1.5). Undo: `act2_dive_atoms_clean2.mp4` and its numbers (8.4-13.4 s, 30 s) back from e7647a8
+      (deck slide 7 and the manifest entry; the asset is on the release).
+  94. (7 Dec, the owner: "on slide 11 can show how the molecules are evacuated from the beam pipe (one of CERN videos, then
+      zoom in for collision)"; he chose "into slide 11's clip" over its own slide or keeping CERN's captions) Deck slide 10
+      plays `act3_way_in_vac.mp4` (videos/clips/way_in_vac.sh, vac_clean.py; 69.3 s, silent): today's way in to the dipole's
+      bore (0-31.84 s unchanged), then CERN's "Vacuum Anim [inside a beam pipe]" (CERN-VIDEO-2019-050-008, the scene after
+      its dipole) with its captions, labels, temperature readouts and gauge panel replaced by a clean frame of its own
+      ground: the pipe full of air, the pumping, cool-down and the gas freezing onto the walls at 2x, the emptied pipe, the
+      beam's bunches through it, a push into the pipe's open end fading to black, dark to dark into the beam pipe slide
+      (11), whose camera runs in to the crossing (12). New number `10⁻¹⁰ mbar` at 59.3-65 s (fact `lhc-vacuum-moon`:
+      10⁻¹⁰ to 10⁻¹¹ mbar). Not used: CERN's "emptier than the interstellar void" (10⁻¹⁰ mbar is about 10⁶ molecules/cm³
+      against about 1 per cm³ between the stars). Left as before: the dipole's small labels and the "CERN Control Centre"
+      panel in the dipole footage (29-31 s); a faint streak where a removed leader line crossed the molecules (34-45 s).
+      The join to slide 11 is dark to dark, not a takeover of the pipe's picture (the clip's push ends inside the pipe on
+      the beam line, where slide 11's world opens). Undo: `act3_way_in.mp4` and its two numbers back from e7647a8.
 
 ## To lift into the engine
 
