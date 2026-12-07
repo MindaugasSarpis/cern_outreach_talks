@@ -22,7 +22,7 @@
     "@slidev/cli": "^52.14.2"
   },
   "devDependencies": {
-    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.7",
-    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.7&path:/packages/stage"
+    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8",
+    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8&path:/packages/stage"
   }
 }
