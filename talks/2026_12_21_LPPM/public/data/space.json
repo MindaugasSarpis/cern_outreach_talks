@@ -22,7 +22,7 @@
       "objects": [
         {
           "type": "kpentaquark",
-          "name": "pq5",
+          "name": "pq",
           "pos": [
             0,
             0,
@@ -342,11 +342,11 @@
           "src": "data/lis-module.bin",
           "scale": 8,
           "stretch": 1,
-          "size": 1.6,
-          "alpha": 0.9,
+          "size": 1.1,
+          "alpha": 0.7,
           "color": "#ffffff",
           "speed": 0.25,
-          "width": 0.04,
+          "width": 0.012,
           "every": 2.5
         }
       ]

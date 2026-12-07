@@ -8,3 +8,7 @@ html[data-stage] .cover-lppm { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3
 html[data-stage] .world-name { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 /* a photograph over the whole frame (slides 6 and 10) */
 html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* slide 9: the honeycomb in the middle of the frame */
+.team-lppm { height: 100%; display: flex; align-items: center; justify-content: center; }
+/* slide 10: licence credits, tiny print at the foot (root CLAUDE.md) */
+.credits { position: absolute; left: 2.5rem; right: 2.5rem; bottom: 1rem; z-index: 2; font-size: 0.62rem; line-height: 1.3; color: rgba(220, 232, 255, 0.85); text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }

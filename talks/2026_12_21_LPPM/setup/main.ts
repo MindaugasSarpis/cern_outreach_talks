@@ -13,6 +13,9 @@ import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
 // LPPM's own: `lis-pulse`, the light injection system's packets along its fibre (slide 8)
 import { installLisPulse } from './lispulse.js'
+// Lifted from LDFK (slide 9, the owner: "the hex interactive one from ldfk"): the group's honeycomb
+import HexTile from './HexTile.vue'
+import HexTeam from './HexTeam.vue'
 
 export default ({ app }) => {
   installKGrains(registerBuilder)
@@ -20,4 +23,6 @@ export default ({ app }) => {
   installGlobe(registerBuilder)
   installLisPulse(registerBuilder)
   app.component('BlackDip', BlackDip)
+  app.component('HexTile', HexTile)
+  app.component('HexTeam', HexTeam)
 }

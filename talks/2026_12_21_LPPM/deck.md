@@ -70,8 +70,8 @@ space:
   path:
     - [0.6, { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2 }]   # the cover's pose, held while the page goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
-    - [6, { at: globe, dist: 13, yaw: 0, pitch: 0 }]            # in to the globe as it forms, Europe at its middle
-    - [60, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
+    - [6, { at: globe, dist: 9.6, yaw: 0, pitch: 0 }]           # in to the globe as it forms, Europe at its middle (closer than MasterTalk's 13: the review, 7 Dec)
+    - [60, { at: globe, dist: 9.1, yaw: 4, pitch: 2 }]
 steps: { pq: 0, globe: 1 }
 ---
 
@@ -94,7 +94,7 @@ space:
   ambient: 0
   hum: false
   path:   # held on the globe under the black, then LHCb lit part by part; the cavern's floor and a person at the muon wall's foot; a slow turn toward side on
-    - [0.6, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
+    - [0.6, { at: globe, dist: 9.1, yaw: 4, pitch: 2 }]
     - [1.5, { at: [403.4, -0.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
     - [8, { at: [409, -1.2, 0], dist: 20, yaw: -26, pitch: 12 }]
     - [16, { at: [411.5, -1.5, 0], dist: 27, yaw: -20, pitch: 9 }]
@@ -122,8 +122,8 @@ space:
   hum: false
   path:   # from LHCb side on, in to the SciFi stations behind the magnet
     - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
-    - [6, { at: [410.4, -0.6, 0], dist: 11, yaw: -38, pitch: 10 }]
-    - [60, { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9 }]
+    - [6, { at: [410.4, -0.6, 0], dist: 22, yaw: -38, pitch: 10 }]
+    - [60, { at: [410.4, -0.6, 0], dist: 21, yaw: -34, pitch: 9 }]
 steps: { det: 0, scifi: 1 }
 ---
 
@@ -181,7 +181,7 @@ steps: { lis: 1, pulse: 1 }
 
 <!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 2.5 s. The one word: LIS. -->
 <StageSteps :clicks="{ 1: { pulse: 2 } }" />
-<div class="world-name" style="left: 140px; top: 120px">LIS</div>
+<div class="world-name" style="left: 640px; top: 396px">LIS</div>
 
 <!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
@@ -190,4 +190,39 @@ Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake
 Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
 (~1.5 min)
+-->
+
+---
+clicks: 3
+space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
+steps: { lis: 0, pulse: 0 }
+---
+
+<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
+<div class="team-lppm">
+  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="108" />
+</div>
+
+<!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
+
+<!--
+Picture: the LHCb Vilnius group as LDFK's honeycomb (setup/team.ts: who, the year each joined, the alumni); portraits from the group's photo folder, re-cut 1 Dec 2026.
+Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (mostly students; 13 VU summer students at CERN in 2026), lhcb-vilnius-racz (the first VU doctoral student on LHCb), lhcb-vilnius-work (data flow, simulation, detector work, analysis).
+
+(~2 min)
+-->
+
+---
+space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }
+---
+
+<img class="full-photo" data-full-bleed src="/figures/lw_hall.jpg" alt="The hall of LHCb Week in Vilnius, September 2026" />
+
+<div class="credits">Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project</div>
+
+<!--
+Picture: a still from the LHCb Week aftermovie, the hall (LDFK's lw_hall.jpg); it stays up through the questions.
+Sources: the aftermovie (Nebula Moments); the credits as the licences ask (root CLAUDE.md).
+
+(~0.5 min)
 -->

@@ -20,16 +20,16 @@ uniform vec3 uColor;
 ${PLACE}
 void main() {
   if (uShow <= 0.0) { hide(); return; }
-  float base = aKind < 0.5 ? 0.55 : 0.18;        // still: the block lit, the fibre a faint line
+  float base = aKind < 0.5 ? 0.22 : 0.1;         // still: the block and the fibre a faint white line (bright only when light is sent)
   float glow = 0.0;
   if (uRun > 0.0 && uTime >= uT0) {
     float t = mod(uTime - uT0, uEvery);
     float head = t * uSpeed;                       // where the packet is, in metres of fibre
-    if (aKind < 0.5) glow = exp(-t * 3.0);         // the block flashes as a packet leaves it
+    if (aKind < 0.5) glow = 0.5 * exp(-t * 6.0);   // a brief flash at the block as a packet leaves it
     else glow = exp(-pow((aD - head) / uWidth, 2.0)) * step(head, uLen + 3.0 * uWidth);
   }
-  float a = uAlpha * uShow * (base + 1.4 * glow);
-  place(position, uSize * (1.0 + 0.8 * glow), a, uColor, aSeed);
+  float a = uAlpha * uShow * (base + 0.9 * glow);   // capped: a sharp packet, not a bloom that greys the ground
+  place(position, uSize, a, uColor, aSeed);
 }`
 
 function buildLisPulse(o, ctx) {
