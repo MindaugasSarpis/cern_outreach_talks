@@ -122,8 +122,8 @@ space:
   hum: false
   path:   # from LHCb side on, in to the SciFi stations behind the magnet
     - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
-    - [6, { at: [410.4, -0.6, 0], dist: 19, yaw: -14, pitch: 8 }]     # nearly side on: the three stations read as separate sheets (review, 7 Dec)
-    - [60, { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7 }]
+    - [6, { at: [410.4, -0.6, 0], dist: 14, yaw: 0, pitch: 3 }]       # side on: the three stations edge-on, as separate sheets (review, 7 Dec)
+    - [60, { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3 }]
 steps: { det: 0, scifi: 1 }
 ---
 
@@ -140,7 +140,7 @@ Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 lay
 -->
 
 ---
-space: { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
+space: { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
 steps: { scifi: 0 }
 ---
 
@@ -153,7 +153,7 @@ Picture: a SciFi frame with its fibre-mat modules lowered into the LHCb cavern d
 -->
 
 ---
-space: { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7, sway: 0, dim: 1, ambient: 0 }
+space: { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3, sway: 0, dim: 1, ambient: 0 }
 ---
 
 <VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />
@@ -179,7 +179,7 @@ space:
 steps: { lis: 1, pulse: 1 }
 ---
 
-<!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 2.5 s. The one word: LIS. -->
+<!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
 <StageSteps :clicks="{ 1: { pulse: 2 } }" />
 <div class="world-name" style="left: 640px; top: 396px">LIS</div>
 

@@ -319,7 +319,7 @@
             },
             "scifi": {
               "color": "#ffffff",
-              "alpha": 0.22
+              "alpha": 0.08
             },
             "rich2": {
               "color": "#6f9fe8",
@@ -327,7 +327,7 @@
             },
             "ecal": {
               "color": "#ffffff",
-              "alpha": 0.25
+              "alpha": 0.08
             }
           }
         },
@@ -342,12 +342,12 @@
           "src": "data/lis-module.bin",
           "scale": 8,
           "stretch": 1,
-          "size": 1.1,
+          "size": 0.8,
           "alpha": 0.7,
           "color": "#ffffff",
           "speed": 0.25,
-          "width": 0.012,
-          "every": 2.5
+          "width": 0.008,
+          "every": 1.6
         }
       ]
     }

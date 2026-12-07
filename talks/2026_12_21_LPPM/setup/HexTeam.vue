@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTeam.vue @ a86fa0f, unchanged (LPPM slide 9, the owner: "the hex interactive one from ldfk").
+// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTeam.vue @ a86fa0f, one line changed for LPPM (an alumnus' opacity, marked) (LPPM slide 9, the owner: "the hex interactive one from ldfk").
 // The group as a honeycomb, year by year: <HexTeam :year="2026" />.
 //
 // Every tile has a fixed place (setup/team.ts). A tile whose year has not come
@@ -99,7 +99,7 @@ function style(t: (typeof tiles.value)[number]) {
     const k = t.lit > 0 ? 1.04 : t.lit < 0 ? 0.88 : t.dim ? 0.86 : 1
     return {
       transform: `translate3d(${t.slot.x}px, ${t.slot.y}px, ${z}px) scale(${k})`,
-      opacity: t.lit < 0 ? (t.dim ? 0.24 : 0.4) : t.dim ? 0.55 : 1,
+      opacity: t.lit < 0 ? (t.dim ? 0.24 : 0.4) : t.dim ? 0.8 : 1,   // LPPM: alumni 0.8 (LDFK's 0.55): their names read on a Zoom-like frame; the photo is greyed by HexTile
       zIndex: t.lit > 0 ? 1 : 0,
       transitionDelay: props.focus?.length ? '0ms' : `${(t.i % 9) * 45}ms`,
     }

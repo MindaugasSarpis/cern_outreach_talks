@@ -55,6 +55,21 @@ Open questions (asked 7 Dec 2026, answered the same day: see Decisions; defaults
 - 7 Dec 2026: design approved by the owner (`docs/superpowers/specs/2026-12-07-lppm-design.md`);
   build plan `docs/superpowers/plans/2026-12-07-lppm-build.md` (8 tasks). Next: Task 1. Bump to
   rc.8 when Home says.
+- 7 Dec 2026: the plan's Tasks 1-7 built (10 slides, 12.0 min timed); the owner said "run and
+  deploy". Two review rounds by a subagent on the contact sheets, fixes in 1ffe39c and 86a98bb.
+  The light pulse on slide 8 is new (house rule §4.2): the owner sees it after the deploy; without
+  the click slide 8 shows the block and fibre lit, still.
+
+Before the day, on the owner's Mac (the show machine):
+
+1. Chrome, not Safari. Connect the projector's HDMI and pick it as the sound output before the
+   deck opens (Licėjus, 2 Dec).
+2. The venue zip from the Pages site (or `pnpm venue`), unpacked on the Mac; the web deck as
+   the second copy; the PDF (`pnpm -C talks/2026_12_21_LPPM export`) as the last.
+3. Zoom: share the screen with "Share sound" and "Optimize for video clip" on; mute the Mac's
+   own speakers in the room if Zoom echoes (LDFK, 2 Dec).
+4. Rehearse slide 4 (LHCb, the heaviest) and slide 8 (the pulse) start to end and back with
+   Zoom sharing on; write the result here. If slide 4 stutters, it becomes a recorded clip.
 - Not deployed yet. `pnpm talk deploy` records each deploy in
   `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
 
@@ -89,7 +104,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 
 - `setup/lispulse.js` (LPPM's own): `lis-pulse`, the light injection block and fibre of the module's
   end (`public/data/lis-module.bin`, groups 5 and 7), placed in the kit detector's frame; step 1 lit,
-  step 2 packets of light along the fibre every 2.5 s.
+  step 2 packets of light along the fibre every 1.6 s.
 - Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
   `setup/pentaquark.js` (`kpentaquark`), `setup/globe.js` + `setup/view.js` (`collab-globe`),
   `setup/BlackDip.vue`; `public/data/globe.json`, `public/figures/person_grains.png`.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTile.vue @ a86fa0f, two lines changed for LPPM (the name's size and an alumnus' name colour, marked) (LPPM slide 9, the owner: "the hex interactive one from ldfk").
+// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTile.vue @ a86fa0f, three lines changed for LPPM (the name's size and height, an alumnus' name colour, marked) (LPPM slide 9, the owner: "the hex interactive one from ldfk").
 // One hexagonal photo tile with thickness: a stack of clipped layers behind the
 // face, each a little further back, inside a preserve-3d box. clip-path flattens
 // an element's own children, so every layer is clipped on its own and the box
@@ -115,9 +115,9 @@ const layers = computed(() => Array.from({ length: props.depth }, (_, i) => i + 
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 13%;
+  bottom: 19%;   /* LPPM: up from LDFK's 13 %, where the hexagon is wider ("Mindaugas" touched the edges) */
   text-align: center;
-  font-size: calc(var(--w) * 0.12);  /* LPPM: 0.12 (LDFK's 0.13): "Mindaugas" ran into its tile edge (review, 7 Dec) */
+  font-size: calc(var(--w) * 0.115);  /* LPPM: 0.12 (LDFK's 0.13): "Mindaugas" ran into its tile edge (review, 7 Dec) */
   line-height: 1;
   letter-spacing: 0;
   color: #fff;
