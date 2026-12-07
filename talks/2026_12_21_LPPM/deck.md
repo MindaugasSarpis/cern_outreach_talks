@@ -30,12 +30,34 @@ htmlAttrs:
 duration: 15min
 sources: notes
 layout: default
-steps: { pq: 0, globe: 0, det: 0, lis: 0 }
-space: { at: cover, sway: 0, dim: 0, ambient: 0, hum: false }
+onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
+steps: { pq: 1, globe: 0, det: 0, lis: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark (station cover, at the origin) in the right half
 ---
 
+<div class="cover-lppm">
+  <h1>LHCb in Lithuania</h1>
+  <div class="mt-md">Mindaugas Šarpis, Vilnius University</div>
+</div>
+
 <!--
-Placeholder: the cover comes in Task 3.
+Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains, turning slowly (MasterTalk's `kpentaquark`, after Užsikrauk karjerai's cover). The first press starts the aftermovie.
 
 (~0.3 min)
+-->
+
+---
+space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black under the clip
+steps: { pq: 0 }
+---
+
+<VideoPlayer src="lhcb_week_aftermovie.mp4" :controls="false" transition="fade" />
+
+<!-- facts: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources -->
+
+<!--
+Clip: the LHCb Week Vilnius aftermovie, whole, 2:28, its own music (film: Nebula Moments, Rimantas Unkevičius). It ends on its last frame and waits for the press. The 121st LHCb Week, Vilnius University, 14–18 September 2026; the attendance forecasts disagree (VU about 200 in person, the group's page 300 plus 300 remote): no figure on screen.
+Sources: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources.
+
+(~2.5 min)
 -->
