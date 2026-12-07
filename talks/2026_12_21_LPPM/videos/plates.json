@@ -1,5 +1,5 @@
 {
-  "fingerprint": "33dda72fbd51d8e323b2bbf611e4f2c672ecf168",
+  "fingerprint": "9729d0415142a57a4f62fe048dba86717afcaed6",
   "fps": 25,
   "hold": 20,
   "slides": [
@@ -13,13 +13,13 @@
     10
   ],
   "bytes": {
-    "01-plate.mp4": 3126713,
-    "03-plate.mp4": 16477660,
-    "04-plate.mp4": 39086530,
-    "05-plate.mp4": 32027365,
-    "06-plate.mp4": 355501,
-    "08-plate.mp4": 5635169,
-    "09-plate.mp4": 604099,
+    "01-plate.mp4": 3127347,
+    "03-plate.mp4": 16423281,
+    "04-plate.mp4": 39100028,
+    "05-plate.mp4": 31887032,
+    "06-plate.mp4": 355434,
+    "08-plate.mp4": 5643452,
+    "09-plate.mp4": 774471,
     "10-plate.mp4": 61887
   },
   "settle": {
