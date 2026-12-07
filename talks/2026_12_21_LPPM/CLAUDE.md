@@ -60,9 +60,18 @@ Open questions (asked 7 Dec 2026, answered the same day: see Decisions; defaults
 
 ## Arc
 
-One line per slide: what it shows, what is said, how long.
+10 slides, 12.0 min timed (`pnpm talk map lppm`), in a 15-min slot with questions.
 
-1. Cover:
+1. Cover: the pentaquark in grains (MasterTalk's `kpentaquark`), "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University". 0.3 min.
+2. The LHCb Week aftermovie, whole (2:28, its own sound); waits on its last frame. 2.5 min.
+3. Through black to the globe of LHCb's institutes, Vilnius last and brightest. 1.5 min.
+4. Through black to LHCb in its cavern, the 1.83 m person at the muon wall. 1.5 min.
+5. LHCb re-lit with the SciFi white, the camera in on it; "SciFi". 1 min.
+6. CERN's photo of a SciFi frame going into the cavern. 0.5 min.
+7. The module render, the light injection system writing the flag (silent). 0.7 min.
+8. The module's end in grains, the LIS block and fibre white; the click sends light along the fibre; "LIS". 1.5 min.
+9. LDFK's honeycomb, a click a year (2024 to 2027, Gustė and the open places last). 2 min.
+10. The hall still from the week, through the questions; tiny credits. 0.5 min.
 
 ## Figures
 
@@ -77,6 +86,20 @@ Every number on a slide, with its source. Search the facts bank first
 
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
+
+- `setup/lispulse.js` (LPPM's own): `lis-pulse`, the light injection block and fibre of the module's
+  end (`public/data/lis-module.bin`, groups 5 and 7), placed in the kit detector's frame; step 1 lit,
+  step 2 packets of light along the fibre every 2.5 s.
+- Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
+  `setup/pentaquark.js` (`kpentaquark`), `setup/globe.js` + `setup/view.js` (`collab-globe`),
+  `setup/BlackDip.vue`; `public/data/globe.json`, `public/figures/person_grains.png`.
+- Lifted from LDFK, unchanged: `setup/HexTeam.vue`, `setup/HexTile.vue`, `setup/team.ts` (who, the
+  year each joined, the alumni), `public/team/*.jpg`; `public/data/lis-module.bin`;
+  `public/figures/scifi.jpg`, `public/figures/lw_hall.jpg`.
+- `styles/index.css`: the cover's title, `.world-name` (one word beside a thing in the world),
+  `.full-photo`, `.team-lppm`, `.credits`.
+- `public/data/space.json`: stations `cover`, `globe`, `lhcb` (detector `det`, detector `scifi`
+  with the SciFi white, cradles, floor, person), `lis` (the module's end `lis` and `pulse`).
 
 ## Decisions
 

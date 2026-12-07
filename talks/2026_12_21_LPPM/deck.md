@@ -70,8 +70,8 @@ space:
   path:
     - [0.6, { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2 }]   # the cover's pose, held while the page goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
-    - [6, { at: globe, dist: 9.6, yaw: 0, pitch: 0 }]           # in to the globe as it forms, Europe at its middle (closer than MasterTalk's 13: the review, 7 Dec)
-    - [60, { at: globe, dist: 9.1, yaw: 4, pitch: 2 }]
+    - [6, { at: globe, dist: 10.6, yaw: 0, pitch: 0 }]          # in to the globe as it forms, Europe at its middle (closer than MasterTalk's 13: the review, 7 Dec)
+    - [60, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
 steps: { pq: 0, globe: 1 }
 ---
 
@@ -94,7 +94,7 @@ space:
   ambient: 0
   hum: false
   path:   # held on the globe under the black, then LHCb lit part by part; the cavern's floor and a person at the muon wall's foot; a slow turn toward side on
-    - [0.6, { at: globe, dist: 9.1, yaw: 4, pitch: 2 }]
+    - [0.6, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
     - [1.5, { at: [403.4, -0.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
     - [8, { at: [409, -1.2, 0], dist: 20, yaw: -26, pitch: 12 }]
     - [16, { at: [411.5, -1.5, 0], dist: 27, yaw: -20, pitch: 9 }]
@@ -122,13 +122,13 @@ space:
   hum: false
   path:   # from LHCb side on, in to the SciFi stations behind the magnet
     - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
-    - [6, { at: [410.4, -0.6, 0], dist: 22, yaw: -38, pitch: 10 }]
-    - [60, { at: [410.4, -0.6, 0], dist: 21, yaw: -34, pitch: 9 }]
+    - [6, { at: [410.4, -0.6, 0], dist: 19, yaw: -14, pitch: 8 }]     # nearly side on: the three stations read as separate sheets (review, 7 Dec)
+    - [60, { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7 }]
 steps: { det: 0, scifi: 1 }
 ---
 
 <!-- LHCb lights again with the SciFi white and the rest faint (a second detector object, LDFK's part colours), and the camera moves in on the SciFi stations. The one word: SciFi. -->
-<div class="world-name" style="left: 560px; top: 150px">SciFi</div>
+<div class="world-name" style="left: 472px; top: 398px">SciFi</div>
 
 <!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
 
@@ -140,7 +140,7 @@ Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 lay
 -->
 
 ---
-space: { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
+space: { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
 steps: { scifi: 0 }
 ---
 
@@ -153,7 +153,7 @@ Picture: a SciFi frame with its fibre-mat modules lowered into the LHCb cavern d
 -->
 
 ---
-space: { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9, sway: 0, dim: 1, ambient: 0 }
+space: { at: [410.4, -0.6, 0], dist: 18.4, yaw: -11, pitch: 7, sway: 0, dim: 1, ambient: 0 }
 ---
 
 <VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />

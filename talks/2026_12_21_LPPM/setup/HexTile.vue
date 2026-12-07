@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTile.vue @ a86fa0f, unchanged (LPPM slide 9, the owner: "the hex interactive one from ldfk").
+// Lifted 2026-12-07 from talks/2026_12_02_LDFK/setup/HexTile.vue @ a86fa0f, two lines changed for LPPM (the name's size and an alumnus' name colour, marked) (LPPM slide 9, the owner: "the hex interactive one from ldfk").
 // One hexagonal photo tile with thickness: a stack of clipped layers behind the
 // face, each a little further back, inside a preserve-3d box. clip-path flattens
 // an element's own children, so every layer is clipped on its own and the box
@@ -117,7 +117,7 @@ const layers = computed(() => Array.from({ length: props.depth }, (_, i) => i + 
   right: 0;
   bottom: 13%;
   text-align: center;
-  font-size: calc(var(--w) * 0.13);  /* 14 px at a 108 px tile: the deck's type floor */
+  font-size: calc(var(--w) * 0.12);  /* LPPM: 0.12 (LDFK's 0.13): "Mindaugas" ran into its tile edge (review, 7 Dec) */
   line-height: 1;
   letter-spacing: 0;
   color: #fff;
@@ -127,7 +127,7 @@ const layers = computed(() => Array.from({ length: props.depth }, (_, i) => i + 
 .hx.dim .hx-img { filter: grayscale(1) brightness(0.6); }
 .hx.dim .hx-face { background: linear-gradient(150deg, #5b6b80, #233246); }
 .hx.dim .hx-side { background: #0a1424; }
-.hx.dim .hx-name { color: #b9c6d6; }
+.hx.dim .hx-name { color: #e8eef6; }   /* LPPM: near-white over the dimmed photo (LDFK's #b9c6d6 read poorly on Zoom-like frames; review, 7 Dec) */
 
 .hx.open .hx-side { display: none; }
 .hx.open .hx-face { background: rgba(125, 211, 252, 0.55); }
