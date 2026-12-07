@@ -117,7 +117,7 @@ const layers = computed(() => Array.from({ length: props.depth }, (_, i) => i + 
   right: 0;
   bottom: 19%;   /* LPPM: up from LDFK's 13 %, where the hexagon is wider ("Mindaugas" touched the edges) */
   text-align: center;
-  font-size: calc(var(--w) * 0.115);  /* LPPM: 0.12 (LDFK's 0.13): "Mindaugas" ran into its tile edge (review, 7 Dec) */
+  font-size: calc(var(--w) * 0.12);  /* LPPM: 0.12 (LDFK's 0.13), 15.6 px at the deck's 130 px tile: "Mindaugas" ran into its tile edge (review, 7 Dec) */
   line-height: 1;
   letter-spacing: 0;
   color: #fff;

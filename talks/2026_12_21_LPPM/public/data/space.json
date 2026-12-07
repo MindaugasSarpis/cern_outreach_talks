@@ -166,7 +166,7 @@
               "alpha": 0.38
             }
           },
-          "sweep": 3.5,
+          "sweep": 0.8,
           "alpha": 0.85,
           "size": 1.2,
           "color": "#5b93ff",
@@ -244,6 +244,85 @@
           "type": "emblem",
           "name": "person",
           "of": "det",
+          "pos": [
+            19.8,
+            -5.62,
+            7.92
+          ],
+          "width": 0.66,
+          "yaw": 0,
+          "src": "figures/person_grains.png",
+          "mode": "alpha",
+          "grains": 9000,
+          "size": 1.1,
+          "alpha": 0.75,
+          "dur": 3.5
+        },
+        {
+          "type": "supports",
+          "name": "cradles-s",
+          "of": "scifi",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "floor": -6.72,
+          "grains": 18000,
+          "alpha": 0.3,
+          "size": 1.2,
+          "color": "#6fa4ff",
+          "parts": [
+            [
+              3.32,
+              9.12,
+              4.0,
+              -3.61
+            ],
+            [
+              9.36,
+              11.32,
+              3.6,
+              -2.92
+            ],
+            [
+              11.44,
+              14.16,
+              5.4,
+              -4.48
+            ],
+            [
+              15.02,
+              18.07,
+              4.6,
+              -4.1
+            ]
+          ],
+          "frame": "legs"
+        },
+        {
+          "type": "floor",
+          "name": "cavern-s",
+          "of": "scifi",
+          "pos": [
+            13,
+            -6.72,
+            12
+          ],
+          "step": 2,
+          "grains": 24000,
+          "alpha": 0.9,
+          "color": "#7f9fd8",
+          "area": [
+            44,
+            48
+          ],
+          "size": 1.4
+        },
+        {
+          "type": "emblem",
+          "name": "person-s",
+          "of": "scifi",
           "pos": [
             19.8,
             -5.62,

@@ -180,7 +180,7 @@ steps: { lis: 1, pulse: 1 }
 ---
 
 <!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
-<StageSteps :clicks="{ 1: { pulse: 2 } }" />
+<StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
 <div class="world-name" style="left: 640px; top: 396px">LIS</div>
 
 <!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
@@ -200,7 +200,7 @@ steps: { lis: 0, pulse: 0 }
 
 <!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
 <div class="team-lppm">
-  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="108" />
+  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="130" />
 </div>
 
 <!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
