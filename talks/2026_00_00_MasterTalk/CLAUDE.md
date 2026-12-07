@@ -307,6 +307,18 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   one 0.4 s stall at 18 s. The venue zip plays local files and is not affected. For Tools (through Home): load the
   soundtrack's other tracks, the next clip and later slides' data after the playing clip has its buffer.
 
+- 7 Dec, the restructure the owner picked (decisions 81–92), not deployed: 36 slides, about 81.7 min by the notes (was
+  41, 88.2). Act 1: the web's flight ends inside the generated web; Cassini; then one slide (5) where the web comes up
+  from black and pours into the funnel on Starfire's first heard downbeat; the web without its bulge, crisper. Act 3:
+  the detector straight into LHCb's people. Act 4: 4 TB/s; HLT1 and the buffer with HLT2 on one slide following our
+  packet (30 → 1 MHz); 1 EB; 800 TB; 1964; how you know; the 2019 peaks; the pentaquark (the Dalitz plot cut). Act
+  5: four inventions, each reached along its strand and seen square-on; all four from above. The Close: the globe of
+  institutes, the camera down onto Europe, the road, the dive, the flag, the close, "Thank you", the credits on a
+  black page. Lint 0/0, `pnpm talk check` ok (at most ~593k grains a slide); Playwright walks on local builds
+  (numbers in the decisions). Not done here: slides 7's and 10's new clips (the lead wires them in), the plates (31
+  on the release are the old numbering: re-record the whole deck), the venue zip. Commits 9d38478, d98d0a0, 8b4e578
+  and the last one; undo any group from the commit before it.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
@@ -516,6 +528,14 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   Innoday's public/figures (downscaled to 1600 px): `hero_next`, `hero_stumpe`, `hero_hadron`, `hero_pet`, `white_rabbit`,
   `hero_cold` (`hero_artemis` was here). Clips: `lis_flag_50.mp4` (Karjera's, from the repo raw bank), `mt_close.mp4`,
   `mt_close_thanks.mp4`, `mt_close_loop.mp4` (recorded here: the manifest's notes), published with `--only`.
+- The 7 Dec restructure (decisions 81–92): `setup/ClickPose.vue` (`<ClickPose :at pose :flight>`: from a click on, the
+  camera flies to a named pose through `space.setPose` with the slide's own `space`; the engine's `stops` hide the
+  layout), `setup/Clock.vue` `click` (a clock set from a click on), `setup/route.js` `buffer.slow`/`hold` (the packets
+  HLT1 kept wait in the buffer), `setup/offshoot.js` `photo.pitch` (a picture leaning back), `setup/FunnelMorph.vue`
+  (waits up to 2 s for the music's clock; targets under Cassini only), `setup/funnel.js` (smooth `inside` ramps, 24 px
+  cap, smaller galaxy cores), `setup/cosmos.js` (an ordinary hub, crisper grains), `styles/index.css` (the credits'
+  black page). `setup/Dalitz3D.vue` is unregistered. Space: named poses `hlt1`, `hlt2`, `at-web` … `at-pet` (no
+  `at-wr`, `at-cold`); stations `globe` [1200, 18, −8], `paper` x 260, `trial` x 310.
 - The bake and the hero shots' Blender scene are the kit's
   `tools/lhcb/bake_grains.py` and `tools/lhcb/build_scene.py` (slidev-videos
   v0.9.0): this talk's `hero/` copies until 20 Oct, lifted unchanged but for a
@@ -1008,6 +1028,29 @@ The owner's decisions, dated, newest last.
       (`.credits-page` black, the palette's #000206), the small print centred in the lower half at 10 px (was 9 px over
       the loop at 0.32). Lines: "Dalitz plot" out of the 2019 paper's line; White Rabbit and the MgB₂ line never had a
       line (CERN's); the new CERN clips need none. Undo: d98d0a0 (the credits slide, styles/index.css).
+  90. (D10) Slide 6's flight down the funnel to the CMB disk, the owner's brightness fluctuations: the funnel's `inside`
+      dimming (0.65) was a switch (`inTube` 0 or 1 at the mouth's plane) and came back over 4 units near the disk; now
+      it eases in over the 10 units before the mouth and with the distance from the axis, and the light comes back over
+      9 units (18 → 9 from the disk); the funnel's grains are capped at 24 px (was 48) and the body's fade near the
+      camera reaches out to 1.2–2.8 units (was 0.6–1.1). The path stays on the axis (it already ran down it from 12 s).
+      Mean luma of 137 frames, 0.25 s apart, Chromium on d3d12 at 1280×720: before, 14.3–54.1, the largest step
+      between frames 23.1 (44.8 → 21.7 at the mouth, 14 s), mean step 0.85, up to 3.1 % of the frame at luma ≥ 200;
+      after, 12.3–42.6, largest step 2.9, mean step 0.36, at most 0.2 % ≥ 200; the last frame (the dive's first)
+      42.9 → 42.6. Alternative: a camera path that slows at the mouth. Undo: 8b4e578 (setup/funnel.js).
+  91. (D11) Sharper galaxies within what the engine has (no textured-sprite or picture-plane builder for galaxies; the
+      kit's `galaxy` is one spiral of grains): the web's grains crisper (full to 0.08 of the sprite, out by 0.36; was a
+      soft 0.05 → 0.5), its knots' grains 0.6 (were 0.9), size 1.35 (was 1.55), gain 4.2 (was 2.6; crisper grains carry
+      about half the light); the funnel's galaxy cores 1.7 / 1.3 (were 3.0 / 2.2), their stars 0.7 / 0.6 (0.85 / 0.7).
+      The web after Cassini: mean luma 9.0 (6.0 before, 3.7 with the crisper grains at the old gain); slide 3's end
+      13.2 (5.9). A Hubble-deep-field look would need a builder that draws each node as a textured sprite (an atlas of
+      real galaxy shapes, ellipticals and spirals at random angles, sized by distance, alpha-blended rather than
+      added), lifted into the kit: for Tools. Undo: 8b4e578 (setup/cosmos.js, setup/funnel.js, space.json `web`).
+  92. (D12) Slide 13, the detector: the white blob at the vertex was the detector's own grains (hiding it took that
+      region from mean luma 77 to 0.5), the VELO, the pipe and RICH1 piled up at true scale: per-part alpha (VELO 0.3,
+      was 1; pipe 0.3, was 0.5; RICH1 0.5, was 0.85; the kit's `parts` object over the `lhcb` preset); the region
+      76 → 29, the frame's share at luma ≥ 240 0.79 → 0.56 %. The tracks lighter (the collision's `tone` #cfe2ff, was
+      #9cc4ff; `muonTone` #e6efff, was #cfe2ff; also on slides 11–12), the cavern's floor at alpha 0.45 (was 0.9).
+      Undo: 8b4e578 (space.json `opening`).
 
 ## To lift into the engine
 
@@ -1054,28 +1097,32 @@ Talk-owned pieces another talk would want; each goes to the toolkit (through the
 
 ## Open for the owner
 
-One list (final pass, 4 Dec): every question still open from the act reports, storyboard v2's own five and the items
-before. Answered and dropped: the spine and the length (3 Dec design), the close's English take (decision 71), the
-photo records (decision 76), the inventions' prototype (built as Act 5), Opportunity's number (out of the deck).
+One list (final pass, 4 Dec; slide numbers since the 7 Dec restructure): every question still open from the act
+reports, storyboard v2's own five and the items before. Answered and dropped: the spine and the length (3 Dec design),
+the close's English take (decision 71), the photo records (decision 76), the inventions' prototype (built as Act 5),
+Opportunity's number (out of the deck); on 7 Dec, slide 14's vertex glow (decision 92), the web's gain (decision 91),
+the Dalitz join (decision 87), how many inventions (decision 88).
 
 **By ear** (nobody has heard these):
 1. „Age of Wonder“'s peak (3:50 or 4:44 by its loudness) against slide 3's flare; the swell at 0.5; Starfire's cold
    start; the funnel's settle, the triplet chord, the dive's riser and landing.
 2. Act 3–4's beds: the 105 s loop (about 11 times) and its downbeat phase; Act 4's clip and heartbeats sit on grid
    downbeats, not heard ones.
-3. Act 5's drone at Innoday's 0.22 (not measured against −29 LUFS) and its six glints.
+3. Act 5's drone at Innoday's 0.22 (not measured against −29 LUFS) and its four glints.
 4. Starfire ends with the thanks clip's mix (40–43 s); the loop and the credits are silent. Keep, or Starfire to its end?
 5. On a Mac (WebKit, not testable here): does slide 2 start its music on the press?
 
 **Look**:
 6. The close is Karjera's take recoloured (decision 75), not this deck's LHCb; its depths are drawn about 20× deeper than
    true. A native rc.7 close is about a day.
-7. Bright or dim: slide 14's vertex glow at true scale; slide 3's picture (a dim blue shaped cloud); the web on 5–6
-   (the cosmos' gain could rise); Act 4's 4.4 grid before its clicks.
-8. Joins that are fades, not the storyboard's: 24→25, 25→26 (the Dalitz plot is its own canvas), 37→38, 39→40.
+7. Bright or dim: slide 3's picture (a dim blue shaped cloud); Act 4's grid (17) before its clicks; slide 13's VELO
+   after decision 92 (still the brightest spot); the web on 3 and 5 after decision 91 (luma 9–13, was 6).
+8. Joins that are fades, not the storyboard's: 21→22 (the 2019 spectrum's loop to the pentaquark), 32→33 (the dive to
+   the flag), 35→36 ("Thank you" to the credits).
 9. Burned-in labels kept: the way-in clip (CERN's names), the atoms clip's "Proton 1fm" for 4 s before our 0.84 fm,
    the dipole clip (hidden slides).
-10. Slide 35 shows only the inventions' ring, not every station (all at once would pass 600 000 grains).
+10. Slide 29 shows only the inventions' ring, not every station (all at once would pass 600 000 grains). The four
+    pictures lean back 45° toward the ring (decision 88): from a low side view they would show their backs.
 
 **Content**:
 11. Storyboard v2: Cassini after the web; Opportunity back as a still; `advance-on-end` from the zoom into the web;

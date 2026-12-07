@@ -121,7 +121,9 @@ void main() {
   float tw = 1.0 - aTw * (0.5 - 0.5 * sin(uTime * (0.7 + aSeed * 1.9) + aSeed * 40.0));
   // sized to the frame (setup/view.js), capped, fading out within a unit of the camera (the camera flies through)
   float ps = uView * uSize * aSize * tw * (72.0 / max(-mv.z, 0.1));
-  gl_PointSize = pointSize(ps, 48.0);
+  // (MasterTalk, 7 Dec) capped at 24 px (was 48): a galaxy's core passing within a few units of the camera on the
+  // flight down the tube swelled to a 48 px sprite and bloomed (the owner: brightness fluctuations on that flight)
+  gl_PointSize = pointSize(ps, 24.0);
   // the prologue (funnelSeq below): the body resolves as a whole; the mesh (aLay 1) comes
   // in along its key, the wireframe from the CMB end to the mouth (and the floor, when
   // floor: true, from under the funnel outward)
@@ -130,7 +132,8 @@ void main() {
   // the bigger the grain, the sooner it fades as the camera nears (the flight on slide 5
   // passes through the haze: no big sprite flares across the frame)
   // (the mesh from 5 units: its dotted lines, seen edge-on close by, crossed slide 6's frame)
-  float near = aLay < 0.5 ? smoothstep(0.25, 0.6 + 0.5 * aSize, -mv.z) : smoothstep(1.5, 5.0, -mv.z);
+  // (7 Dec) the body's grains fade from 3 units for the big ones (was within about a unit): the camera flies down the axis
+  float near = aLay < 0.5 ? smoothstep(0.4, 1.2 + 0.8 * aSize, -mv.z) : smoothstep(1.5, 5.0, -mv.z);
   // the CMB disk hides what lies behind it (the neck, the Big Bang): these grains draw
   // without a depth test, so a grain behind the disk plane whose line of sight crosses the
   // disk is dropped (the neck's white tip showed through the map on slide 4). uCam is the
@@ -353,7 +356,8 @@ function buildFunnel(o, ctx) {
         const a = hash(g * 31 + k * 7.1) * Math.PI * 2, rr = big * Math.pow(hash(g * 17 + k * 3.7), 1.6)
         dx = rr * Math.cos(a); dy = rr * Math.sin(a)
       }
-      add(s + dx, cy + dy * Math.cos(tilt), cz + dy * Math.sin(tilt), col, k < cores ? (grown ? 3.0 : 2.2) : grown ? 0.85 : 0.7, grown ? 0.3 : 0.5, bright)
+      // (7 Dec, the owner: sharper galaxies) the cores 1.7 / 1.3 (were 3.0 / 2.2: soft blobs that bloomed), the rest 0.7 / 0.6
+      add(s + dx, cy + dy * Math.cos(tilt), cz + dy * Math.sin(tilt), col, k < cores ? (grown ? 1.7 : 1.3) : grown ? 0.7 : 0.6, grown ? 0.3 : 0.5, bright)
     }
   }
   // the floor: a faint perspective grid below the funnel, off by default since 21 Oct
@@ -425,10 +429,15 @@ function buildFunnel(o, ctx) {
     // (MasterTalk, 4 Dec visual fixes) `inside`: the grains' light while the camera flies down the inside of the
     // funnel, among the galaxies and the first stars (the flight on slide 7 burnt white there: 8 % of the frame at
     // luma >= 200), full again within 11 units of the CMB disk, so the flight's last frame (the dive's first) keeps its light
+    // (7 Dec, the owner: brightness fluctuations on the flight down the funnel) every factor a smooth ramp: `inTube` was
+    // 0 or 1 (the frame's mean luma fell from 45 to 22 in one frame as the camera crossed the mouth's plane); now it
+    // eases in over the 10 units before the mouth to 2 inside it, and with the distance from the axis, and the light
+    // comes back over 9 units before the disk (18 → 9 from it; was 15 → 11)
     const ins = o.inside ?? 1
     if (ins !== 1) {
-      const inTube = sAx > 0 && sAx < L + 2 && off < mouth * 1.2 ? 1 : 0
-      const u = Math.min(1, Math.max(0, (sAx - 11) / 4)), far = u * u * (3 - 2 * u)
+      const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k) }
+      const inTube = sAx > 0 ? (1 - sm(L - 2, L + 10, sAx)) * (1 - sm(mouth * 1.1, mouth * 2.6, off)) : 0
+      const far = sm(9, 18, sAx)
       mat.uniforms.uAlpha.value = (o.alpha ?? 0.6) * (1 - (1 - ins) * inTube * far)
     }
   }

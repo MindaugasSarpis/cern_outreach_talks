@@ -282,7 +282,8 @@ export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110
   for (let got = 0; got < want.node && knots.length; got++) {
     const x = pickN(), sg = 0.35 * Math.pow(x.m, 0.45) * Math.pow(rnd(), 1.5)
     const o = gvec(sg)
-    put([x.p[0] + o[0], x.p[1] + o[1], x.p[2] + o[2]], pick(cool, 0.7 + 0.1 * Math.min(1, x.m / 10), 1), 0.9 * (0.7 + 0.6 * rnd()), 1)
+    // (7 Dec) the knots' grains 0.6 (were 0.9): smaller, so a knot reads as a tight bright cluster, not a bloom
+    put([x.p[0] + o[0], x.p[1] + o[1], x.p[2] + o[2]], pick(cool, 0.7 + 0.1 * Math.min(1, x.m / 10), 1), 0.6 * (0.7 + 0.6 * rnd()), 1)
   }
   for (let got = 0; got < want.haze && edges.length; got++) {
     const e = pickE(), f = rnd(), o = gvec(0.8 + 0.12 * e.d * rnd())
@@ -301,11 +302,13 @@ export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110
 }
 
 // ---- drawing: grains of light (Karjera's FRAG and CVERT; the flare and the shared twinkle added) ----
+// (7 Dec, the owner: sharper galaxies, "hubble deep field like") a crisper grain: full to 0.08 of the sprite, out by
+// 0.36 (was a soft 0.05 → 0.5 falloff, half its light in a halo that piled up into blooms at the knots)
 const FRAG = /* glsl */ `
 varying vec3 vColor; varying float vAlpha;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = (1.0 - smoothstep(0.05, 0.5, d)) * vAlpha;
+  float a = (1.0 - smoothstep(0.08, 0.36, d)) * vAlpha;
   gl_FragColor = vec4(pow(vColor * a, vec3(2.2)), 1.0);
 }`
 // (B3: Karjera's disk check, takeover.js 258-271) drawn without a depth test, the grains that land behind

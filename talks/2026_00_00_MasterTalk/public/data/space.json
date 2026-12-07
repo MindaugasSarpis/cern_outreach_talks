@@ -54,8 +54,8 @@
       ]
      ],
      "n": 280000,
-     "size": 1.55,
-     "gain": 2.6,
+     "size": 1.35,
+     "gain": 4.2,
      "grains": 280000
     }
    ]
@@ -180,8 +180,8 @@
       0,
       0
      ],
-     "tone": "#9cc4ff",
-     "muonTone": "#cfe2ff",
+     "tone": "#cfe2ff",
+     "muonTone": "#e6efff",
      "splashTone": "#5b93ff",
      "bunchColor": "#cfe6ff",
      "scale": 1.2,
@@ -197,7 +197,21 @@
       0
      ],
      "src": "lhcb-dense",
-     "parts": "lhcb",
+     "parts": {
+      "preset": "lhcb",
+      "velo": {
+       "color": "#e6efff",
+       "alpha": 0.3
+      },
+      "pipe": {
+       "color": "#5b93ff",
+       "alpha": 0.3
+      },
+      "rich1": {
+       "color": "#7fa9ff",
+       "alpha": 0.5
+      }
+     },
      "sweep": 3.5,
      "alpha": 0.85,
      "size": 1.2,
@@ -269,7 +283,7 @@
      ],
      "step": 2,
      "grains": 24000,
-     "alpha": 0.9,
+     "alpha": 0.45,
      "color": "#7f9fd8",
      "area": [
       44,

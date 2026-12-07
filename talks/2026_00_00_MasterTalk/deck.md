@@ -24,21 +24,22 @@ title: MasterTalk
 info: |
   A 90-minute seminar for the general public, in English, built act by act
   (docs/superpowers/specs/2026-12-03-mastertalk-seminar-design.md), as one
-  flow (notes/storyboard-v2.md, 4 Dec). Act 1, Out: the zoom's first frame;
-  the zoom from FTMC in Vilnius to the cosmic web as one clip, kept on the
-  time of „Age of Wonder“; its last frame breaking into grains in a generated
-  web the camera flies through; Cassini at Saturn; back at the web, where Act
-  2, In, begins. Act 2 (the web pouring into the funnel, down to the CMB, the
-  dive into an atom, the proton, the two recipes) follows on Starfire; the
-  Act 3, The machine (the way in, the beam pipe, the crossing on a downbeat,
-  LHCb in its real geometry, the globe of institutes, LHCb's people) follows on
-  „Age of Wonder“'s middle; Act 4, The answer (the readout, the two triggers, the
-  data centre and the grid, the open data, how you know, 1964, the 2019 peaks
-  with our collision's dot, the Dalitz plot, the pentaquark's heartbeats, its
-  three interiors) on a later section of the Starfire bed; Act 5, What it gave
-  (the LHC's ring and six strands to six inventions, on a drone), and the
-  Close (the road round Europe, the dive to Vilnius, the flag, the recorded
-  close and "Thank you" out of a collision on Starfire); then the credits.
+  flow (notes/storyboard-v2.md, 4 Dec; restructured 7 Dec, the talk's
+  CLAUDE.md decisions 81-92). Act 1, Out: the zoom's first frame; the zoom
+  from FTMC in Vilnius to the cosmic web as one clip, kept on the time of
+  „Age of Wonder“; its last frame breaking into grains in a generated web the
+  camera flies into; Cassini at Saturn. Act 2, In: the web back from black
+  pouring into the funnel on Starfire, down to the CMB, the dive into an atom,
+  the proton, the two recipes. Act 3, The machine, on „Age of Wonder“'s
+  middle: the way in, the beam pipe, the crossing on a downbeat, LHCb in its
+  real geometry, LHCb's people. Act 4, The answer, on a later section of the
+  Starfire bed: the readout, the two triggers following our collision's
+  packet, the data centre and the grid, the open data, 1964, how you know,
+  the 2019 peaks with our collision's dot, the pentaquark's heartbeats, its
+  three interiors. Act 5, What it gave: the LHC's ring and four strands to
+  four inventions, on a drone. The Close: the globe of institutes, down onto
+  Europe, the road, the dive to Vilnius, the flag, the recorded close and
+  "Thank you" out of a collision on Starfire; then the credits.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
