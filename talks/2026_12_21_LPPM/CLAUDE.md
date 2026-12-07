@@ -51,8 +51,10 @@ Open questions (asked 7 Dec 2026, answered the same day: see Decisions; defaults
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_21_LPPM/
 - 7 Dec 2026: scaffolded (`pnpm talk new`, stage, classic), pinned to v1.0.0-rc.7 (the
   lockfile keeps the other talks' `path: /packages/stage` keys); `pnpm talk check lppm` ok.
-  Brief filled; the questions above went to the owner. Blocked on the answers. Next: the
-  story brainstorm with the owner, then the outline (`pnpm talk map`). Bump to rc.8 when Home says.
+  Brief filled; the owner answered the same day.
+- 7 Dec 2026: design approved by the owner (`docs/superpowers/specs/2026-12-07-lppm-design.md`);
+  build plan `docs/superpowers/plans/2026-12-07-lppm-build.md` (8 tasks). Next: Task 1. Bump to
+  rc.8 when Home says.
 - Not deployed yet. `pnpm talk deploy` records each deploy in
   `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
 
