@@ -76,9 +76,10 @@ import EVENT_LB from './data/event-lb.json'
 // @slidev/types is not a dependency of the talk.)
 export default ({ app, router }) => {
   // Act 2 (B3, 4 Dec): no slide number here. <FunnelMorph> sets `funnelSeq.at` from its own slide (null
-  // until it mounts: the funnel on no slide), and the CMB decode's latch waits for the slide before the
-  // morph's source slide (the Cassini clip, the world black under it), read from funnelSeq at run time.
-  armAfterCover(router, () => (funnelSeq.at != null ? funnelSeq.at - 1 : null))
+  // until it mounts: the funnel on no slide), and the CMB decode's latch waits for the Cassini clip (the world
+  // black under it), read from funnelSeq at run time. (7 Dec: the web's own slide merged into the morph's, so
+  // Cassini is `funnelSeq.at` itself, the slide before the morph's; `at - 1` would be the web's takeover.)
+  armAfterCover(router, () => funnelSeq.at)
   trackSlides(router)   // the slide the deck came from (<Crossing :lead>)
   installGrains(registerBuilder)
   installKGrains(registerBuilder)   // Karjera's forms (setup/kgrains.js)

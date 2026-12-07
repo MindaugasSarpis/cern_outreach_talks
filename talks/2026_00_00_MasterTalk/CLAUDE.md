@@ -934,6 +934,38 @@ The owner's decisions, dated, newest last.
       - Format and name: H.264 MP4 at 50 Mbit/s or more for 1080p, or ProRes 422 HQ `.mov`, named
         `nftmc_zoom_v2.mp4` (or `.mov`), in the main checkout's `videos/raw/spaceengine/` beside `nftmc_zoom.mp4`
         (the current raw: HEVC 1920×1080 at 60 fps, 4:27.6, 67 Mbit/s, with an audio track that is not used).
+- 2026-12-07, the restructure (the owner picked every change on 7 Dec, relayed by the lead session; with alternatives and
+  undos; "undo" names the commit to restore from):
+  81. (A1) The web's own slide after Cassini (old 5) merged into the morph's (old 6, now 5): no second visit to the web.
+      The generated web comes up from black at the picture's pose (cosmos step 2), Starfire starts inside the press
+      (`start`; from Cassini nothing plays) and the web pours into the funnel on Starfire's first heard downbeat (file
+      12.0 s): `<FunnelMorph :max-wait="12.5" :no-music="12">`, the camera drifting back to dist 21 by 11 s and held
+      there (`cameraRate`) until the morph releases it; its later keys moved 9 s on. FunnelMorph now waits up to 2 s for
+      the music's clock before it counts the music as silent, and works out the morph's targets under Cassini only (it
+      did so also two slides back, now the web's flight); the CMB decode's latch flips on Cassini (`funnelSeq.at`, not
+      `at - 1`, which is now the takeover). The re-arm line (`:clip-at="0"`) stays for back-steps from Act 3. Walk on a
+      local build, Cassini → press: the music's clock 0 at the slide, the downbeat 12.002 s, the morph called 12.005 s,
+      the mesh landed 21.014 s. Alternative: keep a silent web drift before the music (the old slide 5's role). Undo:
+      aec58ce (deck slides 5–6, setup/FunnelMorph.vue, setup/main.ts).
+  82. (A2) Slide 3's flight no longer returns to the picture's viewpoint: from 49 s it goes through the knot and past the
+      picture's far depth (90 units from its pose) to [30, 40, −176] at 66 s, looking deeper into the generated web, and
+      drifts to 96 s; the still's soft, straight-edged slab is behind the camera. Cassini's slide cuts the camera back to
+      the pose under the black (slide 5 opens there on the web alone). End frames: mean luma 5.7–7.6 at 64–100 s, a 3D
+      web of knots and strands. Alternative: end side-on to the slab (its straight edge shows). Undo: aec58ce (the two
+      last keys 63/93 s at the pose).
+  83. (A3) The "bulge" (owner: "don't want this bulging here") was the hub: mass 3.5 with four strands, its grains within
+      5 units of the knot 1.83x a typical inner node's. The hub is now an ordinary node (mass 2, strands by mass like any
+      node): 1.02x within 5 units, 1.04x at 5–20, 1.07x at 20–40. The web's layout changes with it (the strands drawn
+      from the same seed in a different order). Undo: aec58ce (setup/cosmos.js `m: 3.5`, `a.hub ? 4`).
+  84. (A4) The globe of institutes moved from Act 3 (old 15) to open the Close: the LHCb detector (13) goes straight into
+      LHCb's people (14, the reel) and the readout (15). The station `globe` moved from [10, −336, 0] to [1200, 40, 1],
+      40 units above the Europe map, `delay` 3 (was 5.5). The globe slide (34) arrives by `<BlackDip>` from the
+      inventions' ring (a change of place) and starts the Close's Starfire; the road slide (35) has no dip now: its
+      camera goes down from the globe onto Europe in 4.5 s, tilting from level to 60° down, the globe leaving the top of
+      the frame (it is hidden from the dive slide, 36); the city names wait until 4.9/5.5 s. A seamless move in one world,
+      the globe a separate object above the map (not Europe's grains turning into the map: the globe is 3.8 units
+      across, the map's Europe about 40). Alternative: a scaled globe whose Europe lands on the map (90 units radius,
+      grain sizes and spin to retune): more than this pass. Undo: aec58ce (deck slides 15, 36; space.json `globe`).
 
 ## To lift into the engine
 

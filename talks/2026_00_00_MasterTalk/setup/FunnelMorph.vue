@@ -22,8 +22,12 @@ import { loadBars, heard, nextDownbeat } from './bars.js'
 //     80 bpm are 9.0015 s), the settle sounds and the slot (the number) appears.
 //   - Any other arrival (a direct load, a jump, a step back from the next slide) finds the funnel whole and the
 //     number shown. Without music (no press yet, muted, the presenter's window) the morph starts `noMusic` s in.
-//   - The cosmos's targets are worked out under the Cassini slide (two before this one), where the world rests
-//     black under the clip, or on the way here if that slide was skipped.
+//   - The cosmos's targets are worked out under the Cassini slide (the one before this one since 7 Dec, when the
+//     web's own slide merged into this one), where the world rests black under the clip, or on the way here if
+//     that slide was skipped. Not under the web's flight two slides back: there it would stall the takeover.
+//   - (7 Dec) Arriving from Cassini, this slide's <StageSoundtrack start> begins the music: arm() waits up to 2 s
+//     for its clock before it counts the music as silent. The slide sets `max-wait` 12.5 and `no-music` 12, so
+//     the morph waits for Starfire's first heard downbeat (file 12.0 s) while the web comes up and drifts.
 //   - The camera (4 Dec, visual fixes): the slide's `cameraRate` stops the camera clock once it has flown to the
 //     path's first key (2 s); the morph's start lets it go again (`window.__stage.space.setRate(1, { camera: 1 })`,
 //     the engine's documented handle), so the path's later keys count from the morph's start and the camera swings
@@ -86,12 +90,19 @@ async function arm() {
   release((props.maxWait + 1) * 1000 + 2000)   // the guard: never a camera held for good
   const g = await loadBars(props.bars)
   if (id !== runId || !here()) return
-  const now = musicClock(props.track)
+  // (7 Dec) the music may start with this slide (from Cassini nothing plays): wait for its clock, up to 2 s
+  let now = musicClock(props.track), waited = 0
+  while (now == null && waited < 2000) {
+    await new Promise((r) => setTimeout(r, 100)); waited += 100
+    if (id !== runId || !here()) return
+    now = musicClock(props.track)
+  }
   const rec = { now, downbeat: null, heard: null, calledAt: null, landedAt: null, music: now != null }
   globalThis.__mtMorph = rec
   if (now == null) {   // no music sounding: on the world's time, as near as a timer gets
-    timers.push(setTimeout(() => start(rec), props.noMusic * 1000))
-    timers.push(setTimeout(() => finish(rec), (props.noMusic + props.land * (g.bar || 3.0005)) * 1000))
+    const nm = Math.max(0, props.noMusic * 1000 - waited)
+    timers.push(setTimeout(() => start(rec), nm))
+    timers.push(setTimeout(() => finish(rec), nm + props.land * (g.bar || 3.0005) * 1000))
     return
   }
   const db = g.downbeats || []
@@ -121,7 +132,7 @@ function route(n) {
   funnelSeq.at = p - 1
   funnelSeq.span = props.span
   checkAfterCover(n)
-  if (n === p - 2 || n === p - 1) { clearTimeout(early); early = setTimeout(prepare, 1200) }   // under Cassini: the world rests black
+  if (n === p - 1) { clearTimeout(early); early = setTimeout(prepare, 1200) }   // under Cassini: the world rests black (7 Dec: not p - 2, the web's flight)
   if (!live() && funnelSeq.drivers) return
   if (n !== p) stop()
   if (n < p || n > p + props.span - 1) { funnelSeq.hide(); landed.value = false; return }

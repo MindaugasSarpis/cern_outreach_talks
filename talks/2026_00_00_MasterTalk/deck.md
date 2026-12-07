@@ -93,7 +93,7 @@ space:
   hum: false
   steady: true   # no twinkle: the grains hold the picture's light
   clock: music   # the world and the flight keep „Age of Wonder“'s time
-  path:   # Innoday's flight (23 Oct) through the web in depth, storyboard v2: 29 s at dist 33, not 25.2 (Karjera's review: 25.2 went through a strand); back at the picture's viewpoint at 60 s, then a drift. (rc.6, B3 fix: the first two keys hold the picture's pose while the still dissolves, 0.45 + 2.4 s, as the seamless look wants, in place of B2's cameraRate hold; every later key 3 s on, so the flight keeps its wall times)
+  path:   # Innoday's flight (23 Oct) through the web in depth, storyboard v2: 29 s at dist 33, not 25.2 (Karjera's review: 25.2 went through a strand); (7 Dec, the owner: no flat image at the end) from 49 s on through the knot and past the picture's far depth (90 units from its pose) into the generated web beyond, looking deeper in, then a drift there: the camera never returns to the picture's viewpoint, where the still showed soft with straight edges. (rc.6, B3 fix: the first two keys hold the picture's pose while the still dissolves, 0.45 + 2.4 s, as the seamless look wants, in place of B2's cameraRate hold; every later key 3 s on, so the flight keeps its wall times)
     - [0, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
     - [3, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
     - [11, { at: [30.6, 40.8, -86], dist: 40, yaw: 30, pitch: 10 }]
@@ -102,13 +102,13 @@ space:
     - [32, { at: [-10, 38, -128], dist: 33, yaw: 61.4, pitch: -6.8 }]
     - [39, { at: [30.6, 40.8, -86], dist: 34.2, yaw: -107.1, pitch: 5.4 }]
     - [49, { at: [30.6, 40.8, -86], dist: 54.9, yaw: -9, pitch: 5.4 }]
-    - [63, { at: [30, 40, -70], dist: 18, yaw: 0, pitch: 0 }]
-    - [93, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
+    - [66, { at: [30, 40, -176], dist: 22, yaw: 8, pitch: 4 }]
+    - [96, { at: [27, 40.5, -182], dist: 20, yaw: 16, pitch: 3 }]
 transition: fade   # 3 → 4: a fade through black, a real change of place (storyboard FB)
 steps: { cosmos: 1 }   # the generated web round the frame, coming in as the camera leaves the picture's viewpoint (setup/cosmos.js)
 ---
 
-<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web and back to the picture's viewpoint. A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). Visual fixes, 4 Dec: under `seamless` `gain` and `size` are the world grains' only (the pose is the overlay's, the still), and at 0.5 the world set burnt into a white slab seen from the side (4-8 % of the frame at luma >= 200; Innoday's and Karjera's web 0.02-0.42 %); gain 0.3 and the picture's depth 12-90 camera units (near 12, far 90; was 14-46) make it a deeper, dimmer cloud: 0.5-1.0 % at 20-50 s (with the uniform web), the hand-over at the pose SSIM 0.967. -->
+<!-- Beat 1.3: the zoom's last frame (the clip's own, SSIM 0.985) breaks into 300 000 grains (the engine's <StageTakeover>, look "seamless" since rc.6: the still's own grains at the pose, so the switch does not show, rc.2's bright cloud once the camera moves, its border fraying), and the `cosmos` builder's 280 000 grains stand round it in depth (station `web`); the camera flies through the web, through the knot and on into the generated web beyond the picture's depth, and drifts there (7 Dec). A low swell as the still breaks; „Age of Wonder“'s climax (piece 284.0 s) sends a flare through the filaments (<WebCues>, music.accent on the audio clock). 300 000 grains, not rc.5's 500 000, so the slide stays under ~600 000 with the web round it (storyboard decision 5): size 2.84 (2.2/√0.6, the engine's rule for a share of the grains) and gain 0.5, set 4 Dec on shots against rc.5's 500 000 at size 2.2, gain 0.42 (the hand-over's mean luma 46 at gain 0.42, 59 at 0.52, 56 at 500 000). Visual fixes, 4 Dec: under `seamless` `gain` and `size` are the world grains' only (the pose is the overlay's, the still), and at 0.5 the world set burnt into a white slab seen from the side (4-8 % of the frame at luma >= 200; Innoday's and Karjera's web 0.02-0.42 %); gain 0.3 and the picture's depth 12-90 camera units (near 12, far 90; was 14-46) make it a deeper, dimmer cloud: 0.5-1.0 % at 20-50 s (with the uniform web), the hand-over at the pose SSIM 0.967. -->
 <StageTakeover src="figures/act1_web_last.jpg" look="seamless" :n="300000" :size="2.84" :gain="0.3" :near="12" :far="90" alt="The cosmic web" />
 <StageSoundtrack src="audio/wonder_out.m4a" :level="0.4" resync tail="audio/wonder_out.m4a" />
 <WebCues />
@@ -121,14 +121,14 @@ steps: { cosmos: 1 }   # the generated web round the frame, coming in as the cam
 
 <!--
 Number: the distance to the edge of the observable universe (a radius), on entry.
-Picture: the web from a cosmological simulation (NCSA Advanced Visualization Lab, "Cosmic Bubble Bath"), its grains placed in depth along each pixel's line of sight; round it a generated web in the frame's colours (filaments, clusters, voids, warm gas), not a real map of the sky; the flight through it, 60 s, then a drift.
+Picture: the web from a cosmological simulation (NCSA Advanced Visualization Lab, "Cosmic Bubble Bath"), its grains placed in depth along each pixel's line of sight; round it a generated web in the frame's colours (filaments, clusters, voids, warm gas), not a real map of the sky; the flight through it, 66 s, then a drift inside it.
 Sources: Davis & Lineweaver 2004 (arXiv astro-ph/0310808).
 
 (~2.5 min)
 -->
 
 ---
-space: { path: [[3, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world to black under the clip; the camera back to the web's last pose there, unseen
+space: { path: [[3, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]], sway: 0, dim: 1, ambient: 0, hum: false }   # the world to black under the clip; the camera cut, unseen, from inside the web to the picture's pose, where the next slide opens on the generated web alone
 transition: fade
 steps: { cosmos: 0 }   # the web fades out (1 s) and waits, built, for slide 5
 ---
@@ -155,57 +155,36 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  path:   # back at the web's pose (cut to under the black), then a slow drift; Act 2's morph (slide 6, B3) starts from where this leaves it
-    - [0, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
-    - [80, { at: [30, 40, -70], dist: 21, yaw: 4, pitch: 1.5 }]
-transition: fade
-steps: { cosmos: 2 }   # the generated web whole, up from black over 1.5 s: Act 2's morph takes its grains
----
-
-<!-- Beat 2.1: back at the web after Cassini, the generated web drifting. Act 2's music starts here: the Starfire bed from its downbeat 27 (bed 81.8 s, public/audio/starfire_act2.m4a), so the morph on the next slide lands on downbeats the music marks (heard from 12 s in; storyboard v2, B2). -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" start resync tail="audio/starfire_act2.m4a" />
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
-
-<!--
-Picture: the generated web round the zoom's last frame, in the frame's colours (slide 3's builder, setup/).
-
-(~1 min)
--->
-
----
-space:
-  sway: 0
-  dim: 0
-  ambient: 0
-  hum: false
   clock: music   # the world, the morph and the camera keep Starfire's time
-  cameraRate: [[0, 1], [2, 1], [2.3, 0]]   # (4 Dec, visual fixes) the camera flies to the first key and waits there for the morph: <FunnelMorph> lets its clock run again on the morph's start (the next heard downbeat, 0.3-3.3 s in), so the keys below from 2.6 s count from the morph's start (about camera 2.15 s); any other arrival lets it run at once
-  path:   # from where slide 5's drift leaves it (a first key later than 0: the camera flies there); then, timed from the morph's start (M = 2.15 on the camera clock), out to the side while the grains fly (M + 3.5 s), beside the funnel's middle as its body lands (M + 6) and its mesh (M + 9), and low beside the mouth (Karjera's pose, M + 14), so the funnel forms seen from the side, as Innoday's did (B3's 7/14/22 s on the slide's clock reached the side only after the grains had landed, end-on and nearly black)
-    - [2, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
-    - [2.6, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
-    - [5.6, { at: [30, 40, -108], dist: 40, yaw: -35, pitch: 10 }]
-    - [8.2, { at: [30, 40, -119], dist: 30, yaw: -58, pitch: 9 }]
-    - [11.2, { at: [30, 39.5, -121], dist: 26, yaw: -70, pitch: 8 }]
-    - [16.2, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
-steps: { funnel: 1 }   # (B3 fix) mirrors <FunnelMorph>, which shows the funnel on 6 and 7 (funnel.js reads no step): so slidev-stage-check counts its 212 982 grains on these two slides only
+  cameraRate: [[0, 1], [11, 1], [11.3, 0]]   # (7 Dec, slides 5 and 6 merged) the camera drifts back from the web's pose while the web comes up from black, reaches the first key at 11 s and waits there for the morph: <FunnelMorph> lets its clock run again on the morph's start (Starfire's first heard downbeat, file 12.0 s, 12 s after the slide opens), so the keys from 11.6 s count from the morph's start (about camera 11.15 s); any other arrival lets it run at once
+  path:   # from the web's pose (where slide 4 cut the camera under the black) a slow drift back while the web comes up; then, timed from the morph's start (M = 11.15 on the camera clock), out to the side while the grains fly (M + 3.5 s), beside the funnel's middle as its body lands (M + 6) and its mesh (M + 9), and low beside the mouth (Karjera's pose, M + 14), so the funnel forms seen from the side, as Innoday's did
+    - [0, { at: [30, 40, -70], dist: 19.5, yaw: 0, pitch: 0 }]
+    - [11, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
+    - [11.6, { at: [30, 40, -70], dist: 21, yaw: 0, pitch: 0 }]
+    - [14.6, { at: [30, 40, -108], dist: 40, yaw: -35, pitch: 10 }]
+    - [17.2, { at: [30, 40, -119], dist: 30, yaw: -58, pitch: 9 }]
+    - [20.2, { at: [30, 39.5, -121], dist: 26, yaw: -70, pitch: 8 }]
+    - [25.2, { at: [30, 39.3, -120.5], dist: 23.5, yaw: -78, pitch: 7 }]
+transition: fade
+steps: { cosmos: 2, funnel: 1 }   # the generated web whole, up from black over 1.5 s (Act 2's morph takes its grains); `funnel: 1` mirrors <FunnelMorph>, which shows the funnel on 5 and 6 (funnel.js reads no step): so slidev-stage-check counts its 212 982 grains on these two slides only
 ---
 
-<!-- Beat 2.2: the web's grains pour into the funnel. <FunnelMorph> (setup/FunnelMorph.vue) starts funnel.js's morph on Starfire's next heard downbeat (music.accent on the audio clock): the 200 000 cosmos grains nearest the web's knot fly into the funnel's shape, the knot first (the Big Bang, the CMB disk, then the bell to the mouth), the other 80 000 fade; the funnel's own grains resolve, then its mesh lands three bars later with a low settle (setup/sfx.js), and the number appears. Reached any other way (a jump, a step back) the funnel stands whole. -->
-<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />
+<!-- Beats 2.1 and 2.2 (one slide since 7 Dec: no second visit to the web after Cassini): the generated web comes up from black at the picture's pose, alone (cosmos step 2), and Act 2's music starts inside the press: the Starfire bed from its downbeat 27 (bed 81.8 s, public/audio/starfire_act2.m4a), its downbeats heard from 12 s in. The web's grains pour into the funnel: <FunnelMorph> (setup/FunnelMorph.vue) starts funnel.js's morph on Starfire's first heard downbeat (music.accent on the audio clock; `max-wait` 12.5 s lets it wait for the one at 12.0 s, `no-music` 12 s keeps the same timing without music): the 200 000 cosmos grains in view, nearest the web's knot first, fly into the funnel's shape, the knot first (the Big Bang, the CMB disk, then the bell to the mouth), the other 80 000 fade; the funnel's own grains resolve, then its mesh lands three bars later with a low settle (setup/sfx.js), and the number appears. Reached any other way (a jump, a step back) the funnel stands whole. -->
+<StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" start resync tail="audio/starfire_act2.m4a" />   <!-- (7 Dec) from Cassini nothing plays (slide 4 has no soundtrack): `start` begins Starfire from its top inside the press -->
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.4" :clip-at="0" />   <!-- (Act 3) re-arms Act 2's bed when stepped back into from Act 3 (its track fades out, this one starts); with Starfire already playing it does nothing, and the line above sets the level -->
 
 <div class="nums scrim" style="--d1: 0s">
-  <FunnelMorph><p><b>13 800 000 000</b><span>years</span></p></FunnelMorph>
+  <FunnelMorph :max-wait="12.5" :no-music="12"><p><b>13 800 000 000</b><span>years</span></p></FunnelMorph>
 </div>
 
 <!-- facts: universe-age-planck-2018 -->
 
 <!--
 Number: the age of the Universe (13.787 ± 0.020 billion years, Planck 2018), as the funnel's mesh lands.
-Picture: the history of the Universe as a funnel in grains (the NASA/WMAP "timeline of the universe" figure): the Big Bang a point at the narrow end, the CMB disk (the Planck map), the dark ages, the first stars, the galaxies, today's web at the mouth.
+Picture: the generated web round the zoom's last frame, in the frame's colours (slide 3's builder, setup/), coming up from black after Cassini; on the music's first heard downbeat it pours into the history of the Universe as a funnel in grains (the NASA/WMAP "timeline of the universe" figure): the Big Bang a point at the narrow end, the CMB disk (the Planck map), the dark ages, the first stars, the galaxies, today's web at the mouth.
 Sources: Planck 2018 results VI (A&A 641, A6).
 
-(~2 min)
+(~2.5 min)
 -->
 
 ---
@@ -248,7 +227,7 @@ space: { path: [[0, { at: proton }]], sway: 0, dim: 1, ambient: 0, hum: false } 
 steps: { funnel: 0 }   # (B3 fix) the funnel hidden from here on (FunnelMorph's span), for the check's count
 ---
 
-<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from slide 7's last pose into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003), its scale bar filled from the ground round it (4 Dec), from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
+<!-- Beat 2.4: the dive into atoms, one clip (videos/clips/dive_atoms.sh): a take from this deck diving from the funnel flight's last pose (slide 6 since 7 Dec; slide 7 when it was recorded) into the CMB disk, dissolving (1.6 s, inside the clip) into CERN's "Voyage into the world of atoms" in its version without labels (OPEN-VIDEO-2018-007-003), its scale bar filled from the ground round it (4 Dec), from the carbon atom on at 1.5x, its grey ground fading to black over its last seconds round the proton and its quarks. Its first frame stands under the player (.act-under), so its arrival shows no black. Its sound is baked in (a low riser over the dive, a soft low landing on the dissolve), played at 0.5. -->
 <img class="act-under" data-full-bleed src="/figures/act2_dive_first.jpg" alt="" />
 <VideoPlayer src="act2_dive_atoms_clean2.mp4" :volume="0.5" />
 <StageSoundtrack src="audio/starfire_act2.m4a" :level="0.35" start resync tail="audio/starfire_act2.m4a" />
@@ -459,40 +438,7 @@ Sources: home.cern, "LHCb"; X. Cid Vidal for LHCb, arXiv:1005.2585 (M5 at 18.8 m
 -->
 
 ---
-space:
-  sway: 0
-  dim: 0
-  ambient: 0
-  hum: false
-  path:   # up from the detector, looking down on it as it goes, then on to the globe above, which forms as the camera arrives
-    - [0, { at: [11.5, -401.5, 0], dist: 26, yaw: -8, pitch: 7 }]
-    - [4, { at: [11, -396, 0], dist: 46, yaw: -8, pitch: 62 }]
-    - [9, { at: [10, -336, 0], dist: 13, yaw: 0, pitch: 0 }]
-    - [60, { at: [10, -336, 0], dist: 12.4, yaw: 4, pitch: 2 }]
-steps: { det: 0, globe: 1 }
----
-
-<!-- Beat 3.5: the globe of LHCb's institutes (setup/globe.js, Innoday's builder, 22 Oct): the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest, forming from 5.5 s as the camera arrives. -->
-<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" start resync tail="audio/wonder_act3.m4a" />
-<StageSoundtrack src="audio/wonder_act3.m4a" :level="0.36" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
-<Clock off />
-
-<div class="nums" style="--d1: 10s">
-  <p><b>1 891</b><span>members</span></p>
-</div>
-
-<!-- facts: lhcb-collaboration-sep-2026 -->
-
-<!--
-Number: the LHCb collaboration, September 2026: 1 891 members from 112 institutes in 28 countries.
-Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the brightest; coastlines and land from Natural Earth.
-Sources: T. Gershon, LHCb report to CERN's Scientific Policy Committee, 22 Sept 2026; CERN Greybook.
-
-(~3 min)
--->
-
----
-space: { path: [[3, { at: lhcb }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the reel the world cuts, unseen, to the whole detector (Act 4's first pose, storyboard SC): the reel ends on the detector
+space: { path: [[3, { at: lhcb }]], sway: 0, dim: 1, ambient: 0, hum: false }   # under the reel the world cuts, unseen, to the whole detector (Act 4's first pose, storyboard SC): the reel ends on the detector. (7 Dec) straight after the detector (slide 14): the globe moved to open the Close
 steps: { globe: 0, det: 1 }
 ---
 
@@ -1006,23 +952,56 @@ Sources: those of slides 29–34.
 ---
 space:
   sway: 0
-  dim: 0.05
+  dim: 0
   ambient: 0
+  hum: false
   path:
-    - [0.6, { at: [500, -410.5, 0], dist: 36, yaw: -40, pitch: 40 }]       # slide 35's last pose, held while the picture goes to black
-    - [1.5, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }]    # unseen: Karjera's slide 13, the Europe pose its names are projected from
-steps: { lhcring: 0, gweb: 0, gtouch: 0, ghadron: 0, gpet: 0, gwr: 0, gcold: 0 }
-clicks: 5
+    - [0.6, { at: [500, -410.5, 0], dist: 32, yaw: -60, pitch: 80 }]   # slide 34's last pose, held while the picture goes to black (<BlackDip>)
+    - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]                # unseen, under the black: before the globe, which hangs 40 units above the Europe map (station `globe`, 7 Dec)
+    - [6, { at: globe, dist: 13, yaw: 0, pitch: 0 }]                    # in to the globe as it forms, Europe at its middle
+    - [60, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
+steps: { lhcring: 0, gweb: 0, gtouch: 0, ghadron: 0, gpet: 0, globe: 1 }
 ---
 
-<!-- Beat C.1 (1 of 2), from Užsikrauk karjerai's slides 13–14: a fade through black (a change of place), then the speaker's road round Europe, Vilnius → CERN → Glasgow → CERN → Ireland → Vilnius → Heidelberg → CERN → Bonn → CERN → Vilnius → Manchester → CERN, in 5 clicks; the trail in light blue. Starfire from its quiet opening (the bed's first second), started inside the press. -->
+<!-- Beat C.0 (7 Dec: the globe of LHCb's institutes, Act 3's slide 15 until then, opens the Close): a fade through black (a change of place: from CERN's ring of inventions to the globe), then the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest (setup/globe.js, Innoday's builder, 22 Oct), forming from 3 s (`delay`) as the camera comes in. The globe hangs above the Europe map (station `globe`, moved from Act 3's [10, −336, 0]), so the next slide's camera goes down from it onto Europe without a cut. Starfire from its quiet opening (the bed's first second), started inside the press; Act 5's drone fades out. -->
 <BlackDip />
-<StageSteps :set="{ route: 1, lietuva: 0, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" :clicks="{ 1: { route: 3 }, 2: { route: 5 }, 3: { route: 7 }, 4: { route: 9 }, 5: { route: 10 } }" />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
 <Clock off />
 
-<div class="city late" style="left: 742px; top: 153px; animation-delay: 1.9s">Vilnius</div>
-<div class="city late" style="left: 421px; top: 344px; animation-delay: 2.5s">CERN</div>
+<div class="nums" style="--d1: 8s">
+  <p><b>1 891</b><span>members</span></p>
+</div>
+
+<!-- facts: lhcb-collaboration-sep-2026 -->
+
+<!--
+Number: the LHCb collaboration, September 2026: 1 891 members from 112 institutes in 28 countries.
+Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the brightest; coastlines and land from Natural Earth.
+Sources: T. Gershon, LHCb report to CERN's Scientific Policy Committee, 22 Sept 2026; CERN Greybook.
+
+(~3 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0.05
+  ambient: 0
+  path:
+    - [0, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]                    # the globe slide's last pose
+    - [4.5, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }]    # (7 Dec) down from the globe onto the Europe map below it, tilting to look down: Karjera's slide 13, the Europe pose its names are projected from; the globe goes up out of the frame
+steps: { globe: 1 }   # the globe stays (out of frame from 3 s); hidden on the next slide
+clicks: 5
+---
+
+<!-- Beat C.1 (1 of 2), from Užsikrauk karjerai's slides 13–14: (7 Dec) the camera goes down from the globe onto Europe (one world: the globe hangs above the map), then the speaker's road round Europe, Vilnius → CERN → Glasgow → CERN → Ireland → Vilnius → Heidelberg → CERN → Bonn → CERN → Vilnius → Manchester → CERN, in 5 clicks; the trail in light blue. The names come once the camera stands over the map (4.5 s). Starfire goes on from the globe's slide. -->
+<StageSteps :set="{ route: 1, lietuva: 0, th1: 0, th2: 0, dot: 0, det: 0, data: 0, grid: 0 }" :clicks="{ 1: { route: 3 }, 2: { route: 5 }, 3: { route: 7 }, 4: { route: 9 }, 5: { route: 10 } }" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" :clip-at="0" />
+<Clock off />
+
+<div class="city late" style="left: 742px; top: 153px; animation-delay: 4.9s">Vilnius</div>
+<div class="city late" style="left: 421px; top: 344px; animation-delay: 5.5s">CERN</div>
 <div v-click="1" class="city step" style="left: 138px; top: 56px; --step-delay: 0.15s">Glasgow</div>
 <div v-click="2" class="city step" style="left: 102px; top: 116px; --step-delay: 0.15s">Ireland</div>
 <div v-click="3" class="city step" style="left: 500px; top: 285px; --step-delay: 0.15s">Heidelberg</div>
@@ -1031,7 +1010,7 @@ clicks: 5
 <!-- facts: lhcb-vilnius-joined, sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn -->
 
 <!--
-Picture: Europe's outline in grains from above; the route draws from Vilnius to CERN, then one leg pair a click (Glasgow, Ireland, Heidelberg, Bonn), each place named as the trail reaches it.
+Picture: from the globe the camera goes down onto Europe's outline in grains, seen from above; the route draws from Vilnius to CERN, then one leg pair a click (Glasgow, Ireland, Heidelberg, Bonn), each place named as the trail reaches it.
 Sources: Užsikrauk karjerai's slide 13 (Natural Earth outlines).
 
 (~1 min)
@@ -1039,6 +1018,7 @@ Sources: Užsikrauk karjerai's slide 13 (Natural Earth outlines).
 
 ---
 space: { path: [[0, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }], [4.4, { at: [1199.83, 0, 1.06], dist: 29.07, yaw: 0, pitch: 60 }], [8.2, { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62 }]], sway: 0.3, dim: 0.35, ambient: 0 }   # Karjera's slide 14: holds the Europe view while the last legs draw (Manchester), then dives to Vilnius
+steps: { globe: 0 }   # (7 Dec) the globe above, out of frame, hidden from here on
 ---
 
 <!-- Beat C.1 (2 of 2): the last legs draw (Manchester, 2 s in), the names go at 4.4 s, the camera dives to Vilnius and Lithuania's outline comes up; LHCb Vilnius, since 2024. -->

@@ -209,7 +209,11 @@ export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110
   // (4 Dec, uniform) one node a cell of a `spacing` lattice over the box, jittered by up to 0.4 of a cell, so
   // nodes and voids spread evenly (Karjera's were uniform at random, which clumps); masses in 1–4 (Karjera's power
   // law ran to 25, a few knots outshining the rest), the hub one of the richer, not twelve times the rest
-  const nodes = [{ p: hub.slice(), m: 3.5, hub: true }]
+  // (7 Dec, the owner on the web before the funnel: "don't want this bulging here") the hub an ordinary node: mass 2,
+  // about the lattice's mean (1 + 3·E[u^1.5] = 2.2), and as many strands as its mass gives any node. At mass 3.5 with
+  // four strands, each strand's grains crowding toward its heavier end, the grains within 5 units of the knot ran
+  // 1.83x a typical inner node's (1.19x within 20); now 1.02-1.07x (a node check over the built web, 7 Dec)
+  const nodes = [{ p: hub.slice(), m: 2, hub: true }]
   const cells = box.map(([a, b]) => Math.max(1, Math.round((b - a) / spacing)))
   for (let ix = 0; ix < cells[0]; ix++) for (let iy = 0; iy < cells[1]; iy++) for (let iz = 0; iz < cells[2]; iz++) {
     const p = [ix, iy, iz].map((c, q) => { const [a, b] = box[q], w = (b - a) / cells[q]; return a + (c + 0.5 + 0.8 * (rnd() - 0.5)) * w })
@@ -218,7 +222,7 @@ export function buildCosmos(s, { n = 300000, hub = [0.5, 0.8, -34], box = [[-110
   }
   const edges = [], seen = new Set()
   for (let i = 0; i < nodes.length; i++) {
-    const a = nodes[i], k = a.hub ? 4 : a.m > 2.5 ? 4 : a.m > 1.6 ? 3 : 2
+    const a = nodes[i], k = a.m > 2.5 ? 4 : a.m > 1.6 ? 3 : 2
     const near = []
     for (let j = 0; j < nodes.length; j++) {
       if (j === i) continue
