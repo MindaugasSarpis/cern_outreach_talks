@@ -101,7 +101,7 @@ The owner's decisions, dated, newest last.
 - 2026-12-07, the owner: no road round Europe, no dive into Vilnius (7 slides, about 10 min).
 - 2026-12-07, the owner: "need more on scifi lis" (four slides: SciFi in LHCb, CERN's photo, the
   flag clip, the module's end with the light injection parts and a pulse); "need a group
-  picture" (one group photo replaces LDFK's hexagonal portraits).
+  picture", "I mean the hex interactive one from ldfk" (LDFK's slide 6, the honeycomb by year).
 
 ## Verify
 

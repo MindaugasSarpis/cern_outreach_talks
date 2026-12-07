@@ -15,7 +15,7 @@ excited about LHCb in Lithuania".
 
 - The room and the Zoom viewers come out excited about LHCb in Lithuania.
 - They see the week (the aftermovie), where Vilnius sits in LHCb (the globe), what the group
-  works on (the SciFi and its light injection system) and who the group are (one group photo).
+  works on (the SciFi and its light injection system) and who the group are (LDFK's honeycomb of portraits).
 - About 12 minutes of talk, so the 15-minute slot keeps room for questions.
 
 ## Non-goals
@@ -74,13 +74,14 @@ excited about LHCb in Lithuania".
 | 6 | A SciFi frame going into the cavern (CERN's photo) | none | LDFK `public/figures/scifi.jpg` (`assets/photos/photos.toml`) | 0.5 |
 | 7 | A module from end to end, down to its cold box; the light injection system writes the flag (`lis_flag_50.mp4`, silent) | none | MasterTalk slide 33, LDFK slide 9 | 0.7 |
 | 8 | The module's end from its CAD model as grains; the light injection parts light up white, then a pulse of light runs from the laser along the fibre into the mats | "LIS" | LDFK slide 11 (`public/data/lis-module.bin`, `bake/lis_module.py`); the pulse is new | 1.5 |
-| 9 | The group photo | none | to come from the owner (Drive) | 2 |
+| 9 | The group as LDFK's honeycomb of 3D hexagonal portraits, one click a year (2024, 2025, 2026, 2027); tiles fly to their places; the 2027 step brings Gustė and the open places | first names | LDFK slide 6: `setup/HexTeam.vue`, `HexTile.vue`, `team.ts`, `public/team/` (CSS 3D, no WebGL) | 2 |
 | 10 | A still from the week (the hall, LDFK's `lw_hall.jpg`), held through the questions | none | LDFK `public/figures/lw_*.jpg` | 0.5 |
 |   | Credits for licensed material in tiny print on slide 10 | | `assets/photos/photos.toml` | |
 
 Total about 11.5 min. If long, slide 6 goes first, then slide 8's pulse. The SciFi and its light
 injection system get four slides (the owner, 7 Dec: "need more on scifi lis"); the hexagonal
-portraits give way to one group photo (the owner, 7 Dec: "need a group picture"). (The owner, 7 Dec: no road round Europe, no dive into Vilnius; both dropped.)
+honeycomb is the group picture (the owner, 7 Dec: "need a group picture", "I mean the hex
+interactive one from ldfk"). (The owner, 7 Dec: no road round Europe, no dive into Vilnius; both dropped.)
 
 ## Sound
 
@@ -115,7 +116,8 @@ on what the picture is, the sources, and `(~N min)`.
   and photos; nothing on the membership bid; no number on screen; no music but the aftermovie;
   reuse the point cloud, the globe and the SciFi/LIS clip (7 Dec, Brief answers).
 - No road round Europe and no dive into Vilnius (7 Dec).
-- More on the SciFi and its light injection system; one group picture (7 Dec).
+- More on the SciFi and its light injection system; the group picture is LDFK's interactive
+  honeycomb (7 Dec).
 - Approach A, the film first (7 Dec).
 - The presenting machine is his Mac (7 Dec).
 - The aim: the room "very excited about LHCb in Lithuania" (7 Dec).
@@ -127,4 +129,7 @@ on what the picture is, the sources, and `(~N min)`.
 - Slide 8's pulse is a new world mechanic: prototype it first (house rule §4.2) and show the
   owner before it stays. LDFK left open whether the module's CAD may be shown publicly; LDFK's
   deck showed it; the owner confirms.
+- The honeycomb as LDFK had it (its `team.ts`: who, the year each joined, alumni as LDFK showed
+  them), the names only (LDFK's Lithuanian roles dropped), laid out for 16:9. LDFK's next slide
+  (the three directions, people picked out a click at a time) is not lifted.
 - Grain sizes, poses and timings for the Zoom test.
