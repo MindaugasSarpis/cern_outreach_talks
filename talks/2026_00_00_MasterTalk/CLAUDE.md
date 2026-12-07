@@ -297,6 +297,15 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   live deck 1→41 without a failed request): 41 slides, about 81.5 min. Parked on two things from the owner: his
   review of the deck, and his SpaceEngine recapture of the zoom (decision 80, with its capture brief). Moved on 7 Dec:
   decision 80 and this line had been filed under "To lift into the engine".
+- 7 Dec, the owner on the live deck (the web): the zoom's music plays well, but the clip hangs every few seconds at the
+  start. Reproduced on the live deck (Chromium on the RTX 5080, d3d12), slide 1 for 6 s, then the press: unthrottled, no
+  stall (12 dropped frames of 2400 in 40 s); at 20 Mbit/s three stalls in the first 12 s, at 12 Mbit/s four (up to 6.7 s
+  each), smooth after ~20 s. At 12 Mbit/s with the other loads blocked: no stall in 40 s. The cause is not the clip (a
+  steady 6.4–10.7 Mbit/s a second, no `recorded:` slaving since 3ad3bfc) but what loads beside it at the start: on the
+  press all five music tracks (17.5 MB), the Cassini clip's prefetch (3.9 MB), the dense LHCb geometry (3.6 MB) and the
+  later acts' pictures (≈5 MB), ≈31 MB against the zoom's first seconds. 30 s on slide 1 before the press at 12 Mbit/s:
+  one 0.4 s stall at 18 s. The venue zip plays local files and is not affected. For Tools (through Home): load the
+  soundtrack's other tracks, the next clip and later slides' data after the playing clip has its buffer.
 
 ## Arc
 
