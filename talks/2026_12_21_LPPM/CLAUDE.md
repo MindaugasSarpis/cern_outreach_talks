@@ -81,9 +81,16 @@ Before the day, on the owner's Mac (the show machine):
 - 7 Dec 2026: deployed b7f3d73 (Pages run 47899099799 green; the URL returned 200; the live deck
   walked clean). `ready` passed with nothing skipped (pptx: none). On rc.7; rc.8 comes later as its
   own redeploy (Home).
-- Open: plates 05 and 08 predate the final review's fixes (slide 5's floor, slide 8's step) and 09
-  is cut off unsettled: re-record (`pnpm talk record lppm --plates`), publish, redeploy with the
-  rc.8 bump. Deferred minors (lis-pulse ramp and back-step details) are in the plan's review.
+- 8 Dec 2026: pinned v1.0.0-rc.8 (clip-first loading, the audience window's audio unlock; the
+  lockfile's other talks keep `path: /packages/stage`, restored by hand once more), plates
+  re-recorded on rc.8 and published, `ready` passed on 1f48609 with nothing skipped. Redeployed
+  1f48609: Pages run 47945011273 green, the URL returned 200, the live walk clean. A headless
+  press on the live cover went to slide 2 and the aftermovie played from the release, unmuted,
+  volume 1, its audio decoding (155 kB in 6 s).
+- Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
+  Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
+  warning does not fail `ready`.
+- Deferred minors (lis-pulse ramp and back-step details) are listed in the hand-off of 7 Dec.
 - `pnpm talk deploy` records each deploy in `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
 
 ## Arc
