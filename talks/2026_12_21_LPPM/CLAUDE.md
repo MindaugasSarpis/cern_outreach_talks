@@ -102,6 +102,9 @@ The owner's decisions, dated, newest last.
 - 2026-12-07, the owner: "need more on scifi lis" (four slides: SciFi in LHCb, CERN's photo, the
   flag clip, the module's end with the light injection parts and a pulse); "need a group
   picture", "I mean the hex interactive one from ldfk" (LDFK's slide 6, the honeycomb by year).
+- 2026-12-07, the owner: the cover is "some generic title with my name, maybe a pentaquark". The
+  session's wording: "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University", over
+  MasterTalk's pentaquark in grains. Undo: the cover's text in `deck.md`.
 
 ## Verify
 

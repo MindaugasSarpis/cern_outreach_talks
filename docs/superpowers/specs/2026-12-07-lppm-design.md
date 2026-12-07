@@ -66,8 +66,8 @@ excited about LHCb in Lithuania".
 
 | # | What is on screen | On screen in words | Source to lift | min |
 |---|---|---|---|---|
-| 1 | The aftermovie's first frame as a still; the cover's plain title | "LHCb Week and LHCb Vilnius" | LDFK's opener (`lhcb_week_aftermovie.mp4`, LDFK's release) | 0.3 |
-| 2 | The aftermovie, whole, with its own sound; it ends and holds its last frame | none | as above | 2.5 |
+| 1 | The cover: a pentaquark in grains, turning slowly; a plain title and the owner's name | "LHCb in Lithuania"; "Mindaugas Šarpis, Vilnius University" | MasterTalk's `setup/pentaquark.js` (its slide 22's form, `pq5`); LDFK's cover for the name line | 0.3 |
+| 2 | The aftermovie, whole, with its own sound, faded in from the cover (a change of place); it ends and holds its last frame | none | LDFK's opener (`lhcb_week_aftermovie.mp4`, LDFK's release) | 2.5 |
 | 3 | Fade through black (a change of place) into the globe of LHCb's institutes forming, Vilnius last and brightest | none | MasterTalk slide 30 (`setup/globe.js`, Innoday's builder) | 1.5 |
 | 4 | Fade through black (a change of place) into LHCb in its real geometry, lit part by part; the cavern floor; the 1.83 m person at the muon wall | none | MasterTalk slide 13 (the kit's `lhcb` plugin, `lhcb-dense`) | 1.5 |
 | 5 | LHCb stays; everything but the SciFi dims, the SciFi stays white, the camera moves in on it | "SciFi" | MasterTalk slide 13's form, LDFK slide 8's `det` (SciFi white, the rest faint) | 1 |
@@ -119,6 +119,8 @@ on what the picture is, the sources, and `(~N min)`.
 - More on the SciFi and its light injection system; the group picture is LDFK's interactive
   honeycomb (7 Dec).
 - Approach A, the film first (7 Dec).
+- The cover: "some generic title with my name, maybe a pentaquark" (7 Dec). The title "LHCb in
+  Lithuania" is the session's wording, from the owner's aim; the owner may change it.
 - The presenting machine is his Mac (7 Dec).
 - The aim: the room "very excited about LHCb in Lithuania" (7 Dec).
 
