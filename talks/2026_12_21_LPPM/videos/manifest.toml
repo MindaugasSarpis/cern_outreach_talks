@@ -14,3 +14,24 @@
 # profile = "standard"
 # used_in = ["deck"]
 # notes   = "What this clip is and where it came from."
+
+[[videos]]
+name    = "lhcb_week_aftermovie.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+The LHCb Week Vilnius aftermovie, whole (2:28, its own music), film by Nebula \
+Moments (Rimantas Unkevičius). Innoday's web encode (1920x1080 H.264, AAC), as LDFK \
+published it on its release videos-2026-12-00-ldfk; downloaded from there on 7 Dec 2026 \
+and published on this talk's release unchanged (LDFK's manifest has the history)."""
+
+[[videos]]
+name    = "lis_flag_50.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+A Blender render of one SciFi module: the camera pans down it to the cold box that holds the \
+light injection system, and a laser draws the Lithuanian flag on the box (16,4 s, silent, 50 fps). \
+Užsikrauk karjerai's cut of Innoday's lis_flag.mp4; the web copy is that talk's encode, as LDFK \
+published it on videos-2026-12-00-ldfk; downloaded from there on 7 Dec 2026 and published here \
+unchanged."""
