@@ -78,8 +78,13 @@ Before the day, on the owner's Mac (the show machine):
    own speakers in the room if Zoom echoes (LDFK, 2 Dec).
 4. Rehearse slide 4 (LHCb, the heaviest) and slide 8 (the pulse) start to end and back with
    Zoom sharing on; write the result here. If slide 4 stutters, it becomes a recorded clip.
-- Not deployed yet. `pnpm talk deploy` records each deploy in
-  `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
+- 7 Dec 2026: deployed b7f3d73 (Pages run 47899099799 green; the URL returned 200; the live deck
+  walked clean). `ready` passed with nothing skipped (pptx: none). On rc.7; rc.8 comes later as its
+  own redeploy (Home).
+- Open: plates 05 and 08 predate the final review's fixes (slide 5's floor, slide 8's step) and 09
+  is cut off unsettled: re-record (`pnpm talk record lppm --plates`), publish, redeploy with the
+  rc.8 bump. Deferred minors (lis-pulse ramp and back-step details) are in the plan's review.
+- `pnpm talk deploy` records each deploy in `.git/talk-status/lppm.json`; `pnpm talk status` shows it.
 
 ## Arc
 
@@ -150,6 +155,7 @@ The owner's decisions, dated, newest last.
 - 2026-12-07, the owner: "need more on scifi lis" (four slides: SciFi in LHCb, CERN's photo, the
   flag clip, the module's end with the light injection parts and a pulse); "need a group
   picture", "I mean the hex interactive one from ldfk" (LDFK's slide 6, the honeycomb by year).
+- 2026-12-07, the owner: "run and deploy"; Home gave main on rc.7. Deployed b7f3d73.
 - 2026-12-07, the owner: the cover is "some generic title with my name, maybe a pentaquark". The
   session's wording: "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University", over
   MasterTalk's pentaquark in grains. Undo: the cover's text in `deck.md`.
