@@ -121,6 +121,65 @@
           }
         },
         {
+          "type": "detector",
+          "name": "scifi",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "src": "lhcb-dense",
+          "parts": {
+            "preset": "lhcb",
+            "velo": {
+              "alpha": 0.15,
+              "color": "#5b93ff"
+            },
+            "pipe": {
+              "alpha": 0.3,
+              "color": "#5b93ff"
+            },
+            "rich1": {
+              "alpha": 0.5
+            },
+            "ut": {
+              "alpha": 0.25,
+              "color": "#5b93ff"
+            },
+            "magnet": {
+              "alpha": 0.6
+            },
+            "scifi": {
+              "color": "#ffffff",
+              "alpha": 0.6
+            },
+            "rich2": {
+              "alpha": 0.5
+            },
+            "ecal": {
+              "alpha": 0.45
+            },
+            "hcal": {
+              "alpha": 0.45
+            },
+            "muon": {
+              "alpha": 0.38
+            }
+          },
+          "sweep": 3.5,
+          "alpha": 0.85,
+          "size": 1.2,
+          "color": "#5b93ff",
+          "hot": "#ffffff",
+          "scale": 1.2,
+          "stretch": 1.0,
+          "near": {
+            "size": 48,
+            "from": 2.5,
+            "to": 7
+          }
+        },
+        {
           "type": "supports",
           "name": "cradles",
           "of": "det",

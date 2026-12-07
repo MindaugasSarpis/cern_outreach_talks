@@ -31,7 +31,7 @@ duration: 15min
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, lis: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, scifi: 0, lis: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark (station cover, at the origin) in the right half
 ---
 
@@ -112,4 +112,57 @@ Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoe
 Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem.
 
 (~1.5 min)
+-->
+
+---
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # from LHCb side on, in to the SciFi stations behind the magnet
+    - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+    - [6, { at: [410.4, -0.6, 0], dist: 11, yaw: -38, pitch: 10 }]
+    - [60, { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9 }]
+steps: { det: 0, scifi: 1 }
+---
+
+<!-- LHCb lights again with the SciFi white and the rest faint (a second detector object, LDFK's part colours), and the camera moves in on the SciFi stations. The one word: SciFi. -->
+<div class="world-name" style="left: 560px; top: 150px">SciFi</div>
+
+<!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
+
+<!--
+Picture: LHCb's geometry as grains, the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint.
+Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-vilnius-scifi-lis (the group's service task).
+
+(~1 min)
+-->
+
+---
+space: { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
+steps: { scifi: 0 }
+---
+
+<img class="full-photo" data-full-bleed src="/figures/scifi.jpg" alt="A SciFi tracker frame lowered into the LHCb cavern, May 2021" />
+
+<!--
+Picture: a SciFi frame with its fibre-mat modules lowered into the LHCb cavern during installation, May 2021 (CERN-PHOTO-202105-062-12; CERN's, no credit line).
+
+(~0.5 min)
+-->
+
+---
+space: { at: [410.4, -0.6, 0], dist: 10.4, yaw: -34, pitch: 9, sway: 0, dim: 1, ambient: 0 }
+---
+
+<VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />
+
+<!-- facts: lhcb-scifi-lis, lhcb-vilnius-scifi-lis -->
+
+<!--
+Clip: a Blender render of one SciFi module, 16,4 s, silent: the camera pans down the module to the cold box that holds the light injection system, and its laser draws the Lithuanian flag on the box (Innoday's render, Užsikrauk karjerai's cut). Not a photograph.
+Sources: lhcb-scifi-lis, lhcb-vilnius-scifi-lis.
+
+(~0.7 min)
 -->

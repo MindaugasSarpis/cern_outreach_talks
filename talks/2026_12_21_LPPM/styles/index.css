@@ -3,3 +3,8 @@
 .cover-lppm h1 { font-size: 3.4rem; line-height: 1.05; font-weight: 700; color: #fff; text-transform: none; margin: 0; }
 .cover-lppm .mt-md { margin-top: 1.4rem; font-size: 1.25rem; color: #cfe2ff; text-transform: none; }
 html[data-stage] .cover-lppm { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+/* a name of a word for a thing shown in the world (slide 5's SciFi, slide 8's LIS) */
+.world-name { position: absolute; font-size: 1.6rem; font-weight: 600; color: #fff; letter-spacing: 0.02em; text-transform: none; }
+html[data-stage] .world-name { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+/* a photograph over the whole frame (slides 6 and 10) */
+html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
