@@ -25,7 +25,7 @@ makes them, Figures as they are checked. The repo is public: private context
   Teams sharing lagged and echoed).
 - Reuse, with provenance, never editing the other talks' directories: Innoday's LHCb point
   cloud with the 1.83 m person; the globe of LHCb institutes with Vilnius last (`setup/globe.js`);
-  Karjera's road round Europe to Vilnius; the SciFi module and `lis_flag_50.mp4`; LDFK's LHCb
+  the SciFi module and `lis_flag_50.mp4`; LDFK's LHCb
   Week stills (`lw_*.jpg`) and group portraits (`public/team/`).
 - Facts bank, first: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources (the attendance
   forecasts disagree), lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-vilnius-racz,
@@ -98,7 +98,8 @@ The owner's decisions, dated, newest last.
 - 2026-12-07, the owner: the purpose, "just be very excited about lhcb in lithuania"; the story
   is approach A, the film first (`docs/superpowers/specs/2026-12-07-lppm-design.md`); the
   presenting machine is his Mac ("It will be my mac").
-- 2026-12-07 (session, the owner not having answered): slide 8 shows the current members, the
+- 2026-12-07, the owner: no road round Europe, no dive into Vilnius (7 slides, about 10 min).
+- 2026-12-07 (session, the owner not having answered): slide 6 (the group) shows the current members, the
   former ones left out, with LDFK's 2027 step and its empty places. Undo: edit the team list.
 
 ## Verify

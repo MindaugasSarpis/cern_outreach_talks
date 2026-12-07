@@ -69,20 +69,14 @@ excited about LHCb in Lithuania".
 | 1 | The aftermovie's first frame as a still; the cover's plain title | "LHCb Week and LHCb Vilnius" | LDFK's opener (`lhcb_week_aftermovie.mp4`, LDFK's release) | 0.3 |
 | 2 | The aftermovie, whole, with its own sound; it ends and holds its last frame | none | as above | 2.5 |
 | 3 | Fade through black (a change of place) into the globe of LHCb's institutes forming, Vilnius last and brightest | none | MasterTalk slide 30 (`setup/globe.js`, Innoday's builder) | 1.5 |
-| 4 | Down from the globe onto Europe; the road round Europe drawn leg by leg | the cities' names | MasterTalk slides 31–32 (Karjera's `route.js`) | 1.5 |
-| 5 | The dive to Vilnius, Lithuania's outline | "Vilnius" | MasterTalk slide 32 | 0.5 |
-| 6 | LHCb in its real geometry, lit part by part; the cavern floor; the 1.83 m person at the muon wall | none | MasterTalk slide 13 (the kit's `lhcb` plugin, `lhcb-dense`) | 1.5 |
-| 7 | The SciFi module and the light injection system writing the flag (`lis_flag_50.mp4`, silent) | "SciFi" | MasterTalk slide 33 | 1 |
-| 8 | The group: the portraits as hexagonal tiles, building up by the year each joined | first names | LDFK's `HexTeam.vue`, `HexTile.vue`, `team.ts`, `public/team/` | 2.5 |
-| 9 | A still from the week (the hall, LDFK's `lw_hall.jpg`), held through the questions | none | LDFK `public/figures/lw_*.jpg` | 0.5 |
-|   | Credits for licensed material in tiny print on slide 9 | | `assets/photos/photos.toml` | |
+| 4 | Fade through black (a change of place) into LHCb in its real geometry, lit part by part; the cavern floor; the 1.83 m person at the muon wall | none | MasterTalk slide 13 (the kit's `lhcb` plugin, `lhcb-dense`) | 1.5 |
+| 5 | The SciFi module and the light injection system writing the flag (`lis_flag_50.mp4`, silent) | "SciFi" | MasterTalk slide 33 | 1 |
+| 6 | The group: the portraits as hexagonal tiles, building up by the year each joined | first names | LDFK's `HexTeam.vue`, `HexTile.vue`, `team.ts`, `public/team/` | 2.5 |
+| 7 | A still from the week (the hall, LDFK's `lw_hall.jpg`), held through the questions | none | LDFK `public/figures/lw_*.jpg` | 0.5 |
+|   | Credits for licensed material in tiny print on slide 7 | | `assets/photos/photos.toml` | |
 
-Total about 11.8 min. Drop order if long: shorten slide 4 to two legs, then fold 5 into 4.
-
-The order of slides 3–5 (globe → Europe → road → Vilnius) is the one the MasterTalk Close already
-proves in one world (the globe hangs above the Europe map); it is the session's call, not the
-owner's. The road is the owner's own path (Vilnius, CERN, Glasgow, Ireland, Heidelberg, Bonn,
-Manchester, back to Vilnius): how the group came to be.
+Total about 9.8 min, which leaves about 5 min of the slot for questions. If long, slide 6's build
+shortens first. (The owner, 7 Dec: no road round Europe, no dive into Vilnius; both dropped.)
 
 ## Sound
 
@@ -98,7 +92,7 @@ venue checklist under Status.
 - Camera moves slow and continuous; holds while names are up.
 - Plates for every world slide (`pnpm talk record lppm --plates`), so a machine without WebGL
   still shows the flow.
-- The heaviest slide (6, LHCb, about 450k grains) gets the Mac rehearsal with Zoom sharing on
+- The heaviest slide (4, LHCb, about 450k grains) gets the Mac rehearsal with Zoom sharing on
   (house rule, "The show machine"); if it stutters, slide 6 becomes a recorded clip of itself
   (Innoday's `drop` precedent), the default for a heavy slide anyway.
 
@@ -115,17 +109,17 @@ on what the picture is, the sources, and `(~N min)`.
 
 - 15 min with questions; the room machine shared to Zoom, optimized for video; the aftermovie
   and photos; nothing on the membership bid; no number on screen; no music but the aftermovie;
-  reuse the point cloud, the globe, the road and the SciFi/LIS clip (7 Dec, Brief answers).
+  reuse the point cloud, the globe and the SciFi/LIS clip (7 Dec, Brief answers).
+- No road round Europe and no dive into Vilnius (7 Dec).
 - Approach A, the film first (7 Dec).
 - The presenting machine is his Mac (7 Dec).
 - The aim: the room "very excited about LHCb in Lithuania" (7 Dec).
 
 ## Left to the builder
 
-- How the lifted code lands in this talk (copy MasterTalk's `globe.js`, `route.js` and the
-  route's data; the `lhcb` plugin is the kit's), and how slide 2's last frame hands to slide 3
+- How the lifted code lands in this talk (copy MasterTalk's `globe.js` and its data; the `lhcb` plugin is the kit's), and how slide 2's last frame hands to slide 3
   (a hold, then the fade through black).
-- Who is on slide 8 (the session's call, 7 Dec, the owner not having answered): the current
+- Who is on slide 6 (the session's call, 7 Dec, the owner not having answered): the current
   members, former members left out, LDFK's 2027 step with Gustė and the empty places kept (with
   no words on screen they are what says "students can join"); everyone shown agreed as for
   LDFK, to be confirmed by the owner when he sees the slide.
