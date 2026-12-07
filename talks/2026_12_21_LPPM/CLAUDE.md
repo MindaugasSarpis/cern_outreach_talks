@@ -60,6 +60,14 @@ Open questions (asked 7 Dec 2026, answered the same day: see Decisions; defaults
   The light pulse on slide 8 is new (house rule §4.2): the owner sees it after the deploy; without
   the click slide 8 shows the block and fibre lit, still.
 
+- 7 Dec 2026, the Zoom-quality test: slides 3, 4, 5, 8 and 9 recorded (`pnpm talk record`), re-encoded
+  as a Zoom share would send them (1280×720, 30 fps, H.264 1.5 Mbps, veryfast, zero latency), and
+  judged against the recordings by a subagent. Everything that matters survives: the globe's
+  outlines, LHCb and the person, the three SciFi sheets and "SciFi", the pulse and "LIS", every
+  name on the honeycomb. Losses: the faint far grains of slides 4 and 5 soften into haze (low);
+  the alumni names are a little soft (low). SSIM against the recordings 0.965 to 0.998 (lowest on
+  4 and 5, the slides with camera motion). No change made.
+
 Before the day, on the owner's Mac (the show machine):
 
 1. Chrome, not Safari. Connect the projector's HDMI and pick it as the sound output before the
