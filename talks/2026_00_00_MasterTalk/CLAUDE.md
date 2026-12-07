@@ -1073,6 +1073,42 @@ The owner's decisions, dated, newest last.
       The join to slide 11 is dark to dark, not a takeover of the pipe's picture (the clip's push ends inside the pipe on
       the beam line, where slide 11's world opens). Undo: `act3_way_in.mp4` and its two numbers back from e7647a8.
 
+- 2026-12-07, the 7 Dec visual review (seven findings on the 36-slide deck, slide numbers as `pnpm talk map` prints them;
+  undo: fd1b7f8, the commit before them):
+  95. Slide 19 (1964): the two passages of full sentences on pale cards (Zweig's type about 8 canvas px) are one line
+      each, light on black: `figures/gellmann_quarks_line.png` (Gell-Mann.png's line 'the triplet as "quarks"') and
+      `figures/zweig_aces_line.png` (Zweig.png's 'of three aces, AAA,', upscaled 2x): #e6eefa ink, its alpha the
+      scan's ink, no ground, on `page`s 6.6 units wide without a `paper` sheet (tone #9aa0a8; type about 30 canvas px
+      at the station's dist 11). A dark `paper` sheet was tried first: the lit sheet's specular sheen showed it as a
+      grey slab. Rows at y 4.75 and 1.75 with the portraits 2 units high, the names under them, the
+      five-quark particle at y 3.2: the lower third clear. "1964 quarks" low left (was top right). The full-passage
+      scans stay in public/figures, unused. Alternative: the portraits alone. Undo: fd1b7f8 (space.json `paper`, deck
+      slide 19).
+  96. Slide 22 (the pentaquark): pose `pq` at dist 15 (was 9.5), its target 1.6 units below the particle (y −406.1):
+      all five quarks in frame, the balls between y 61 and 360 of 551 canvas px over a full turn and tumble (were 36–546,
+      cut at the bottom); gluons at alpha 0.4 (were 0.9, read as scribbles); `inside: 0` until slide 23, so the
+      interiors and their names no longer poke in at the bottom. Undo: fd1b7f8 (space.json `pq`, `pqcc`; slide 22's steps).
+  97. Slide 23: the interiors' names at height 1.3 (was 0.85; about 28 canvas px a glyph line at dist 18.5, was ~10)
+      with a dark halo drawn into the sprite (`shadow: true`), on the interiors' step (`name: inside`, a 1.5 s fade),
+      at y −3.1 (was −2.9). New `setup/namelabel.js` re-registers the kit's `label` with these two options; without
+      them a label is the kit's own (`ctx.helpers.makeLabel`). Undo: fd1b7f8 (space.json `answer`, setup/main.ts).
+  98. Slides 31–32: "CERN" left of its node (left 282, was 421: it sat on the comet's head), "Vilnius" right of its node
+      (812/124, was 742/153) and on the dive right of Lithuania's outline (752/226, was 718/230); every city name on a
+      darker, closer ground (four #000206 shadows, 6–30 px). Positions from the station's pose projected (fov 50).
+      Undo: fd1b7f8 (deck slides 31–32, styles/index.css `.city`).
+  99. Slide 17 (1 EB): the grid's sites and threads light 4.5 s in on the world clock (`<StepLater>`, new,
+      setup/StepLater.vue, the kit's `setStepLater`), as the camera draws back from the store, so the number (8.5 s)
+      arrives on the store and its grid, not a faint ball and a dot; the click left is the thread to Vilnius
+      (`clicks: 1`, was 2). Alternative: a brighter, larger store with the sites still on a click. Undo: fd1b7f8 (deck
+      slide 17).
+  100. Slides 25–28: an invention's strand fades out below 70 % of the frame's height (gone by 85 %) while the camera is
+      within 12 units of its end (none beyond 20: the ring's views 24 and 29 unchanged); it ran to the bottom edge
+      through the lower third beside the number. Undo: fd1b7f8 (setup/offshoot.js `uLow`).
+  101. Slides 11–12: one number at a time beside the clock (`.nums.seq`: each in the same place, leaving as the next comes;
+      the last stays): 11 at 6, 16, 26 s (25 ns, 2 500 bunches, 160 000 000 000 protons; were 6, 7.2, 8.4 s, all three
+      up together), 12 at 13 and 23 s (65 particles, 30 000 000 crossings/s; were 13, 14.2). Undo: fd1b7f8 (deck slides
+      11–12, styles/index.css).
+
 ## To lift into the engine
 
 Talk-owned pieces another talk would want; each goes to the toolkit (through the Scheduler), not into a copy.
@@ -1136,7 +1172,7 @@ the Dalitz join (decision 87), how many inventions (decision 88).
 **Look**:
 6. The close is Karjera's take recoloured (decision 75), not this deck's LHCb; its depths are drawn about 20× deeper than
    true. A native rc.7 close is about a day.
-7. Bright or dim: slide 3's picture (a dim blue shaped cloud); Act 4's grid (17) before its clicks; slide 13's VELO
+7. Bright or dim: slide 3's picture (a dim blue shaped cloud); Act 4's grid (17) before its sites light (decision 99); slide 13's VELO
    after decision 92 (still the brightest spot); the web on 3 and 5 after decision 91 (luma 9–13, was 6).
 8. Joins that are fades, not the storyboard's: 21→22 (the 2019 spectrum's loop to the pentaquark), 32→33 (the dive to
    the flag), 35→36 ("Thank you" to the credits).

@@ -353,7 +353,7 @@ steps: { det: 0, globe: 0, crossing: 1 }
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock :from="-25" unit="ns" />
 
-<div class="nums" style="--d1: 6s; --d2: 7.2s; --d3: 8.4s">
+<div class="nums seq" style="--d1: 6s; --d2: 16s; --d3: 26s">   <!-- (7 Dec, the visual review) one number at a time beside the clock: each gives way to the next, 10 s apart; the last stays -->
   <p><b>25</b><span>ns</span></p>
   <p><b>2 500</b><span>bunches</span></p>
   <p><b>160 000 000 000</b><span>protons</span></p>
@@ -391,7 +391,7 @@ steps: { det: 0, globe: 0 }
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- (Act 4) re-arms Act 3's bed when stepped back into from Act 4 (as Act 2's slides do); a no-op with it playing -->
 <Clock :from="-25" unit="ns" />
 
-<div class="nums" style="--d1: 13s; --d2: 14.2s">
+<div class="nums seq" style="--d1: 13s; --d2: 23s">   <!-- (7 Dec, the visual review) one number at a time beside the clock -->
   <p><b>65</b><span>particles</span></p>
   <p><b>30 000 000</b><span>crossings/s</span></p>
 </div>
@@ -516,7 +516,7 @@ Sources: arXiv:2606.14480 (about 500 GPU cards in HLT1); arXiv:2408.03881 (HLT1 
 -->
 
 ---
-clicks: 2
+clicks: 1
 space:
   dim: 0
   ambient: 0.06
@@ -529,7 +529,8 @@ steps: { crossing: 0, det: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside:
 ---
 
 <!-- Beat 4.4, the pilot's station 8: the stream ends in CERN's store (data 4); the 42 countries' sites and their threads (grid 2, click 1; their number said, not shown since 7 Dec: one number a slide); the thread to Vilnius turns white (grid 3, click 2). The clock: off (7 Dec; it ran 0 → 11 years here, passing "5 years" while the data had only reached the grid; the 11 years stand on the open-data slide, where they belong: recorded 2012, released 2023). -->
-<StageSteps :set="{ data: 4, grid: 1 }" :clicks="{ 1: { grid: 2 }, 2: { grid: 3 } }" />
+<StageSteps :set="{ data: 4, grid: 1 }" :clicks="{ 1: { grid: 3 } }" />
+<StepLater :after="4.5" :set="{ grid: 2 }" />   <!-- (7 Dec, the visual review) the sites light 4.5 s in, as the camera draws back from the store, so "1 EB" (8.5 s) arrives on the store and its grid; was a click (the number came on a faint ball) -->
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" start resync tail="audio/starfire_bed_b.m4a" />
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.32" :clip-at="0" />
 <Clock off />
@@ -541,7 +542,7 @@ steps: { crossing: 0, det: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside:
 <!-- facts: cern-exabyte, cern-wlcg, lhcb-open-data -->
 
 <!--
-Picture: the store gathers as the stream ends in it; click 1, the sites and their threads (over 170 sites, said); click 2, the thread to Vilnius white. "1 EB" is all of CERN's stored LHC data, not LHCb's alone.
+Picture: the store gathers as the stream ends in it, the sites and their threads light as the camera draws back (over 170 sites, said); click 1, the thread to Vilnius white. "1 EB" is all of CERN's stored LHC data, not LHCb's alone.
 Sources: home.cern, December 2025 (one exabyte); home.cern, the Worldwide LHC Computing Grid (over 170 sites in 42 countries).
 
 (~2.5 min)
@@ -590,14 +591,14 @@ steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 1
 <StageSoundtrack src="audio/starfire_bed_b.m4a" :level="0.3" :clip-at="0" />
 <Clock off />
 
-<div class="nums tr" style="--d1: 2s">
+<div class="nums" style="--d1: 2s">   <!-- (7 Dec, the visual review) low left as on every other slide (was top right) -->
   <p><b>1964</b><span>quarks</span></p>
 </div>
 
 <!-- facts: quark-model-1964-papers, pentaquark-idea-1964 -->
 
 <!--
-Picture: Gell-Mann's and Zweig's portraits with their papers' passages (both allow four quarks and an antiquark); beside them the five-quark particle in colour charge gathering.
+Picture: Gell-Mann's and Zweig's portraits, each with the one line of his paper that names them ("the triplet as "quarks"", "of three aces, AAA"; both papers allow four quarks and an antiquark); beside them the five-quark particle in colour charge gathering.
 Sources: M. Gell-Mann, Phys. Lett. 8 (1964) 214; G. Zweig, CERN-TH-401 (1964). The portraits' and scans' licence: Open for the owner (item 9).
 
 (~2 min)
@@ -658,8 +659,8 @@ Sources: LHCb, PRL 122 (2019) 222001 (Pc(4312)⁺ at 7.3σ; 246 000 Λb⁰ → J
 
 ---
 transition: fade   # (7 Dec, the Dalitz plot cut) the page fades from the 2019 spectrum's loop to the world: a change of place, from the plot to the particle
-space: { at: pq, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark close up, above the three interiors (out of frame below)
-steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 1, inside: 1 }
+space: { at: pq, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark close up, above the three interiors (hidden until the next slide); (7 Dec) pose `pq` at dist 15 with the particle above the middle, all five quarks in frame
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 1, inside: 0 }   # (7 Dec) the interiors and their names wait for the next slide (they poked in at the bottom)
 ---
 
 <!-- Beat 4.10: the pentaquark close up (Tokyo's cover particle, `pentaquark-cc`, u u d c c̄ in colour charge, its quarks moving inside it) gathers as the 2019 spectrum's loop fades (7 Dec: the Dalitz plot between them cut); four heartbeats on the bed's beats (<HeartCue>: the first on a heard downbeat ≥ 4 s in, then 2, 2 and 4 beats later), Act 4's last accent. -->
@@ -929,8 +930,8 @@ clicks: 5
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" :clip-at="0" />
 <Clock off />
 
-<div class="city late" style="left: 742px; top: 153px; animation-delay: 4.9s">Vilnius</div>
-<div class="city late" style="left: 421px; top: 344px; animation-delay: 5.5s">CERN</div>
+<div class="city late" style="left: 812px; top: 124px; animation-delay: 4.9s">Vilnius</div>   <!-- (7 Dec, the visual review) beside its node (761, 141), not on its glow -->
+<div class="city late" style="left: 282px; top: 350px; animation-delay: 5.5s">CERN</div>   <!-- (7 Dec) left of its node (407, 369), off the comet's head -->
 <div v-click="1" class="city step" style="left: 138px; top: 56px; --step-delay: 0.15s">Glasgow</div>
 <div v-click="2" class="city step" style="left: 102px; top: 116px; --step-delay: 0.15s">Ireland</div>
 <div v-click="3" class="city step" style="left: 500px; top: 285px; --step-delay: 0.15s">Heidelberg</div>
@@ -956,14 +957,14 @@ steps: { globe: 0 }   # (7 Dec) the globe above, out of frame, hidden from here 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" :clip-at="0" />
 <Clock off />
 
-<div class="city held" style="left: 742px; top: 153px">Vilnius</div>
-<div class="city held" style="left: 421px; top: 344px">CERN</div>
+<div class="city held" style="left: 812px; top: 124px">Vilnius</div>
+<div class="city held" style="left: 282px; top: 350px">CERN</div>
 <div class="city held" style="left: 138px; top: 56px">Glasgow</div>
 <div class="city held" style="left: 102px; top: 116px">Ireland</div>
 <div class="city held" style="left: 500px; top: 285px">Heidelberg</div>
 <div class="city held" style="left: 337px; top: 180px">Bonn</div>
 <div class="city held manc" style="left: 282px; top: 113px">Manchester</div>
-<div class="city dive" style="left: 718px; top: 230px">Vilnius</div>
+<div class="city dive" style="left: 752px; top: 226px">Vilnius</div>   <!-- (7 Dec) right of Lithuania's outline (its east edge at x 707), off its glow -->
 
 <div class="nums" style="--d1: 9.4s">
   <p><b>2024</b><span>LHCb Vilnius</span></p>

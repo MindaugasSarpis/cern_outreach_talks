@@ -1,6 +1,6 @@
 import {
   Group, Points, ShaderMaterial, BufferGeometry, BufferAttribute, AdditiveBlending, Color,
-  Mesh, PlaneGeometry, MeshBasicMaterial, TextureLoader, SRGBColorSpace, DoubleSide,
+  Mesh, PlaneGeometry, MeshBasicMaterial, TextureLoader, SRGBColorSpace, DoubleSide, Vector3,
 } from 'three'
 import { onStep, stepOf } from 'slidev-addon-stage'
 import { POINT_GLSL, viewScale } from './view.js'
@@ -31,7 +31,7 @@ const gauss = () => { let s = 0; for (let i = 0; i < 4; i++) s += Math.random();
 const VERT = /* glsl */ `
 attribute float aSeed, aKind;          // 0 a grain on the way, 1 a grain of the end cluster
 attribute vec3 aFrom, aEnd, aCtl, aOff;
-uniform float uTime, uSpeed, uSize, uAlpha, uNodeR, uNodeA, uOn;
+uniform float uTime, uSpeed, uSize, uAlpha, uNodeR, uNodeA, uOn, uLow;
 uniform vec3 uColor, uWhite;
 varying vec3 vColor; varying float vAlpha;
 float hash(float n) { return fract(sin(n * 12.9898 + 78.233) * 43758.5453); }
@@ -58,6 +58,9 @@ void main() {
   gl_PointSize = pointSize(ps, 48.0);
   vColor = mix(uColor, uWhite, 0.35 * hash(aSeed * 41.0) + (aKind > 0.5 ? 0.25 : 0.0));
   vAlpha = alpha * tw * uOn * coverage(ps);
+  // (7 Dec) near its picture the strand fades out below 70 % of the frame's height (gone by 85 %): it ran to the bottom
+  // edge through the lower third beside the number
+  if (aKind < 0.5) vAlpha *= mix(1.0, smoothstep(-0.7, -0.4, gl_Position.y / gl_Position.w), uLow);
 }`
 const FRAG = /* glsl */ `
 varying vec3 vColor; varying float vAlpha;
@@ -92,7 +95,7 @@ function buildOffshoot(o, ctx) {
     uniforms: {
       uTime: { value: 0 }, uView: { value: 1 },
       uSpeed: { value: o.speed ?? 0.12 }, uSize: { value: o.size ?? 1 }, uAlpha: { value: o.alpha ?? 0.55 },
-      uNodeR: { value: o.nodeRadius ?? 0.5 }, uNodeA: { value: o.nodeAlpha ?? 1.4 }, uOn: { value: (stepOf(o.name) ?? 0) >= 1 ? 1 : 0 },
+      uNodeR: { value: o.nodeRadius ?? 0.5 }, uNodeA: { value: o.nodeAlpha ?? 1.4 }, uLow: { value: 0 }, uOn: { value: (stepOf(o.name) ?? 0) >= 1 ? 1 : 0 },
       uColor: { value: new Color(o.color || '#cfe2ff').convertLinearToSRGB() }, uWhite: { value: new Color(1, 1, 1) },
     },
   })
@@ -131,12 +134,19 @@ function buildOffshoot(o, ctx) {
   let goal = mat.uniforms.uOn.value, last = null, pOn = (stepOf(o.name) ?? 0) >= pstep ? 1 : 0, pGoal = pOn, rang = pOn > 0
   const off_ = onStep(o.name, (k) => { goal = (k ?? 0) >= 1 ? 1 : 0; pGoal = (k ?? 0) >= pstep ? 1 : 0 })
   let last0 = null
+  // (7 Dec) `uLow` 1 with the camera within 12 units of the strand's end (an invention's own slide), 0 beyond 20 (the ring's views)
+  const endW = new Vector3(), lowNear = o.lowNear ?? 12, lowFar = o.lowFar ?? 20
   return {
     group: g, labels: [],
     // busy while it fades in or out (the flow itself never stops, as Innoday's strands)
     api: { busy: () => Math.abs(goal - mat.uniforms.uOn.value) > 0.01 || Math.abs(pGoal - pOn) > 0.01 },
-    update(t) {
+    update(t, camPos) {
       const u = mat.uniforms
+      if (camPos) {
+        endW.set(e[0], e[1], e[2]); g.localToWorld(endW)
+        const d = camPos.distanceTo(endW), k = Math.min(1, Math.max(0, (lowFar - d) / (lowFar - lowNear)))
+        u.uLow.value = k * k * (3 - 2 * k)
+      }
       if (last != null) u.uOn.value += Math.sign(goal - u.uOn.value) * Math.min(Math.abs(goal - u.uOn.value), (t - last) / 1.5)
       last = t; u.uTime.value = t
       pts.visible = u.uOn.value > 0.002 || goal > 0

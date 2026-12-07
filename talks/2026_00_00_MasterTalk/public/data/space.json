@@ -636,26 +636,25 @@
      "src": "/figures/GellMannPhoto.png",
      "pos": [
       0,
-      3.99,
+      4.75,
       0
      ],
-     "width": 1.6,
-     "height": 2.42,
+     "width": 1.32,
+     "height": 2.0,
      "tone": "#6c7076",
      "halo": false
     },
     {
      "type": "page",
-     "src": "/figures/Gell-Mann.png",
+     "src": "/figures/gellmann_quarks_line.png",
      "pos": [
-      4.9,
-      3.4625,
+      4.5,
+      4.75,
       0
      ],
-     "width": 7.6,
-     "height": 3.475,
-     "paper": "#f4f1ea",
-     "tone": "#6c7076",
+     "width": 6.6,
+     "height": 0.835,
+     "tone": "#9aa0a8",
      "halo": false
     },
     {
@@ -663,34 +662,33 @@
      "src": "/figures/ZweigPhoto.png",
      "pos": [
       0,
-      -0.585,
+      1.75,
       0
      ],
-     "width": 1.6,
-     "height": 2.27,
+     "width": 1.41,
+     "height": 2.0,
      "tone": "#6c7076",
      "halo": false
     },
     {
      "type": "page",
-     "src": "/figures/Zweig.png",
+     "src": "/figures/zweig_aces_line.png",
      "pos": [
-      4.9,
-      -0.4825,
+      4.5,
+      1.75,
       0
      ],
-     "width": 7.6,
-     "height": 2.065,
-     "paper": "#f4f1ea",
-     "tone": "#6c7076",
+     "width": 6.6,
+     "height": 0.843,
+     "tone": "#9aa0a8",
      "halo": false
     },
     {
      "type": "label",
      "text": "Gell-Mann",
      "pos": [
-      -0.5,
-      2.3,
+      0,
+      3.4,
       0
      ],
      "height": 0.65,
@@ -703,7 +701,7 @@
      "text": "Zweig",
      "pos": [
       0,
-      -2.2,
+      0.4,
       0
      ],
      "height": 0.65,
@@ -716,7 +714,7 @@
      "name": "pq5",
      "pos": [
       11.1,
-      1.0,
+      3.2,
       0.6
      ],
      "spread": 0.85,
@@ -765,7 +763,7 @@
      "size": 0.8,
      "alpha": 0.7,
      "gluonSize": 0.55,
-     "gluonAlpha": 0.9,
+     "gluonAlpha": 0.4,
      "spin": 0.16,
      "tumble": 0.35,
      "orbit": 1,
@@ -806,39 +804,45 @@
      "text": "molecule",
      "pos": [
       -5.8,
-      -2.9,
+      -3.1,
       -3.4
      ],
-     "height": 0.85,
+     "height": 1.3,
      "color": "#cfeaff",
      "upper": false,
-     "tracking": 0.06
+     "tracking": 0.06,
+     "shadow": true,
+     "name": "inside"
     },
     {
      "type": "label",
      "text": "compact",
      "pos": [
       0,
-      -2.9,
+      -3.1,
       6.7
      ],
-     "height": 0.85,
+     "height": 1.3,
      "color": "#cfeaff",
      "upper": false,
-     "tracking": 0.06
+     "tracking": 0.06,
+     "shadow": true,
+     "name": "inside"
     },
     {
      "type": "label",
      "text": "hadroquarkonium",
      "pos": [
       5.8,
-      -2.9,
+      -3.1,
       -3.4
      ],
-     "height": 0.85,
+     "height": 1.3,
      "color": "#cfeaff",
      "upper": false,
-     "tracking": 0.06
+     "tracking": 0.06,
+     "shadow": true,
+     "name": "inside"
     }
    ]
   },
@@ -1271,10 +1275,10 @@
   "pq": {
    "at": [
     380,
-    -404.5,
+    -406.1,
     0
    ],
-   "dist": 9.5,
+   "dist": 15,
    "yaw": -18,
    "pitch": 7
   },

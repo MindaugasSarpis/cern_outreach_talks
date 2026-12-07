@@ -64,6 +64,8 @@ import BlackDip from './BlackDip.vue'   // a fade through black for a change of 
 import Drone from './Drone.vue'   // Act 5's held drone (Innoday's, on ctx.audio(): setup/sfx.js)
 import FillTicks from './FillTicks.vue'
 import ClickPose from './ClickPose.vue'   // (7 Dec) a camera move on a click (the merged trigger slide)
+import StepLater from './StepLater.vue'   // (7 Dec, the visual review) steps set some world-seconds after entry (slide 17's grid)
+import { installNameLabel } from './namelabel.js'   // (7 Dec, the visual review) the kit's `label` with a dark shadow and a step
 import EVENT_LB from './data/event-lb.json'
 
 // The MasterTalk's pieces, registered before the stage boots: the histogram
@@ -96,6 +98,7 @@ export default ({ app, router }) => {
   installGlobe(registerBuilder)   // `collab-globe`, Act 3's globe of institutes (setup/globe.js)
   installOpening({ app, registerBuilder, event: EVENT_LB })
   installRoute(registerBuilder)   // the data's route, the grid, the dot (setup/route.js)
+  installNameLabel(registerBuilder)   // `label` with `shadow` / `name` (setup/namelabel.js); without them the kit's own
   // the detector's hits: the grains our tracks pass through (the kit's lhcb plugin, `plugins: [lhcb]`; Act 3's `opening` station)
   setLhcbTracks(trajectories(EVENT_LB).tracks.map((t) => t.pts))
   app.component('Clock', Clock)
@@ -117,4 +120,5 @@ export default ({ app, router }) => {
   app.component('BlackDip', BlackDip)
   app.component('FillTicks', FillTicks)
   app.component('ClickPose', ClickPose)
+  app.component('StepLater', StepLater)
 }

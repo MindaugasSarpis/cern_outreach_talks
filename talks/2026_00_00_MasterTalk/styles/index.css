@@ -24,6 +24,13 @@ html[data-stage] .nums.soft p { text-shadow: 0 0 8px rgba(0, 2, 6, 0.7), 0 1px 3
 html[data-stage] .nums.stack { display: grid; align-items: end; }
 html[data-stage] .nums.stack p { grid-area: 1 / 1; }
 @keyframes nums-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* (7 Dec, the visual review) One number at a time on a timed slide (11, 12: the clock beside them): each number in the
+   same place, leaving as the next comes (`--d2`, `--d3`), the last one staying. */
+html[data-stage] .nums.seq { display: grid; align-items: end; }
+html[data-stage] .nums.seq p { grid-area: 1 / 1; }
+html[data-stage] .nums.seq p:nth-child(1):not(:last-child) { animation: nums-in 1s ease var(--d1, 2s) forwards, nums-out 0.8s ease var(--d2, 12s) forwards; }
+html[data-stage] .nums.seq p:nth-child(2):not(:last-child) { animation: nums-in 1s ease var(--d2, 12s) forwards, nums-out 0.8s ease var(--d3, 22s) forwards; }
+@keyframes nums-out { from { opacity: 1; } to { opacity: 0; } }
 
 /* The running clock (setup/clock.js): one element outside the slides. */
 .master-clock {
@@ -39,6 +46,7 @@ html[data-stage] .nums.stack p { grid-area: 1 / 1; }
 @keyframes clock-jump { 0% { transform: scale(1); } 25% { transform: scale(1.8); } 100% { transform: scale(1); } }
 @media print { .master-clock { display: none; } }
 @media (prefers-reduced-motion: reduce) { html[data-stage] .nums p { animation: none; opacity: 1; } .master-clock.jump { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-stage] .nums.seq p:not(:last-child) { opacity: 0; } }
 
 /* Licence credits, tiny print on the last slide (house rule). */
 html[data-stage] .credit {
@@ -52,7 +60,7 @@ html[data-stage] .credit {
    `step` at its click once the trail has drawn to it, `held` and `dive` on the dive to Vilnius. */
 html[data-stage] .city {
   position: absolute; z-index: 30; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 600; color: #eef1ff;
-  text-shadow: 0 0 22px rgba(0, 0, 0, 0.8), 0 0 5px rgba(0, 0, 0, 0.6); white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 6px rgba(0, 2, 6, 0.95), 0 0 16px rgba(0, 2, 6, 0.9), 0 0 30px rgba(0, 2, 6, 0.8), 0 2px 4px rgba(0, 2, 6, 0.9); white-space: nowrap; pointer-events: none;   /* (7 Dec) a darker, closer ground: the names sat on light glows */
   animation: nums-in 0.8s ease 1.6s both;
 }
 html[data-stage] .city.late { animation-delay: 8.5s; }
