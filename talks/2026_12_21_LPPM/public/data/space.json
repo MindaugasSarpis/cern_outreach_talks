@@ -1,121 +1,276 @@
 {
-  "hero": "hero",
+  "hero": "cover",
   "stations": [
     {
-      "id": "hero",
+      "id": "cover",
       "pos": [
-        -26,
+        0,
         0,
         0
       ],
       "look": {
         "target": [
-          -7.8,
-          0.4,
+          0,
+          0,
           0
         ],
-        "dist": 15,
-        "yaw": -22,
-        "pitch": 7,
-        "sway": 9
+        "dist": 11,
+        "yaw": 0,
+        "pitch": 2,
+        "sway": 0.8
       },
-      "gather": 3.6,
-      "pulse": 6,
       "objects": [
         {
-          "type": "constellation",
+          "type": "kpentaquark",
+          "name": "pq5",
           "pos": [
             0,
             0,
             0
           ],
-          "radius": 3.1,
-          "nodeRadius": 0.72,
-          "nodes": [
-            {
-              "pos": [
-                1.2,
-                0.9,
-                0.3
-              ]
-            },
-            {
-              "pos": [
-                0.4,
-                -1.5,
-                -0.9
-              ],
-              "color": "#dfe6ee"
-            },
-            {
-              "pos": [
-                1.5,
-                -0.3,
-                -1.2
-              ]
-            },
-            {
-              "pos": [
-                -0.9,
-                1.3,
-                -1.0
-              ],
-              "color": "#dfe6ee"
-            },
-            {
-              "pos": [
-                -1.3,
-                -0.6,
-                0.6
-              ]
-            }
-          ]
+          "spread": 1.1,
+          "radius": 0.38,
+          "sea": 2500,
+          "bag": 4000
         }
       ]
     },
     {
-      "id": "first",
+      "id": "globe",
       "pos": [
-        8,
+        200,
         0,
         0
       ],
       "look": {
-        "dist": 10,
-        "yaw": -24,
-        "pitch": 7
+        "dist": 13,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
       },
       "objects": [
         {
-          "type": "ring",
+          "type": "collab-globe",
+          "name": "globe",
           "pos": [
             0,
             0,
             0
           ],
-          "radius": 3,
-          "thickness": 0.01,
-          "tilt": 80,
-          "spin": 0
+          "src": "data/globe.json",
+          "radius": 3.8,
+          "tilt": 26,
+          "roll": -8,
+          "lon": 22,
+          "spin": 0.3,
+          "spacing": 0.2,
+          "size": 0.5,
+          "color": "#9cc4ff",
+          "hot": "#dfe8ff",
+          "lit": "#ffffff",
+          "grains": 46000,
+          "delay": 5.5
+        }
+      ]
+    },
+    {
+      "id": "lhcb",
+      "pos": [
+        400,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          400,
+          0,
+          0
+        ],
+        "dist": 6,
+        "yaw": 60,
+        "pitch": 6,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "detector",
+          "name": "det",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "src": "lhcb-dense",
+          "parts": "lhcb",
+          "sweep": 3.5,
+          "alpha": 0.85,
+          "size": 1.2,
+          "color": "#5b93ff",
+          "hot": "#ffffff",
+          "out": [
+            16,
+            0,
+            0
+          ],
+          "scale": 1.2,
+          "stretch": 1.0,
+          "near": {
+            "size": 48,
+            "from": 2.5,
+            "to": 7
+          }
         },
         {
-          "type": "orbs",
+          "type": "supports",
+          "name": "cradles",
+          "of": "det",
           "pos": [
             0,
             0,
             0
           ],
-          "items": [
-            {
-              "id": "here",
-              "pos": [
-                0,
-                0,
-                0
-              ],
-              "label": "start here"
+          "floor": -6.72,
+          "grains": 18000,
+          "alpha": 0.3,
+          "size": 1.2,
+          "color": "#6fa4ff",
+          "parts": [
+            [
+              3.32,
+              9.12,
+              4.0,
+              -3.61
+            ],
+            [
+              9.36,
+              11.32,
+              3.6,
+              -2.92
+            ],
+            [
+              11.44,
+              14.16,
+              5.4,
+              -4.48
+            ],
+            [
+              15.02,
+              18.07,
+              4.6,
+              -4.1
+            ]
+          ],
+          "frame": "legs"
+        },
+        {
+          "type": "floor",
+          "name": "cavern",
+          "of": "det",
+          "pos": [
+            13,
+            -6.72,
+            12
+          ],
+          "step": 2,
+          "grains": 24000,
+          "alpha": 0.9,
+          "color": "#7f9fd8",
+          "area": [
+            44,
+            48
+          ],
+          "size": 1.4
+        },
+        {
+          "type": "emblem",
+          "name": "person",
+          "of": "det",
+          "pos": [
+            19.8,
+            -5.62,
+            7.92
+          ],
+          "width": 0.66,
+          "yaw": 0,
+          "src": "figures/person_grains.png",
+          "mode": "alpha",
+          "grains": 9000,
+          "size": 1.1,
+          "alpha": 0.75,
+          "dur": 3.5
+        }
+      ]
+    },
+    {
+      "id": "lis",
+      "pos": [
+        600,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          599.4,
+          0,
+          0
+        ],
+        "dist": 7.5,
+        "yaw": 28,
+        "pitch": 10,
+        "sway": 1
+      },
+      "gather": 0.2,
+      "objects": [
+        {
+          "type": "detector",
+          "name": "lis",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "src": "data/lis-module.bin",
+          "scale": 8,
+          "stretch": 1,
+          "sweep": 2.0,
+          "alpha": 1.0,
+          "size": 1.2,
+          "color": "#5b93ff",
+          "hot": "#ffffff",
+          "parts": {
+            "velo": {
+              "color": "#9cc4ff",
+              "alpha": 0.9
+            },
+            "pipe": {
+              "color": "#5b93ff",
+              "alpha": 0.2
+            },
+            "rich1": {
+              "color": "#5b93ff",
+              "alpha": 0.28
+            },
+            "ut": {
+              "color": "#7fa9ff",
+              "alpha": 0.25
+            },
+            "magnet": {
+              "color": "#5b93ff",
+              "alpha": 0.35
+            },
+            "scifi": {
+              "color": "#ffffff",
+              "alpha": 0.22
+            },
+            "rich2": {
+              "color": "#6f9fe8",
+              "alpha": 0.8
+            },
+            "ecal": {
+              "color": "#ffffff",
+              "alpha": 0.25
             }
-          ]
+          }
         }
       ]
     }

@@ -1,7 +1,7 @@
 ---
 theme: ../../theme
 colorSchema: dark
-transition: fade
+transition: none          # no page cross-fade: a change of place inside the world goes through <BlackDip />, a clip fades in on its own
 routerMode: hash
 aspectRatio: 16/9
 addons:
@@ -11,62 +11,31 @@ videos:
   repo: MindaugasSarpis/cern_outreach_talks
   release: videos-2026-12-21-lppm
   fit: cover
-  transition: dust          # clips arrive and leave as particles
-  dust: '#7dd3fc'
+  transition: fade          # no dust, no pixels (the owner, 4 Dec)
 stage:
   space: data/space.json
-  palette: classic
-title: LHCb Week and the LHCb Vilnius group
+  palette: { base: blue, bg: '#000206' }   # a true black ground, as MasterTalk's
+  sound: { hum: false, flight: false, clip: false }   # no sound but the aftermovie's own (the owner, 7 Dec: "no music (just the aftermovie)")
+  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }   # MasterTalk's; maxBufferWidth 1920 for the owner's Retina Mac
+  plugins: [lhcb]           # LHCb's geometry, the cavern floor and cradles, the person
+  check: { lang: en }
+  motion: floor             # under reduced motion the world runs, floored; without WebGL2 the recorded plates play
+title: LHCb in Lithuania
+info: |
+  LPPM2026 (21 Dec 2026, NFTMC, hybrid): LHCb Week in Vilnius and the LHCb Vilnius group,
+  about 11.5 min of a 15-min slot. Design: docs/superpowers/specs/2026-12-07-lppm-design.md.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
 duration: 15min
-layout: cover
-space:
-  at: wide
+sources: notes
+layout: default
+steps: { pq: 0, globe: 0, det: 0, lis: 0 }
+space: { at: cover, sway: 0, dim: 0, ambient: 0, hum: false }
 ---
-
-# LPPM
-
-# LHCb Week and the LHCb Vilnius group
-
-## A subtitle
-
-<div class="mt-md">Name · Affiliation</div>
-
-<PptxButton />
 
 <!--
-Speaker: the hero station builds itself behind the title; `c` replays it.
+Placeholder: the cover comes in Task 3.
+
+(~0.3 min)
 -->
-
----
-layout: section
-space: { at: first, dim: 0.2 }
----
-
-# A section in the world
-
----
-space: { at: [14, 3, -14], dist: 16, yaw: -30, pitch: 10 }
----
-
-<!-- a library clip, inherited by name; no h1 on a video slide.
-     After adding clips: pnpm videos:frames, and commit public/video-frames/ -->
-<VideoPlayer src="cern_overview_short.mp4" />
-
----
-space: { at: first, dim: 0.6 }
----
-
-# A content slide
-
-<div class="card">
-
-## Cards float
-
-The world steps back behind a content slide (`dim: 0.6`).
-
-</div>
-
-<div class="src">Source line</div>

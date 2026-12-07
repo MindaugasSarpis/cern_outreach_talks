@@ -1,8 +1,20 @@
-// The talk's own pieces join the stage here, before it boots. A form of the
-// talk's own: `import { registerBuilder } from 'slidev-addon-stage'`, then
-// registerBuilder(type, build, { fields: ['pos', ...] }); `pnpm talk check`
-// finds the type and validates the deck with it. A component:
-// app.component('Name', Component). (A plain function: Slidev's
-// defineAppSetup is the identity, and @slidev/types is not a dependency of
-// the talk.)
-export default ({ app }) => {}
+// The talk's own pieces join the stage here, before it boots (a plain function: Slidev's
+// defineAppSetup is the identity, and @slidev/types is not a dependency of the talk).
+// Lifted 2026-12-07 from MasterTalk (same engine, v1.0.0-rc.7), each file with its provenance line:
+//   setup/kgrains.js    Karjera's forms on the kit's step bus (pentaquark.js builds on it)
+//   setup/pentaquark.js `kpentaquark`, the cover's pentaquark (MasterTalk's `pq5`)
+//   setup/globe.js      `collab-globe`, the globe of LHCb's institutes, Vilnius last (Innoday's builder)
+//   setup/view.js       the globe's point-size helpers
+//   setup/BlackDip.vue  <BlackDip />, a fade through black for a change of place
+import { registerBuilder } from 'slidev-addon-stage'
+import { installKGrains } from './kgrains.js'
+import { installPentaquark } from './pentaquark.js'
+import { installGlobe } from './globe.js'
+import BlackDip from './BlackDip.vue'
+
+export default ({ app }) => {
+  installKGrains(registerBuilder)
+  installPentaquark(registerBuilder)
+  installGlobe(registerBuilder)
+  app.component('BlackDip', BlackDip)
+}
