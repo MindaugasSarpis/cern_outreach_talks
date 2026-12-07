@@ -99,8 +99,9 @@ The owner's decisions, dated, newest last.
   is approach A, the film first (`docs/superpowers/specs/2026-12-07-lppm-design.md`); the
   presenting machine is his Mac ("It will be my mac").
 - 2026-12-07, the owner: no road round Europe, no dive into Vilnius (7 slides, about 10 min).
-- 2026-12-07 (session, the owner not having answered): slide 6 (the group) shows the current members, the
-  former ones left out, with LDFK's 2027 step and its empty places. Undo: edit the team list.
+- 2026-12-07, the owner: "need more on scifi lis" (four slides: SciFi in LHCb, CERN's photo, the
+  flag clip, the module's end with the light injection parts and a pulse); "need a group
+  picture" (one group photo replaces LDFK's hexagonal portraits).
 
 ## Verify
 

@@ -15,7 +15,7 @@ excited about LHCb in Lithuania".
 
 - The room and the Zoom viewers come out excited about LHCb in Lithuania.
 - They see the week (the aftermovie), where Vilnius sits in LHCb (the globe), what the group
-  works on (the SciFi and its light injection system) and who the group are (their faces).
+  works on (the SciFi and its light injection system) and who the group are (one group photo).
 - About 12 minutes of talk, so the 15-minute slot keeps room for questions.
 
 ## Non-goals
@@ -56,13 +56,13 @@ excited about LHCb in Lithuania".
 ## Approaches (considered on 7 Dec; the owner chose A)
 
 - **A. The film first** (chosen). The aftermovie whole on the first press; its end hands over
-  to the world: the globe, the road, Vilnius, LHCb, SciFi, the people. Excitement from the
+  to the world: the globe, LHCb, SciFi, the people. Excitement from the
   first second; the end is quieter.
 - B. The film in chapters, the world between them. Keeps the film's sound returning, but cuts
   a 2:28 film's own build and puts four clip cues through Zoom.
 - C. The film last, as the close. Builds to the peak, but the first eight minutes are silent.
 
-## The arc (about 12 min)
+## The arc (about 11.5 min)
 
 | # | What is on screen | On screen in words | Source to lift | min |
 |---|---|---|---|---|
@@ -70,13 +70,17 @@ excited about LHCb in Lithuania".
 | 2 | The aftermovie, whole, with its own sound; it ends and holds its last frame | none | as above | 2.5 |
 | 3 | Fade through black (a change of place) into the globe of LHCb's institutes forming, Vilnius last and brightest | none | MasterTalk slide 30 (`setup/globe.js`, Innoday's builder) | 1.5 |
 | 4 | Fade through black (a change of place) into LHCb in its real geometry, lit part by part; the cavern floor; the 1.83 m person at the muon wall | none | MasterTalk slide 13 (the kit's `lhcb` plugin, `lhcb-dense`) | 1.5 |
-| 5 | The SciFi module and the light injection system writing the flag (`lis_flag_50.mp4`, silent) | "SciFi" | MasterTalk slide 33 | 1 |
-| 6 | The group: the portraits as hexagonal tiles, building up by the year each joined | first names | LDFK's `HexTeam.vue`, `HexTile.vue`, `team.ts`, `public/team/` | 2.5 |
-| 7 | A still from the week (the hall, LDFK's `lw_hall.jpg`), held through the questions | none | LDFK `public/figures/lw_*.jpg` | 0.5 |
-|   | Credits for licensed material in tiny print on slide 7 | | `assets/photos/photos.toml` | |
+| 5 | LHCb stays; everything but the SciFi dims, the SciFi stays white, the camera moves in on it | "SciFi" | MasterTalk slide 13's form, LDFK slide 8's `det` (SciFi white, the rest faint) | 1 |
+| 6 | A SciFi frame going into the cavern (CERN's photo) | none | LDFK `public/figures/scifi.jpg` (`assets/photos/photos.toml`) | 0.5 |
+| 7 | A module from end to end, down to its cold box; the light injection system writes the flag (`lis_flag_50.mp4`, silent) | none | MasterTalk slide 33, LDFK slide 9 | 0.7 |
+| 8 | The module's end from its CAD model as grains; the light injection parts light up white, then a pulse of light runs from the laser along the fibre into the mats | "LIS" | LDFK slide 11 (`public/data/lis-module.bin`, `bake/lis_module.py`); the pulse is new | 1.5 |
+| 9 | The group photo | none | to come from the owner (Drive) | 2 |
+| 10 | A still from the week (the hall, LDFK's `lw_hall.jpg`), held through the questions | none | LDFK `public/figures/lw_*.jpg` | 0.5 |
+|   | Credits for licensed material in tiny print on slide 10 | | `assets/photos/photos.toml` | |
 
-Total about 9.8 min, which leaves about 5 min of the slot for questions. If long, slide 6's build
-shortens first. (The owner, 7 Dec: no road round Europe, no dive into Vilnius; both dropped.)
+Total about 11.5 min. If long, slide 6 goes first, then slide 8's pulse. The SciFi and its light
+injection system get four slides (the owner, 7 Dec: "need more on scifi lis"); the hexagonal
+portraits give way to one group photo (the owner, 7 Dec: "need a group picture"). (The owner, 7 Dec: no road round Europe, no dive into Vilnius; both dropped.)
 
 ## Sound
 
@@ -93,7 +97,7 @@ venue checklist under Status.
 - Plates for every world slide (`pnpm talk record lppm --plates`), so a machine without WebGL
   still shows the flow.
 - The heaviest slide (4, LHCb, about 450k grains) gets the Mac rehearsal with Zoom sharing on
-  (house rule, "The show machine"); if it stutters, slide 6 becomes a recorded clip of itself
+  (house rule, "The show machine"); if it stutters, slide 4 becomes a recorded clip of itself
   (Innoday's `drop` precedent), the default for a heavy slide anyway.
 
 ## Facts
@@ -111,6 +115,7 @@ on what the picture is, the sources, and `(~N min)`.
   and photos; nothing on the membership bid; no number on screen; no music but the aftermovie;
   reuse the point cloud, the globe and the SciFi/LIS clip (7 Dec, Brief answers).
 - No road round Europe and no dive into Vilnius (7 Dec).
+- More on the SciFi and its light injection system; one group picture (7 Dec).
 - Approach A, the film first (7 Dec).
 - The presenting machine is his Mac (7 Dec).
 - The aim: the room "very excited about LHCb in Lithuania" (7 Dec).
@@ -119,10 +124,7 @@ on what the picture is, the sources, and `(~N min)`.
 
 - How the lifted code lands in this talk (copy MasterTalk's `globe.js` and its data; the `lhcb` plugin is the kit's), and how slide 2's last frame hands to slide 3
   (a hold, then the fade through black).
-- Who is on slide 6 (the session's call, 7 Dec, the owner not having answered): the current
-  members, former members left out, LDFK's 2027 step with Gustė and the empty places kept (with
-  no words on screen they are what says "students can join"); everyone shown agreed as for
-  LDFK, to be confirmed by the owner when he sees the slide.
-- The hex team's layout at 16:9 and its timing; names in English (LDFK's roles were Lithuanian
-  and are dropped: names only).
+- Slide 8's pulse is a new world mechanic: prototype it first (house rule §4.2) and show the
+  owner before it stays. LDFK left open whether the module's CAD may be shown publicly; LDFK's
+  deck showed it; the owner confirms.
 - Grain sizes, poses and timings for the Zoom test.
