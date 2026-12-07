@@ -116,5 +116,9 @@ html[data-stage] .act-frame-edge { box-shadow: inset 0 0 0 0.5px rgba(156, 196, 
 @keyframes our-dot-fall { 0% { transform: translateY(-120px); opacity: 0; } 30% { opacity: 1; } 85% { transform: translateY(2px); } 100% { transform: translateY(0); opacity: 1; } }
 @media print { .slidev-layout .our-dot { animation: none; } }
 
-/* (the Close, 4 Dec) the credits page plays the close's loop behind the tiny print: the loop dimmed so the lines read over the word and the ring */
-html[data-stage] .credits-page video { opacity: 0.32 !important; }
+/* (7 Dec) the credits on their own black page after the "Thank you" loop (until then over the loop, dimmed, where
+   neither read): still small print, a centred block in the lower half */
+html[data-stage] .slidev-layout.credits-page { background: #000206 !important; }   /* the page black over the world (the palette's ground) */
+html[data-stage] .credits-page .credit {
+  left: 14%; right: 14%; bottom: 22%; max-width: none; text-align: center; font-size: 10px; line-height: 1.6; color: rgba(207, 214, 255, 0.72);
+}

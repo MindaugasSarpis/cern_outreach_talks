@@ -958,11 +958,13 @@ The owner's decisions, dated, newest last.
       node): 1.02x within 5 units, 1.04x at 5–20, 1.07x at 20–40. The web's layout changes with it (the strands drawn
       from the same seed in a different order). Undo: aec58ce (setup/cosmos.js `m: 3.5`, `a.hub ? 4`).
   84. (A4) The globe of institutes moved from Act 3 (old 15) to open the Close: the LHCb detector (13) goes straight into
-      LHCb's people (14, the reel) and the readout (15). The station `globe` moved from [10, −336, 0] to [1200, 40, 1],
-      40 units above the Europe map, `delay` 3 (was 5.5). The globe slide (34) arrives by `<BlackDip>` from the
+      LHCb's people (14, the reel) and the readout (15). The station `globe` moved from [10, −336, 0] to [1200, 18, −8],
+      18 units above the Europe map's north (first 40 units above its middle: the frame went black for 2 s between the
+      globe leaving and the map arriving), `delay` 3 (was 5.5). The globe slide (34) arrives by `<BlackDip>` from the
       inventions' ring (a change of place) and starts the Close's Starfire; the road slide (35) has no dip now: its
       camera goes down from the globe onto Europe in 4.5 s, tilting from level to 60° down, the globe leaving the top of
-      the frame (it is hidden from the dive slide, 36); the city names wait until 4.9/5.5 s. A seamless move in one world,
+      the frame (it is hidden from the dive slide, 32 after group C); the city names wait until 4.9/5.5 s. Walk: mean luma
+      3.9–5.4 through the move (the globe still in the top of the frame at 1.5 s, the coasts already below it). A seamless move in one world,
       the globe a separate object above the map (not Europe's grains turning into the map: the globe is 3.8 units
       across, the map's Europe about 40). Alternative: a scaled globe whose Europe lands on the map (90 units radius,
       grain sizes and spin to retune): more than this pass. Undo: aec58ce (deck slides 15, 36; space.json `globe`).
@@ -989,6 +991,23 @@ The owner's decisions, dated, newest last.
       setup/main.ts (the file and `public/data/dalitz-2019.json` stay in git). The 2019 spectrum's loop now fades
       straight into the pentaquark (a page fade: from the plot to the particle). The credits drop "Dalitz plot". Undo:
       9d38478 (the slide between the peaks and the pentaquark, main.ts).
+  88. (C8) Four inventions, not six: the first web server (25), the touchscreen (26), hadron therapy (27), PET and Timepix
+      (28); White Rabbit and the superconducting line are cut (deleted; their offshoots `gwr`, `gcold`, poses and slides,
+      undo d98d0a0; the photos stay in public/figures, unused). The four strands stand 90° apart (45°, −45°, −135°,
+      135° round the ring). Each picture leans back 45° facing the ring's middle (offshoot.js `photo.pitch`, new) and
+      each arrival is a path along its strand: over the strand's root on the ring looking out along it (2.4 s), then out
+      to the picture, square-on at 45° down, the picture about half the frame's height (dist = height / tan 25°) and a
+      tenth of the frame above the middle so the number below stays clear (4.8 s; poses `at-web` … `at-pet`); the
+      numbers come at 4.8 s. The overview (29) goes high over the ring (pitch 78, dist 36 → 38, a quarter turn): from
+      there every picture shows its face (a picture facing the ring is seen from behind from a low side pose). Walk:
+      each picture whole, square-on, about half the frame high; PET and Artemis side by side inside the frame (the NeXT
+      photo was cut off at the right before). Alternative: pictures facing outward, the camera outside looking back at
+      the ring (the strand then comes toward the camera, not along its way). Undo: d98d0a0 (deck slides 24–31,
+      space.json `gave` and the poses, setup/offshoot.js).
+  89. (C9) The credits on their own black page after "Thank you" (36): the loop no longer plays behind them
+      (`.credits-page` black, the palette's #000206), the small print centred in the lower half at 10 px (was 9 px over
+      the loop at 0.32). Lines: "Dalitz plot" out of the 2019 paper's line; White Rabbit and the MgB₂ line never had a
+      line (CERN's); the new CERN clips need none. Undo: d98d0a0 (the credits slide, styles/index.css).
 
 ## To lift into the engine
 

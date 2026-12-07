@@ -719,32 +719,39 @@ space:
   path:
     - [0.6, { at: [380, -412.2, 0], dist: 18.5, yaw: 360, pitch: 28 }]   # the interiors' slide's last pose, held while the picture goes to black (<BlackDip>)
     - [1.5, { at: [500, -411.5, 0], dist: 38, yaw: -20, pitch: 50 }]    # unseen, under the black: CERN's ring (station gave)
-    - [40, { at: [500, -411.5, 0], dist: 34, yaw: 25, pitch: 42 }]      # a slow turn above the ring and its six strands
-steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, lhcring: 1, gweb: 1, gtouch: 1, ghadron: 1, gpet: 1, gwr: 1, gcold: 1 }
+    - [40, { at: [500, -411.5, 0], dist: 34, yaw: 25, pitch: 42 }]      # a slow turn above the ring and its four strands
+steps: { crossing: 0, det: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0, lhcring: 1, gweb: 1, gtouch: 1, ghadron: 1, gpet: 1 }
 ---
 
-<!-- Beat 5.1: a fade through black (a change of place: from inside a particle back to CERN's ring): the LHC in grains, its two beams running both ways, and six strands of grains flowing out of it to six empty ends where the inventions will stand. No bed from here: the constant low drone (Innoday's, setup/Drone.vue, on ctx.audio()) under the speech. -->
+<!-- Beat 5.1: a fade through black (a change of place: from inside a particle back to CERN's ring): the LHC in grains, its two beams running both ways, and four strands of grains (six until 7 Dec) flowing out of it to four empty ends where the inventions will stand. No bed from here: the constant low drone (Innoday's, setup/Drone.vue, on ctx.audio()) under the speech. -->
 <BlackDip />
 <Drone />
 <Clock off />
 
 <!--
-Picture: the LHC as a ring of grains, its two beams running both ways and two bunches meeting twice a lap; six strands of grains flow out of it, each from the part of the machine whose problem forced an invention (the information, the control room, the beams, the detectors, the timing, the cold magnets), each ending in a small cluster.
+Picture: the LHC as a ring of grains, its two beams running both ways and two bunches meeting twice a lap; four strands of grains flow out of it, each from the part of the machine whose problem forced an invention (the information, the control room, the beams, the detectors), each ending in a small cluster.
 Sources: storyboard v2, Act 5 (the inventions; facts on the next slides).
 
 (~1 min)
 -->
 
 ---
-space: { at: at-web, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+space:
+  sway: 0.3
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # (7 Dec) along the strand: over its root on the ring looking out along it (2.4 s), then out to the picture, square-on to it at about half the frame's height, a tenth of the frame above the middle so the number below stays clear (4.8 s; pose `at-web`, the picture leaning back 45° to face it)
+    - [2.4, { at: [506.51, -410.7, 6.51], dist: 9, yaw: -135, pitch: 48 }]
+    - [4.8, { at: at-web }]
 steps: { gweb: 2 }
 ---
 
-<!-- Beat 5.2: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<!-- Beat 5.2: the camera along the strand from the ring to its picture, square-on to it at the end; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
 <Drone />
 <Clock off />
 
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+<div class="nums" style="--d1: 4.8s; --d2: 5.8s">
   <p><b>1990</b><span>first website</span></p>
 </div>
 
@@ -758,15 +765,22 @@ Sources: home.cern, "The birth of the web"; CERN Web@30 timeline (December 1990)
 -->
 
 ---
-space: { at: at-touch, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+space:
+  sway: 0.3
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # (7 Dec) along the strand: over its root on the ring looking out along it (2.4 s), then out to the picture, square-on to it at about half the frame's height, a tenth of the frame above the middle so the number below stays clear (4.8 s; pose `at-touch`, the picture leaning back 45° to face it)
+    - [2.4, { at: [506.51, -410.7, -6.51], dist: 9, yaw: -45, pitch: 48 }]
+    - [4.8, { at: at-touch }]
 steps: { gtouch: 2 }
 ---
 
-<!-- Beat 5.3: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<!-- Beat 5.3: the camera along the strand from the ring to its picture, square-on to it at the end; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
 <Drone />
 <Clock off />
 
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+<div class="nums" style="--d1: 4.8s; --d2: 5.8s">
   <p><b>1972</b><span>touchscreen</span></p>
 </div>
 
@@ -780,15 +794,22 @@ Sources: CERN Courier and CERN KT (the facts above); Johnson, Electronics Letter
 -->
 
 ---
-space: { at: at-hadron, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+space:
+  sway: 0.3
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # (7 Dec) along the strand: over its root on the ring looking out along it (2.4 s), then out to the picture, square-on to it at about half the frame's height, a tenth of the frame above the middle so the number below stays clear (4.8 s; pose `at-hadron`, the picture leaning back 45° to face it)
+    - [2.4, { at: [493.49, -410.7, -6.51], dist: 9, yaw: 45, pitch: 48 }]
+    - [4.8, { at: at-hadron }]
 steps: { ghadron: 2 }
 ---
 
-<!-- Beat 5.4: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<!-- Beat 5.4: the camera along the strand from the ring to its picture, square-on to it at the end; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
 <Drone />
 <Clock off />
 
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+<div class="nums" style="--d1: 4.8s; --d2: 5.8s">
   <p><b>10 000</b><span>patients</span></p>
 </div>
 
@@ -802,15 +823,22 @@ Sources: the facts above. Photo: MedAustron's synchrotron (CERN, CDS CERN-HOMEWE
 -->
 
 ---
-space: { at: at-pet, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
+space:
+  sway: 0.3
+  dim: 0
+  ambient: 0
+  hum: false
+  path:   # (7 Dec) along the strand: over its root on the ring looking out along it (2.4 s), then out to the picture, square-on to it at about half the frame's height, a tenth of the frame above the middle so the number below stays clear (4.8 s; pose `at-pet`, the picture leaning back 45° to face it)
+    - [2.4, { at: [493.49, -410.7, 6.51], dist: 9, yaw: 135, pitch: 48 }]
+    - [4.8, { at: at-pet }]
 steps: { gpet: 2 }
 ---
 
-<!-- Beat 5.5: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
+<!-- Beat 5.5: the camera along the strand from the ring to its picture, square-on to it at the end; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
 <Drone />
 <Clock off />
 
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
+<div class="nums" style="--d1: 4.8s; --d2: 5.8s">
   <p><b>1977</b><span>PET</span></p>
   <p><b>2006</b><span>Timepix</span></p>
 </div>
@@ -825,68 +853,23 @@ Sources: the facts above. Photos: a PET-CT scanner room at CERMEP, Lyon, by Roma
 -->
 
 ---
-space: { at: at-wr, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
-steps: { gwr: 2 }
----
-
-<!-- Beat 5.6: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
-<Drone />
-<Clock off />
-
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
-  <p><b>2008</b><span>White Rabbit</span></p>
-</div>
-
-<!-- facts: gave-white-rabbit-2008, gave-white-rabbit, gave-white-rabbit-users -->
-
-<!--
-Picture: the strand from the timing's side to a White Rabbit switch (open hardware, CERN OHL) with its fibres: begun at CERN in 2008 to keep the accelerators' devices in step to under a nanosecond, now used beyond CERN (the facts above).
-Sources: the facts above. Photo: CERN KT (KTTGROUP-PHO-TECH-2024-003-45).
-
-(~1.5 min)
--->
-
----
-space: { at: at-cold, sway: 0.4, dim: 0, ambient: 0, hum: false, flight: 3.2 }   # (Act 5) the camera along the ring to the strand's side: the part of the ring, the strand and its picture in one frame
-steps: { gcold: 2 }
----
-
-<!-- Beat 5.7: the strand from the ring to its picture; the picture comes as the camera arrives (a soft glint on ctx.audio(), setup/offshoot.js). The drone goes on. -->
-<Drone />
-<Clock off />
-
-<div class="nums" style="--d1: 3.4s; --d2: 4.4s">
-  <p><b>20 kA</b><span>superconducting line</span></p>
-</div>
-
-<!-- facts: hllhc-mgb2-line-2014, gave-cryo-lhc -->
-
-<!--
-Picture: the strand from the cold magnets' side to CERN's MgB₂ superconducting line in its test stand: built for the HL-LHC, in early 2014 it carried a record 20 kA at 24 K; the same technology went into a line tested with Airbus.
-Sources: the facts above. Photo: the superconducting link demonstrator in SM18, April 2019, Maximilien Brice/CERN (CERN-PHOTO-201904-080-8).
-
-(~1.5 min)
--->
-
----
 space:
   dim: 0
   ambient: 0
   hum: false
   sway: 0.3
-  path:
-    - [0, { at: [500, -410.5, 0], dist: 30, yaw: 110, pitch: 22 }]
-    - [5, { at: [500, -410.5, 0], dist: 34, yaw: 70, pitch: 34 }]
-    - [60, { at: [500, -410.5, 0], dist: 36, yaw: -40, pitch: 40 }]   # once a third round, every strand and picture in the frame
+  path:   # (7 Dec) up and back from the last picture to high over the ring (pitch 78: from there every picture, leaning back 45°, shows its face), then a slow quarter turn
+    - [5, { at: [500, -410.5, 0], dist: 36, yaw: 20, pitch: 78 }]
+    - [60, { at: [500, -410.5, 0], dist: 38, yaw: -70, pitch: 78 }]
 ---
 
-<!-- Beat 5.8: the whole set in one frame: the camera draws back and goes slowly round the ring, every strand flowing and every picture standing at its end. The drone fades on leaving. -->
+<!-- Beat 5.8: the whole set in one frame: the camera draws back and up over the ring and turns slowly, every strand flowing and every picture standing at its end (four since 7 Dec). The drone fades on leaving. -->
 <Drone />
 <Clock off />
 
 <!--
-Picture: the LHC's ring, its six strands and the seven pictures at their ends (the first web server, Stumpe's touchscreen, MedAustron's synchrotron, a PET scanner and Artemis, a White Rabbit switch, the MgB₂ line), seen whole from above as the camera turns.
-Sources: those of slides 29–34.
+Picture: the LHC's ring, its four strands and the five pictures at their ends (the first web server, Stumpe's touchscreen, MedAustron's synchrotron, a PET scanner and Artemis), seen whole from above as the camera turns.
+Sources: those of the four slides before.
 
 (~1.5 min)
 -->
@@ -898,14 +881,14 @@ space:
   ambient: 0
   hum: false
   path:
-    - [0.6, { at: [500, -410.5, 0], dist: 32, yaw: -60, pitch: 80 }]   # the inventions' overview's last pose, held while the picture goes to black (<BlackDip>)
-    - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]                # unseen, under the black: before the globe, which hangs 40 units above the Europe map (station `globe`, 7 Dec)
+    - [0.6, { at: [500, -410.5, 0], dist: 38, yaw: -70, pitch: 78 }]   # the inventions' overview's last pose, held while the picture goes to black (<BlackDip>)
+    - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]                # unseen, under the black: before the globe, which hangs 18 units above the Europe map's north (station `globe`, 7 Dec)
     - [6, { at: globe, dist: 13, yaw: 0, pitch: 0 }]                    # in to the globe as it forms, Europe at its middle
     - [60, { at: globe, dist: 12.4, yaw: 4, pitch: 2 }]
 steps: { lhcring: 0, gweb: 0, gtouch: 0, ghadron: 0, gpet: 0, globe: 1 }
 ---
 
-<!-- Beat C.0 (7 Dec: the globe of LHCb's institutes, Act 3's slide 15 until then, opens the Close): a fade through black (a change of place: from CERN's ring of inventions to the globe), then the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest (setup/globe.js, Innoday's builder, 22 Oct), forming from 3 s (`delay`) as the camera comes in. The globe hangs above the Europe map (station `globe`, moved from Act 3's [10, −336, 0]), so the next slide's camera goes down from it onto Europe without a cut. Starfire from its quiet opening (the bed's first second), started inside the press; Act 5's drone fades out. -->
+<!-- Beat C.0 (7 Dec: the globe of LHCb's institutes, Act 3's slide 15 until then, opens the Close): a fade through black (a change of place: from CERN's ring of inventions to the globe), then the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest (setup/globe.js, Innoday's builder, 22 Oct), forming from 3 s (`delay`) as the camera comes in. The globe hangs above the Europe map's north (station `globe` at [1200, 18, −8], moved from Act 3's [10, −336, 0]), so the next slide's camera goes down from it onto Europe without a cut. Starfire from its quiet opening (the bed's first second), started inside the press; Act 5's drone fades out. -->
 <BlackDip />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.3" start />
 <Clock off />
@@ -1051,12 +1034,11 @@ Picture: a CMS collision (CERN Open Data, record 300) crosses over the FCC's mid
 
 ---
 class: credits-page
-transition: fade
-space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }   # (Close) the world black under the close's loop, which plays behind the page
+transition: fade   # (7 Dec) from the "Thank you" loop to a black page: the credits on their own, not over the loop
+space: { at: [1210.6, 0.25, -6.5], dist: 15, yaw: 0, pitch: 62, sway: 0, dim: 1, ambient: 0, hum: false }   # (Close) the world black
 steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, th1: 0, th2: 0, pq5: 0, pqcc: 0, inside: 0 }
 ---
 
-<VideoPlayer src="mt_close_loop_blue.mp4" muted loop :controls="false" transition="fade" />
 <Clock off />
 
 <div class="credits credit">
@@ -1067,14 +1049,14 @@ steps: { cosmos: 0, det: 0, globe: 0, crossing: 0, data: 0, grid: 0, scale: 0, t
   LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0) ·
   globe: Natural Earth (public domain); LHCb institutes: CERN Greybook ·
   collision: CERN Open Data, LHCb 2012, record 28040 (CC0) ·
-  J/ψ p spectrum and Dalitz plot: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
+  J/ψ p spectrum: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; spectrum bins: HEPData ins1728691 (CC0) · data take's person: Blender Human Base Meshes (CC0) ·
   first web server: Patrice Loïez/CERN, CC BY-SA 4.0 · touchscreen: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · PET-CT scanner: Romainbehar, CC0 · Artemis II: NASA/Michael DeMocker (public domain) ·
   Europe and Lithuania: Natural Earth (public domain) · the close's map: © OpenStreetMap contributors (ODbL) · CMS collision: CERN Open Data, record 300 (CC0) · SciFi module and the close: after Innoday and Užsikrauk karjerai (Blender; LHCb geometry above) ·
   music: Scott Buckley, "Age of Wonder" and "Starfire" (scottbuckley.com.au), CC BY 4.0 (cut and joined)
 </div>
 
 <!--
-The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). Act 4 adds the 2019 paper's spectrum and Dalitz plot (CC BY 4.0, the bins from HEPData, CC0) and the data take's human model (CC0, credited as Tokyo did); the Gell-Mann and Zweig portraits and scans wait on their licence (Open for the owner, item 16). Act 5 adds its four non-CERN photos (the first web server's CC BY-SA 4.0, Stumpe's CC BY 4.0, the scanner's CC0, NASA/Michael DeMocker's public domain); MedAustron's synchrotron, the White Rabbit switch and the MgB₂ line are CERN's (no line). The Close adds the map outlines (Natural Earth), the close's accelerator map (OpenStreetMap, ODbL, as Innoday's), the CMS event (CC0). The page plays the close's loop behind it.
+The licence credits, on a page of their own after the last slide shown (as Innoday and Karjera do); only what slides 1–16 show (storyboard v2, the deck's end state). Act 2 adds the Planck map; Act 3 the LHCb geometry (its GPL-3.0 and Apache-2.0 licences ask for the line), the globe's data and the event (CC0); its clips are CERN's; its atoms animation is CERN's ("Voyage into the world of atoms", 2018, Daniel Dominguez, OPEN-VIDEO-2018-007-001), and CERN's need no line (house rule). Act 4 adds the 2019 paper's spectrum (CC BY 4.0, the bins from HEPData, CC0; its Dalitz plot left with its slide, 7 Dec) and the data take's human model (CC0, credited as Tokyo did); the Gell-Mann and Zweig portraits and scans wait on their licence (Open for the owner, item 16). Act 5 adds its four non-CERN photos (the first web server's CC BY-SA 4.0, Stumpe's CC BY 4.0, the scanner's CC0, NASA/Michael DeMocker's public domain); MedAustron's synchrotron is CERN's (no line); the White Rabbit switch and the MgB₂ line left with their slides (7 Dec). The Close adds the map outlines (Natural Earth), the close's accelerator map (OpenStreetMap, ODbL, as Innoday's), the CMS event (CC0). The new CERN clips of 7 Dec (slides 7 and 10) are CERN's (no line). Since 7 Dec the page is black, after the "Thank you" loop, not over it.
 
 (~0 min)
 -->

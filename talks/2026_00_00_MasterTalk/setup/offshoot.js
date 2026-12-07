@@ -15,7 +15,7 @@ import { glint } from './sfx.js'
 //
 //   { type: offshoot, name, pos, from: [x,y,z], to: [x,y,z], grains?: 1400, node?: 600,
 //     nodeRadius?: 0.5, lift?: 0.3, speed?: 0.12, size?: 1, alpha?: 0.55, color?: '#cfe2ff',
-//     photo?: { src, width: 4, at?: `to`, yaw?: 0, crop?: [x0, y0, x1, y1], edge?: true } }
+//     photo?: { src, width: 4, at?: `to`, yaw?: 0, pitch?: 0, crop?: [x0, y0, x1, y1], edge?: true } }
 //
 // `photo`: the invention's picture as a sheet at the product, `width` units wide (its height
 // from the image), facing `yaw`, fading with the strand: the slide's wide pose keeps the part,
@@ -115,7 +115,9 @@ function buildOffshoot(o, ctx) {
       const im = tex.image; if (im?.width) sheet.scale.y = ((im.height * (y1 - y0)) / (im.width * (x1 - x0))) / (9 / 16)
     })
     const at = ph.at || e
-    sheet.position.set(at[0], at[1], at[2]); sheet.rotation.y = ((ph.yaw ?? 0) * Math.PI) / 180
+    // (7 Dec) `pitch`: the sheet leans back that many degrees, facing a camera at that yaw and pitch square-on (Act 5's
+    // arrivals look down onto each picture; seen from high above, every picture shows its face)
+    sheet.position.set(at[0], at[1], at[2]); sheet.rotation.set((-(ph.pitch ?? 0) * Math.PI) / 180, ((ph.yaw ?? 0) * Math.PI) / 180, 0, 'YXZ')
     sheet.renderOrder = 2
     g.add(sheet); sheets.push({ sheet, alpha: ph.alpha ?? 0.92 })
     // a faint light-blue edge behind it, so a dark picture (a CRT page) reads as a sheet
