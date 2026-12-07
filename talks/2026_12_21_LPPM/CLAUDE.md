@@ -32,7 +32,7 @@ makes them, Figures as they are checked. The repo is public: private context
   lhcb-vilnius-scifi-lis, lhcb-vilnius-students, lhcb-vilnius-work, lhcb-collaboration-sep-2026.
 - Private context (the invitation, contacts): `~/.local/share/outreach_talks/briefs/lppm.md`.
 
-Open questions (asked 7 Dec 2026; defaults in brackets):
+Open questions (asked 7 Dec 2026, answered the same day: see Decisions; defaults in brackets):
 
 1. Is ~15 min with questions or without? [15 min of talk, questions after]
 2. Room PC or the owner's laptop, and who shares to Zoom? [web deck on the room's Windows PC,
@@ -83,6 +83,18 @@ The owner's decisions, dated, newest last.
 - 2026-12-07 (session): toolkit v1.0.0-rc.7, the new engine, as MasterTalk; rc.8 (clip-first
   loading, a Safari audio unlock) when Home releases it. Undo: `pnpm talk pin lppm <ref>`.
 - 2026-12-07 (session): palette `classic` for the scaffold; open to change in the brainstorm.
+- 2026-12-07, the owner's answers to the Brief questions:
+  1. 15 min with questions (so about 12 min of talk).
+  2. Run on the room machine, shared to Zoom, "optimized for video sharing" (Zoom's
+     "Optimize for video clip": motion over sharpness). The deck must hold up as a video stream.
+  3. Pictures: the LHCb Week aftermovie and photos. (Consent per person: assumed as for LDFK's
+     portraits; confirm when the people are chosen.)
+  4. The CERN membership bid: no.
+  5. Takeaway: not answered; the default stands (Vilnius is an LHCb institute since 2024, a
+     young group, hosted LHCb Week; students can join).
+  6. No number on screen, at all.
+  7. No music; the aftermovie's own soundtrack is the only sound.
+  8. Reuse the point cloud, the globe, Karjera's road and the SciFi/LIS clip: yes.
 
 ## Verify
 
