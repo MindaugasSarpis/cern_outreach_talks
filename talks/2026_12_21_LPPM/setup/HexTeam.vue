@@ -99,7 +99,7 @@ function style(t: (typeof tiles.value)[number]) {
     const k = t.lit > 0 ? 1.04 : t.lit < 0 ? 0.88 : t.dim ? 0.86 : 1
     return {
       transform: `translate3d(${t.slot.x}px, ${t.slot.y}px, ${z}px) scale(${k})`,
-      opacity: t.lit < 0 ? (t.dim ? 0.24 : 0.4) : t.dim ? 0.8 : 1,   // LPPM: alumni 0.8 (LDFK's 0.55): their names read on a Zoom-like frame; the photo is greyed by HexTile
+      opacity: t.lit < 0 ? (t.dim ? 0.24 : 0.4) : t.dim ? 0.95 : 1,   // LPPM: alumni 0.95 (LDFK's 0.55): their names read on a Zoom-like frame; the photo is greyed by HexTile
       zIndex: t.lit > 0 ? 1 : 0,
       transitionDelay: props.focus?.length ? '0ms' : `${(t.i % 9) * 45}ms`,
     }

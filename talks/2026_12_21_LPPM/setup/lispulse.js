@@ -25,7 +25,7 @@ void main() {
   if (uRun > 0.0 && uTime >= uT0) {
     float t = mod(uTime - uT0, uEvery);
     float head = t * uSpeed;                       // where the packet is, in metres of fibre
-    if (aKind < 0.5) glow = 0.5 * exp(-t * 6.0);   // a brief flash at the block as a packet leaves it
+    if (aKind < 0.5) glow = 0.25 * exp(-t * 8.0);   // a brief flash at the block as a packet leaves it
     else glow = exp(-pow((aD - head) / uWidth, 2.0)) * step(head, uLen + 3.0 * uWidth);
   }
   float a = uAlpha * uShow * (base + 0.75 * glow);   // capped: a sharp packet, not a bloom that greys the ground

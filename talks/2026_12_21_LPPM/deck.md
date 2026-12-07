@@ -128,7 +128,7 @@ steps: { det: 0, scifi: 1 }
 ---
 
 <!-- LHCb lights again with the SciFi white and the rest faint (a second detector object, LDFK's part colours), and the camera moves in on the SciFi stations. The one word: SciFi. -->
-<div class="world-name" style="left: 472px; top: 398px">SciFi</div>
+<div class="world-name" style="left: 454px; top: 418px">SciFi</div>
 
 <!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
 
