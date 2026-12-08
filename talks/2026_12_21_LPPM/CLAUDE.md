@@ -125,6 +125,11 @@ Before the day, on the owner's Mac (the show machine):
   6. Plates' "cut off unsettled" warnings are expected with `--max 30`; stills and plates are re-made after any
      change to a world slide (`shots --stills` into public/stills, `record --plates -- --max 30`, publish).
   7. Commit trailers: `Co-Authored-By: Claude <noreply@anthropic.com>`, no model name, until the owner reviews the rule.
+- 8 Dec 2026, late: two LRT clips (slides 5, 6) and two photo slides added; plates re-recorded for 18 slides at the
+  default --max (not 30), published with the two clips. Deployed d7f5d06: Pages run 48163773454 green, the URL 200;
+  live walk: slides 1-18 load without console errors, slides 5 and 6 play with sound (muted false, volume 1).
+  Open: public/stills still holds the 14-slide set from before the insertions (numbers shifted), and plate 01 is
+  52 MB (cap 40); redo stills and `record --plates -- --max 30`, publish, deploy.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
