@@ -92,6 +92,10 @@ Before the day, on the owner's Mac (the show machine):
   audio decoding. Open for the owner's iteration: Lithuania reads as a bright patch rather than a
   thin ring at the globe's size; the three Brussels arcs crowd near Vilnius; slide 7's plate is cut
   off unsettled (the honeycomb's world is black).
+- 8 Dec 2026, the owner's iterations (institute points sharper; slide 8 re-imagined on Innoday's detector; the last
+  slide a look to the future; a quiet soundtrack): deployed f2e5167, Pages run 48065102018 green, the URL 200, the live
+  walk clean. Live check: a press from the cover plays the aftermovie with sound; on slide 3 the Starfire bed plays at
+  0.15 and goes on into slide 4. `ready` passed with nothing skipped and no plate warnings.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -100,21 +104,22 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-The owner's order of 8 Dec 2026; 13 slides, 13.3 min timed (`pnpm talk map lppm`), in a 15-min slot.
+The owner's order of 8 Dec 2026, with that day's iterations; 12 slides, 12.8 min timed, in a 15-min slot. A quiet
+Starfire bed (Scott Buckley, CC BY 4.0) from slide 3 to the end, at 0.15; the aftermovie has its own sound.
 
 1. Cover: the pentaquark in grains, "LHCb in Lithuania", the owner's name. 0.3 min.
-2. The LHCb Week aftermovie, whole (2:28, its own sound). 2.5 min.
-3. The globe of LHCb's institutes, finer coasts, Lithuania's outline bright, turning slowly; Vilnius last. 1 min.
+2. The LHCb Week aftermovie, whole (2:28). 2.5 min.
+3. The globe: finer coasts, sharp institute points, Lithuania's outline bright, a slow turn; Vilnius last. 1 min.
 4. LDFK's honeycomb, a click a year. 1.5 min.
-5. Projects on the globe: the turn stops, arcs from Vilnius to Japan (Penta-Charm, LMT · JSPS), to Brussels (MSCA, PHANTOM) and two dashed (ERC proposals). 1.2 min.
-6. AUGUSTAS, the ERC proposal, as a moving schematic (`setup/AugustasFlow.vue`). 1 min.
-7. Directions on the honeycomb: Spectroscopy, Detectors, Data (a click each). 1.2 min.
-8. LHCb in its cavern with the person. 0.7 min.
-9. The SciFi white, side on; "SciFi". 0.7 min.
+5. Projects as arcs from Vilnius: Penta-Charm (LMT · JSPS), MSCA (PHANTOM), ERC (two proposals, dashed). 1.2 min.
+6. AUGUSTAS, the ERC proposal, as a moving schematic. 1 min.
+7. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
+8. LHCb as Innoday drew it (`idetector`: shaded, the magnet brightest, the person), side on. 0.7 min.
+9. The same LHCb, the SciFi white (step 3); "SciFi". 0.7 min.
 10. The module render and the flag (silent). 0.7 min.
 11. The module's end, the light injection pulse on the click; "LIS". 1.2 min.
-12. Outlook: LDFK's silent clip to the LHC and FCC rings; their names and "Thank you" at its end. 0.8 min.
-13. The hall still, through the questions; tiny credits. 0.5 min.
+12. A look to the future, the last slide: LDFK's silent clip to the LHC and FCC rings, their names and "Thank you" at
+    its end, held through the questions; the credits (Starfire's CC BY 4.0 among them). 0.8 min.
 
 ## Figures
 
@@ -144,6 +149,15 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/data/space.json`: stations `cover`, `globe`, `lhcb` (detector `det`, detector `scifi`
   with the SciFi white, cradles, floor, person), `lis` (the module's end `lis` and `pulse`).
 
+- `setup/idetector.js` (lifted from Innoday's setup/detector.js, 8 Dec): `idetector`, Innoday's shaded LHCb with the
+  person baked in (`public/data/lhcb-grains.bin`, `.shape.bin`, `.NOTICE.txt`), on the kit's step bus; step 3 the
+  SciFi white and the rest faint. The kit's `detector` (plugins: [lhcb]) no longer draws LHCb here.
+- `setup/AugustasFlow.vue` (LPPM's own): the AUGUSTAS schematic, SVG with SMIL motion.
+- `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
+- `setup/globe.js` additions (marked LPPM): Lithuania's ring, the stop at `focusLon`, the project arcs, the institutes'
+  knot and core sizes.
+- `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
+
 ## Decisions
 
 The owner's decisions, dated, newest last.
@@ -171,6 +185,11 @@ The owner's decisions, dated, newest last.
   flag clip, the module's end with the light injection parts and a pulse); "need a group
   picture", "I mean the hex interactive one from ldfk" (LDFK's slide 6, the honeycomb by year).
 - 2026-12-07, the owner: "run and deploy"; Home gave main on rc.7. Deployed b7f3d73.
+- 2026-12-08, the owner: the new order (globe, group, projects, AUGUSTAS, directions, LIS, outlook and thank you);
+  "point where LHCb institutes are more resolved"; slide 8 "magnet is not visible, person looks a bit funny, the previous
+  version was better in innoday, please reimagine this"; "Last slide should be something like lookout to the future";
+  "some soundtrack (quiet) for the entire slide deck (after the coldstarter video)". Session's calls: Starfire (CC BY 4.0,
+  already cleared in MasterTalk) at 0.15; the hall still dropped, its credits on the last slide.
 - 2026-12-07, the owner: the cover is "some generic title with my name, maybe a pentaquark". The
   session's wording: "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University", over
   MasterTalk's pentaquark in grains. Undo: the cover's text in `deck.md`.
