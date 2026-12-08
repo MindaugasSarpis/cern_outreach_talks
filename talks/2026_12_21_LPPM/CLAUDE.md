@@ -96,6 +96,12 @@ Before the day, on the owner's Mac (the show machine):
   slide a look to the future; a quiet soundtrack): deployed f2e5167, Pages run 48065102018 green, the URL 200, the live
   walk clean. Live check: a press from the cover plays the aftermovie with sound; on slide 3 the Starfire bed plays at
   0.15 and goes on into slide 4. `ready` passed with nothing skipped and no plate warnings.
+- 8 Dec 2026, evening: slide 3 close on Europe (the Earth fills the frame), AUGUSTAS spelt out on slide 6, and the
+  hang on entering slide 4 (the owner: "A hang when switching to slide 4"): reproduced on the live deck as eight frames
+  over 100 ms, worst 233 ms, on an RTX 5080 with no long task (19 tiles of 9 clipped 3D layers, 19 portraits decoded on
+  arrival); HexTile's depth 3 and the portraits decoded ahead (setup/main.ts) bring it to no frame over 100 ms, worst
+  83 ms, measured again on the live site. Deployed c51f250: Pages run 48122364314 green, the URL 200, the live walk
+  clean; `ready` with nothing skipped. Not measured on the owner's Mac: the rehearsal decides.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
