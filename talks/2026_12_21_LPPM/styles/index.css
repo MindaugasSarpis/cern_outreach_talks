@@ -1,6 +1,6 @@
 /* LPPM2026: the cover's title and name line (slide 1); everything else on screen is the world, clips and photos. */
-.cover-lppm { height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 52%; }
-.cover-lppm h1 { font-size: 3.4rem; line-height: 1.05; font-weight: 700; color: #fff; text-transform: none; margin: 0; }
+.cover-lppm { height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 42%; }
+.cover-lppm h1 { font-size: 4rem; line-height: 1.05; font-weight: 700; color: #fff; text-transform: none; margin: 0; }
 .cover-lppm .mt-md { margin-top: 1.4rem; font-size: 1.25rem; color: #cfe2ff; text-transform: none; }
 html[data-stage] .cover-lppm { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 /* a name of a word for a thing shown in the world (slide 5's SciFi, slide 8's LIS) */
@@ -22,3 +22,6 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 /* slide 12: the rings' names and "Thank you" over the clip's last frame */
 .ring-lbl { position: absolute; z-index: 2; font-size: 1.1rem; letter-spacing: 0.08em; color: #cfe3ff; text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }
 .thanks { position: absolute; z-index: 2; left: 2.5rem; bottom: 2.2rem; font-size: 3rem; font-weight: 700; color: #fff; text-shadow: 0 0 14px rgba(0, 0, 0, 0.95); }
+/* slide 13: the credits, plain and quiet, on their own slide */
+.credits-page { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding-left: 0.5rem; }
+.credits-page p { margin: 0; font-size: 0.85rem; line-height: 1.35; color: rgba(207, 226, 255, 0.8); }

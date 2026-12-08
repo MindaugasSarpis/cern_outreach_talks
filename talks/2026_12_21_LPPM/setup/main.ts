@@ -9,6 +9,8 @@
 import { registerBuilder } from 'slidev-addon-stage'
 import { installKGrains } from './kgrains.js'
 import { installPentaquark } from './pentaquark.js'
+// the cover's pentaquark (8 Dec): Tokyo's detailed colour-charge one, MasterTalk's copy on the kit's bus
+import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
 import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
 // LPPM's own: `lis-pulse`, the light injection system's packets along its fibre (slide 8)
@@ -35,6 +37,7 @@ export default ({ app }) => {
   warmPortraits()
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
+  installPentaquarkCC(registerBuilder)
   installGlobe(registerBuilder)
   installLisPulse(registerBuilder)
   installIDetector(registerBuilder)

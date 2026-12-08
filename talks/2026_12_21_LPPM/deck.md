@@ -16,7 +16,7 @@ stage:
   space: data/space.json
   palette: { base: blue, bg: '#000206' }   # a true black ground, as MasterTalk's
   sound: { hum: false, flight: false, clip: false }   # no sound but the aftermovie's own (the owner, 7 Dec: "no music (just the aftermovie)")
-  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }   # MasterTalk's; maxBufferWidth 1920 for the owner's Retina Mac
+  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.5 }   # MasterTalk's; maxBufferWidth 1920 for the owner's Retina Mac
   plugins: [lhcb]           # LHCb's geometry, the cavern floor and cradles, the person
   check: { lang: en }
   motion: floor             # under reduced motion the world runs, floored; without WebGL2 the recorded plates play
@@ -32,7 +32,15 @@ sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
 steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
-space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark (station cover, at the origin) in the right half
+space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detailed pentaquark, large in the right half; the camera comes in from afar as it gathers, then drifts round it; the station's dust streams in and is shoved out every 6 s
+  sway: 4
+  dim: 0
+  ambient: 1
+  hum: false
+  path:
+    - [0, { at: [-3.2, 0, 0], dist: 28, yaw: -30, pitch: 14 }]
+    - [5, { at: [-3.6, 0, 0], dist: 11.5, yaw: -12, pitch: 6 }]   # far enough that no quark leaves the frame or reaches the title as it tumbles
+    - [90, { at: [-3.6, 0, 0], dist: 10.8, yaw: 10, pitch: 3 }]
 ---
 
 <div class="cover-lppm">
@@ -41,7 +49,7 @@ space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambien
 </div>
 
 <!--
-Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains, turning slowly (MasterTalk's `kpentaquark`, after Užsikrauk karjerai's cover). The first press starts the aftermovie.
+Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains: five quarks moving inside it, gluons as curls with light running along them, the sea's pairs, a skin round it all; it gathers out of a cloud as the camera comes in, and tumbles (Tokyo's cover pentaquark, `pentaquark-cc`). The first press starts the aftermovie.
 
 (~0.3 min)
 -->
@@ -68,7 +76,7 @@ space:
   dim: 0
   ambient: 0
   path:
-    - [0.6, { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2 }]   # the cover's pose, held while the page goes to black (<BlackDip>)
+    - [0.6, { at: [-3.6, 0, 0], dist: 11, yaw: 0, pitch: 4 }]   # near the cover's pose, held while the page goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
     - [6, { at: [200, 1.5, 0], dist: 7.6, yaw: 0, pitch: 0 }]   # (the owner, 8 Dec: "focus on europe - earth spanning the frame") the target lifted to Europe's latitude on the tilted globe, close: the Earth fills the frame
     - [60, { at: [200, 1.5, 0], dist: 7.2, yaw: 2, pitch: 1 }]
@@ -308,3 +316,23 @@ Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 20
 (~0.8 min)
 -->
 
+---
+space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<!-- The credits, on their own slide after "Thank you" (the owner, 8 Dec: "No credits on last slide", then "So slide after the last with credits"). -->
+<div class="credits-page">
+  <p>Music: Scott Buckley, “Starfire” (scottbuckley.com.au), CC BY 4.0, cut</p>
+  <p>LHCb Week film: Nebula Moments (Rimantas Unkevičius)</p>
+  <p>LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0)</p>
+  <p>SciFi module model: LHCb SciFi project</p>
+  <p>Coastlines and borders: Natural Earth</p>
+</div>
+
+<!--
+Credits as the licences ask. CERN's own material carries none.
+Sources: assets/photos/photos.toml; the manifests' notes.
+
+(~0 min)
+-->
