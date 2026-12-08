@@ -297,13 +297,12 @@ steps: { lis: 0, pulse: 0 }
   <div class="thanks">Thank you</div>
 </AtClipEnd>
 
-<div class="credits">Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project</div>
 
 <!-- facts: cern-ls3-hllhc, cern-fcc-council-2025 -->
 
 <!--
 Clip: LHCb, a collision, the climb out to the LHC's ring and the FCC's (28 s, silent; Licėjus' recorded close as LDFK cut it). The words come with its last frame: the two rings' names and "Thank you".
-Credits as the licences ask, tiny (root CLAUDE.md).
+Credits (not on the slide: the owner, 8 Dec, "No credits on last slide"): Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project.
 Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision by 2028).
 
 (~0.8 min)
