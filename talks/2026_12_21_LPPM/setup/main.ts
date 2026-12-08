@@ -19,12 +19,15 @@ import HexTeam from './HexTeam.vue'
 // LPPM's own: the AUGUSTAS schematic (slide 6); lifted from LDFK: <AtClipEnd> (slide 12's "Thank you")
 import AugustasFlow from './AugustasFlow.vue'
 import AtClipEnd from './AtClipEnd.vue'
+// Lifted from Innoday: its shaded LHCb with the person (`idetector`, slides 8-9; the owner, 8 Dec)
+import { installIDetector } from './idetector.js'
 
 export default ({ app }) => {
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installGlobe(registerBuilder)
   installLisPulse(registerBuilder)
+  installIDetector(registerBuilder)
   app.component('BlackDip', BlackDip)
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)

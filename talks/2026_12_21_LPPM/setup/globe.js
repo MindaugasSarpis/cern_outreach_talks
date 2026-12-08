@@ -5,6 +5,8 @@
 //   step 2: the spin eases to a stop at `focusLon` (deg, the centre's longitude) over 2.5 s and the `arcs` draw from `from`;
 //   arcs?: [{ to: [lon, lat], lift?: 0.16, dash?: false, delay?: 0 }], from?: [lon, lat] (Vilnius), arcGrains?: 700;
 //   back at step 1 the spin goes on from where it stopped.
+//   instKnot?: 1, instCore?: 1, instAlpha?: 1, vilGlow?: 1: the institutes' knot radius, core size, brightness, Vilnius' extra size
+//   (the owner, 8 Dec: "point where LHCb institutes are more resolved": a tight knot and a small bright core each).
 // MasterTalk Act 3, beat 3.5 (4 Dec 2026, notes/storyboard-v2.md): a globe of LHCb's institutes in grains, Vilnius lit last
 // and brightest. Copied from Innoday's setup/globe.js (talks/2026_10_23_Innoday, df30e62, 22 Oct 2026: "Photo -> globe of
 // institutes"; Tokyo's later copy adds a tour, a strand and a pentaquark, none needed here) with its data
@@ -64,7 +66,7 @@ const GLOBE_VERT = COMMON + /* glsl */ `
 attribute float aKind, aSeed, aStart, aW, aV;
 attribute vec3 aOff;
 uniform mat3 uRot;
-uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean, uOutline, uVil, uInstA;   // LPPM: uOutline, uVil, uInstA
+uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean, uOutline, uVil, uInstA, uCore, uKnotA;   // LPPM: uOutline, uVil, uInstA, uCore, uKnotA
 uniform vec3 uColor, uHot, uLit;
 varying vec3 vColor; varying float vAlpha;
 void hide() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; vColor = vec3(0.0); vAlpha = 0.0; }
@@ -89,11 +91,11 @@ void main() {
     float vil = aV;
     if (k < 3.5) {
       p = n * uR * 1.008 + uRot * aOff * uR;
-      a = (0.6 + 0.3 * vil) * e * front * uInstA; s *= 0.95 + 0.35 * vil * uVil;   // LPPM: uInstA, uVil
+      a = (0.6 + 0.3 * vil) * e * front * uInstA * uKnotA; s *= 0.95 + 0.35 * vil * uVil;   // LPPM: uInstA, uVil, uKnotA (the knot's glow)
       col = mix(uHot, uLit, 0.4 + 0.6 * vil);
     } else {
       p = n * uR * 1.012;
-      a = (0.85 + 0.15 * vil) * e * front * uInstA; s *= (2.8 + 0.4 * sqrt(aW)) * (1.0 + 0.6 * vil * uVil);   // LPPM: uInstA, uVil
+      a = (0.85 + 0.15 * vil) * e * front * uInstA; s *= (2.8 + 0.4 * sqrt(aW)) * (1.0 + 0.6 * vil * uVil) * uCore;   // LPPM: uInstA, uVil, uCore (a smaller, sharper core)
       col = uLit;
     }
   }
@@ -158,7 +160,7 @@ void main() {
   float ps = uView * uSize * (1.0 + 0.6 * pk) * (72.0 / max(-mv.z, 0.1));
   gl_PointSize = pointSize(ps, 14.0);
   vColor = uLit;
-  vAlpha = (0.55 + 0.9 * pk) * front * uFar * coverage(ps) * smoothstep(1.5, 4.0, -mv.z);
+  vAlpha = (0.5 + 0.8 * pk) * front * uFar * coverage(ps) * smoothstep(1.5, 4.0, -mv.z) * mix(1.0, 0.45, smoothstep(0.85, 1.0, aT));   // LPPM: dimmer, and dimmer still at the far end, where arcs meet
 }`
 
 function buildGlobe(o, ctx) {
@@ -175,7 +177,7 @@ function buildGlobe(o, ctx) {
     vertexShader: GLOBE_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
     uniforms: {
       ...common, uShow: { value: 1 }, uInstT: { value: 1e4 }, uFar: { value: 1 }, uSize: { value: o.size ?? 0.5 },
-      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 }, uOutline: { value: o.outlineGain ?? 1.6 }, uVil: { value: o.vilGlow ?? 1 }, uInstA: { value: o.instAlpha ?? 1 },
+      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 }, uOutline: { value: o.outlineGain ?? 1.6 }, uVil: { value: o.vilGlow ?? 1 }, uInstA: { value: o.instAlpha ?? 1 }, uCore: { value: o.instCore ?? 1 }, uKnotA: { value: o.knotAlpha ?? 1 },
       uColor: { value: new Vector3(...color) }, uHot: { value: new Vector3(...hot) }, uLit: { value: new Vector3(...litc) },
     },
   })
@@ -243,7 +245,7 @@ function buildGlobe(o, ctx) {
         order.forEach((i, k) => { inst[i].start = inst[i].v ? 2.0 : 1.8 * k / Math.max(1, order.length - 1) })
         const KN = Math.round(48 * f)
         for (const p of inst) {
-          const rr = 0.012 * Math.sqrt(p.n) * (p.v ? 1.6 : 1)
+          const rr = 0.012 * (o.instKnot ?? 1) * Math.sqrt(p.n) * (p.v ? 1.6 : 1)   // LPPM: instKnot, a tighter knot
           for (let k = 0; k < KN; k++) {
             const z = 2 * Math.random() - 1, ph = Math.random() * Math.PI * 2, q = Math.sqrt(1 - z * z), r = rr * Math.cbrt(Math.random())
             push(p.d, 3, p.start, p.n, p.v, [r * q * Math.cos(ph), r * z, r * q * Math.sin(ph)])

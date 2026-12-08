@@ -116,7 +116,11 @@
             }
           ],
           "vilGlow": 0.0,
-          "instAlpha": 0.6
+          "instAlpha": 1.0,
+          "instKnot": 0.35,
+          "instCore": 0.42,
+          "knotAlpha": 0.5,
+          "arcSize": 0.6
         }
       ]
     },
@@ -140,19 +144,18 @@
       },
       "objects": [
         {
-          "type": "detector",
+          "type": "idetector",
           "name": "det",
           "pos": [
             0,
             0,
             0
           ],
-          "src": "lhcb-dense",
-          "parts": "lhcb",
+          "src": "data/lhcb-grains.bin",
           "sweep": 3.5,
-          "alpha": 0.85,
-          "size": 1.2,
-          "color": "#5b93ff",
+          "alpha": 0.5,
+          "size": 1.5,
+          "color": "#6fa4ff",
           "hot": "#ffffff",
           "out": [
             16,
@@ -161,69 +164,18 @@
           ],
           "scale": 1.2,
           "stretch": 1.0,
-          "near": {
-            "size": 48,
-            "from": 2.5,
-            "to": 7
-          }
-        },
-        {
-          "type": "detector",
-          "name": "scifi",
-          "pos": [
-            0,
-            0,
-            0
+          "light": 4.0,
+          "shape": "data/lhcb-grains.shape.bin",
+          "light3": [
+            -0.35,
+            0.75,
+            0.55
           ],
-          "src": "lhcb-dense",
-          "parts": {
-            "preset": "lhcb",
-            "velo": {
-              "alpha": 0.15,
-              "color": "#5b93ff"
-            },
-            "pipe": {
-              "alpha": 0.3,
-              "color": "#5b93ff"
-            },
-            "rich1": {
-              "alpha": 0.5
-            },
-            "ut": {
-              "alpha": 0.25,
-              "color": "#5b93ff"
-            },
-            "magnet": {
-              "alpha": 0.6
-            },
-            "scifi": {
-              "color": "#ffffff",
-              "alpha": 0.6
-            },
-            "rich2": {
-              "alpha": 0.5
-            },
-            "ecal": {
-              "alpha": 0.45
-            },
-            "hcal": {
-              "alpha": 0.45
-            },
-            "muon": {
-              "alpha": 0.38
-            }
-          },
-          "sweep": 0.8,
-          "alpha": 0.85,
-          "size": 1.2,
-          "color": "#5b93ff",
-          "hot": "#ffffff",
-          "scale": 1.2,
-          "stretch": 1.0,
-          "near": {
-            "size": 48,
-            "from": 2.5,
-            "to": 7
+          "shade": 0.45,
+          "edgeGain": 0.8,
+          "person": {
+            "color": "#d6e8ff",
+            "gain": 1.0
           }
         },
         {
@@ -286,103 +238,6 @@
             48
           ],
           "size": 1.4
-        },
-        {
-          "type": "emblem",
-          "name": "person",
-          "of": "det",
-          "pos": [
-            19.8,
-            -5.62,
-            7.92
-          ],
-          "width": 0.66,
-          "yaw": 0,
-          "src": "figures/person_grains.png",
-          "mode": "alpha",
-          "grains": 9000,
-          "size": 1.1,
-          "alpha": 0.75,
-          "dur": 3.5
-        },
-        {
-          "type": "supports",
-          "name": "cradles-s",
-          "of": "scifi",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "floor": -6.72,
-          "grains": 18000,
-          "alpha": 0.3,
-          "size": 1.2,
-          "color": "#6fa4ff",
-          "parts": [
-            [
-              3.32,
-              9.12,
-              4.0,
-              -3.61
-            ],
-            [
-              9.36,
-              11.32,
-              3.6,
-              -2.92
-            ],
-            [
-              11.44,
-              14.16,
-              5.4,
-              -4.48
-            ],
-            [
-              15.02,
-              18.07,
-              4.6,
-              -4.1
-            ]
-          ],
-          "frame": "legs"
-        },
-        {
-          "type": "floor",
-          "name": "cavern-s",
-          "of": "scifi",
-          "pos": [
-            13,
-            -6.72,
-            12
-          ],
-          "step": 2,
-          "grains": 24000,
-          "alpha": 0.9,
-          "color": "#7f9fd8",
-          "area": [
-            44,
-            48
-          ],
-          "size": 1.4
-        },
-        {
-          "type": "emblem",
-          "name": "person-s",
-          "of": "scifi",
-          "pos": [
-            19.8,
-            -5.62,
-            7.92
-          ],
-          "width": 0.66,
-          "yaw": 0,
-          "src": "figures/person_grains.png",
-          "mode": "alpha",
-          "grains": 9000,
-          "size": 1.1,
-          "alpha": 0.75,
-          "dur": 3.5
         }
       ]
     },

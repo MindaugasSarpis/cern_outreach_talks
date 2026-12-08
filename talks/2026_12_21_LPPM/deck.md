@@ -31,7 +31,7 @@ duration: 15min
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, scifi: 0, lis: 0, pulse: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space: { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2, sway: 0.6, dim: 0, ambient: 0, hum: false }   # the pentaquark (station cover, at the origin) in the right half
 ---
 
@@ -75,6 +75,8 @@ space:
 steps: { pq: 0, globe: 1 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the globe turns slowly, Lithuania crossing the middle (the owner, 8 Dec). No numbers on screen. -->
 <BlackDip />
 
@@ -93,6 +95,8 @@ space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 } 
 steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles); slide 5 forms it again
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
 <div class="team-lppm">
   <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="130" />
@@ -120,6 +124,8 @@ space:
 steps: { globe: 2 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The projects on the globe (the owner, 8 Dec: "some slide (but figurative) on projects, MSCA, LMT, 2xERC proposals"): the turn stops with Lithuania and Japan in view, and arcs of light leave Vilnius: to Japan (Penta-Charm, LMT and JSPS, with the theorists in Japan), to Brussels (MSCA: PHANTOM, a postdoctoral fellowship at VU), and two dashed arcs to Brussels (two ERC proposals, pending). Names only; no money on screen. -->
 <div class="proj-name" style="left: 775px; top: 195px">Penta-Charm<small>LMT · JSPS</small></div>
 <div class="proj-name" style="left: 178px; top: 184px">MSCA<small>PHANTOM</small></div>
@@ -140,6 +146,8 @@ space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambien
 steps: { globe: 0 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <AugustasFlow />
 
 <!--
@@ -156,6 +164,8 @@ space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambien
 steps: { globe: 0 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The group's three directions on the honeycomb (LDFK's directions slide): at each click the people of one direction come forward and the rest fade; one word each. -->
 <div class="team-lppm">
   <HexTeam :year="2026" :until="2027" :size="130" settled :focus="[null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
@@ -186,7 +196,9 @@ space:
 steps: { globe: 0, det: 1 }
 ---
 
-<!-- LHCb in its real geometry (the kit's lhcb plugin, `src: lhcb-dense`, true proportions, scale 1.2), the cavern's floor, the cradles, and a 1.83 m person in grains at the muon wall's foot (lifted from MasterTalk's LHCb in its cavern, without its collision, clock and music). A change of place from the globe: a fade through black. -->
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- LHCb in its real geometry as Innoday drew it (the owner, 8 Dec: "the previous version was better in innoday"): each grain lit by its face against one light, so the magnet and the boxes read as solids, a 1.83 m person baked in at the muon wall's foot; the cavern's floor and the cradles. A change of place: a fade through black. -->
 <BlackDip />
 
 <!-- facts: lhcb-collaboration-sep-2026 -->
@@ -208,10 +220,12 @@ space:
     - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
     - [6, { at: [410.4, -0.6, 0], dist: 14, yaw: 0, pitch: 3 }]       # side on: the three stations edge-on, as separate sheets (review, 7 Dec)
     - [60, { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3 }]
-steps: { det: 0, scifi: 1 }
+steps: { det: 3 }   # Innoday's shaded LHCb (idetector), step 3: the SciFi white, the rest faint
 ---
 
-<!-- LHCb lights again with the SciFi white and the rest faint (a second detector object, LDFK's part colours), and the camera moves in on the SciFi stations. The one word: SciFi. -->
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The same LHCb: the SciFi turns white and the rest fades (the detector's step 3), and the camera moves in on the SciFi stations. The one word: SciFi. -->
 <div class="world-name" style="left: 454px; top: 418px">SciFi</div>
 
 <!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
@@ -225,8 +239,11 @@ Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 lay
 
 ---
 space: { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3, sway: 0, dim: 1, ambient: 0 }
+steps: { det: 0 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />
 
 <!-- facts: lhcb-scifi-lis, lhcb-vilnius-scifi-lis -->
@@ -250,6 +267,8 @@ space:
 steps: { lis: 1, pulse: 1 }
 ---
 
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
 <div class="world-name" style="left: 640px; top: 410px">LIS</div>
@@ -269,7 +288,9 @@ space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim:
 steps: { lis: 0, pulse: 0 }
 ---
 
-<!-- The outlook (the owner, 8 Dec: "then outlook and thankyou slide"): LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The last slide, a look to the future (the owner, 8 Dec: "then outlook and thankyou slide", "Last slide should be something like lookout to the future"); it stays up through the questions: LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
 <VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
 <AtClipEnd :lead="1.5">
   <div class="ring-lbl" style="left: 53%; top: 15%">LHC</div>
@@ -277,26 +298,15 @@ steps: { lis: 0, pulse: 0 }
   <div class="thanks">Thank you</div>
 </AtClipEnd>
 
+<div class="credits">Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project</div>
+
 <!-- facts: cern-ls3-hllhc, cern-fcc-council-2025 -->
 
 <!--
 Clip: LHCb, a collision, the climb out to the LHC's ring and the FCC's (28 s, silent; Licėjus' recorded close as LDFK cut it). The words come with its last frame: the two rings' names and "Thank you".
+Credits as the licences ask, tiny (root CLAUDE.md).
 Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision by 2028).
 
 (~0.8 min)
 -->
 
----
-space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }
----
-
-<img class="full-photo" data-full-bleed src="/figures/lw_hall.jpg" alt="The hall of LHCb Week in Vilnius, September 2026" />
-
-<div class="credits">Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project</div>
-
-<!--
-Picture: a still from the LHCb Week aftermovie, the hall (LDFK's lw_hall.jpg); it stays up through the questions.
-Sources: the aftermovie (Nebula Moments); the credits as the licences ask (root CLAUDE.md).
-
-(~0.5 min)
--->
