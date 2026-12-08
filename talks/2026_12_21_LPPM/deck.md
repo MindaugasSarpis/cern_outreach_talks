@@ -187,12 +187,11 @@ space:
   dim: 0
   ambient: 0
   hum: false
-  path:   # held on the globe under the black, then LHCb lit part by part; the cavern's floor and a person at the muon wall's foot; a slow turn toward side on
-    - [0.6, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
-    - [1.5, { at: [403.4, -0.9, 0], dist: 8.4, yaw: -32, pitch: 13 }]
-    - [8, { at: [409, -1.2, 0], dist: 20, yaw: -26, pitch: 12 }]
-    - [16, { at: [411.5, -1.5, 0], dist: 27, yaw: -20, pitch: 9 }]
-    - [70, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+  path:   # (8 Dec, the owner: "magnet is not visible ... reimagine") from the black to LHCb side on, centred on the magnet, the whole detector in frame
+    - [0.6, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]
+    - [1.5, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
+    - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
+    - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
 steps: { globe: 0, det: 1 }
 ---
 
@@ -217,7 +216,7 @@ space:
   ambient: 0
   hum: false
   path:   # from LHCb side on, in to the SciFi stations behind the magnet
-    - [0, { at: [411.5, -1.5, 0], dist: 26, yaw: -8, pitch: 7 }]
+    - [0, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
     - [6, { at: [410.4, -0.6, 0], dist: 14, yaw: 0, pitch: 3 }]       # side on: the three stations edge-on, as separate sheets (review, 7 Dec)
     - [60, { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3 }]
 steps: { det: 3 }   # Innoday's shaded LHCb (idetector), step 3: the SciFi white, the rest faint
@@ -226,7 +225,7 @@ steps: { det: 3 }   # Innoday's shaded LHCb (idetector), step 3: the SciFi white
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The same LHCb: the SciFi turns white and the rest fades (the detector's step 3), and the camera moves in on the SciFi stations. The one word: SciFi. -->
-<div class="world-name" style="left: 454px; top: 418px">SciFi</div>
+<div class="world-name" style="left: 645px; top: 262px">SciFi</div>
 
 <!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
 

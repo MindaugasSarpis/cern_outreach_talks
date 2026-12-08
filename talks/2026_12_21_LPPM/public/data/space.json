@@ -174,9 +174,21 @@
           "shade": 0.45,
           "edgeGain": 0.8,
           "person": {
-            "color": "#d6e8ff",
-            "gain": 1.0
-          }
+            "color": "#9cc4ff",
+            "gain": 0.75
+          },
+          "parts": [
+            "#6fa4ff",
+            "#6fa4ff",
+            "#7fb0ff",
+            "#7fb0ff",
+            "#e6efff",
+            "#9cc4ff",
+            "#7fb0ff",
+            "#5b8fe6",
+            "#5487dc",
+            "#4a78c8"
+          ]
         },
         {
           "type": "supports",
@@ -189,7 +201,7 @@
           ],
           "floor": -6.72,
           "grains": 18000,
-          "alpha": 0.3,
+          "alpha": 0.18,
           "size": 1.2,
           "color": "#6fa4ff",
           "parts": [
@@ -231,7 +243,7 @@
           ],
           "step": 2,
           "grains": 24000,
-          "alpha": 0.9,
+          "alpha": 0.4,
           "color": "#7f9fd8",
           "area": [
             44,

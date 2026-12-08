@@ -165,7 +165,7 @@ void main() {
   if (uFocus > 0.0) {
     bool sci = aPart > 4.5 && aPart < 5.5;
     col = sci ? mix(col, vec3(1.0), uFocus) : col;
-    a *= sci ? mix(1.0, 1.7, uFocus) : mix(1.0, person ? 0.5 : 0.14, uFocus);
+    a *= sci ? mix(1.0, 1.2, uFocus) : mix(1.0, person ? 0.5 : 0.12, uFocus);
   }   // the beam pipe (part 1) read as a stick when lit, then as a stray dash: not drawn; the VELO (0), its grains packed round the vertex, read as a white-hot blob: dimmed; the calorimeters and muon stations (7-9), spread over the widest walls, read as haze: doubled
   float size = uSize * (1.0 - 0.25 * edge);
   if (uHitT < 1e8) {
