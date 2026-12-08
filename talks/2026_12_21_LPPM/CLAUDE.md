@@ -87,6 +87,11 @@ Before the day, on the owner's Mac (the show machine):
   1f48609: Pages run 47945011273 green, the URL returned 200, the live walk clean. A headless
   press on the live cover went to slide 2 and the aftermovie played from the release, unmuted,
   volume 1, its audio decoding (155 kB in 6 s).
+- 8 Dec 2026: the owner's new order (above) deployed 60c71bc: Pages run 48059166811 green, the URL 200,
+  the live walk clean; on the live site a press from the cover started the aftermovie, unmuted, its
+  audio decoding. Open for the owner's iteration: Lithuania reads as a bright patch rather than a
+  thin ring at the globe's size; the three Brussels arcs crowd near Vilnius; slide 7's plate is cut
+  off unsettled (the honeycomb's world is black).
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -95,18 +100,21 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-10 slides, 12.0 min timed (`pnpm talk map lppm`), in a 15-min slot with questions.
+The owner's order of 8 Dec 2026; 13 slides, 13.3 min timed (`pnpm talk map lppm`), in a 15-min slot.
 
-1. Cover: the pentaquark in grains (MasterTalk's `kpentaquark`), "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University". 0.3 min.
-2. The LHCb Week aftermovie, whole (2:28, its own sound); waits on its last frame. 2.5 min.
-3. Through black to the globe of LHCb's institutes, Vilnius last and brightest. 1.5 min.
-4. Through black to LHCb in its cavern, the 1.83 m person at the muon wall. 1.5 min.
-5. LHCb re-lit with the SciFi white, the camera in on it; "SciFi". 1 min.
-6. CERN's photo of a SciFi frame going into the cavern. 0.5 min.
-7. The module render, the light injection system writing the flag (silent). 0.7 min.
-8. The module's end in grains, the LIS block and fibre white; the click sends light along the fibre; "LIS". 1.5 min.
-9. LDFK's honeycomb, a click a year (2024 to 2027, Gustė and the open places last). 2 min.
-10. The hall still from the week, through the questions; tiny credits. 0.5 min.
+1. Cover: the pentaquark in grains, "LHCb in Lithuania", the owner's name. 0.3 min.
+2. The LHCb Week aftermovie, whole (2:28, its own sound). 2.5 min.
+3. The globe of LHCb's institutes, finer coasts, Lithuania's outline bright, turning slowly; Vilnius last. 1 min.
+4. LDFK's honeycomb, a click a year. 1.5 min.
+5. Projects on the globe: the turn stops, arcs from Vilnius to Japan (Penta-Charm, LMT · JSPS), to Brussels (MSCA, PHANTOM) and two dashed (ERC proposals). 1.2 min.
+6. AUGUSTAS, the ERC proposal, as a moving schematic (`setup/AugustasFlow.vue`). 1 min.
+7. Directions on the honeycomb: Spectroscopy, Detectors, Data (a click each). 1.2 min.
+8. LHCb in its cavern with the person. 0.7 min.
+9. The SciFi white, side on; "SciFi". 0.7 min.
+10. The module render and the flag (silent). 0.7 min.
+11. The module's end, the light injection pulse on the click; "LIS". 1.2 min.
+12. Outlook: LDFK's silent clip to the LHC and FCC rings; their names and "Thank you" at its end. 0.8 min.
+13. The hall still, through the questions; tiny credits. 0.5 min.
 
 ## Figures
 
