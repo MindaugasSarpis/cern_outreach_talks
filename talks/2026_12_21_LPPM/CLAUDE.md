@@ -112,6 +112,19 @@ Before the day, on the owner's Mac (the show machine):
   Deployed c4e4497: Pages run 48141783613 green, the URL 200. Phone-sized Chromium in fallback mode on the live
   site: slides 1, 3, 8, 9, 12 each show their still at once and a plate loaded, no failed request. Not tested on a
   real iPhone or in WebKit: the owner's phone decides. After any change to a world slide: stills and plates again.
+- Open at the hand-over of 8 Dec 2026 (the live site is c4e4497; the next session starts here):
+  1. The owner's retest of slide 8 on his iPhone (stills and 30 s plates are live; only a phone-sized Chromium in
+     fallback mode was checked). If still black: ask what slides 3 and 9 show there.
+  2. Timing: 13.8 min timed in a 15-min slot; candidates to cut: the flag clip (slide 11), merging slides 9 and 10.
+  3. The owner has not yet said: the pulse on slide 12, the title's wording, consent for the honeycomb's people,
+     the music's level (0.15), Penta-Charm's arc ending at Nagoya, the AUGUSTAS wording.
+  4. Known rough spots: Lithuania's ring reads as a bright patch; the Brussels arcs crowd near Vilnius; the cover's
+     title did not grow with the CSS change (cause not found); the person on slide 9 stands at the muon end (baked
+     into Innoday's grains).
+  5. The Mac rehearsal before 21 Dec (the checklist above), slide 4's entry and slide 9 with Zoom sharing on.
+  6. Plates' "cut off unsettled" warnings are expected with `--max 30`; stills and plates are re-made after any
+     change to a world slide (`shots --stills` into public/stills, `record --plates -- --max 30`, publish).
+  7. Commit trailers: `Co-Authored-By: Claude <noreply@anthropic.com>`, no model name, until the owner reviews the rule.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
