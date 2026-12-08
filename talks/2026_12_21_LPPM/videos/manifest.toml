@@ -45,6 +45,26 @@ LHCb, a collision, the climb to the LHC and FCC rings: the middle of Licėjus' r
 of close2.mp4, 17,0 to 45,3 s, silent). LDFK's web copy from its release videos-2026-12-00-ldfk, \
 downloaded on 8 Dec 2026 and published here unchanged; LPPM's outlook, "Thank you" over its last frame."""
 
+[[videos]]
+name    = "labas_rytas_lhcb.mp4"
+profile = "remux"
+poster  = "0:08"
+used_in = ["deck"]
+notes   = """\
+LRT „Labas rytas, Lietuva“, 14 Sep 2026 (https://www.lrt.lt/mediateka/irasas/2000863035/), Tim Gershon \
+and Mindaugas Šarpis in the studio, 55 s with sound. LDFK's cut (its manifest has the history), from its \
+release videos-2026-12-00-ldfk, published here unchanged (the owner, 8 Dec 2026). © LRT."""
+
+[[videos]]
+name    = "panorama_lhcb.mp4"
+profile = "remux"
+poster  = "0:30"
+used_in = ["deck"]
+notes   = """\
+LRT „Panorama“, 14 Sep 2026 (https://www.lrt.lt/mediateka/irasas/2000863225/panorama), the item \
+„Lietuviai tyrinėja visatą“, 42 s with sound. LDFK's cut, from its release videos-2026-12-00-ldfk, \
+published here unchanged (the owner, 8 Dec 2026). © LRT."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]

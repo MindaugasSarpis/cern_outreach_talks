@@ -231,6 +231,11 @@ The owner's decisions, dated, newest last.
   (Labas rytas, Panorama; Lithuanian audio) not added: offered. Facts lhcb-week-vilnius-social,
   lhcb-week-vilnius-media. About +0.9 min (now about 14.7 min timed against 15 with questions).
 
+- 2026-12-08, the owner, on the two slides: timing "No problem"; "Can have numbers" (the media slide
+  shows LDFK's 52 mentions and 11.9 M summed audience; decision 6 lifted for this slide); "Can have
+  with sound" (LDFK's two LRT clips after the media slide, Labas rytas then Panorama, published on this
+  talk's release; the bed pauses under them as under the aftermovie); the gala still's caption stays;
+  "Deploy".
 ## Verify
 
 ```bash

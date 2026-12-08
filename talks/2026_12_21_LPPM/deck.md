@@ -97,7 +97,7 @@ Sources: lhcb-week-vilnius-programme (Indico), lhcb-week-vilnius-social (Freibur
 -->
 
 ---
-onscreen: words          # outlets' names; LDFK's media slide without its numbers (no number on screen, the owner, 7 Dec)
+onscreen: words          # outlets' names and LDFK's two counts (the owner, 8 Dec: "Can have numbers")
 space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }
 steps: { pq: 0 }
 ---
@@ -108,17 +108,50 @@ steps: { pq: 0 }
 <div class="lw-media">
   <figure><img src="/figures/lw_trolleybus.jpg" alt="A Vilnius trolleybus wrapped for LHCb Week with the CERN logo"><figcaption>Trolleybus</figcaption></figure>
   <div class="lw-outlets">
-    <span>LRT Panorama</span><span>LRT Labas rytas, Lietuva</span><span>LRT Radio</span><span>LRT.lt</span><span>Delfi</span><span>15min</span><span>Lrytas</span><span>TV3</span><span>BNS</span><span>ELTA</span>
+    <div class="lw-kpi"><b>52</b> mentions, 10–17 Sep</div>
+    <div class="lw-kpi"><b>11.9 M</b> audience, summed over mentions</div>
+    <div class="lw-names">LRT Panorama · LRT Labas rytas, Lietuva · LRT Radio · LRT.lt · Delfi · 15min · Lrytas · TV3 · BNS · ELTA</div>
   </div>
 </div>
 
 <!-- facts: lhcb-week-vilnius-media, lhcb-week-vilnius -->
 
 <!--
-Picture: a VVT trolleybus in the LHCb Week livery, on Vilnius streets from 7 Sep (a frame from VU's communication video, 17 Sep 2026; as on LDFK's slide). Outlets from the event's communication report (VU, 2026) and the public articles: LRT Panorama and Labas rytas, Lietuva (14 Sep, both with Tim Gershon), LRT radio news, LRT.lt (the 14 Sep report and the 17 Sep interview with Gautier Hamel de Monchenault), Delfi diena, 15min, Lrytas, TV3, BNS, ELTA (via Respublika.lt). Most items on the opening day; LRT and Delfi most often. The report's counts (52 mentions, 10–17 Sep) are not on screen.
+Picture: a VVT trolleybus in the LHCb Week livery, on Vilnius streets from 7 Sep (a frame from VU's communication video, 17 Sep 2026; as on LDFK's slide). Outlets from the event's communication report (VU, 2026) and the public articles: LRT Panorama and Labas rytas, Lietuva (14 Sep, both with Tim Gershon), LRT radio news, LRT.lt (the 14 Sep report and the 17 Sep interview with Gautier Hamel de Monchenault), Delfi diena, 15min, Lrytas, TV3, BNS, ELTA (via Respublika.lt). Most items on the opening day; LRT and Delfi most often. On screen, from the report: 52 mentions on 10–17 Sep (35 on the opening day; LRT 16, Delfi 7); 11.9 M is the sum of the mentions' audiences, not a count of people.
 Sources: lhcb-week-vilnius-media; LDFK's media slide (the communication report, 2026).
 
 (~0.4 min)
+-->
+
+---
+space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black under the clip
+steps: { pq: 0 }
+---
+
+<!-- LDFK's cut, with sound (the owner, 8 Dec: "Can have with sound") -->
+<VideoPlayer src="labas_rytas_lhcb.mp4" :controls="false" transition="fade" />
+<div class="clip-cap">LRT Labas rytas, Lietuva, 14 Sep 2026</div>
+
+<!--
+Clip: LRT „Labas rytas, Lietuva“ on the opening morning, 14 Sep 2026: Tim Gershon (LHCb spokesperson) and Mindaugas Šarpis in the studio, 55 s with sound; Gershon, in Lithuanian voice-over, hopes LHCb Week inspires young Lithuanians to do a PhD in Vilnius. It ends and waits for the press.
+Source: lrt.lt/mediateka/irasas/2000863035 (© LRT), two pieces, 0:29–0:52 and 10:40–11:13 (LDFK's cut).
+
+(~1 min)
+-->
+
+---
+space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }
+steps: { pq: 0 }
+---
+
+<VideoPlayer src="panorama_lhcb.mp4" :controls="false" transition="fade" />
+<div class="clip-cap">LRT Panorama, 14 Sep 2026</div>
+
+<!--
+Clip: LRT „Panorama“, 14 Sep 2026, the item „Lietuviai tyrinėja visatą“, 42 s with sound: Tim Gershon on matter and antimatter; the reporter on VU among the experiment's institutes beside MIT, Oxford and Cambridge; Mindaugas Šarpis on an equal member and LHCb's data. It ends and waits for the press.
+Source: lrt.lt/mediateka/irasas/2000863225 (© LRT), two pieces, 30:40–30:55 and 31:13–31:39 (LDFK's cut).
+
+(~0.8 min)
 -->
 
 ---
@@ -136,7 +169,7 @@ steps: { pq: 0, globe: 1 }
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen. -->
+<!-- From the Panorama clip's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen. -->
 <BlackDip />
 
 <!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute -->
@@ -405,6 +438,7 @@ space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim:
 <div class="credits-page">
   <p>Music: Scott Buckley, “Starfire” (scottbuckley.com.au), CC BY 4.0, cut</p>
   <p>LHCb Week film: Nebula Moments (Rimantas Unkevičius)</p>
+  <p>TV clips: LRT</p>
   <p>LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0)</p>
   <p>SciFi module model: LHCb SciFi project</p>
   <p>Coastlines and borders: Natural Earth</p>

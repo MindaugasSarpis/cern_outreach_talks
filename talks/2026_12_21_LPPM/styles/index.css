@@ -33,4 +33,8 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .lw-line { max-width: 640px; margin: 0.9rem auto 0; font-size: 1.05rem; color: #cfe2ff; text-transform: none; letter-spacing: 0.02em; }
 .lw-media { height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; padding: 0 2.5rem; }
 .lw-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: 4px; display: block; }
-.lw-outlets { display: flex; flex-direction: column; gap: 0.45rem; font-size: 1.25rem; color: #fff; text-transform: none; }
+.lw-outlets { display: flex; flex-direction: column; gap: 0.7rem; color: #fff; text-transform: none; }
+.lw-kpi { font-size: 1.1rem; color: #cfe2ff; }
+.lw-kpi b { display: block; font-size: 2.6rem; line-height: 1; font-weight: 700; color: #fff; }
+.lw-names { margin-top: 0.4rem; font-size: 1.05rem; line-height: 1.5; color: #fff; }
+.clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
