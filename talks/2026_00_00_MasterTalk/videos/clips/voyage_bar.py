@@ -12,8 +12,22 @@ read off each frame (the bright, colourless run from the bar's left end along th
 median over 5 frames for the line, 75 for the hatch, whose first block is masked as the line comes in), never let shrink and never past the bar's end. The fill itself is dive_bar.py's (a normalised Gaussian over the unmasked
 pixels, 3 px and 10 px).
 
+The fill is a smooth guess, and over the jeans, the hair, the fibres and the molecules' strand (to ~70 s) it showed as
+a smeared band with the hatch's remnants (the review of 7 Dec: 1.5, 25, 30, 60-68 s). So from 7 Dec the bar's rows leave
+the frame while the ground behind them is textured (push): a top-anchored push-in, 1 -> 1.14x over 0.3-3.9 s
+(smoothstep, on the opening's still picture, 0-3.4 s, so it reads as a slow push on a photograph and goes on a
+moment into CERN's own zoom), held, then eased back to 1x over 77-83 s: the carbon atom's lobes cross the bar's rows
+to ~79 s and the flash is at 80-81 s (1.14x to 77 s, 1.07x at 80 s); from 81 s the ground behind the bar is plain grey
+and the fill holds. At 1.14x the frame shows the source's rows 0-947 (the bar's mask starts at row 953) and columns
+118-1802; Lanczos on the exact sub-pixel box (PIL), so the push does not jitter. On the still (frames 0-85) the bar's
+band is put back from the first frame (the same photograph, before the bar is drawn, differences <= 6/255 elsewhere),
+and so is CERN's dashed framing box by her hair (frames 48-85, x 935-1140, y 190-320); as the zoom starts (frame 86)
+the box is fading, so its last trace is taken off as the fade's straight-line extension times the box's own layer
+(the frames' difference from the first at frame 60).
+
   ffmpeg ... -vf crop=1920:30:0:985 -f rawvideo -pix_fmt rgb24 - | voyage_bar.py ends ENDS.txt         (pass 1)
   ffmpeg ... -f rawvideo -pix_fmt rgb24 - | voyage_bar.py fill W H MASK.png ENDS.txt [FIRST] | ...       (pass 2)
+  ffmpeg ... -f rawvideo -pix_fmt rgb24 - | voyage_bar.py push W H FPS | ...                              (pass 3, from 0 s)
 FIRST: the source frame of the stream's first frame (a piece cut from later in the source).
 """
 import sys
@@ -113,8 +127,77 @@ def fill(W, H, mask, ends_txt, first=0):
         out.write((np.clip(im, 0, 255) + 0.5).astype(np.uint8).tobytes())
 
 
+ZMAX = 1.14
+STILL = 86                       # frames 0-85: the still photograph
+BOX = (935, 1140, 190, 320)      # x0 x1 y0 y1: the dashed framing box (measured: x 945-1126, y 203-305, frames 50-85)
+BAND = 930                       # rows from here down: the bar's band, put back from frame 0 on the still
+
+
+def zoom_at(t):
+    def ss(k):
+        k = min(max(k, 0.0), 1.0)
+        return k * k * (3 - 2 * k)
+    return 1 + (ZMAX - 1) * (ss((t - 0.3) / 3.6) - ss((t - 77.0) / 6.0))
+
+
+def push(W, H, fps):
+    from PIL import Image
+    W, H, fps = int(W), int(H), float(fps)
+    n = W * H * 3
+    inp, out = sys.stdin.buffer, sys.stdout.buffer
+    bx0, bx1, by0, by1 = BOX
+    fb = np.zeros((H, W), np.float32)
+    fb[by0 + 4:by1 - 4, bx0 + 4:bx1 - 4] = 1
+    fb = nd.gaussian_filter(fb, 2)[..., None]                   # the box's patch, feathered
+    fband = np.clip((np.arange(H) - BAND) / 15, 0, 1)[:, None, None].astype(np.float32)
+    f0 = layer = None
+    amp = {}
+    i = 0
+    while True:
+        buf = inp.read(n)
+        if len(buf) < n:
+            break
+        im = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        f = im.astype(np.float32)
+        if f0 is None:
+            f0 = f.copy()
+        if i < STILL:
+            f = f * (1 - fband) + f0 * fband
+            if i >= 48:
+                if i == 60:
+                    layer = (f - f0)[by0:by1, bx0:bx1]
+                    lm = np.abs(layer).max(2) > 12
+                if layer is not None and i >= 66:
+                    d = (f - f0)[by0:by1, bx0:bx1]
+                    amp[i] = float((d * layer)[lm].sum() / (layer * layer)[lm].sum())
+                f = f * (1 - fb) + f0 * fb
+        elif layer is not None and amp:
+            if i == STILL:
+                ks = np.array(sorted(amp)); a = np.array([amp[k] for k in ks])
+                slope, icpt = np.polyfit(ks, a, 1)
+                print(f'push: the box fades {a[0]:.3f} (frame {ks[0]}) -> {a[-1]:.3f} (frame {ks[-1]}), '
+                      f'out by frame {-icpt / slope:.1f}', file=sys.stderr)
+            ak = slope * i + icpt
+            if ak > 0:
+                f[by0:by1, bx0:bx1] -= ak * layer
+        z = zoom_at(i / fps)
+        if z > 1 + 1e-6:
+            w, h = W / z, H / z
+            x0 = (W - w) / 2
+            img = Image.fromarray((np.clip(f, 0, 255) + 0.5).astype(np.uint8))
+            out.write(img.resize((W, H), Image.LANCZOS, box=(x0, 0.0, x0 + w, h)).tobytes())
+        elif i < STILL:
+            out.write((np.clip(f, 0, 255) + 0.5).astype(np.uint8).tobytes())
+        else:
+            out.write(buf)
+        i += 1
+    print(f'push: {i} frames', file=sys.stderr)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'ends':
         ends(sys.argv[2])
+    elif sys.argv[1] == 'push':
+        push(*sys.argv[2:])
     else:
         fill(*sys.argv[2:])

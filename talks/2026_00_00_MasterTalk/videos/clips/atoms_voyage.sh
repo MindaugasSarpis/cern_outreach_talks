@@ -11,7 +11,11 @@
 #               and its quarks.
 #   Its scale bar ("1m ... 1fm", a hatched band growing with the scale) is filled from the ground round it on every frame
 #   it stands on (voyage_bar.py: dive_bar.py's mask from frames 40-116 s, cut on every frame to the bar as it stands then,
-#   since before 70 s it is shorter and stands over hair and fibres). Over source 101.5-107.5 s, here the clip's own
+#   since before 70 s it is shorter and stands over hair and fibres). Over textured ground that fill read as a smeared
+#   band (the review of 7 Dec), so to 75 s the bar's rows are pushed out of the frame instead (voyage_bar.py push: a
+#   top-anchored push-in 1 -> 1.14x over 0.3-3.9 s, held, back to 1x over 77-83 s, past the carbon atom's lobes and the
+#   flash, where the ground is plain grey; on
+#   the still picture, 0-3.4 s, the bar's band and CERN's dashed framing box are put back from the first frame). Over source 101.5-107.5 s, here the clip's own
 #   times (dive_atoms.sh's 21.0-25.0 s of its 1.5x stream at 50 fps), its grey ground fades to black round the proton and
 #   its quarks (dive_key.py at 25 fps, the proton's disc at (958, 537), r 402, as before), so the last frame is the
 #   proton and its quarks on black: slide 9's takeover still (public/figures/act2_quarks_last.jpg, the old clip's last
@@ -19,8 +23,8 @@
 # No sound: the source has none, and slide 8 plays Act 2's bed (starfire_act2.m4a) under it; the dive's riser and
 # landing went with the dive. Encode: x264 CRF 17 slow, aq-mode 3, at most 8 Mbit/s, as dive_atoms.sh; the
 # intermediates CRF 8 yuv444p.
-#   usage: atoms_voyage.sh STEP...   (in the talk directory, each step in the render slot; steps: mask, atoms, join,
-#          still; or all)
+#   usage: atoms_voyage.sh STEP...   (in the talk directory, each step in the render slot; steps: mask, atoms, push,
+#          join, still; or all)
 #   SCRATCH (default /tmp/mt-voyage), ATOMS (the source master), OUT (the raw bank's file)
 set -euo pipefail
 T=$(pwd)
@@ -55,8 +59,14 @@ atoms|all)
   p1=$!
   wait $p0; wait $p1
   ;;&
+push|all)
+  # the first piece (0-100 s) through the push-in, the still's band and box put back
+  "$FF" -v error -y -i "$S/atoms_0.mp4" -an -vf format=rgb24 -f rawvideo - \
+    | python3 videos/clips/voyage_bar.py push 1920 1080 25 \
+    | "$FF" -v error -y -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 25 -i - $x264i "$S/atoms_0p.mp4"
+  ;;&
 join|all)
-  "$FF" -v error -y -i "$S/atoms_0.mp4" -i "$S/atoms_1.mp4" -filter_complex "[0:v][1:v]concat=n=2:v=1,fps=25,format=yuv420p[v]" \
+  "$FF" -v error -y -i "$S/atoms_0p.mp4" -i "$S/atoms_1.mp4" -filter_complex "[0:v][1:v]concat=n=2:v=1,fps=25,format=yuv420p[v]" \
     -map "[v]" -an -c:v libx264 -preset slow -crf 17 -maxrate 8000k -bufsize 16M -x264-params aq-mode=3:aq-strength=1.1 \
     -profile:v high -pix_fmt yuv420p -r 25 -map_metadata -1 -movflags +faststart "$OUT"
   ffprobe -v error -show_entries format=duration,bit_rate -of compact "$OUT"

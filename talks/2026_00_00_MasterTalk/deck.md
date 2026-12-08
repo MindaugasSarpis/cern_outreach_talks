@@ -310,15 +310,15 @@ space: { path: [[3, { at: [0, -400, 0], dist: 7, yaw: 90, pitch: 0 }]], sway: 0,
 steps: { meson: 0, baryon: 0, det: 0, globe: 0 }
 ---
 
-<!-- ACT 3, "The machine" (since 7 Dec, decision 94: act3_way_in_vac.mp4, 69.3 s, videos/clips/way_in_vac.sh): act3_way_in.mp4's first 31.84 s unchanged (CERN from above and the ring with CERN's own names, a zoom-dissolve into the tunnel, a zoom-dissolve into the dipole cutaway, into one beam pipe's bore), then a dissolve into CERN's "Vacuum Anim [inside a beam pipe]" (CERN-VIDEO-2019-050-008, the scene after its dipole) with its captions, labels, readouts and gauge panel removed (vac_clean.py): the pipe full of air molecules (33-40.5 s), pumping, cool-down and the gas freezing onto the cold walls at 2x (37-58.8 s), the pipe empty from 53.4 s, the beam's bunches through it from 59.3 s, a push into the pipe's open end on the beam line (65.2 s) fading to black (68.0-68.8 s): dark to dark into the beam pipe slide. Silent; „Age of Wonder“'s middle (Act 3's bed) starts on the press. No advance-on-end. -->
+<!-- ACT 3, "The machine" (since 7 Dec, decision 94: act3_way_in_vac.mp4, 75.4 s, videos/clips/way_in_vac.sh): act3_way_in.mp4's first 31.84 s unchanged (CERN from above and the ring with CERN's own names, a zoom-dissolve into the tunnel, a zoom-dissolve into the dipole cutaway, into one beam pipe's bore), then a dissolve into CERN's "Vacuum Anim [inside a beam pipe]" (CERN-VIDEO-2019-050-008, the scene after its dipole) with its captions, labels, readouts and gauge panel removed (vac_clean.py): the pipe full of air molecules (32.2-37 s), pumping and cool-down at 2x, the gas leaving the inside and freezing onto the cold walls at 1x (50.4-61.6 s), the pipe empty from 64.9 s, the beam's bunches through it from 65.3 s, a push into the pipe's open end on the beam line (71.3 s) fading to black (72.6-74.9 s); the scene's ground keyed down to black (luma 16): dark to dark into the beam pipe slide. Silent; „Age of Wonder“'s middle (Act 3's bed) starts on the press. No advance-on-end. -->
 <VideoPlayer src="act3_way_in_vac.mp4" muted :controls="false" />
 <StageSoundtrack src="audio/wonder_act3.m4a" :level="0.3" :clip-at="0" />   <!-- `:clip-at="0"`, not `start`: `start` begins a track only with nothing playing, so Act 2's Starfire (the recipes' slide) went on under Act 3 (the walk, 4 Dec); with clip-at 0 the entry fades the other track out (1.2 s) and starts this one inside the press (rc.7) -->
 <Clock off />
 
-<div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s), 10⁻¹⁰ mbar while the beam runs through the emptied pipe (59.3-65 s, 7 Dec); time codes read off the clip's frames -->
+<div class="nums scrim stack" style="--d1: 0s">   <!-- 27 km while the ring is drawn (clip 8.6-11.4 s), −271.3 °C while the dipole's cryostat is open (22-30 s), 10⁻¹⁰ mbar while the beam runs through the emptied pipe (65.4-71.1 s, 7 Dec); time codes read off the clip's frames -->
   <AtClip :at="8.6" :until="11.4"><p><b>27</b><span>km</span></p></AtClip>
   <AtClip :at="22" :until="30"><p><b>−271.3</b><span>°C</span></p></AtClip>
-  <AtClip :at="59.3" :until="65"><p><b>10<sup>−10</sup></b><span>mbar</span></p></AtClip>
+  <AtClip :at="65.4" :until="71.1"><p><b>10<sup>−10</sup></b><span>mbar</span></p></AtClip>
 </div>
 
 <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-lhc-cold, lhc-vacuum-moon -->
@@ -328,7 +328,7 @@ Numbers: the LHC's ring, 27 km round, 100 m under the fields near Geneva; its su
 Picture: CERN from above (the library's cern_overview_short.mp4, CERN), the tunnel (CERN-FOOTAGE-2022-013-001, from 2:35), an LHC dipole cut open to its two beam pipes (CERN-VIDEO-2019-050-008, its first 10.8 s), then into one pipe's bore. CERN's burned-in names (CERN, LHC, the four experiments) and the dipole's small labels are kept, as ruled on 27 Oct.
 Sources: home.cern, "The Large Hadron Collider".
 
-(~3 min: the clip runs 69 s)
+(~3 min: the clip runs 75 s)
 Vacuum: the beam pipes at 10⁻¹⁰ to 10⁻¹¹ mbar, almost as rarefied as the Moon's surface (home.cern, "A vacuum as empty as interstellar space"); the clip's second half is CERN's own animation of the pump-down (CERN-VIDEO-2019-050-008).
 -->
 

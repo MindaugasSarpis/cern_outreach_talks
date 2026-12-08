@@ -20,10 +20,14 @@ temperature readouts and their thin leader lines. So the ground is one plate, an
                               widened 12 px) is the plate, if it lies in a group of at least 200 such pixels (words
                               come in lines of letters; a whitish molecule floats alone); a leader line's run over
                               the pipe (lines(): thin, white, straight, at least 50 px) is filled from the
-                              pixels round it; the masks are the union over +-5 frames (fades), widened 2 px and
-                              feathered.
+                              pixels round it; the "Magnet Cold Bore" leader line, which lines() missed on many
+                              frames, is found on its own (leader()); the masks are the union over +-5 frames (fades),
+                              widened 2 px and feathered.
+  grade W H FPS PLATE RAMP    the ground down (7 Dec): the plate's share of each pixel scaled to 0.27, eased in over
+                              RAMP seconds (grade()).
 
   ffmpeg ... -f rawvideo -pix_fmt rgb24 - | vac_clean.py remap ... | vac_clean.py clean ... | ffmpeg -f rawvideo ...
+  ffmpeg -i CLEAN ... -f rawvideo -pix_fmt rgb24 - | vac_clean.py grade ... | ffmpeg -f rawvideo ...   (the push)
 """
 import sys
 from collections import deque
@@ -171,6 +175,55 @@ def lines(f, lum):
     return keep & nd.binary_dilation(lum - nd.grey_opening(lum, size=(5, 5)) > 0.04, iterations=1)
 
 
+# the "Magnet Cold Bore" label's leader line over the pipe (source ~49-55 s, V 7.4-12.2 s): long, straight, turning from
+# a slope of -0.27 to -0.15 as the camera moves; lines() missed it on many frames (its angle falls between two of
+# ANGLES' and the pooled copy thins it), so on 7 Dec it showed as a sharp white line at x 1110-1360, y 535-600. It is
+# looked for on its own: in this window, the straight line (slopes -0.40 to -0.08) with the most columns of x
+# 1120-1350 whose top-hat on it is above 0.12; where that is at least 60 % of them (the line is on V 7.4-13.5 s, faint
+# at its ends), its run of such columns along that line (gaps up to 8 px), 3 px either side, joins the lines' mask
+LEADER = (1040, 1420, 430, 790)      # x0 x1 y0 y1
+LEADER_CORE = (1120, 1350)
+LEADER_SLOPES = np.arange(-0.40, -0.079, 0.004)
+
+
+def leader(lum):
+    lx0, lx1, ly0, ly1 = LEADER
+    sub = lum[ly0:ly1, lx0:lx1]
+    th = sub - nd.grey_opening(sub, size=(5, 5))
+    h = ly1 - ly0
+    ca, cb = LEADER_CORE
+    xs = np.arange(ca, cb + 1)
+    best = (0.0, 0.0, 0)
+    rows = np.arange(h)
+    for s in LEADER_SLOPES:
+        sh = np.round(s * (xs - ca)).astype(int)                 # the line through (ca, ly0 + r) at slope s
+        yy = rows[:, None] + sh[None, :]
+        ok = ((yy >= 0) & (yy < h)).all(1)
+        v = th[np.clip(yy, 0, h - 1), (xs - lx0)[None, :]]
+        med = np.where(ok, (v > 0.12).mean(1), 0)
+        r = int(med.argmax())
+        if med[r] > best[0]:
+            best = (float(med[r]), float(s), r)
+    m = np.zeros(lum.shape, bool)
+    if best[0] < 0.6:
+        return m
+    _, s, r = best
+    xa = np.arange(lx0, lx1)
+    ya = r + s * (xa - ca)                                       # in the window's rows
+    yi = np.round(ya).astype(int)
+    ok = (yi >= 1) & (yi < h - 1)
+    on = np.zeros(xa.size, bool)
+    on[ok] = np.maximum.reduce([th[yi[ok] + d, xa[ok] - lx0] for d in (-1, 0, 1)]) > 0.12
+    core = (xa >= ca) & (xa <= cb)
+    # the run that holds the core, gaps up to 8 px
+    lab, _ = nd.label(nd.binary_closing(on, structure=np.ones(9)) | core)
+    run = np.isin(lab, np.unique(lab[core]))
+    yy, xx = np.mgrid[ly0:ly1, lx0:lx1]
+    dist = np.abs(yy - (ly0 + r + s * (xx - ca))) / np.hypot(1, s)
+    m[ly0:ly1, lx0:lx1] = (dist <= 3) & run[None, :]
+    return m
+
+
 def clean(W, H, plate):
     W, H = int(W), int(H)
     p = np.asarray(Image.open(plate).convert('RGB')).astype(np.float32) / 255
@@ -205,7 +258,7 @@ def clean(W, H, plate):
             res = res * (1 - al) + fill * al
         out.write((np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
 
-    n = done = 0
+    n = done = nlead = 0
     for fr in frames(W, H):
         f = fr.astype(np.float32) / 255
         d = f - p
@@ -232,7 +285,12 @@ def clean(W, H, plate):
         if k:
             sizes = nd.sum(mw, g, range(1, k + 1))
             mw &= np.isin(g, 1 + np.nonzero(sizes >= 200)[0])
-        ml = lines(f, f @ np.array([0.2126, 0.7152, 0.0722], np.float32))
+        lum = f @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+        ml = lines(f, lum)
+        lm = leader(lum)
+        if lm.any():
+            nlead += 1
+        ml |= lm
         ml[y0:y1, x0:x1] = False
         buf.append((f, solid, mw, ml))
         n += 1
@@ -243,7 +301,33 @@ def clean(W, H, plate):
                 buf.pop(0); done += 1
     for t in range(max(0, n - K), n):
         emit(t - done)
-    print(f'clean: {n} frames', file=sys.stderr)
+    print(f'clean: {n} frames, the leader line on {nlead}', file=sys.stderr)
+
+
+def grade(W, H, fps, plate, ramp, gain=0.27, lo=0.04, hi=0.22):
+    """the ground down: CERN's ground is a flat teal at luma 49-94 (mean 70) with no blacks, so the dipole's black bore
+    opened onto a lit space. A curve on all pixels cannot lower it alone: the molecules' dots have the ground's
+    brightness (V median 110-140, against the ground's 115) and differ from it in hue, so they would go dark with it.
+    The ground is the plate, still on the screen, so it is keyed: each pixel's share of ground is 1 - smoothstep(lo, hi,
+    its largest channel difference from the plate), and that share of the plate is scaled by GAIN (0.27: the ground to
+    luma 13-25, mean 19). Molecules, the pipe's rings and glass and the red beam differ from the plate and keep their
+    values, so they stand out more; a molecule's soft edge goes partly. Eased in over RAMP seconds (smoothstep: the
+    dissolve from the dipole's bore)."""
+    W, H, fps, ramp, gain = int(W), int(H), float(fps), float(ramp), float(gain)
+    p = np.asarray(Image.open(plate).convert('RGB')).astype(np.float32) / 255
+    out = sys.stdout.buffer
+    n = 0
+    for fr in frames(W, H):
+        f = fr.astype(np.float32) / 255
+        k = 1.0 if ramp <= 0 else float(np.clip(n / fps / ramp, 0, 1))
+        k = k * k * (3 - 2 * k)
+        d = np.abs(f - p).max(2)
+        t = np.clip((d - lo) / (hi - lo), 0, 1)
+        share = 1 - t * t * (3 - 2 * t)
+        res = f - (k * (1 - gain)) * p * share[..., None]
+        out.write((np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
+        n += 1
+    print(f'grade: {n} frames', file=sys.stderr)
 
 
 if __name__ == '__main__':
@@ -252,5 +336,7 @@ if __name__ == '__main__':
         make_plate(*sys.argv[2:])
     elif mode == 'remap':
         remap(*sys.argv[2:])
+    elif mode == 'grade':
+        grade(*sys.argv[2:])
     else:
         clean(*sys.argv[2:])

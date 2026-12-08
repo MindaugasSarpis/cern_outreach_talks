@@ -155,14 +155,18 @@ at most 8 Mbit/s), for slide 8 in place of act2_dive_atoms_clean2.mp4 (the owner
 understand, should start from the beginning of that clip"; the dive take dropped). CERN's "Voyage into the world of atoms - \
 without labels -" (2018, animation by Daniel Dominguez, CERN; OPEN-VIDEO-2018-007-003, copyright CERN, CERN's terms; the \
 master in the raw bank as cern_open_video_2018_007_003_atoms_nolabels.mp4, no audio track) from 0 to 116.5 s at 1x, \
-before its fade to black: a woman on a grey ground (a still picture 0-3.4 s; the scale bar drawn in at 1.1-1.8 s, filled; a dashed framing box by her hair from ~2 s, kept), her hair, \
+before its fade to black: a woman on a grey ground (a still picture 0-3.4 s; CERN's scale bar, drawn in at 1.1-1.8 s, and \
+its dashed framing box by her hair, from ~2 s, are put back from the first frame there), her hair, \
 fibres, molecules, the carbon atom (fills the frame ~72-77 s), its nucleus (a point from 80 s, a cluster from ~88 s), the \
 proton (fills the frame ~96 s) and its quarks (from ~98 s). CERN's scale bar is filled from the ground round it on every \
-frame (videos/clips/voyage_bar.py: dive_bar.py's mask, cut per frame to the bar as drawn); over 101.5-107.5 s the grey \
+frame (videos/clips/voyage_bar.py: dive_bar.py's mask, cut per frame to the bar as drawn); over textured ground that \
+fill showed as a smeared band (the review of 7 Dec), so the bar's rows are pushed out of the frame instead: a top-anchored \
+push-in 1 -> 1.14x over 0.3-3.9 s, held to 77 s, back to 1x over 77-83 s (1.07x in the flash at 80-81 s, where a faint \
+trace of the fill can show at the bottom edge), the fill alone from 83 s over plain grey; over 101.5-107.5 s the grey \
 ground fades to black round the proton (dive_key.py), so its last frame is the proton and its quarks on black (slide 9's \
-public/figures/act2_quarks_last.jpg, SSIM 0.993 against the old clip's last frame) and its first \
+public/figures/act2_quarks_last.jpg, SSIM 0.993 against the old clip's last frame, again after the 7 Dec re-cut) and its first \
 public/figures/act2_voyage_first.jpg. No words and no scale bar on its frames. Recipe (in the talk directory, each step in \
-the render slot): `bash videos/clips/atoms_voyage.sh mask atoms join still` writes this raw into the main checkout's \
+the render slot): `bash videos/clips/atoms_voyage.sh mask atoms push join still` writes this raw into the main checkout's \
 videos/raw/ (symlinked from the worktree's); the remux profile copies it to public/videos/. Cut on this machine, not on \
 gdrive: never a plain videos:sync."""
 
@@ -171,17 +175,20 @@ name    = "act3_way_in_vac.mp4"
 profile = "remux"
 used_in = ["deck"]
 notes   = """\
-Act 3, the way in with the vacuum (69.28 s, 25 fps, silent; H.264 high, x264 CRF 17 slow, aq-mode 3, at most 8 Mbit/s), \
+Act 3, the way in with the vacuum (75.36 s, 25 fps, silent; H.264 high, x264 CRF 17 slow, aq-mode 3, at most 8 Mbit/s), \
 for slide 11 in place of act3_way_in.mp4 (the owner, 7 Dec: "show how the molecules are evacuated from the beam pipe (one \
 of CERN videos, then zoom in for collision)"). 0-31.84 s as act3_way_in.mp4 (CERN from above, the tunnel, the dipole cut \
 open and the zoom into its bore), then a 1.4 s dissolve inside the clip into the vacuum scene of the same CERN film \
 (CERN-VIDEO-2019-050-008, CERN; its master from videos.cern.ch, H.264 36 Mbit/s, in the raw bank as \
-cern_video_2019_050_008_master.mp4) from its 24.8 s to 82.44 s: the pipe full of molecules at 1x, the pumping, cool-down \
-and freezing onto the walls at 2x with frames blended, the red beam through the emptied pipe at 1x, then a push 1 -> 8x \
-into the front opening on the beam's line and a fade to black, the last 0.49 s black (slide 12 opens dark inside the \
-pipe; its last frame public/figures/act3_vac_last.jpg). The vacuum scene's words are taken out against its still blue \
-ground (videos/clips/vac_clean.py): captions, labels with temperature readouts and leader lines, the "CERN Control \
-Centre" gauge panel. CERN's names on the ring and the dipole's small labels are kept, as in act3_way_in.mp4. Recipe (in \
+cern_video_2019_050_008_master.mp4) from its 24.8 s to 82.44 s: the pipe full of molecules at 1x (clip 32.2-37.0 s), the \
+pumping and cool-down at 2x with frames blended (to ~50 s), the gas leaving the inside and freezing onto the walls at 1x \
+(50.4-61.6 s; at 2x until the review of 7 Dec), the pipe empty at 64.9 s, the red beam through it at 1x (first bunch \
+65.3 s), then from 71.3 s a push 1 -> 8x into the front opening on the beam's line, a fade to black over 72.6-74.9 s and \
+the last 0.48 s black (slide 12 opens dark inside the pipe; its last frame public/figures/act3_vac_last.jpg). The vacuum \
+scene's words are taken out against its still blue ground (videos/clips/vac_clean.py): captions, labels with temperature \
+readouts and leader lines (the "Magnet Cold Bore" line over the pipe, 39-45 s, by its own detector since the review), the \
+"CERN Control Centre" gauge panel. That ground, CERN's flat teal at luma 49-94, is taken down to 0.27 of itself (luma \
+13-25, keyed against the plate: molecules, pipe and beam keep their values), eased in over the dissolve. CERN's names on the ring and the dipole's small labels are kept, as in act3_way_in.mp4. Recipe (in \
 the talk directory, each step in the render slot): `bash videos/clips/way_in_vac.sh plate remap clean push join still` \
 from the library's raws and the master, written into the main checkout's videos/raw/ (symlinked from the worktree's); \
 the remux profile copies it to public/videos/. All sources are CERN's: no credit line (house rule). Cut on this machine, \
