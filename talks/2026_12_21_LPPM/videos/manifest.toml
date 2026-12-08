@@ -83,6 +83,13 @@ generated = true
 notes     = "the world of slide 6 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 
 [[videos]]
+name      = "07-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 7"]
+generated = true
+notes     = "the world of slide 7 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
 name      = "08-plate.mp4"
 profile   = "remux"
 used_in   = ["slide 8"]
@@ -97,9 +104,16 @@ generated = true
 notes     = "the world of slide 9 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 
 [[videos]]
-name      = "10-plate.mp4"
+name      = "11-plate.mp4"
 profile   = "remux"
-used_in   = ["slide 10"]
+used_in   = ["slide 11"]
 generated = true
-notes     = "the world of slide 10 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+notes     = "the world of slide 11 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "13-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 13"]
+generated = true
+notes     = "the world of slide 13 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 # <<< plates
