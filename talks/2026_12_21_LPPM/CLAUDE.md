@@ -128,8 +128,10 @@ Before the day, on the owner's Mac (the show machine):
 - 8 Dec 2026, late: two LRT clips (slides 5, 6) and two photo slides added; plates re-recorded for 18 slides at the
   default --max (not 30), published with the two clips. Deployed d7f5d06: Pages run 48163773454 green, the URL 200;
   live walk: slides 1-18 load without console errors, slides 5 and 6 play with sound (muted false, volume 1).
-  Open: public/stills still holds the 14-slide set from before the insertions (numbers shifted), and plate 01 is
-  52 MB (cap 40); redo stills and `record --plates -- --max 30`, publish, deploy.
+  Then stills for all 18 slides and plates at --max 30 (13 plates, 55 MB), published; redeployed 7cd603c, Pages run
+  48167118378 green, the URL 200. Live, iPhone 15 emulation with ?stage-force=no-webgl2: slide 8 shows 08.jpg and
+  its plate loaded (stands at its end frame, 25.4 s); slides 5 and 6 show their stills and the clip does not start
+  on a tap or a key (no controls; ArrowRight goes to the next slide). Not seen on a real phone.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
