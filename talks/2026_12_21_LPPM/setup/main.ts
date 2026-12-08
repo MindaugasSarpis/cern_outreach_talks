@@ -22,7 +22,17 @@ import AtClipEnd from './AtClipEnd.vue'
 // Lifted from Innoday: its shaded LHCb with the person (`idetector`, slides 8-9; the owner, 8 Dec)
 import { installIDetector } from './idetector.js'
 
+// the honeycomb's portraits, fetched and decoded while the cover and the aftermovie play: decoded on arrival at
+// slide 4 they added to its dropped frames (the owner, 8 Dec: "A hang when switching to slide 4")
+import { members } from './team'
+function warmPortraits() {
+  if (typeof window === 'undefined') return
+  const go = () => members.forEach((m, i) => { if (m.photo) setTimeout(() => { const im = new Image(); im.src = `${import.meta.env.BASE_URL}team/${m.photo}`; im.decode?.().catch(() => {}); (window.__lppmPortraits ||= []).push(im) }, 300 * i) })
+  if (document.readyState === 'complete') setTimeout(go, 3000); else window.addEventListener('load', () => setTimeout(go, 3000), { once: true })
+}
+
 export default ({ app }) => {
+  warmPortraits()
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installGlobe(registerBuilder)

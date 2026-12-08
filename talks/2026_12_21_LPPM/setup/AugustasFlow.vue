@@ -68,13 +68,16 @@ const logDots = Array.from({ length: 48 }, (_, k) => k)
       <text :x="X0 + 18" :y="L.agent[0] + 42" class="lbl">Agent</text>
       <text :x="X0 + 18" :y="L.tools[0] + 42" class="lbl">Physics tools</text>
     </svg>
-    <div class="aug-name">AUGUSTAS</div>
+    <div class="aug-name">AUGUSTAS
+      <!-- the acronym spelt out (the owner, 8 Dec: "Show augustas acronym expanded"), its letters in white -->
+      <div class="aug-full"><b>A</b>utonomous <b>U</b>niversal <b>G</b>enerative <b>U</b>nbiased <b>S</b>pectroscopy <b>T</b>oolkit for <b>A</b>nomaly <b>S</b>earches</div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.aug { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.aug-svg { width: 92%; height: auto; overflow: visible; }
+.aug { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1rem; }
+.aug-svg { width: 86%; height: auto; overflow: visible; }
 .band { fill: rgba(91, 147, 255, 0.07); stroke: rgba(156, 196, 255, 0.55); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
 .band.b0 { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.7); }
 .lbl { paint-order: stroke; stroke: #000206; stroke-width: 6px; fill: #fff; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
@@ -86,5 +89,7 @@ const logDots = Array.from({ length: 48 }, (_, k) => k)
 .pkc { fill: #fff; }
 .pk.back { fill: #5b6f8f; }   /* routed back: a dimmer blue (white or light blue, never gold: house rule) */
 .pkc.back { fill: #9fb0c8; }
-.aug-name { position: absolute; left: 2.2rem; top: 1.4rem; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+.aug-name { position: absolute; left: 2.2rem; top: 1.1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+.aug-full { margin-top: 0.25rem; font-size: 0.92rem; font-weight: 400; letter-spacing: 0.01em; color: #b9d3ee; white-space: nowrap; }
+.aug-full b { color: #fff; font-weight: 700; }
 </style>

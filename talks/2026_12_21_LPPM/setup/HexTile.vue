@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<{
   open?: boolean
   back?: boolean
   depth?: number
-}>(), { size: 100, depth: 9 })
+}>(), { size: 100, depth: 3 })   // LPPM: 3 layers (LDFK's 9): 19 tiles of 9 clipped 3D layers dropped frames on entering the slide (233 ms on an RTX 5080, the owner: "a hang")
 
 const m = computed(() => (props.who ? byId[props.who] : undefined))
 const name = computed(() => props.label ?? m.value?.name ?? '')
@@ -43,7 +43,7 @@ const layers = computed(() => Array.from({ length: props.depth }, (_, i) => i + 
 <template>
   <div class="hx" :class="{ lead: isLead && !back, dim, open }" :style="{ '--w': `${size}px` }">
     <i class="hx-shadow" />
-    <i v-for="n in layers" :key="n" class="hx-side" :style="{ transform: `translateZ(${-n * 2.6}px)` }" />
+    <i v-for="n in layers" :key="n" class="hx-side" :style="{ transform: `translateZ(${-n * 7.8}px)` }" />
     <div class="hx-face">
       <template v-if="!open">
         <span v-if="src" class="hx-img hx-crop"><img :src="src" :alt="name" :style="frame"></span>
