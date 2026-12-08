@@ -102,6 +102,10 @@ Before the day, on the owner's Mac (the show machine):
   arrival); HexTile's depth 3 and the portraits decoded ahead (setup/main.ts) bring it to no frame over 100 ms, worst
   83 ms, measured again on the live site. Deployed c51f250: Pages run 48122364314 green, the URL 200, the live walk
   clean; `ready` with nothing skipped. Not measured on the owner's Mac: the rehearsal decides.
+- 8 Dec 2026, late: the cover re-made (Tokyo's pentaquark, a moving camera), no credits on "Thank you" and a
+  credits slide after it, AUGUSTAS in detail, a results slide (three pentaquark pictures, Penta-Charm). Deployed
+  6580ce8: Pages run 48137018498 green, the URL 200, the live walk clean; `ready` with nothing skipped (one plate
+  warning, unsettled). 13.8 min timed: little left for questions.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -110,22 +114,23 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-The owner's order of 8 Dec 2026, with that day's iterations; 12 slides, 12.8 min timed, in a 15-min slot. A quiet
-Starfire bed (Scott Buckley, CC BY 4.0) from slide 3 to the end, at 0.15; the aftermovie has its own sound.
+14 slides, 13.8 min timed (8 Dec 2026, evening), in a 15-min slot. A quiet Starfire bed from slide 3 on; the
+aftermovie has its own sound.
 
-1. Cover: the pentaquark in grains, "LHCb in Lithuania", the owner's name. 0.3 min.
+1. Cover: Tokyo's detailed pentaquark (`pentaquark-cc`) gathering as the camera comes in; title and name. 0.3 min.
 2. The LHCb Week aftermovie, whole (2:28). 2.5 min.
-3. The globe: finer coasts, sharp institute points, Lithuania's outline bright, a slow turn; Vilnius last. 1 min.
+3. The globe, close on Europe, Lithuania's outline bright, institute points sharp, a slow turn. 1 min.
 4. LDFK's honeycomb, a click a year. 1.5 min.
-5. Projects as arcs from Vilnius: Penta-Charm (LMT · JSPS), MSCA (PHANTOM), ERC (two proposals, dashed). 1.2 min.
-6. AUGUSTAS, the ERC proposal, as a moving schematic. 1 min.
+5. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
+6. AUGUSTAS in detail (`setup/AugustasFlow.vue`): tools, the agent's loop, gates, the spectrum, the log. 1 min.
 7. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
-8. LHCb as Innoday drew it (`idetector`: shaded, the magnet brightest, the person), side on. 0.7 min.
-9. The same LHCb, the SciFi white (step 3); "SciFi". 0.7 min.
-10. The module render and the flag (silent). 0.7 min.
-11. The module's end, the light injection pulse on the click; "LIS". 1.2 min.
-12. A look to the future, the last slide: LDFK's silent clip to the LHC and FCC rings, their names and "Thank you" at
-    its end, held through the questions; the credits (Starfire's CC BY 4.0 among them). 0.8 min.
+8. Results: the three pictures of a pentaquark's inside (`interior`), "Penta-Charm / Lithuania · Japan". 1 min.
+9. LHCb as Innoday drew it, side on, the person. 0.7 min.
+10. The SciFi white; "SciFi". 0.7 min.
+11. The module render and the flag (silent). 0.7 min.
+12. The module's end, the light injection pulse; "LIS". 1.2 min.
+13. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
+14. Credits, plain, on their own slide (the owner: "So slide after the last with credits").
 
 ## Figures
 
