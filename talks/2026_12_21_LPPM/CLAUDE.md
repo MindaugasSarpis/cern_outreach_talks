@@ -195,6 +195,12 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   knot and core sizes.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 
+- 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
+  (55 MB in all). iPhone 15 emulation, fallback forced (`?stage-force=no-webgl2`): slide 8 shows its still, then its
+  plate. After one tap on slide 1, the aftermovie and both LRT clips (slides 2, 5, 6) start on arrival with sound.
+  Opened straight on a clip slide with no earlier tap, a clip stays stopped, and a tap on it does not start it (no
+  tap-to-play in the player; a toolkit item). On the day: tap the cover once before the aftermovie.
+
 ## Decisions
 
 The owner's decisions, dated, newest last.
