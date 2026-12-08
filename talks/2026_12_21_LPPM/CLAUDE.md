@@ -106,6 +106,12 @@ Before the day, on the owner's Mac (the show machine):
   credits slide after it, AUGUSTAS in detail, a results slide (three pentaquark pictures, Penta-Charm). Deployed
   6580ce8: Pages run 48137018498 green, the URL 200, the live walk clean; `ready` with nothing skipped (one plate
   warning, unsettled). 13.8 min timed: little left for questions.
+- 8 Dec 2026, night: "Slide 8 not showing on iphone" (the owner). In fallback mode the talk had no `public/stills`
+  (404s) and slide 8's plate was 32 MB: black until it came. Stills for all 14 slides (`shots --stills`), plates
+  capped at 30 s (`record --plates -- --max 30`: 57 MB in all, was 156; their "unsettled" warnings are expected).
+  Deployed c4e4497: Pages run 48141783613 green, the URL 200. Phone-sized Chromium in fallback mode on the live
+  site: slides 1, 3, 8, 9, 12 each show their still at once and a plate loaded, no failed request. Not tested on a
+  real iPhone or in WebKit: the owner's phone decides. After any change to a world slide: stills and plates again.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
