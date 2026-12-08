@@ -64,7 +64,7 @@ const GLOBE_VERT = COMMON + /* glsl */ `
 attribute float aKind, aSeed, aStart, aW, aV;
 attribute vec3 aOff;
 uniform mat3 uRot;
-uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean, uOutline;   // LPPM: uOutline
+uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean, uOutline, uVil, uInstA;   // LPPM: uOutline, uVil, uInstA
 uniform vec3 uColor, uHot, uLit;
 varying vec3 vColor; varying float vAlpha;
 void hide() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; vColor = vec3(0.0); vAlpha = 0.0; }
@@ -76,7 +76,7 @@ void main() {
   float front = mix(0.07, 1.0, smoothstep(-0.18, 0.12, f));
   float k = aKind, a = 0.0, s = uSize;
   vec3 p = n * uR, col = uColor;
-  if (k > 4.5) { a = uOutline * uShow * front; p *= 1.006; s *= 1.7; col = uLit; }   // LPPM: Lithuania's ring, bright
+  if (k > 4.5) { a = uOutline * uShow * front; p *= 1.006; s *= 0.8; col = uLit; }   // LPPM: Lithuania's ring, bright and crisp (small grains: a dense pile blooms)
   else if (k < 0.5) { a = uCoast * uShow * front; p *= 1.003; }
   else if (k < 1.5) { a = uLand * uShow * front * (0.6 + 0.8 * hash(aSeed * 3.0)); s *= 0.9; }
   else if (k < 2.5) {
@@ -89,11 +89,11 @@ void main() {
     float vil = aV;
     if (k < 3.5) {
       p = n * uR * 1.008 + uRot * aOff * uR;
-      a = (0.6 + 0.3 * vil) * e * front; s *= 0.95 + 0.35 * vil;
+      a = (0.6 + 0.3 * vil) * e * front * uInstA; s *= 0.95 + 0.35 * vil * uVil;   // LPPM: uInstA, uVil
       col = mix(uHot, uLit, 0.4 + 0.6 * vil);
     } else {
       p = n * uR * 1.012;
-      a = (0.85 + 0.15 * vil) * e * front; s *= (2.8 + 0.4 * sqrt(aW)) * (1.0 + 0.6 * vil);
+      a = (0.85 + 0.15 * vil) * e * front * uInstA; s *= (2.8 + 0.4 * sqrt(aW)) * (1.0 + 0.6 * vil * uVil);   // LPPM: uInstA, uVil
       col = uLit;
     }
   }
@@ -175,7 +175,7 @@ function buildGlobe(o, ctx) {
     vertexShader: GLOBE_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
     uniforms: {
       ...common, uShow: { value: 1 }, uInstT: { value: 1e4 }, uFar: { value: 1 }, uSize: { value: o.size ?? 0.5 },
-      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 }, uOutline: { value: o.outlineGain ?? 1.6 },
+      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 }, uOutline: { value: o.outlineGain ?? 1.6 }, uVil: { value: o.vilGlow ?? 1 }, uInstA: { value: o.instAlpha ?? 1 },
       uColor: { value: new Vector3(...color) }, uHot: { value: new Vector3(...hot) }, uLit: { value: new Vector3(...litc) },
     },
   })

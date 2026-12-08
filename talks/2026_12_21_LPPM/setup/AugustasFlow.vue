@@ -37,9 +37,6 @@ const logDots = Array.from({ length: 48 }, (_, k) => k)
       <g v-for="(b, k) in [L.phys, L.agent, L.tools]" :key="k">
         <rect :x="X0" :y="b[0]" :width="X1 - X0" :height="b[1]" rx="14" class="band" :class="['b' + k]" />
       </g>
-      <text :x="X0 + 18" :y="L.phys[0] + 42" class="lbl">Physicists</text>
-      <text :x="X0 + 18" :y="L.agent[0] + 42" class="lbl">Agent</text>
-      <text :x="X0 + 18" :y="L.tools[0] + 42" class="lbl">Physics tools</text>
       <!-- the four gates, between the agent and the physicists -->
       <g v-for="(gx, k) in gates" :key="'g' + k">
         <circle :cx="gx" :cy="L.phys[0] + L.phys[1] + 30" r="9" class="gate" />
@@ -66,6 +63,10 @@ const logDots = Array.from({ length: 48 }, (_, k) => k)
           <animateMotion :path="route(p.i, p.back)" dur="5s" :begin="`${p.begin}s`" repeatCount="indefinite" calcMode="linear" />
         </circle>
       </g>
+      <!-- the layers' names last, over the packets -->
+      <text :x="X0 + 18" :y="L.phys[0] + 42" class="lbl">Physicists</text>
+      <text :x="X0 + 18" :y="L.agent[0] + 42" class="lbl">Agent</text>
+      <text :x="X0 + 18" :y="L.tools[0] + 42" class="lbl">Physics tools</text>
     </svg>
     <div class="aug-name">AUGUSTAS</div>
   </div>
@@ -76,7 +77,7 @@ const logDots = Array.from({ length: 48 }, (_, k) => k)
 .aug-svg { width: 92%; height: auto; overflow: visible; }
 .band { fill: rgba(91, 147, 255, 0.07); stroke: rgba(156, 196, 255, 0.55); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
 .band.b0 { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.7); }
-.lbl { fill: #fff; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
+.lbl { paint-order: stroke; stroke: #000206; stroke-width: 6px; fill: #fff; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
 .io { fill: #cfe2ff; font-size: 22px; }
 .gate { fill: #000206; stroke: #fff; stroke-width: 2.5; }
 .gate-pulse { fill: none; stroke: #9cc4ff; stroke-width: 1.5; }

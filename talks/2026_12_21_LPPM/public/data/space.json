@@ -61,8 +61,8 @@
           "radius": 3.8,
           "tilt": 26,
           "roll": -8,
-          "lon": 58,
-          "spin": 1.6,
+          "lon": 40,
+          "spin": 0.7,
           "spacing": 0.12,
           "size": 0.5,
           "color": "#9cc4ff",
@@ -72,9 +72,9 @@
           "delay": 1.5,
           "land": 0.3,
           "outline": "data/lithuania-lonlat.json",
-          "outlineGain": 1.8,
-          "outlineSpacing": 0.03,
-          "focusLon": 62,
+          "outlineGain": 0.8,
+          "outlineSpacing": 0.09,
+          "focusLon": 60,
           "from": [
             25.28,
             54.69
@@ -85,7 +85,7 @@
                 136.91,
                 35.18
               ],
-              "lift": 0.22,
+              "lift": 0.2,
               "delay": 0
             },
             {
@@ -93,7 +93,7 @@
                 4.35,
                 50.85
               ],
-              "lift": 0.1,
+              "lift": 0.08,
               "delay": 0.6
             },
             {
@@ -101,7 +101,7 @@
                 4.35,
                 50.85
               ],
-              "lift": 0.2,
+              "lift": 0.15,
               "dash": true,
               "delay": 1.2
             },
@@ -110,11 +110,13 @@
                 4.35,
                 50.85
               ],
-              "lift": 0.3,
+              "lift": 0.22,
               "dash": true,
               "delay": 1.6
             }
-          ]
+          ],
+          "vilGlow": 0.0,
+          "instAlpha": 0.6
         }
       ]
     },

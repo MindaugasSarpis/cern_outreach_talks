@@ -89,7 +89,8 @@ Sources: T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112
 
 ---
 clicks: 3
-space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb; the globe stays formed for the projects
+space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
+steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles); slide 5 forms it again
 ---
 
 <!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
@@ -114,15 +115,15 @@ space:
   ambient: 0
   path:
     - [0, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
-    - [3, { at: globe, dist: 9.4, yaw: 0, pitch: 8 }]
-    - [60, { at: globe, dist: 9.2, yaw: 0, pitch: 8 }]
+    - [3, { at: [200, 0.9, 0], dist: 9.6, yaw: 0, pitch: 8 }]   # the globe a little low in the frame: the arcs' tops stay in it
+    - [60, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]
 steps: { globe: 2 }
 ---
 
 <!-- The projects on the globe (the owner, 8 Dec: "some slide (but figurative) on projects, MSCA, LMT, 2xERC proposals"): the turn stops with Lithuania and Japan in view, and arcs of light leave Vilnius: to Japan (Penta-Charm, LMT and JSPS, with the theorists in Japan), to Brussels (MSCA: PHANTOM, a postdoctoral fellowship at VU), and two dashed arcs to Brussels (two ERC proposals, pending). Names only; no money on screen. -->
-<div class="proj-name" style="left: 640px; top: 150px">Penta-Charm<small>LMT · JSPS</small></div>
-<div class="proj-name" style="left: 120px; top: 120px">MSCA<small>PHANTOM</small></div>
-<div class="proj-name" style="left: 120px; top: 300px">ERC<small>proposals</small></div>
+<div class="proj-name" style="left: 775px; top: 195px">Penta-Charm<small>LMT · JSPS</small></div>
+<div class="proj-name" style="left: 178px; top: 184px">MSCA<small>PHANTOM</small></div>
+<div class="proj-name" style="left: 233px; top: 86px">ERC<small>proposals</small></div>
 
 <!-- facts: lhcb-vilnius-phantom-msca -->
 
@@ -135,7 +136,8 @@ Sources: CORDIS, project 101244743 (PHANTOM, HORIZON-TMA-MSCA-PF-EF, host Vilnia
 
 ---
 onscreen: words          # the owner, 8 Dec: "something cool schematic on AUGUSTAS erc diagram"; the layer names, the input and the output
-space: { at: globe, dist: 9.2, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+steps: { globe: 0 }
 ---
 
 <AugustasFlow />
@@ -150,7 +152,8 @@ Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026).
 ---
 clicks: 3
 onscreen: words          # one word per direction (the owner, 8 Dec: "physics directions")
-space: { at: globe, dist: 9.2, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+steps: { globe: 0 }
 ---
 
 <!-- The group's three directions on the honeycomb (LDFK's directions slide): at each click the people of one direction come forward and the rest fade; one word each. -->
@@ -249,7 +252,7 @@ steps: { lis: 1, pulse: 1 }
 
 <!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
-<div class="world-name" style="left: 640px; top: 396px">LIS</div>
+<div class="world-name" style="left: 640px; top: 410px">LIS</div>
 
 <!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
