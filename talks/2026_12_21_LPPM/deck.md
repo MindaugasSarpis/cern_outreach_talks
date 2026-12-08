@@ -27,7 +27,7 @@ info: |
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
-duration: 15min
+duration: 17min          # the slot is 15 min with questions; the owner accepts the overrun with the LHCb Week slides and LRT clips (8 Dec: timing "No problem")
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
