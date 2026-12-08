@@ -324,7 +324,7 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   re-cut after the visual review (e410d52) and published with `--only` (`act2_atoms_voyage.mp4`,
   `act3_way_in_vac.mp4`; the old assets stay). Not deployed: the live deck is still 20ed6dd (41 slides, rc.7).
   A throttled walk of a release-first build (20 Mbit/s, Chromium d3d12, 12 s a slide, 25 s a clip slide) was
-  stopped at the pause on slide 33: no stall and 60 fps on slides 1-33 (one `waiting` of 0 ms on slide 21).
+  stopped at the pause on slide 31: no stall and 60 fps on slides 1-31 (one `waiting` of 0 ms on slide 21).
   Next steps, in order: (1) the walks again, each as its own command: 20 Mbit/s, 12 Mbit/s, and 12 Mbit/s with
   2.5 s presses through the clip slides (Home: rc.8 sets the next clip back to preload=metadata when a clip
   slide arrives with under 12 s buffered, which stalled a clip-heavy deck on fast presses; report what this
