@@ -70,14 +70,14 @@ space:
   path:
     - [0.6, { at: [-3.4, 0, 0], dist: 11, yaw: 0, pitch: 2 }]   # the cover's pose, held while the page goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
-    - [6, { at: globe, dist: 10.6, yaw: 0, pitch: 0 }]          # in to the globe as it forms, Europe at its middle (closer than MasterTalk's 13: the review, 7 Dec)
-    - [60, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
+    - [6, { at: [200, 1.5, 0], dist: 7.6, yaw: 0, pitch: 0 }]   # (the owner, 8 Dec: "focus on europe - earth spanning the frame") the target lifted to Europe's latitude on the tilted globe, close: the Earth fills the frame
+    - [60, { at: [200, 1.5, 0], dist: 7.2, yaw: 2, pitch: 1 }]
 steps: { pq: 0, globe: 1 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the globe turns slowly, Lithuania crossing the middle (the owner, 8 Dec). No numbers on screen. -->
+<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen. -->
 <BlackDip />
 
 <!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute -->
