@@ -319,6 +319,28 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   on the release are the old numbering: re-record the whole deck), the venue zip. Commits 9d38478, d98d0a0, 8b4e578
   and the last one; undo any group from the commit before it.
 
+- 8 Dec, PAUSED by the owner (through Home). State: 36 slides, 83.2 min; lint 0/0, `pnpm talk check` ok on
+  v1.0.0-rc.8 (pinned in 6686fe2; the lock's 2705aa12 stage line restored from HEAD by hand); the two new clips
+  re-cut after the visual review (e410d52) and published with `--only` (`act2_atoms_voyage.mp4`,
+  `act3_way_in_vac.mp4`; the old assets stay). Not deployed: the live deck is still 20ed6dd (41 slides, rc.7).
+  A throttled walk of a release-first build (20 Mbit/s, Chromium d3d12, 12 s a slide, 25 s a clip slide) was
+  stopped at the pause on slide 33: no stall and 60 fps on slides 1-33 (one `waiting` of 0 ms on slide 21).
+  Next steps, in order: (1) the walks again, each as its own command: 20 Mbit/s, 12 Mbit/s, and 12 Mbit/s with
+  2.5 s presses through the clip slides (Home: rc.8 sets the next clip back to preload=metadata when a clip
+  slide arrives with under 12 s buffered, which stalled a clip-heavy deck on fast presses; report what this
+  deck does); the script was /tmp/mtdbg/walkall.mjs (not kept: CDP Network.emulateNetworkConditions, `waiting`
+  events and frame times per slide); (2) `pnpm talk record mastertalk --plates` (the 31 plates on the release
+  are the old numbering), publish them with `--only`; (3) `pnpm venue`, walk and upload the zip,
+  `videos/venue.json`; (4) `pnpm talk ready mastertalk`; (5) push, then ask Home for main only after the owner
+  has chosen. Open for the owner: rc.8 now or wait for rc.9 (the fast-press stall, a start-up buffer, the
+  stage's data and later pictures at boot); whether CERN's atoms animation (slide 7) is graded from its
+  mid-grey ground toward black, and its flash at 80-81 s limited (left as CERN's; a faint trace of the
+  scale-bar fill can show at the bottom edge during that flash); the questions of decisions 81-101 (the globe
+  hanging over the map, the inventions' leaning pictures, the web's brightness, the 1 EB slide's clock,
+  slide 17's single click); his SpaceEngine Pillars capture (decision 80). Not re-reviewed after the second fix
+  round: the clips' frames and slides 11, 12, 17, 19, 22, 23, 25, 31, 32 were checked by the agents that
+  changed them, not by an independent pass.
+
 ## Arc
 
 Acts 1 and 2 as one flow, slide by slide, with the clips, the music and its measured points: `notes/storyboard-v2.md` (4 Dec; `notes/act1.md` is the superseded 3 Dec plan); the six acts are in the design spec
