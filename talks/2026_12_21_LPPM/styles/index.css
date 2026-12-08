@@ -25,3 +25,12 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 /* slide 13: the credits, plain and quiet, on their own slide */
 .credits-page { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding-left: 0.5rem; }
 .credits-page p { margin: 0; font-size: 0.85rem; line-height: 1.35; color: rgba(207, 226, 255, 0.8); }
+/* LHCb Week's programme and media slides (from LDFK's, 8 Dec) */
+.lw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.1rem; max-width: 640px; margin: 1.6rem auto 0; }
+.lw-grid figure, .lw-media figure { margin: 0; }
+.lw-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
+.lw-grid figcaption, .lw-media figcaption { margin-top: 0.3rem; font-size: 1rem; color: #fff; text-transform: none; }
+.lw-line { max-width: 640px; margin: 0.9rem auto 0; font-size: 1.05rem; color: #cfe2ff; text-transform: none; letter-spacing: 0.02em; }
+.lw-media { height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; padding: 0 2.5rem; }
+.lw-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: 4px; display: block; }
+.lw-outlets { display: flex; flex-direction: column; gap: 0.45rem; font-size: 1.25rem; color: #fff; text-transform: none; }

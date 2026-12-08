@@ -223,6 +223,13 @@ The owner's decisions, dated, newest last.
 - 2026-12-07, the owner: the cover is "some generic title with my name, maybe a pentaquark". The
   session's wording: "LHCb in Lithuania", "Mindaugas Šarpis, Vilnius University", over
   MasterTalk's pentaquark in grains. Undo: the cover's text in `deck.md`.
+- 2026-12-08, the owner: "Need more info about LHCb week. Cultural programme, media coverage", then
+  "Can take fron ldfk". Two slides after the aftermovie on a black world: LDFK's stills (President's
+  greeting, AI Factory panel, Old Campus reception, gala dinner) with the rest of the social programme
+  as names (skrabalai, Vilnius tour, Trakai, Molėtai Observatory); the trolleybus and the outlets'
+  names. LDFK's counts (52 mentions, 11.9 M) left off: no number on screen. LDFK's two LRT clips
+  (Labas rytas, Panorama; Lithuanian audio) not added: offered. Facts lhcb-week-vilnius-social,
+  lhcb-week-vilnius-media. About +0.9 min (now about 14.7 min timed against 15 with questions).
 
 ## Verify
 

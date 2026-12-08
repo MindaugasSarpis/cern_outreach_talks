@@ -71,6 +71,57 @@ Sources: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources.
 -->
 
 ---
+onscreen: words          # (the owner, 8 Dec: "Need more info about LHCb week. Cultural programme, media coverage", "Can take fron ldfk") LDFK's programme slide, its stills, a name each
+space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black, as under the aftermovie
+steps: { pq: 0 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The week beyond the sessions: four stills from the aftermovie (as LDFK's programme slide), a name under each; the rest of the social programme as names on one line. No dates, no numbers. -->
+<div class="lw-grid">
+  <figure><img src="/figures/lw_president.jpg" alt="The President's video greeting on the screens at the opening"><figcaption>President's greeting</figcaption></figure>
+  <figure><img src="/figures/lw_panel.jpg" alt="The opening panel on stage"><figcaption>AI Factory panel</figcaption></figure>
+  <figure><img src="/figures/lw_mapping.jpg" alt="A laser projection on Vilnius University's Old Campus at the reception"><figcaption>Old Campus reception</figcaption></figure>
+  <figure><img src="/figures/lw_gala.jpg" alt="On stage at the gala dinner"><figcaption>Gala dinner</figcaption></figure>
+</div>
+<div class="lw-line">skrabalai · Vilnius tour · Trakai · Molėtai Observatory</div>
+
+<!-- facts: lhcb-week-vilnius-programme, lhcb-week-vilnius-social -->
+
+<!--
+Picture: stills from the aftermovie (Nebula Moments), as LDFK's programme slide used them. Opening at the VU Life Sciences Centre on 14 Sep: President Nausėda, the patron, greeted by video; a skrabalai concert; the panel on Lithuania's AI Factory with CERN's Director for Research and Computing and LHCb's spokesperson. Reception at VU Old Campus (14 Sep), a guided walk from the Cathedral bell tower (15 Sep), excursions to Trakai castle or the Molėtai Observatory and the Museum of Ethnocosmology (16 Sep), gala dinner at Samsung Experience Center (17 Sep).
+Sources: lhcb-week-vilnius-programme (Indico), lhcb-week-vilnius-social (Freiburg group's report; LRT.lt, 14 Sep 2026).
+
+(~0.5 min)
+-->
+
+---
+onscreen: words          # outlets' names; LDFK's media slide without its numbers (no number on screen, the owner, 7 Dec)
+space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }
+steps: { pq: 0 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The week in the media: the LHCb Week trolleybus large, the outlets that covered it as names. -->
+<div class="lw-media">
+  <figure><img src="/figures/lw_trolleybus.jpg" alt="A Vilnius trolleybus wrapped for LHCb Week with the CERN logo"><figcaption>Trolleybus</figcaption></figure>
+  <div class="lw-outlets">
+    <span>LRT Panorama</span><span>LRT Labas rytas, Lietuva</span><span>LRT Radio</span><span>LRT.lt</span><span>Delfi</span><span>15min</span><span>Lrytas</span><span>TV3</span><span>BNS</span><span>ELTA</span>
+  </div>
+</div>
+
+<!-- facts: lhcb-week-vilnius-media, lhcb-week-vilnius -->
+
+<!--
+Picture: a VVT trolleybus in the LHCb Week livery, on Vilnius streets from 7 Sep (a frame from VU's communication video, 17 Sep 2026; as on LDFK's slide). Outlets from the event's communication report (VU, 2026) and the public articles: LRT Panorama and Labas rytas, Lietuva (14 Sep, both with Tim Gershon), LRT radio news, LRT.lt (the 14 Sep report and the 17 Sep interview with Gautier Hamel de Monchenault), Delfi diena, 15min, Lrytas, TV3, BNS, ELTA (via Respublika.lt). Most items on the opening day; LRT and Delfi most often. The report's counts (52 mentions, 10–17 Sep) are not on screen.
+Sources: lhcb-week-vilnius-media; LDFK's media slide (the communication report, 2026).
+
+(~0.4 min)
+-->
+
+---
 space:
   sway: 0
   dim: 0
