@@ -8,7 +8,9 @@
   screen: numbers with their unit or a word naming them, and a name of a word
   or two for a thing shown (an invention); fewest words. Licence credits: tiny
   print on the last slide (none for CERN's). White or light blue, never gold.
-  Notes stay.
+  Notes stay, but no work on spoken scripts (2026-10-24). The story and
+  its words are the owner's: ask him; no slogans. No dust or pixel joins,
+  a zoom stays one move, 3D is flown through (2026-12-04).
 - One worktree per talk, made with `pnpm talk new <YYYY_MM_DD_Name>` or
   `pnpm talk open <name>`. The main checkout stays on `main`: never switch
   its branch or build a talk in it.
@@ -183,7 +185,7 @@ New talks use **`slidev-addon-stage`** (`$SLIDEV_VIDEOS_DIR/packages/stage`,
 its README is the reference): `addons: [slidev-addon-videos,
 slidev-addon-stage]` and a `stage:` headmatter block, no `global-*.vue`.
 Slides steer the camera with `space: { at, dist, yaw, pitch, dim }`; clips
-arrive as dust (`videos.transition: dust`; `pnpm videos:frames`, committed).
+join on a last frame, a cut or a fade, never `videos.transition: dust`.
 Talk-owned builders register from `setup/main.ts` (`registerBuilder`), and
 `pnpm talk check` hands their types to `stage:check`. In full: `docs/authoring.md`.
 
