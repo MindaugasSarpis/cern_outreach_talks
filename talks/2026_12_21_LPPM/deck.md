@@ -31,7 +31,7 @@ duration: 15min
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detailed pentaquark, large in the right half; the camera comes in from afar as it gathers, then drifts round it; the station's dust streams in and is shoved out every 6 s
   sway: 4
   dim: 0
@@ -190,17 +190,46 @@ Sources: lhcb-vilnius-work; LDFK's directions slide.
 -->
 
 ---
+onscreen: words          # the project's name (the owner, 8 Dec: "Something on the physics results, show these 3 pentaquark types with Japanese project"); the three names are labels in the world
+space:
+  sway: 2
+  dim: 0
+  ambient: 0
+  path:
+    - [0.6, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]   # held under the black
+    - [1.5, { at: [800, -0.2, 0], dist: 24, yaw: -10, pitch: 34 }]
+    - [7, { at: [800, -1.3, 0], dist: 21.5, yaw: 0, pitch: 28 }]   # MasterTalk's pose, a little further and lower: the nearest label stays in the frame
+    - [80, { at: [800, -1.3, 0], dist: 20.5, yaw: 8, pitch: 26 }]
+steps: { inside: 1 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The physics: what is inside LHCb's pentaquarks? Three pictures, each alive in grains (Tokyo's forms): a molecule (a charmed baryon and an anti-charmed meson circling, exchanging grains), a compact state (five quarks in one skin), hadroquarkonium (the c c̄ pair in a small skin inside the light quarks' cloud). Telling them apart is the Lithuania–Japan project Penta-Charm's question: the group's measurements against the Japanese theorists' models. -->
+<BlackDip />
+<div class="proj-name" style="left: 40px; top: 34px">Penta-Charm<small>Lithuania · Japan</small></div>
+
+<!-- facts: pc-molecule-deuteron-like, pc-hadrocharmonium-picture, lhcb-pentaquark-2019 -->
+
+<!--
+Picture: three pictures of a pentaquark's inside, named in the world: molecule, compact, hadroquarkonium. The group's searches (pentaquarks in open-charm channels, the ECC method for lost neutral particles, two Run 2 papers, two Run 3 analyses) test them with the theorists in Japan (Penta-Charm, LMT and JSPS, 2026–2028; the workshop in Nagoya, November 2026).
+Sources: pc-molecule-deuteron-like (PDG's pentaquark review), pc-hadrocharmonium-picture (Dubynskiy and Voloshin), lhcb-pentaquark-2019; LDFK's directions and projects slides (the owner, 1 Dec 2026).
+
+(~1 min)
+-->
+
+---
 space:
   sway: 0
   dim: 0
   ambient: 0
   hum: false
   path:   # (8 Dec, the owner: "magnet is not visible ... reimagine") from the black to LHCb side on, centred on the magnet, the whole detector in frame
-    - [0.6, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]
+    - [0.6, { at: [800, -1.3, 0], dist: 20.5, yaw: 8, pitch: 26 }]
     - [1.5, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
     - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
     - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
-steps: { globe: 0, det: 1 }
+steps: { globe: 0, det: 1, inside: 0 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />

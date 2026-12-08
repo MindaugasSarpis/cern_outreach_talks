@@ -357,6 +357,96 @@
           "every": 1.6
         }
       ]
+    },
+    {
+      "id": "results",
+      "pos": [
+        800,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          0,
+          -0.2,
+          0
+        ],
+        "dist": 18.5,
+        "yaw": 0,
+        "pitch": 28,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "interior",
+          "name": "inside",
+          "kind": "molecule",
+          "pos": [
+            -5.8,
+            0,
+            -3.4
+          ]
+        },
+        {
+          "type": "interior",
+          "name": "inside",
+          "kind": "compact",
+          "pos": [
+            0,
+            0,
+            6.7
+          ]
+        },
+        {
+          "type": "interior",
+          "name": "inside",
+          "kind": "hadroquarkonium",
+          "pos": [
+            5.8,
+            0,
+            -3.4
+          ]
+        },
+        {
+          "type": "label",
+          "text": "molecule",
+          "pos": [
+            -5.8,
+            -2.9,
+            -3.4
+          ],
+          "height": 0.85,
+          "color": "#cfeaff",
+          "upper": false,
+          "tracking": 0.06
+        },
+        {
+          "type": "label",
+          "text": "compact",
+          "pos": [
+            0,
+            -2.9,
+            6.7
+          ],
+          "height": 0.85,
+          "color": "#cfeaff",
+          "upper": false,
+          "tracking": 0.06
+        },
+        {
+          "type": "label",
+          "text": "hadroquarkonium",
+          "pos": [
+            5.8,
+            -2.9,
+            -3.4
+          ],
+          "height": 0.85,
+          "color": "#cfeaff",
+          "upper": false,
+          "tracking": 0.06
+        }
+      ]
     }
   ]
 }

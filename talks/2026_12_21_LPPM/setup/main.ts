@@ -11,6 +11,8 @@ import { installKGrains } from './kgrains.js'
 import { installPentaquark } from './pentaquark.js'
 // the cover's pentaquark (8 Dec): Tokyo's detailed colour-charge one, MasterTalk's copy on the kit's bus
 import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
+// the three pictures of a pentaquark's inside (Tokyo's, MasterTalk's copy): the results slide
+import { installInteriors } from './interiors.js'
 import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
 // LPPM's own: `lis-pulse`, the light injection system's packets along its fibre (slide 8)
@@ -38,6 +40,7 @@ export default ({ app }) => {
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installPentaquarkCC(registerBuilder)
+  installInteriors(registerBuilder)
   installGlobe(registerBuilder)
   installLisPulse(registerBuilder)
   installIDetector(registerBuilder)
