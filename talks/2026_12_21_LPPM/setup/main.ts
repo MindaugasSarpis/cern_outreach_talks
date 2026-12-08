@@ -16,6 +16,9 @@ import { installLisPulse } from './lispulse.js'
 // Lifted from LDFK (slide 9, the owner: "the hex interactive one from ldfk"): the group's honeycomb
 import HexTile from './HexTile.vue'
 import HexTeam from './HexTeam.vue'
+// LPPM's own: the AUGUSTAS schematic (slide 6); lifted from LDFK: <AtClipEnd> (slide 12's "Thank you")
+import AugustasFlow from './AugustasFlow.vue'
+import AtClipEnd from './AtClipEnd.vue'
 
 export default ({ app }) => {
   installKGrains(registerBuilder)
@@ -25,4 +28,6 @@ export default ({ app }) => {
   app.component('BlackDip', BlackDip)
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)
+  app.component('AugustasFlow', AugustasFlow)
+  app.component('AtClipEnd', AtClipEnd)
 }

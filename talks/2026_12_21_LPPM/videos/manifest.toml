@@ -36,6 +36,15 @@ Užsikrauk karjerai's cut of Innoday's lis_flag.mp4; the web copy is that talk's
 published it on videos-2026-12-00-ldfk; downloaded from there on 7 Dec 2026 and published here \
 unchanged."""
 
+[[videos]]
+name    = "lhcb_to_fcc2.mp4"
+profile = "remux"
+used_in = ["deck"]
+notes   = """\
+LHCb, a collision, the climb to the LHC and FCC rings: the middle of Licėjus' recorded close (LDFK's cut \
+of close2.mp4, 17,0 to 45,3 s, silent). LDFK's web copy from its release videos-2026-12-00-ldfk, \
+downloaded on 8 Dec 2026 and published here unchanged; LPPM's outlook, "Thank you" over its last frame."""
+
 # >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
 
 [[videos]]

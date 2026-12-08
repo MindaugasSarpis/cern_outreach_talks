@@ -1,4 +1,10 @@
-// Lifted 2026-12-07 from talks/2026_00_00_MasterTalk/setup/globe.js @ 9ea9c10, unchanged (LPPM: the talk's own copy; the original stays MasterTalk's).
+// Lifted 2026-12-07 from talks/2026_00_00_MasterTalk/setup/globe.js @ 9ea9c10 (LPPM: the talk's own copy; the original stays MasterTalk's).
+// LPPM additions, 8 Dec 2026 (the owner: "show the globe (with Lithuanian contour very bright) a bit more detailed than now and
+// rotating", then the projects): every change is marked "LPPM".
+//   outline?: 'data/lithuania-lonlat.json' (a lon/lat ring), outlineGain?: 1.6, outlineSpacing?: 0.04 (deg): kind 5, the ring bright;
+//   step 2: the spin eases to a stop at `focusLon` (deg, the centre's longitude) over 2.5 s and the `arcs` draw from `from`;
+//   arcs?: [{ to: [lon, lat], lift?: 0.16, dash?: false, delay?: 0 }], from?: [lon, lat] (Vilnius), arcGrains?: 700;
+//   back at step 1 the spin goes on from where it stopped.
 // MasterTalk Act 3, beat 3.5 (4 Dec 2026, notes/storyboard-v2.md): a globe of LHCb's institutes in grains, Vilnius lit last
 // and brightest. Copied from Innoday's setup/globe.js (talks/2026_10_23_Innoday, df30e62, 22 Oct 2026: "Photo -> globe of
 // institutes"; Tokyo's later copy adds a tour, a strand and a pentaquark, none needed here) with its data
@@ -58,7 +64,7 @@ const GLOBE_VERT = COMMON + /* glsl */ `
 attribute float aKind, aSeed, aStart, aW, aV;
 attribute vec3 aOff;
 uniform mat3 uRot;
-uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean;
+uniform float uR, uShow, uInstT, uFar, uSize, uCoast, uLand, uOcean, uOutline;   // LPPM: uOutline
 uniform vec3 uColor, uHot, uLit;
 varying vec3 vColor; varying float vAlpha;
 void hide() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; vColor = vec3(0.0); vAlpha = 0.0; }
@@ -70,7 +76,8 @@ void main() {
   float front = mix(0.07, 1.0, smoothstep(-0.18, 0.12, f));
   float k = aKind, a = 0.0, s = uSize;
   vec3 p = n * uR, col = uColor;
-  if (k < 0.5) { a = uCoast * uShow * front; p *= 1.003; }
+  if (k > 4.5) { a = uOutline * uShow * front; p *= 1.006; s *= 1.7; col = uLit; }   // LPPM: Lithuania's ring, bright
+  else if (k < 0.5) { a = uCoast * uShow * front; p *= 1.003; }
   else if (k < 1.5) { a = uLand * uShow * front * (0.6 + 0.8 * hash(aSeed * 3.0)); s *= 0.9; }
   else if (k < 2.5) {
     float rim = pow(1.0 - abs(f), 3.0);
@@ -130,6 +137,30 @@ void main() {
   vAlpha = r * tw * coverage(ps) * smoothstep(0.5, 2.0, -mv.z) * uFade * mix(1.0, uDense * (1.0 - 0.6 * aInst), k) * back;
 }`
 
+// LPPM: the projects' arcs from Vilnius, drawn on at step 2; a packet of light runs out along each
+const ARC_VERT = COMMON + /* glsl */ `
+attribute float aT, aSeed, aDelay, aArc;
+uniform mat3 uRot;
+uniform float uR, uArcT, uFar, uSize;
+uniform vec3 uLit;
+varying vec3 vColor; varying float vAlpha;
+void main() {
+  float e = clamp((uArcT - aDelay) / 1.4, 0.0, 1.0);
+  if (aT > e || uArcT < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; vColor = vec3(0.0); vAlpha = 0.0; return; }
+  vec3 p = uRot * position * uR;
+  vec3 c = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  float f = dot(normalize(uRot * position), normalize(cameraPosition - c));
+  float front = mix(0.15, 1.0, smoothstep(-0.25, 0.1, f));
+  float head = fract(uTime * 0.3 + aArc * 0.37);
+  float pk = exp(-pow((aT - head) / 0.035, 2.0));
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float ps = uView * uSize * (1.0 + 0.6 * pk) * (72.0 / max(-mv.z, 0.1));
+  gl_PointSize = pointSize(ps, 14.0);
+  vColor = uLit;
+  vAlpha = (0.55 + 0.9 * pk) * front * uFar * coverage(ps) * smoothstep(1.5, 4.0, -mv.z);
+}`
+
 function buildGlobe(o, ctx) {
   const g = new Group()
   const P = o.pos || [0, 0, 0]
@@ -144,12 +175,13 @@ function buildGlobe(o, ctx) {
     vertexShader: GLOBE_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
     uniforms: {
       ...common, uShow: { value: 1 }, uInstT: { value: 1e4 }, uFar: { value: 1 }, uSize: { value: o.size ?? 0.5 },
-      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 },
+      uCoast: { value: o.coast ?? 1.0 }, uLand: { value: o.land ?? 0.24 }, uOcean: { value: o.ocean ?? 0.06 }, uOutline: { value: o.outlineGain ?? 1.6 },
       uColor: { value: new Vector3(...color) }, uHot: { value: new Vector3(...hot) }, uLit: { value: new Vector3(...litc) },
     },
   })
   const u = mat.uniforms
   let pts = null, photo = null, alive = true, loaded = false, data = null, targets = null, inst = []
+  let arcs = null, arcMat = null, mode = 1, cNow = null, fFrom = 0, fT = 0, arcT0 = null   // LPPM
   let resolveReady
   const ready = new Promise((r) => { resolveReady = r })
 
@@ -162,8 +194,11 @@ function buildGlobe(o, ctx) {
     return out.setFromMatrix4(m4)
   }
 
+  let outline = null   // LPPM
+  const asset = (src) => ctx.asset('/' + String(src).replace(/^\//, ''))
+  const outlineReady = o.outline ? fetch(asset(o.outline)).then((r) => r.json()).then((d) => { outline = d.ring }).catch((e) => console.warn('stage: globe outline failed', e)) : Promise.resolve()
   const offLatch = ((go) => { go(); return () => {} })(() => {
-    fetch(ctx.asset('/' + String(o.src || 'data/globe.json').replace(/^\//, '')))
+    outlineReady.then(() => fetch(asset(o.src || 'data/globe.json')))
       .then((r) => { if (!r.ok) throw new Error(r.status + ' ' + o.src); return r.json() })
       .then((d) => {
         if (!alive) return
@@ -215,6 +250,20 @@ function buildGlobe(o, ctx) {
           }
           push(p.d, 4, p.start, p.n, p.v)
         }
+        // LPPM: Lithuania's ring, grains every `outlineSpacing` degrees of arc (kind 5)
+        if (outline) {
+          const r = outline, osp = o.outlineSpacing ?? 0.04
+          for (let i = 2; i <= r.length; i += 2) {
+            const j = i % r.length
+            const a = dir(r[i - 2], r[i - 1]), b = dir(r[j], r[j + 1])
+            const ang = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) / D2R
+            const n = Math.max(1, Math.round(ang / osp))
+            for (let k = 0; k < n; k++) {
+              const t = k / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+              const L = Math.hypot(...q); push([q[0] / L, q[1] / L, q[2] / L], 5)
+            }
+          }
+        }
         const geo = new BufferGeometry()
         const F = (a) => new Float32Array(a)
         geo.setAttribute('position', new BufferAttribute(F(out.pos), 3))
@@ -222,6 +271,33 @@ function buildGlobe(o, ctx) {
         pts = new Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 10
         pts.onBeforeRender = (r) => { u.uView.value = viewScale(r) }
         g.add(pts)
+        // LPPM: the arcs (great circles from `from`, lifted toward their middle; a dashed arc skips every other stretch)
+        if (o.arcs?.length) {
+          const A = dir(...(o.from || [25.28, 54.69])), N = o.arcGrains ?? 700
+          const ap = [], at = [], as = [], ad = [], ai = []
+          o.arcs.forEach((arc, idx) => {
+            const B = dir(...arc.to), om = Math.acos(Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])), so = Math.sin(om) || 1
+            for (let k = 0; k < N; k++) {
+              const t = k / (N - 1)
+              if (arc.dash && Math.floor(t * 24) % 2 === 1) continue
+              const wa = Math.sin((1 - t) * om) / so, wb = Math.sin(t * om) / so
+              const q = [A[0] * wa + B[0] * wb, A[1] * wa + B[1] * wb, A[2] * wa + B[2] * wb]
+              const h = 1.006 + (arc.lift ?? 0.16) * Math.sin(Math.PI * t), j = 0.004
+              ap.push(q[0] * h + (Math.random() - 0.5) * j, q[1] * h + (Math.random() - 0.5) * j, q[2] * h + (Math.random() - 0.5) * j)
+              at.push(t); as.push(Math.random()); ad.push(arc.delay ?? idx * 0.5); ai.push(idx)
+            }
+          })
+          const ag = new BufferGeometry()
+          ag.setAttribute('position', new BufferAttribute(new Float32Array(ap), 3))
+          for (const [k, a] of [['aT', at], ['aSeed', as], ['aDelay', ad], ['aArc', ai]]) ag.setAttribute(k, new BufferAttribute(new Float32Array(a), 1))
+          arcMat = new ShaderMaterial({
+            vertexShader: ARC_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
+            uniforms: { ...common, uArcT: { value: -1 }, uFar: u.uFar, uSize: { value: o.arcSize ?? 0.55 }, uLit: { value: new Vector3(...litc) } },
+          })
+          arcs = new Points(ag, arcMat); arcs.frustumCulled = false; arcs.renderOrder = 12
+          arcs.onBeforeRender = (r) => { u.uView.value = viewScale(r) }
+          g.add(arcs)
+        }
         loaded = true
         resolveReady(true)
       })
@@ -325,7 +401,17 @@ function buildGlobe(o, ctx) {
       }
       g.visible = shown
       if (startReq) { startReq = false; t0 = t - skip; tRef = t0 + T.hold + T.globe + 1.2 }
-      rotAt(lon0 - spin * (t - tRef), uRot.value)
+      // LPPM: step 2 eases the turn to a stop at `focusLon` and draws the arcs; back at step 1 the spin goes on
+      if (steps.step >= 2 && o.focusLon != null) {
+        if (mode !== 2) { mode = 2; fFrom = cNow ?? lon0; fT = t; arcT0 = t + 1.2 }
+        const d = ((o.focusLon - fFrom + 540) % 360) - 180, x = Math.min(1, (t - fT) / 2.5), e = x * x * (3 - 2 * x)
+        cNow = fFrom + d * e
+      } else {
+        if (mode === 2) { mode = 1; arcT0 = null; if (spin) tRef = t - (lon0 - cNow) / spin }
+        cNow = lon0 - spin * (t - tRef)
+      }
+      rotAt(cNow, uRot.value)
+      if (arcMat) { arcMat.uniforms.uArcT.value = arcT0 == null ? -1 : t - arcT0; arcMat.uniforms.uTime.value = t; arcs.visible = arcT0 != null }
       if (cam) { g.getWorldPosition(wp); const dd = wp.distanceTo(cam); u.uFar.value = 1 - Math.min(1, Math.max(0, (dd - 40) / 25)) }
       if (pts) pts.visible = u.uFar.value > 0.002
       if (!done && t0 != null) {

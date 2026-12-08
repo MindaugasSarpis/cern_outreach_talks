@@ -75,7 +75,7 @@ space:
 steps: { pq: 0, globe: 1 }
 ---
 
-<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains, the institutes' cities lighting one after another, Vilnius last and brightest (lifted from MasterTalk's globe of institutes, Innoday's builder). MasterTalk's member count is not shown (no numbers on screen). -->
+<!-- From the aftermovie's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the globe turns slowly, Lithuania crossing the middle (the owner, 8 Dec). No numbers on screen. -->
 <BlackDip />
 
 <!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute -->
@@ -84,7 +84,88 @@ steps: { pq: 0, globe: 1 }
 Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the last and brightest; coastlines and land from Natural Earth.
 Sources: T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112 institutes, 28 countries); the LHCb Collaboration Board, 2 Sept 2024 (Vilnius University accepted); LHCb's report to the RRB, April 2025.
 
+(~1 min)
+-->
+
+---
+clicks: 3
+space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb; the globe stays formed for the projects
+---
+
+<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
+<div class="team-lppm">
+  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="130" />
+</div>
+
+<!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
+
+<!--
+Picture: the LHCb Vilnius group as LDFK's honeycomb (setup/team.ts: who, the year each joined, the alumni); portraits from the group's photo folder, re-cut 1 Dec 2026.
+Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (mostly students; 13 VU summer students at CERN in 2026), lhcb-vilnius-racz (the first VU doctoral student on LHCb), lhcb-vilnius-work (data flow, simulation, detector work, analysis).
+
 (~1.5 min)
+-->
+
+---
+onscreen: words          # the projects' names (the owner, 8 Dec: "projects, MSCA, LMT, 2xERC proposals")
+space:
+  sway: 0
+  dim: 0
+  ambient: 0
+  path:
+    - [0, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
+    - [3, { at: globe, dist: 9.4, yaw: 0, pitch: 8 }]
+    - [60, { at: globe, dist: 9.2, yaw: 0, pitch: 8 }]
+steps: { globe: 2 }
+---
+
+<!-- The projects on the globe (the owner, 8 Dec: "some slide (but figurative) on projects, MSCA, LMT, 2xERC proposals"): the turn stops with Lithuania and Japan in view, and arcs of light leave Vilnius: to Japan (Penta-Charm, LMT and JSPS, with the theorists in Japan), to Brussels (MSCA: PHANTOM, a postdoctoral fellowship at VU), and two dashed arcs to Brussels (two ERC proposals, pending). Names only; no money on screen. -->
+<div class="proj-name" style="left: 640px; top: 150px">Penta-Charm<small>LMT · JSPS</small></div>
+<div class="proj-name" style="left: 120px; top: 120px">MSCA<small>PHANTOM</small></div>
+<div class="proj-name" style="left: 120px; top: 300px">ERC<small>proposals</small></div>
+
+<!-- facts: lhcb-vilnius-phantom-msca -->
+
+<!--
+Picture: the globe stops with Lithuania and Japan in view; arcs from Vilnius to Japan (Penta-Charm: the LMT and JSPS bilateral project, 2026–2028, with theorists in Japan), to Brussels (PHANTOM, an MSCA Postdoctoral Fellowship at Vilnius University, 2025–2027), and two dashed arcs (two ERC proposals, submitted in 2026, decisions pending).
+Sources: CORDIS, project 101244743 (PHANTOM, HORIZON-TMA-MSCA-PF-EF, host Vilniaus universitetas, 1 Aug 2025 – 31 Jul 2027); LDFK's projects slide (Penta-Charm, ERC proposals: the owner's words, 1 Dec 2026).
+
+(~1.2 min)
+-->
+
+---
+onscreen: words          # the owner, 8 Dec: "something cool schematic on AUGUSTAS erc diagram"; the layer names, the input and the output
+space: { at: globe, dist: 9.2, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+---
+
+<AugustasFlow />
+
+<!--
+Picture: the owner's ERC Starting Grant proposal AUGUSTAS (Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches, 60 months, Vilnius University) as a moving schematic: deterministic physics tools at the bottom (datasets, calibration, the amplitude-model generator with GPU fits, anomaly statistics; no physics computed by a language model), the agent in the middle (plans, calls the tools, verifies, documents), physicists on top releasing or routing back at four gates (analysis strategy, blind results, unblinding, publication); every action into an append-only provenance log. The programme: rediscover the known Pc states blind, then at least 20 unexplored channels.
+Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026).
+
+(~1 min)
+-->
+
+---
+clicks: 3
+onscreen: words          # one word per direction (the owner, 8 Dec: "physics directions")
+space: { at: globe, dist: 9.2, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
+---
+
+<!-- The group's three directions on the honeycomb (LDFK's directions slide): at each click the people of one direction come forward and the rest fade; one word each. -->
+<div class="team-lppm">
+  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="[null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
+</div>
+<div v-if="$clicks > 0" class="dir-name">{{ ['', 'Spectroscopy', 'Detectors', 'Data'][$clicks] }}</div>
+
+<!-- facts: lhcb-vilnius-work -->
+
+<!--
+Picture: the honeycomb of 2026; click 1, exotic hadron spectroscopy (pentaquarks in LHCb data, the ECC method for lost neutral particles, models with the theorists in Japan); click 2, detector technologies (the SciFi's light injection system, VELO work, fibre measurements); click 3, data and software (data flow, simulation, analysis preservation and open data). Who is in which: LDFK's directions slide (the owner, 1 Dec 2026).
+Sources: lhcb-vilnius-work; LDFK's directions slide.
+
+(~1.2 min)
 -->
 
 ---
@@ -111,7 +192,7 @@ steps: { globe: 0, det: 1 }
 Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoenix), coloured by sub-detector; the person is 1.83 m tall. MasterTalk's 100 m and 18.8 m are not shown (no numbers on screen).
 Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem.
 
-(~1.5 min)
+(~0.7 min)
 -->
 
 ---
@@ -136,20 +217,7 @@ steps: { det: 0, scifi: 1 }
 Picture: LHCb's geometry as grains, the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint.
 Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-vilnius-scifi-lis (the group's service task).
 
-(~1 min)
--->
-
----
-space: { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3, sway: 0, dim: 1, ambient: 0 }   # the world black under the photograph
-steps: { scifi: 0 }
----
-
-<img class="full-photo" data-full-bleed src="/figures/scifi.jpg" alt="A SciFi tracker frame lowered into the LHCb cavern, May 2021" />
-
-<!--
-Picture: a SciFi frame with its fibre-mat modules lowered into the LHCb cavern during installation, May 2021 (CERN-PHOTO-202105-062-12; CERN's, no credit line).
-
-(~0.5 min)
+(~0.7 min)
 -->
 
 ---
@@ -189,27 +257,30 @@ steps: { lis: 1, pulse: 1 }
 Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake/lis_module.py` in LDFK) as grains; white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
 Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
-(~1.5 min)
+(~1.2 min)
 -->
 
 ---
-clicks: 3
-space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
+onscreen: words          # the rings' names and "Thank you" (the owner, 8 Dec: "outlook and thankyou slide")
+space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black under the clip
 steps: { lis: 0, pulse: 0 }
 ---
 
-<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
-<div class="team-lppm">
-  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="130" />
-</div>
+<!-- The outlook (the owner, 8 Dec: "then outlook and thankyou slide"): LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
+<VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
+<AtClipEnd :lead="1.5">
+  <div class="ring-lbl" style="left: 53%; top: 15%">LHC</div>
+  <div class="ring-lbl" style="left: 80%; top: 42%">FCC</div>
+  <div class="thanks">Thank you</div>
+</AtClipEnd>
 
-<!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
+<!-- facts: cern-ls3-hllhc, cern-fcc-council-2025 -->
 
 <!--
-Picture: the LHCb Vilnius group as LDFK's honeycomb (setup/team.ts: who, the year each joined, the alumni); portraits from the group's photo folder, re-cut 1 Dec 2026.
-Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (mostly students; 13 VU summer students at CERN in 2026), lhcb-vilnius-racz (the first VU doctoral student on LHCb), lhcb-vilnius-work (data flow, simulation, detector work, analysis).
+Clip: LHCb, a collision, the climb out to the LHC's ring and the FCC's (28 s, silent; Licėjus' recorded close as LDFK cut it). The words come with its last frame: the two rings' names and "Thank you".
+Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision by 2028).
 
-(~2 min)
+(~0.8 min)
 -->
 
 ---
