@@ -1,7 +1,7 @@
 ---
 theme: ../../theme
 colorSchema: dark
-transition: fade
+transition: drift
 routerMode: hash
 aspectRatio: 16/9
 addons:
@@ -65,7 +65,7 @@ layout: default
 ---
 
 <!-- A glory around a shadow on cloud: what Wilson saw on Ben Nevis -->
-<div class="ph"><img src="/figures/glory-brocken-spectre.jpg" alt="" /></div>
+<PhotoSlide src="/figures/glory-brocken-spectre.jpg" />
 
 <!--
 (~2 min) Glories and coronae: light on cloud droplets.
@@ -74,9 +74,8 @@ layout: default
 ---
 
 <!-- The Ben Nevis summit observatory, where Wilson spent September 1894 -->
-<div class="ph"><img src="/figures/ben-nevis-observatory.jpg" alt="" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1894<span>Ben Nevis</span></div>
+<PhotoSlide src="/figures/ben-nevis-observatory.jpg" />
+<BigNumber value="1894" unit="Ben Nevis" at="tr" />
 
 <!-- facts: wilson-ben-nevis-1894 -->
 
@@ -87,29 +86,28 @@ Sources: https://www.nobelprize.org/uploads/2018/06/wilson-lecture.pdf
 
 ---
 
-<!-- C.T.R. Wilson's cloud chamber (Cavendish Laboratory); the free portraits are too small -->
-<div class="ph"><img src="/figures/wilson-cloud-chamber-apparatus.jpg" alt="Wilson's cloud chamber" /></div>
-<div class="veil br"></div>
-<div class="num br">1927<span>Nobel Prize</span></div>
-
-<!-- facts: wilson-nobel-1927 -->
-
-<!--
-(~3 min) The apparatus: a sudden expansion cools saturated air; droplets form on the ions a particle leaves. The prize was shared with Compton. The citation: "for his method of making the paths of electrically charged particles visible by condensation of vapour".
-Sources: https://www.nobelprize.org/prizes/physics/1927/summary/
--->
-
----
-
 <!-- One of Wilson's first track photographs -->
-<div class="ph contain neg"><img src="/figures/wilson-alpha-tracks-1912.png" alt="" /></div>
-<div class="num tr side">1911<span>first tracks</span></div>
+<PhotoSlide src="/figures/wilson-alpha-tracks-1912.png" fit="contain" tone="neg" />
+<BigNumber value="1911" unit="first tracks" at="side" />
 
 <!-- facts: wilson-cloud-chamber-1911 -->
 
 <!--
 (~2 min) Spring 1911, alpha tracks; the good photographs in winter 1911–12.
 Sources: https://www.nobelprize.org/uploads/2018/06/wilson-lecture.pdf
+-->
+
+---
+
+<!-- C.T.R. Wilson's cloud chamber (Cavendish Laboratory); the free portraits are too small -->
+<PhotoSlide src="/figures/wilson-cloud-chamber-apparatus.jpg" />
+<BigNumber value="1927" unit="Nobel Prize" at="br" />
+
+<!-- facts: wilson-nobel-1927 -->
+
+<!--
+(~3 min) The apparatus: a sudden expansion cools saturated air; droplets form on the ions a particle leaves. The prize was shared with Compton. The citation: "for his method of making the paths of electrically charged particles visible by condensation of vapour".
+Sources: https://www.nobelprize.org/prizes/physics/1927/summary/
 -->
 
 ---
@@ -124,8 +122,8 @@ Sources: https://www.nobelprize.org/uploads/2018/06/wilson-lecture.pdf
 ---
 
 <!-- Anderson's positron track, 1932 -->
-<div class="ph contain soft"><img src="/figures/anderson-positron-1932.jpg" alt="" /></div>
-<div class="num tr side">1932<span>antimatter</span></div>
+<PhotoSlide src="/figures/anderson-positron-1932.jpg" fit="contain" tone="soft" />
+<BigNumber value="1932" unit="antimatter" at="side" />
 
 <!-- facts: anderson-positron-1932 -->
 
@@ -137,7 +135,7 @@ Sources: https://www.nobelprize.org/prizes/physics/1936/anderson/facts/
 ---
 
 <!-- Gargamelle at CERN -->
-<div class="ph"><img src="/figures/gargamelle.jpg" alt="Gargamelle" /></div>
+<PhotoSlide src="/figures/gargamelle.jpg" />
 
 <!--
 (~2 min) Bubble chambers replaced cloud chambers: a superheated liquid boils along the track.
@@ -146,8 +144,8 @@ Sources: https://www.nobelprize.org/prizes/physics/1936/anderson/facts/
 ---
 
 <!-- Gargamelle: a neutral-current event -->
-<div class="ph contain"><img src="/figures/gargamelle-neutral-current-event.jpg" alt="" /></div>
-<div class="num tr">1973<span>neutral currents</span></div>
+<PhotoSlide src="/figures/gargamelle-neutral-current-event.jpg" fit="contain" />
+<BigNumber value="1973" unit="neutral currents" at="tr" />
 
 <!-- facts: gargamelle-neutral-currents-1973 -->
 
@@ -159,9 +157,8 @@ Sources: https://home.cern/science/experiments/gargamelle
 ---
 
 <!-- The Big European Bubble Chamber -->
-<div class="ph"><img src="/figures/bebc.jpg" alt="BEBC" /></div>
-<div class="veil tr strong"></div>
-<div class="num tr">6.3 million<span>photographs</span></div>
+<PhotoSlide src="/figures/bebc.jpg" />
+<BigNumber value="6.3 million" unit="photographs" at="tr" count />
 
 <!-- facts: bebc-cern -->
 
@@ -173,7 +170,7 @@ Sources: https://archives.web.cern.ch/CERN_archive/guide/experimental_physics/SP
 ---
 
 <!-- Scanners at projection tables, CERN 1962 -->
-<div class="ph"><img src="/figures/bubble-chamber-scanning.jpg" alt="" /></div>
+<PhotoSlide src="/figures/bubble-chamber-scanning.jpg" />
 
 <!--
 (~1 min) Scanning shifts of four hours in the dark; the record, 750 pictures in a shift.
@@ -194,7 +191,7 @@ Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/serie
 ---
 
 <!-- Today: silicon pixels. The new LHCb VELO going in, May 2022 -->
-<div class="ph"><img src="/figures/lhcb-velo-install-2022.jpg" alt="LHCb VELO" /></div>
+<PhotoSlide src="/figures/lhcb-velo-install-2022.jpg" />
 
 <!--
 (~2 min) From film to silicon: pixel detectors read every particle electronically, millions of times a second.
@@ -202,9 +199,14 @@ Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/serie
 
 ---
 
-<!-- Medipix and Timepix: pixel chips from the LHC detectors, counting single photons (over the VELO, dimmed) -->
-<div class="ph dim still"><img src="/figures/lhcb-velo-install-2022-b.jpg" alt="" /></div>
-<div class="nums"><div class="num">2006<span>Timepix</span></div><div class="num">30<span>licences</span></div></div>
+<!-- 3D: a Timepix chip, 256 x 256 pixels, lighting up as an alpha, an electron and a muon cross it: the cloud chamber's tracks, now in silicon -->
+<script setup>
+import TimepixFrame from './scenes/TimepixFrame.vue'
+</script>
+
+<TimepixFrame fallback="/figures/lhcb-velo-install-2022-b.jpg" />
+<BigNumber value="2006" unit="Timepix" at="tl" />
+<BigNumber value="30" unit="licences" at="br" count />
 
 <!-- facts: gave-timepix-2006, ktbest-medipix-licences, gave-timepix-iss-orion -->
 
@@ -216,9 +218,8 @@ Sources: https://medipix.web.cern.ch/medipix2, https://kt-report-2025.web.cern.c
 ---
 
 <!-- The MARS spectral CT scanner (Medipix3) at Geneva University Hospitals -->
-<div class="ph"><img src="/figures/mars-scanner-hug-geneva.jpg" alt="MARS scanner" /></div>
-<div class="veil tr"></div>
-<div class="num tr">2018<span>Medipix3</span></div>
+<PhotoSlide src="/figures/mars-scanner-hug-geneva.jpg" />
+<BigNumber value="2018" unit="Medipix3" at="tr" />
 
 <!-- facts: gave-medipix-mars-2018 -->
 
@@ -230,28 +231,45 @@ Sources: https://kt.cern/?p=1333
 ---
 
 <!-- CERN's PET detector demonstrator, 2012 -->
-<div class="ph"><img src="/figures/cern-pet-demonstrator-2012.jpg" alt="" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1977<span>PET at CERN</span></div>
+<PhotoSlide src="/figures/cern-pet-demonstrator-2012.jpg" />
+<BigNumber value="1977" unit="PET at CERN" at="tr" />
 
 <!-- facts: ktbest-pet-1977 -->
 
 <!--
-(~2 min) Positron emission tomography: the antimatter of 1932, now in hospitals. Townsend and Jeavons at CERN, 1977.
+(~1 min) Positron emission tomography: the antimatter of 1932, now in hospitals. Townsend and Jeavons at CERN, 1977.
 Sources: https://kt.cern/?p=1341
 -->
 
 ---
 
+<script setup>
+import PetRing from './scenes/PetRing.vue'
+</script>
+
+<!-- 3D: PET. A positron meets an electron; two photons leave back to back and
+     hit the ring of crystals; the lines between the hits cross at the source,
+     and the image builds up from them -->
+<PetRing fallback="/figures/pet-ct-scanner-cermep.jpg" />
+<BigNumber value="511 keV" unit="two photons" at="br" />
+
+<!-- facts: pet-511-kev -->
+
+<!--
+(~2 min) Each annihilation sends two 511 keV photons in opposite directions; the scanner draws a line between the two hits; many lines cross at the tracer.
+Sources: https://en.wikipedia.org/wiki/Electron%E2%80%93positron_annihilation
+-->
+
+---
+
 <!-- A PET-CT scanner (CERMEP, Lyon) -->
-<div class="ph"><img src="/figures/pet-ct-scanner-cermep.jpg" alt="PET-CT" /></div>
-<div class="veil tr"></div>
-<div class="num tr">2000<span>PET/CT</span></div>
+<PhotoSlide src="/figures/pet-ct-scanner-cermep.jpg" />
+<BigNumber value="2000" unit="PET/CT" at="tr" />
 
 <!-- facts: gave-petct-2000 -->
 
 <!--
-(~2 min) PET/CT, by former CERN physicist David Townsend with Ronald Nutt.
+(~1 min) PET/CT, by former CERN physicist David Townsend with Ronald Nutt.
 Sources: https://www.siemens-healthineers.com/en-uk/molecular-imaging/news/pet-ct-25-anniversary
 -->
 
@@ -273,9 +291,8 @@ Sources: https://www.siemens-healthineers.com/en-uk/molecular-imaging/news/pet-c
 ---
 
 <!-- CERN's early years -->
-<div class="ph"><img src="/figures/cern-1954-founding.jpg" alt="" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1954<span>CERN</span></div>
+<PhotoSlide src="/figures/cern-1954-founding.jpg" />
+<BigNumber value="1954" unit="CERN" at="tr" />
 
 <!-- facts: cern-founding -->
 
@@ -287,7 +304,7 @@ Sources: https://council.web.cern.ch/en/content/convention-establishment-europea
 ---
 
 <!-- The computer market, as some saw it (see the facts note) -->
-<div class="quote">“I think there is a world market for maybe five computers.”<div class="who">attributed to Thomas Watson, IBM, 1943</div></div>
+<QuoteSlide who="attributed to Thomas Watson, IBM, 1943">I think there is a world market for maybe five computers.</QuoteSlide>
 
 <!-- facts: watson-five-computers-attribution -->
 
@@ -299,9 +316,8 @@ Sources: https://quoteinvestigator.com/2026/08/29/market-five/
 ---
 
 <!-- CERN's first computer, the Ferranti Mercury -->
-<div class="ph"><img src="/figures/cern-ferranti-mercury.jpg" alt="Ferranti Mercury" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1958<span>Ferranti Mercury</span></div>
+<PhotoSlide src="/figures/cern-ferranti-mercury.jpg" />
+<BigNumber value="1958" unit="Ferranti Mercury" at="tr" />
 
 <!-- facts: cern-ferranti-mercury-1958 -->
 
@@ -313,7 +329,7 @@ Sources: https://cerncourier.com/a/computing-at-cern-the-mainframe-era/
 ---
 
 <!-- CERN computer room with the CDC 6600, 1969 -->
-<div class="ph"><img src="/figures/cern-cdc-6600.jpg" alt="" /></div>
+<PhotoSlide src="/figures/cern-cdc-6600.jpg" />
 
 <!--
 (~2 min) The CDC 6600 at CERN; programs and data on punch cards and tape.
@@ -331,7 +347,7 @@ Sources: https://cerncourier.com/a/computing-at-cern-the-mainframe-era/
 ---
 
 <!-- Ken Olsen, DEC, 1977 -->
-<div class="quote">“There is no reason for any individual to have a computer in their home.”<div class="who">Ken Olsen, Digital Equipment Corporation, 1977</div></div>
+<QuoteSlide who="Ken Olsen, Digital Equipment Corporation, 1977">There is no reason for any individual to have a computer in their home.</QuoteSlide>
 
 <!-- facts: olsen-1977-home-computer -->
 
@@ -343,9 +359,8 @@ Sources: https://quoteinvestigator.com/2017/09/14/home-computer/
 ---
 
 <!-- CERN's touchscreens: the 1972 self-capacitance screen and the 1977 x-y prototype -->
-<div class="ph soft"><img src="/figures/cern-touchscreens-1972-1977.jpg" alt="" /></div>
-<div class="veil tr strong"></div>
-<div class="num tr">1972<span>touchscreen</span></div>
+<PhotoSlide src="/figures/cern-touchscreens-1972-1977.jpg" tone="soft" />
+<BigNumber value="1972" unit="touchscreen" at="tr" />
 
 <!-- facts: gave-touch-stumpe-1972, gave-touch-sps-1976 -->
 
@@ -357,7 +372,7 @@ Sources: https://cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/
 ---
 
 <!-- Bent Stumpe with one of his panels and a smartphone, 2016 -->
-<div class="ph"><img src="/figures/bent-stumpe-touchscreen-2016.jpg" alt="Bent Stumpe" /></div>
+<PhotoSlide src="/figures/bent-stumpe-touchscreen-2016.jpg" />
 
 <!--
 (~1 min)
@@ -366,8 +381,8 @@ Sources: https://cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/
 ---
 
 <!-- The 1989 proposal, with Mike Sendall's note -->
-<div class="ph contain"><img src="/figures/www-proposal-vague-but-exciting.jpg" alt="" /></div>
-<div class="num tr">1989<span>proposal</span></div>
+<PhotoSlide src="/figures/www-proposal-vague-but-exciting.jpg" fit="contain" />
+<BigNumber value="1989" unit="proposal" at="tr" />
 
 <!-- facts: gave-www-sendall -->
 
@@ -379,9 +394,8 @@ Sources: https://www.w3.org/History.html
 ---
 
 <!-- The NeXT computer that was the first web server, 1990 -->
-<div class="ph"><img src="/figures/first-web-server-1990.jpg" alt="NeXT" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1990<span>web server</span></div>
+<PhotoSlide src="/figures/first-web-server-1990.jpg" />
+<BigNumber value="1990" unit="web server" at="tr" />
 
 <!-- facts: www-first-website-1991 -->
 
@@ -393,9 +407,8 @@ Sources: https://home.cern/science/computing/the-birth-of-the-web/short-history-
 ---
 
 <!-- Tim Berners-Lee at CERN, 1994 -->
-<div class="ph"><img src="/figures/tim-berners-lee-1994.jpg" alt="Tim Berners-Lee" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1993<span>public domain</span></div>
+<PhotoSlide src="/figures/tim-berners-lee-1994.jpg" />
+<BigNumber value="1993" unit="public domain" at="tr" />
 
 <!-- facts: gave-www-public-domain-1993 -->
 
@@ -407,8 +420,10 @@ Sources: https://home.cern/?p=10374
 ---
 
 <!-- Websites today (Netcraft, November 2026) -->
-<div class="ph dim"><img src="/figures/first-web-server-1990.jpg" alt="" /></div>
-<div class="nums"><div class="num">1.5 billion<span>websites</span></div></div>
+<PhotoSlide src="/figures/first-web-server-1990.jpg" tone="dim" />
+<NumberRow place="middle">
+  <BigNumber value="1.5 billion" unit="websites" at="row" count />
+</NumberRow>
 
 <!-- facts: web-websites-today -->
 
@@ -430,8 +445,11 @@ Sources: https://www.netcraft.com/blog/november-2026-web-server-survey
 
 <!-- The grid: WLCG globe (library, 0:23), the numbers over it -->
 <VideoPlayer src="cern_footage_2025_048_001.mp4" muted loop />
-<div class="shade"></div>
-<div class="nums low"><div class="num">1.4 million<span>CPU cores</span></div><div class="num">170<span>sites, 42 countries</span></div></div>
+<div class="kit-shade"></div>
+<NumberRow place="high">
+  <BigNumber value="1.4 million" unit="CPU cores" at="row" count />
+  <BigNumber value="170" unit="sites, 42 countries" at="row" count />
+</NumberRow>
 
 <!-- facts: cern-wlcg -->
 
@@ -455,9 +473,8 @@ Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
 ---
 
 <!-- The tape library in the CERN Computer Centre -->
-<div class="ph"><img src="/figures/cern-tape-vault.jpg" alt="" /></div>
-<div class="veil tr"></div>
-<div class="num tr">60,000<span>tapes</span></div>
+<PhotoSlide src="/figures/cern-tape-vault.jpg" />
+<BigNumber value="60,000" unit="tapes" at="tr" count />
 
 <!-- facts: cern-exabyte -->
 
@@ -469,8 +486,11 @@ Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
 ---
 
 <!-- 40 million crossings a second -->
-<div class="ph dim strong" style="--focus: 30% 50%"><img src="/figures/lhcb-cavern-2024.jpg" alt="" /></div>
-<div class="nums"><div class="num">40 million<span>bunch crossings per second</span></div><div class="num">5 TB/s<span>into LHCb’s trigger</span></div></div>
+<PhotoSlide src="/figures/lhcb-cavern-2024.jpg" tone="deep" focus="30% 50%" />
+<NumberRow place="middle">
+  <BigNumber value="40 million" unit="bunch crossings per second" at="row" count />
+  <BigNumber value="5 TB/s" unit="into LHCb’s trigger" at="row" count />
+</NumberRow>
 
 <!-- facts: lhcb-hlt1-30mhz, lhcb-trigger-5tbs-10gbs -->
 
@@ -509,7 +529,7 @@ Sources: https://arxiv.org/abs/1804.06913
 ---
 
 <!-- An LHC dipole magnet in cross-section (on display, Belgrade 2012) -->
-<div class="ph"><img src="/figures/lhc-dipole-magnet.jpg" alt="LHC dipole" /></div>
+<PhotoSlide src="/figures/lhc-dipole-magnet.jpg" />
 
 <!--
 (~1 min) Two beam pipes, superconducting coils around each, an iron yoke, a cryostat.
@@ -518,9 +538,8 @@ Sources: https://arxiv.org/abs/1804.06913
 ---
 
 <!-- The LHC tunnel: superconducting dipoles -->
-<div class="ph"><img src="/figures/lhc-tunnel-dipoles-2021.jpg" alt="LHC" /></div>
-<div class="veil tr"></div>
-<div class="num tr">1.9 K<span>−271.3 °C</span></div>
+<PhotoSlide src="/figures/lhc-tunnel-dipoles-2021.jpg" />
+<BigNumber value="1.9 K" unit="−271.3 °C" at="tr" />
 
 <!-- facts: cern-lhc-cold -->
 
@@ -532,9 +551,8 @@ Sources: https://home.cern/science/accelerators/large-hadron-collider
 ---
 
 <!-- The HL-LHC superconducting link on its test bench, SM18 -->
-<div class="ph"><img src="/figures/superconducting-link-sm18-2019.jpg" alt="" /></div>
-<div class="veil tl strong"></div>
-<div class="num tl">20 kA<span>MgB₂ line, 24 K</span></div>
+<PhotoSlide src="/figures/superconducting-link-sm18-2019.jpg" />
+<BigNumber value="20 kA" unit="MgB₂ line, 24 K" at="tl" count />
 
 <!-- facts: hllhc-mgb2-line-2014, ktnews-airbus-samba -->
 
@@ -546,8 +564,11 @@ Sources: https://cerncourier.com/?p=108277, https://kt-report-2025.web.cern.ch/c
 ---
 
 <!-- Accelerators in the world -->
-<div class="ph dim"><img src="/figures/cern-control-centre.jpg" alt="" /></div>
-<div class="nums"><div class="num">45,000<span>accelerators</span></div><div class="num">&lt;0.5%<span>for research</span></div></div>
+<PhotoSlide src="/figures/cern-control-centre.jpg" tone="dim" />
+<NumberRow place="middle">
+  <BigNumber value="45,000" unit="accelerators" at="row" count />
+  <BigNumber value="&lt;0.5%" unit="for research" at="row" />
+</NumberRow>
 
 <!-- facts: accelerators-worldwide -->
 
@@ -558,9 +579,29 @@ Sources: https://e-publishing.cern.ch/index.php/CYRSP/article/view/1630
 
 ---
 
+<script setup>
+import BraggPeak from './scenes/BraggPeak.vue'
+</script>
+
+<!-- 3D: X-rays and protons into tissue, side by side. The X-ray dose is
+     highest near the skin and goes on past the tumour; the protons give most
+     of their dose at the end of their range, in the tumour, and stop -->
+<BraggPeak fallback="/figures/medaustron-synchrotron.jpg" />
+<div class="kit-label" style="top: 22%">X-rays</div>
+<div class="kit-label" style="top: 66%">protons</div>
+
+<!--
+(~2 min) The Bragg peak: protons and ions deposit most of their energy just before they stop, so the dose lands in the tumour and not behind it.
+-->
+
+---
+
 <!-- MedAustron's synchrotron, based on CERN's PIMMS design -->
-<div class="ph dim"><img src="/figures/medaustron-synchrotron.jpg" alt="MedAustron" /></div>
-<div class="nums"><div class="num">120+<span>proton centres</span></div><div class="num">6,200<span>patients, CNAO</span></div></div>
+<PhotoSlide src="/figures/medaustron-synchrotron.jpg" tone="dim" />
+<NumberRow place="middle">
+  <BigNumber value="120+" unit="proton centres" at="row" count />
+  <BigNumber value="6,200" unit="patients, CNAO" at="row" count />
+</NumberRow>
 
 <!-- facts: gave-hadron-pimms, ktbest-cnao-6200, ktbest-medaustron-550, hadron-therapy-centres-world -->
 
@@ -584,9 +625,8 @@ Sources: https://home.cern/gatoroid-getting-closer-affordable-cancer-therapy/
 ---
 
 <!-- White Rabbit switches -->
-<div class="ph"><img src="/figures/white-rabbit-switch-2024.jpg" alt="White Rabbit" /></div>
-<div class="veil tr"></div>
-<div class="num tr">&lt;1 ns<span>White Rabbit</span></div>
+<PhotoSlide src="/figures/white-rabbit-switch-2024.jpg" />
+<BigNumber value="&lt;1 ns" unit="White Rabbit" at="tr" />
 
 <!-- facts: gave-white-rabbit-2008 -->
 
@@ -610,8 +650,10 @@ Sources: https://cerncourier.com/a/particle-physicists-propose-stripped-down-ven
 ---
 
 <!-- Zenodo -->
-<div class="ph dim"><img src="/figures/cern-data-centre-racks-2019.jpg" alt="" /></div>
-<div class="nums"><div class="num">7.4 million<span>records on Zenodo</span></div></div>
+<PhotoSlide src="/figures/cern-data-centre-racks-2019.jpg" tone="dim" />
+<NumberRow place="middle">
+  <BigNumber value="7.4 million" unit="records on Zenodo" at="row" count />
+</NumberRow>
 
 <!-- facts: ktbest-zenodo -->
 
@@ -642,7 +684,7 @@ Sources: https://zenodo.org/api/records?size=1
   corner-tr="Autumn 2026"
   corner-br="10 December 2026"
 />
-<div class="credit">Photo: Carl D. Anderson (1905–1991), public domain, via Wikimedia Commons · Photo: Photochrom Print Collection, public domain, via Wikimedia Commons · Photo: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · Photo: SimonWaldherr, CC BY-SA 4.0, via Wikimedia Commons · Photo: Maximilien Brice, CC BY 2.0 · Photo: CERN, CC BY 4.0, via Wikimedia Commons · Photo: Juris Seņņikovs, CC BY-SA 4.0, via Wikimedia Commons · Photo: MaGIc2laNTern, CC BY 3.0, via Wikimedia Commons · Photo: Romainbehar, CC0, via Wikimedia Commons · Image: Popular Science Monthly vol. 87 (1915), public domain, via Wikimedia Commons · Photo: Rolf Kickuth, CC BY-SA 4.0, via Wikimedia Commons · Photo: Sailko, CC BY 3.0, via Wikimedia Commons · Photographs and clips without a credit: CERN.</div>
+<div class="kit-credit">Photo: Carl D. Anderson (1905–1991), public domain, via Wikimedia Commons · Photo: Photochrom Print Collection, public domain, via Wikimedia Commons · Photo: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · Photo: SimonWaldherr, CC BY-SA 4.0, via Wikimedia Commons · Photo: Maximilien Brice, CC BY 2.0 · Photo: CERN, CC BY 4.0, via Wikimedia Commons · Photo: Juris Seņņikovs, CC BY-SA 4.0, via Wikimedia Commons · Photo: MaGIc2laNTern, CC BY 3.0, via Wikimedia Commons · Photo: Romainbehar, CC0, via Wikimedia Commons · Image: Popular Science Monthly vol. 87 (1915), public domain, via Wikimedia Commons · Photo: Rolf Kickuth, CC BY-SA 4.0, via Wikimedia Commons · Photo: Sailko, CC BY 3.0, via Wikimedia Commons · Photographs and clips without a credit: CERN.</div>
 
 <!--
 (~2 min) Questions.

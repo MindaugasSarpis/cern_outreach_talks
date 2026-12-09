@@ -93,6 +93,12 @@ Verify visually with headless Chromium (`--use-gl=angle --use-angle=swiftshader
 --enable-unsafe-swiftshader` renders WebGL2 with float targets) — see the
 shot script pattern in the 2026-09-08 migration plan.
 
+## The photo-and-number kit (no stage)
+
+`<PhotoSlide>`, `<BigNumber>`, `<NumberRow>`, `<QuoteSlide>`, `<SoundBed>` and
+the `drift` transition, for a talk of photographs, clips and numbers without
+the stage engine: [kit.md](kit.md).
+
 ## The stage (slidev-addon-stage)
 
 Moved from "The stage (Innoday, and talks after it)". The bullets about
