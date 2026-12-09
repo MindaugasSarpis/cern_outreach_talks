@@ -40,11 +40,11 @@ layout: default
 
 ---
 
-<!-- CERN from 1949 to the Higgs: CERN history animation (3:36), from the 2025 deck -->
+<!-- CERN from the 1953 Convention to the LHC: the '60 years of CERN' animation, cut to 1:28 -->
 <VideoPlayer src="cern_history_animation.mp4" />
 
 <!--
-(~1 min) The clip runs 3:36.
+(~2 min) The clip runs 1:28: 1953 signing, PS, SPS, LHC, Charpak's wire chambers and Rubbia's W and Z.
 -->
 
 ---
@@ -59,7 +59,7 @@ layout: default
 />
 
 <!--
-(~1 min) Part I: how physicists learned to see single particles, and where those detectors went.
+(~1 min) Part I: how physicists learned to see single particles (clouds, bubbles, silicon) and where those detectors went (hospitals, space).
 -->
 
 ---
@@ -169,23 +169,24 @@ Sources: https://archives.web.cern.ch/CERN_archive/guide/experimental_physics/SP
 
 ---
 
-<!-- Scanners at projection tables, CERN 1962 -->
-<PhotoSlide src="/figures/bubble-chamber-scanning.jpg" />
+<!-- LHCb today: CERN's 3D fly-in to the detector (library CERN-FOOTAGE-2022-042-001, 0:56, silent) -->
+<VideoPlayer src="cern_footage_2022_042_001.mp4" muted />
 
 <!--
-(~1 min) Scanning shifts of four hours in the dark; the record, 750 pictures in a shift.
+(~2 min) The clip runs 0:56: LHCb, rebuilt for 2022; the particles fly from the collision point through the VELO, the magnet and the SciFi tracker.
 -->
 
 ---
 
-<!-- Scanning bubble-chamber film, 1970 (CDS 2299808, 1:30) -->
-<VideoPlayer src="scanning_tracks_1970.mp4" fit="contain" />
+<!-- The SciFi tracker: a module's end with its light injection system (render, library lis_flag_module, 0:20, silent; Innoday's close) -->
+<VideoPlayer src="lis_flag_module.mp4" muted />
+<BigNumber value="11,000 km" unit="scintillating fibre" at="tl" count />
 
-<!-- facts: bubble-chamber-scanning -->
+<!-- facts: lhcb-scifi, lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
 <!--
-(~1 min) The clip runs 1:30: the scanners at their projection tables.
-Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/series/cern70/cern70-tracing-particles
+(~1 min) The SciFi tracker: over 11,000 km of 250 µm plastic fibres, read by half a million silicon photomultiplier channels. At each module's end, the light injection system: a 670 nm laser pulse through a scratched fibre gives every channel a few photons, to calibrate it. Looked after with the Vilnius group; here the laser writes the Lithuanian flag.
+Sources: https://arxiv.org/pdf/2305.10515
 -->
 
 ---
@@ -213,22 +214,8 @@ Sources: https://medipix.web.cern.ch/medipix2, https://kt-report-2025.web.cern.c
 
 ---
 
-<!-- The MARS spectral CT scanner (Medipix3) at Geneva University Hospitals -->
-<PhotoSlide src="/figures/mars-scanner-hug-geneva.jpg" />
-<BigNumber value="2018" unit="Medipix3" at="tr" />
-
-<!-- facts: gave-medipix-mars-2018 -->
-
-<!--
-(~2 min) The first 3D colour X-ray of a human, with Medipix3.
-Sources: https://kt.cern/?p=1333
--->
-
----
-
-<!-- CERN's PET detector demonstrator, 2012 -->
+<!-- CERN's PET detector demonstrator (AX-PET), 2012; the first PET images at CERN were in 1977 -->
 <PhotoSlide src="/figures/cern-pet-demonstrator-2012.jpg" />
-<BigNumber value="1977" unit="PET at CERN" at="tr" />
 
 <!-- facts: ktbest-pet-1977 -->
 
@@ -267,6 +254,19 @@ Sources: https://www.siemens-healthineers.com/en-uk/molecular-imaging/news/pet-c
 
 ---
 
+<!-- The MARS spectral CT scanner (Medipix3) at Geneva University Hospitals -->
+<PhotoSlide src="/figures/mars-scanner-hug-geneva.jpg" />
+<BigNumber value="2018" unit="Medipix3" at="tr" />
+
+<!-- facts: gave-medipix-mars-2018 -->
+
+<!--
+(~2 min) The first 3D colour X-ray of a human, with Medipix3.
+Sources: https://kt.cern/?p=1333
+-->
+
+---
+
 <!-- Part II card -->
 <ParticleHero
   mode="proton"
@@ -277,20 +277,19 @@ Sources: https://www.siemens-healthineers.com/en-uk/molecular-imaging/news/pet-c
 />
 
 <!--
-(~1 min) Part II: the data.
+(~1 min) Part II: what to do with all those pictures and numbers: computers, the Web, and today's flood of data.
 -->
 
 ---
 
-<!-- CERN's early years -->
-<PhotoSlide src="/figures/cern-1954-founding.jpg" />
-<BigNumber value="1954" unit="CERN" at="tr" />
+<!-- Scanning bubble-chamber film, 1970 (CDS 2299808, 1:30) -->
+<VideoPlayer src="scanning_tracks_1970.mp4" fit="contain" />
 
-<!-- facts: cern-founding -->
+<!-- facts: bubble-chamber-scanning -->
 
 <!--
-(~2 min) Twelve founding states; CERN came into being on 29 September 1954.
-Sources: https://council.web.cern.ch/en/content/convention-establishment-european-organization-nuclear-research
+(~1 min) The clip runs 1:30: the scanners at their projection tables.
+Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/series/cern70/cern70-tracing-particles
 -->
 
 ---
@@ -329,11 +328,11 @@ Sources: https://cerncourier.com/a/computing-at-cern-the-mainframe-era/
 
 ---
 
-<!-- Analysing data in the 1960s with a Control Data computer (CDS 2721195, 3:43) -->
+<!-- Analysing data in the 1960s with a Control Data computer (CDS 2721195, cut to 1:21) -->
 <VideoPlayer src="cdc_1960s_data.mp4" fit="contain" />
 
 <!--
-(~1 min) The clip runs 3:43.
+(~2 min) The clip runs 1:21.
 -->
 
 ---
@@ -412,7 +411,7 @@ Sources: https://home.cern/?p=10374
 ---
 
 <!-- Websites today (Netcraft, November 2026) -->
-<PhotoSlide src="/figures/first-web-server-1990.jpg" tone="dim" />
+<PhotoSlide src="/figures/cern-data-centre-racks-2019.jpg" tone="dim" />
 <NumberRow place="middle">
   <BigNumber value="1.5 billion" unit="websites" at="row" count />
 </NumberRow>
@@ -426,11 +425,50 @@ Sources: https://www.netcraft.com/blog/november-2026-web-server-survey
 
 ---
 
+<!-- 3D: 40 million crossings a second into LHCb's trigger; almost all discarded, a few kept; the clicks fuse into a tone -->
+<TriggerScene fallback="/figures/lhcb-cavern-2024.jpg" />
+<BigNumber value="40 million" unit="bunch crossings per second" at="tl" count />
+<BigNumber value="10 GB/s" unit="kept" at="br" count />
+
+<!-- facts: lhcb-hlt1-30mhz, lhcb-trigger-5tbs-10gbs -->
+
+<!--
+(~2 min) Too much to keep. Since 2022 LHCb reads out all 30 million non-empty crossings a second into software on about 500 GPUs; 10 GB/s is kept.
+Sources: https://lhcb-starterkit-run3.docs.cern.ch/first-analysis-steps/dataflow, https://arxiv.org/abs/2412.05041
+-->
+
+---
+
+<!-- Machine learning on chips: CERN Knowledge Transfer clip (1:14, square) -->
+<VideoPlayer src="kt_fpga_ml.mp4" fit="contain" />
+
+<!-- facts: hls4ml-fpga -->
+
+<!--
+(~1 min) The clip runs 1:14: the same chips and models in cars, data centres and hospitals.
+Sources: https://arxiv.org/abs/1804.06913
+-->
+
+---
+
 <!-- The CERN data centre and its tape robots (library, 2:04) -->
 <VideoPlayer src="cern_footage_2022_013_006.mp4" />
 
 <!--
 (~1 min) The clip runs 2:04.
+-->
+
+---
+
+<!-- One exabyte stored (library, 0:10) -->
+<VideoPlayer src="cern_footage_2025_049_001.mp4" />
+<BigNumber value="60,000" unit="tapes" at="br" count />
+
+<!-- facts: cern-exabyte -->
+
+<!--
+(~2 min) December 2025: one exabyte of LHC data, mostly on about 60,000 tapes.
+Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
 -->
 
 ---
@@ -452,55 +490,39 @@ Sources: https://home.cern/science/computing/grid
 
 ---
 
-<!-- One exabyte stored (library, 0:10) -->
-<VideoPlayer src="cern_footage_2025_049_001.mp4" />
+<!-- White Rabbit switches -->
+<PhotoSlide src="/figures/white-rabbit-switch-2024.jpg" />
+<BigNumber value="&lt;1 ns" unit="White Rabbit" at="tr" />
 
-<!-- facts: cern-exabyte -->
+<!-- facts: gave-white-rabbit-2008 -->
 
 <!--
-(~2 min) December 2025: one exabyte of LHC data, mostly on about 60,000 tapes.
-Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
+(~1 min) Clocks synchronised over ordinary fibre.
+Sources: https://white-rabbit-collaboration-website.web.cern.ch/?p=585
 -->
 
 ---
 
-<!-- The tape library in the CERN Computer Centre -->
-<PhotoSlide src="/figures/cern-tape-vault.jpg" />
-<BigNumber value="60,000" unit="tapes" at="tr" count />
-
-<!-- facts: cern-exabyte -->
-
-<!--
-(~1 min) Most of the exabyte sits on tape.
-Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
--->
-
----
-
-<!-- 40 million crossings a second -->
-<PhotoSlide src="/figures/lhcb-cavern-2024.jpg" tone="deep" focus="30% 50%" />
+<!-- Zenodo -->
+<PhotoSlide src="/figures/cern-tape-vault.jpg" tone="deep" />
 <NumberRow place="middle">
-  <BigNumber value="40 million" unit="bunch crossings per second" at="row" count />
-  <BigNumber value="5 TB/s" unit="into LHCb’s trigger" at="row" count />
+  <BigNumber value="7.4 million" unit="records on Zenodo" at="row" count />
 </NumberRow>
 
-<!-- facts: lhcb-hlt1-30mhz, lhcb-trigger-5tbs-10gbs -->
+<!-- facts: ktbest-zenodo -->
 
 <!--
-(~2 min) Too much to keep. Since 2022 LHCb reads out all 30 million non-empty crossings a second into software on about 500 GPUs; 10 GB/s is kept.
-Sources: https://lhcb-starterkit-run3.docs.cern.ch/first-analysis-steps/dataflow, https://arxiv.org/abs/2412.05041
+(~1 min) Open science: anyone's data and papers, kept by CERN.
+Sources: https://zenodo.org/api/records?size=1
 -->
 
 ---
 
-<!-- Machine learning on chips: CERN Knowledge Transfer clip (1:14, square) -->
-<VideoPlayer src="kt_fpga_ml.mp4" fit="contain" />
-
-<!-- facts: hls4ml-fpga -->
+<!-- End of Part II: what the data are for, a rare B decay in LHCb (library CERN-VIDEO-2025-029-001, 2:28) -->
+<VideoPlayer src="cern_video_2025_029_001.mp4" />
 
 <!--
-(~1 min) The clip runs 1:14: the same chips and models in cars, data centres and hospitals.
-Sources: https://arxiv.org/abs/1804.06913
+(~1 min) The clip runs 2:28: what the detectors, the computers and the grid are for.
 -->
 
 ---
@@ -529,6 +551,19 @@ Sources: https://arxiv.org/abs/1804.06913
 
 ---
 
+<!-- 3D: inside an LHC dipole. Two beam pipes, opposite magnetic fields, bunches running opposite ways; the camera pulls back and the ring bends -->
+<DipoleScene fallback="/figures/lhc-tunnel-dipoles-2021.jpg" />
+<BigNumber value="1,232" unit="dipoles, 15 m each" at="tr" count />
+
+<!-- facts: cern-lhc-magnets, lhc-two-beam-pipes-opposite -->
+
+<!--
+(~2 min) Two beams, two pipes, opposite fields in one magnet; 1,232 of them bend the protons round 27 km.
+Sources: https://home.cern/science/accelerators/large-hadron-collider
+-->
+
+---
+
 <!-- The LHC tunnel: superconducting dipoles -->
 <PhotoSlide src="/figures/lhc-tunnel-dipoles-2021.jpg" />
 <BigNumber value="1.9 K" unit="−271.3 °C" at="tr" />
@@ -549,7 +584,7 @@ Sources: https://home.cern/science/accelerators/large-hadron-collider
 <!-- facts: hllhc-mgb2-line-2014, ktnews-airbus-samba -->
 
 <!--
-(~2 min) Superconducting power lines; with Airbus for hydrogen aircraft (SCALE, SAMBA).
+(~1 min) Superconducting power lines; with Airbus for hydrogen aircraft (SCALE, SAMBA).
 Sources: https://cerncourier.com/?p=108277, https://kt-report-2025.web.cern.ch/cern-and-airbus-upnext-expand-collaboration/
 -->
 
@@ -565,7 +600,7 @@ Sources: https://cerncourier.com/?p=108277, https://kt-report-2025.web.cern.ch/c
 <!-- facts: accelerators-worldwide -->
 
 <!--
-(~2 min) About a third in health, over half in industry (CERN Yellow Report 2024-003).
+(~1 min) About a third in health, over half in industry (CERN Yellow Report 2024-003).
 Sources: https://e-publishing.cern.ch/index.php/CYRSP/article/view/1630
 -->
 
@@ -612,19 +647,6 @@ Sources: https://home.cern/gatoroid-getting-closer-affordable-cancer-therapy/
 
 ---
 
-<!-- White Rabbit switches -->
-<PhotoSlide src="/figures/white-rabbit-switch-2024.jpg" />
-<BigNumber value="&lt;1 ns" unit="White Rabbit" at="tr" />
-
-<!-- facts: gave-white-rabbit-2008 -->
-
-<!--
-(~2 min) Clocks synchronised over ordinary fibre.
-Sources: https://white-rabbit-collaboration-website.web.cern.ch/?p=585
--->
-
----
-
 <!-- HEV, the ventilator from the LHCb VELO group (1:52) -->
 <VideoPlayer src="hev_at_cern.mp4" />
 
@@ -637,26 +659,11 @@ Sources: https://cerncourier.com/a/particle-physicists-propose-stripped-down-ven
 
 ---
 
-<!-- Zenodo -->
-<PhotoSlide src="/figures/cern-data-centre-racks-2019.jpg" tone="dim" />
-<NumberRow place="middle">
-  <BigNumber value="7.4 million" unit="records on Zenodo" at="row" count />
-</NumberRow>
-
-<!-- facts: ktbest-zenodo -->
+<!-- Close: back to the cloud on Ben Nevis, the camera drifting out -->
+<PhotoSlide src="/figures/glory-brocken-spectre.jpg" drift="out" />
 
 <!--
-(~2 min) Open science: anyone's data and papers, kept by CERN.
-Sources: https://zenodo.org/api/records?size=1
--->
-
----
-
-<!-- Closer: a rare B decay in LHCb (library CERN-VIDEO-2025-029-001, 2:28) -->
-<VideoPlayer src="cern_video_2025_029_001.mp4" />
-
-<!--
-(~1 min) The clip runs 2:28: what all of this was built for.
+(~0.5 min) From a glory on a cloud in 1894 to tracks in silicon, in hospitals and in every phone.
 -->
 
 ---

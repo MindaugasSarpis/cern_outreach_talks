@@ -30,13 +30,15 @@ notes   = "CDS 2299808, 'Scanning for particle tracks in 1970' (1:30, 640x480, C
 name    = "cdc_1960s_data.mp4"
 profile = "standard"
 used_in = ["deck"]
-notes   = "CDS 2721195, 'Analysing experimental data in the 1960's with the Control Data' (3:43, CERN archive film). Source: https://videos.cern.ch/record/2721195 (pptx media7)."
+trim    = ["2:06", "3:27"]
+notes   = "CDS 2721195, 'Analysing experimental data in the 1960's with the Control Data' (3:43, CERN archive film); cut 2:06-3:27: card readers, line printers, the Control Data 1612, program listings, the operator at the console. Source: https://videos.cern.ch/record/2721195 (pptx media7)."
 
 [[videos]]
 name    = "cern_history_animation.mp4"
 profile = "standard"
 used_in = ["deck"]
-notes   = "CERN history animation, 1949 to the Higgs (3:36, 1080p), year counter top left. In the owner's deck as media9; exact CDS record not yet found (CERN 70 material). Check before any reuse outside this talk."
+trim    = ["1:57", "3:25"]
+notes   = "CERN's '60 years of CERN 1954-2014' animation (3:36, 1080p), year counter top left; cut 1:57-3:25 (owner's review, 9 Dec): the 1953 Convention signing, PS, SPS, LHC, Charpak and Rubbia, the Earth. In the owner's deck as media9; exact CDS record not yet found (CERN 70 material). Check before any reuse outside this talk."
 
 [[videos]]
 name    = "kt_fpga_ml.mp4"
