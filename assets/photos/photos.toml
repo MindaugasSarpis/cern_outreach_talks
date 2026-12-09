@@ -405,3 +405,174 @@ licence = "CERN terms (non-commercial)"
 credit = "Photo: Maximilien Brice/CERN"
 verified_on = "2026-12-04"
 px = [1440, 960]
+
+[[photo]]
+subject = "A Brocken spectre with a solar glory on the cloud below, seen from near Roque de los Muchachos, La Palma, 22 November 2017"
+file = "glory-brocken-spectre.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:Brocken_spectre_and_solar_glory.jpg"
+licence = "CC BY-SA 4.0"
+credit = "Photo: Juris Seņņikovs, CC BY-SA 4.0, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [3840, 2563]
+
+[[photo]]
+subject = "The summit of Ben Nevis with the meteorological observatory (1883–1904) on the cliff edge, photochrom, between 1890 and 1900 (Library of Congress LCCN 2001705997)"
+file = "ben-nevis-observatory.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:The_summit,_Ben_Nevis,_Fort_William,_Scotland-LCCN2001705997.jpg"
+licence = "Public domain"
+credit = "Photo: Photochrom Print Collection, public domain, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [3618, 2728]
+
+[[photo]]
+subject = "C.T.R. Wilson, Nobel portrait, 1927 (only 280 px on Commons)"
+file = "ctr-wilson-portrait.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:CTR_Wilson.jpg"
+licence = "Public domain"
+credit = "Photo: AB Lagrelius & Westphal (Nobel Foundation, 1927), public domain, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [280, 396]
+
+[[photo]]
+subject = "C.T.R. Wilson's original cloud chamber (1911–12) in its display case at the Cavendish Laboratory, Cambridge, August 2013"
+file = "wilson-cloud-chamber-apparatus.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:CTRwilsonCloudChamberCavendishLab2013-08-29-17-09-40.jpg"
+licence = "CC BY-SA 4.0"
+credit = "Photo: Rolf Kickuth, CC BY-SA 4.0, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [3840, 2405]
+
+[[photo]]
+subject = "Cloud-chamber photograph of alpha-particle tracks from a radioactive source, as reproduced in Popular Science Monthly vol. 87 (1915) from the early Wilson-chamber work"
+file = "wilson-alpha-tracks-1912.png"
+source_url = "https://commons.wikimedia.org/wiki/File:PSM_V87_D125_Tracks_of_alpha_particles_from_central_points.png"
+licence = "Public domain"
+credit = "Image: Popular Science Monthly vol. 87 (1915), public domain, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [842, 850]
+
+[[photo]]
+subject = "Carl Anderson's cloud-chamber photograph of the first positron: the track curves through a 6 mm lead plate, 2 August 1932"
+file = "anderson-positron-1932.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:PositronDiscovery.jpg"
+licence = "Public domain"
+credit = "Photo: Carl D. Anderson (1905–1991), public domain, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [2408, 2374]
+
+[[photo]]
+subject = "The Gargamelle bubble chamber body being placed in its magnet coils, CERN, 1970"
+file = "gargamelle.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:Gargamelle_bubble_chamber,_CERN_1970.jpg"
+licence = "CC BY 4.0"
+credit = "Photo: CERN, CC BY 4.0, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [3840, 3176]
+
+[[photo]]
+subject = "Cross-section of an LHC superconducting dipole magnet (two beam pipes, coils, collars, iron yoke) in a display case, Belgrade exhibition, 4 November 2012"
+file = "lhc-dipole-magnet.jpg"
+source_url = "https://commons.wikimedia.org/wiki/File:Closer_look_at_an_lhc_dipole_magnet_in_belgrade.jpg"
+licence = "CC BY 3.0"
+credit = "Photo: MaGIc2laNTern, CC BY 3.0, via Wikimedia Commons"
+verified_on = "2026-12-09"
+px = [3840, 2549]
+
+[[photo]]
+subject = "The 1973 Gargamelle event that confirmed the weak neutral current: a lone electron track with no muon"
+file = "gargamelle-neutral-current-event.jpg"
+source_url = "https://cds.cern.ch/images/CERN-EX-60100-1"
+licence = "CC BY 4.0"
+credit = "Image: CERN, CC BY 4.0"
+verified_on = "2026-12-09"
+px = [1021, 1506]
+
+[[photo]]
+subject = "Women scanners at the projection and measuring tables for bubble-chamber film at CERN, 1962"
+file = "bubble-chamber-scanning.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-62065743-1"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [3229, 3181]
+
+[[photo]]
+subject = "The Ferranti Mercury, CERN's first computer, in its room, 1958"
+file = "cern-ferranti-mercury.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-5809983-1"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [5091, 3852]
+
+[[photo]]
+subject = "Robotic magnetic tape library in the CERN Computer Centre, 2008"
+file = "cern-tape-vault.jpg"
+source_url = "https://cds.cern.ch/images/CERN-GE-0809016-1"
+licence = "CERN terms (non-commercial)"
+credit = "Photo: Claudia Marcelloni/CERN"
+verified_on = "2026-12-09"
+px = [7240, 5433]
+
+[[photo]]
+subject = "Two men watch the first excavation work on the Meyrin site, 1954"
+file = "cern-1954-founding.jpg"
+source_url = "https://cds.cern.ch/images/CERN-HI-5405001-1"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [1448, 1020]
+
+[[photo]]
+subject = "The High Energy Ventilator (HEV) prototype with its touchscreen, studio photo, 25 August 2020"
+file = "hev-ventilator.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-202008-107-1"
+licence = "CERN terms (non-commercial)"
+credit = "Photo: Julien Marius Ordan/CERN"
+verified_on = "2026-12-09"
+px = [6548, 5238]
+
+[[photo]]
+subject = "Render of the GaToroid toroidal gantry coils around a patient model (not a photograph), 2018"
+file = "gatoroid.png"
+source_url = "https://cds.cern.ch/images/KTTGROUP-PHO-TECH-2018-002-3"
+licence = "CERN terms (non-commercial)"
+credit = "Photo: Daniel Dominguez/CERN"
+verified_on = "2026-12-09"
+px = [3000, 3000]
+
+[[photo]]
+subject = "The CERN Control Centre with operators at the consoles, 2024"
+file = "cern-control-centre.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-202408-182-3"
+licence = "CERN terms (non-commercial)"
+credit = "Photo: Marina Cavazza/CERN"
+verified_on = "2026-12-09"
+px = [8640, 5760]
+
+[[photo]]
+subject = "The Big European Bubble Chamber (BEBC) during assembly, CERN, 1971"
+file = "bebc.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-7112223-1"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [3189, 3173]
+
+[[photo]]
+subject = "The CERN computer room with the CDC 6600, CERN's main computer, operators at the console, 1969"
+file = "cern-cdc-6600.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-6908362-2"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [5310, 4344]
+
+[[photo]]
+subject = "A Remote Input Output Station (RIOS) with card reader and line printer at CERN, 1974 (no CDS photo of card decks found)"
+file = "cern-punch-cards.jpg"
+source_url = "https://cds.cern.ch/images/CERN-PHOTO-7406108-1"
+licence = "CERN terms (non-commercial)"
+credit = "Image: CERN"
+verified_on = "2026-12-09"
+px = [1440, 960]
