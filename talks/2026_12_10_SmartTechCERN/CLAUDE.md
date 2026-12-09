@@ -20,7 +20,12 @@ makes them, Figures as they are checked. The repo is public: private context
 
 - Branch `talk/smarttech`, worktree `.claude/worktrees/smarttech` (`pnpm talk open smarttech`); addon pin v0.11.0 (Tokyo's).
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_10_SmartTechCERN/
+- Deployed 2026-12-09: 838ce3f (run 48391194484), 1e11299 (run 48392775690, review fixes), 136d455 (run 48399255605, the kit, sound and the three 3D scenes); each green, URL 200, live walk clean.
+- 52 slides, about 90 min timed (lint gate 94.5); three parts.
 - Clips: six talk-owned CERN clips on release `videos-2026-12-10-smarttechcern` (raws copied from the pptx into `videos/raw/`, not on gdrive), the rest library clips.
+- Sound: `<SoundBed>` in `global-bottom.vue`, a low hum from the first key press, silent under clips with sound, a swell on the part cards and scenes; `m` mutes. The Timepix and PET scenes click per hit. Checked headless on the live site: no audio before a key press, running after.
+- 3D scenes (built on an RTX 5080; not timed on an iGPU or the owner's laptop): slide 16 Timepix, 19 PET, 45 Bragg peak. Rehearse those three on the show laptop.
+- Open: the old deck's Mars, Cassini, electric-aircraft and Café au CERN slides are out (see Decisions); `cern_history_animation.mp4` and `kt_fpga_ml.mp4` have no CDS record found yet; the scanning film has a burned-in subtitle.
 
 ## Arc
 
@@ -37,8 +42,9 @@ Every number on a slide, with its source. Search the facts bank first
 
 ## Talk-owned code
 
-Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
-A piece a second talk needs moves to the shared kit instead of being copied.
+- `global-bottom.vue`: `<SoundBed />`.
+- `styles/index.css`: imports the shared kit (`components/kit/kit.css`).
+- Everything else is the shared kit, made for this talk and meant for reuse (`docs/kit.md`): `PhotoSlide`, `BigNumber`, `NumberRow`, `QuoteSlide`, `SoundBed`, `TimepixScene`, `PetScene`, `BraggScene`, `components/kit/*`, `components/scenes/*`.
 
 ## Decisions
 
@@ -47,7 +53,8 @@ The owner's decisions, dated, newest last.
 - 2026-12-09 (Home's brief, owner AFK "go to completion"): English; series format of Lecture 1; deploy tonight, iterate tomorrow.
 - 2026-12-09: the old deck's space and aircraft clips (Perseverance, Cassini, Eviation Alice) and Café au CERN are left out: no CERN link or no licence found. Superconducting power lines with Airbus stand in for the electric aircraft. Ask the owner what those slides were for.
 - 2026-12-09: the two quote slides stay as quotes (the old deck's text); the Watson line is shown as attributed only, see its fact.
-- 2026-12-09: no dust transitions (owner, 4 Dec); `fade` between slides.
+- 2026-12-09: no dust transitions (owner, 4 Dec); the kit's `drift` (a crossfade with a slight push) between slides.
+- 2026-12-09 (owner: "throw in some cool 3D graphics, overhaul"; "add some audio and visual effects … reusing it for other talks … spectacular"): three 3D scenes where they explain something no photo shows (Timepix tracks, PET lines of response, the Bragg peak), built as shared components; a talk-long hum with detector clicks; numbers that count up; the deck's markup moved to reusable components. The stage engine was not adopted the night before the lecture.
 
 ## Verify
 
