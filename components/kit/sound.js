@@ -110,9 +110,15 @@ export function swell(secs = 3.2, gain = 0.12) {
 
 // a detector tick: a short click with a little pitch (a pixel hit, a
 // coincidence); `pan` -1..1, `gain` small (stacked ticks go through the limiter)
-export function tick({ freq = 2400, gain = 0.05, pan = 0, decay = 0.035 } = {}) {
+let tickTimes = []
+export function tick({ freq = 2400, gain = 0.05, pan = 0, decay = 0.035, maxPerSec = 24 } = {}) {
   const a = ctx
   if (!a || a.state !== 'running' || isMuted) return
+  // at high rates the clicks thin out rather than pile up into noise
+  const now = a.currentTime
+  tickTimes = tickTimes.filter((x) => now - x < 1)
+  if (tickTimes.length >= maxPerSec) return
+  tickTimes.push(now)
   try {
     const t = a.currentTime
     const o = a.createOscillator(); o.type = 'triangle'

@@ -22,7 +22,7 @@ Setup in a talk: `styles/index.css` holds
 `transition: drift` (a crossfade with a slight push forward), and
 `global-bottom.vue` holds `<template><SoundBed /></template>`.
 
-The 3D scenes of the first talk (`TimepixScene`, `PetScene`, `BraggScene`)
+The 3D scenes (`<TimepixScene>`: a Timepix chip recording an alpha, electrons, muons and gammas, with a click per hit; `<PetScene>`: annihilations in a PET ring, the image building from lines of response, a click per crystal hit; `<BraggScene>`: X-ray and proton dose in tissue side by side)
 follow the same contract: full bleed, run only while their slide is active
 in the audience or presenter window, a `fallback` photograph without WebGL,
 no text in the scene.

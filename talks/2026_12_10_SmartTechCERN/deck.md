@@ -200,11 +200,7 @@ Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/serie
 ---
 
 <!-- 3D: a Timepix chip, 256 x 256 pixels, lighting up as an alpha, an electron and a muon cross it: the cloud chamber's tracks, now in silicon -->
-<script setup>
-import TimepixFrame from './scenes/TimepixFrame.vue'
-</script>
-
-<TimepixFrame fallback="/figures/lhcb-velo-install-2022-b.jpg" />
+<TimepixScene fallback="/figures/lhcb-velo-install-2022-b.jpg" />
 <BigNumber value="2006" unit="Timepix" at="tl" />
 <BigNumber value="30" unit="licences" at="br" count />
 
@@ -243,14 +239,10 @@ Sources: https://kt.cern/?p=1341
 
 ---
 
-<script setup>
-import PetRing from './scenes/PetRing.vue'
-</script>
-
 <!-- 3D: PET. A positron meets an electron; two photons leave back to back and
      hit the ring of crystals; the lines between the hits cross at the source,
      and the image builds up from them -->
-<PetRing fallback="/figures/pet-ct-scanner-cermep.jpg" />
+<PetScene fallback="/figures/pet-ct-scanner-cermep.jpg" />
 <BigNumber value="511 keV" unit="two photons" at="br" />
 
 <!-- facts: pet-511-kev -->
@@ -579,14 +571,10 @@ Sources: https://e-publishing.cern.ch/index.php/CYRSP/article/view/1630
 
 ---
 
-<script setup>
-import BraggPeak from './scenes/BraggPeak.vue'
-</script>
-
 <!-- 3D: X-rays and protons into tissue, side by side. The X-ray dose is
      highest near the skin and goes on past the tumour; the protons give most
      of their dose at the end of their range, in the tumour, and stop -->
-<BraggPeak fallback="/figures/medaustron-synchrotron.jpg" />
+<BraggScene fallback="/figures/medaustron-synchrotron.jpg" />
 <div class="kit-label" style="top: 22%">X-rays</div>
 <div class="kit-label" style="top: 66%">protons</div>
 
