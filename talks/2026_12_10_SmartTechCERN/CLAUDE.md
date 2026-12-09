@@ -21,10 +21,11 @@ makes them, Figures as they are checked. The repo is public: private context
 - Branch `talk/smarttech`, worktree `.claude/worktrees/smarttech` (`pnpm talk open smarttech`); addon pin v0.11.0 (Tokyo's).
 - URL: https://mindaugassarpis.github.io/cern_outreach_talks/2026_12_10_SmartTechCERN/
 - Deployed 2026-12-09: 838ce3f (run 48391194484), 1e11299 (run 48392775690, review fixes), 136d455 (run 48399255605, the kit, sound and the three 3D scenes); each green, URL 200, live walk clean.
-- 52 slides, about 90 min timed (lint gate 94.5); three parts.
+- Deployed 2026-12-09/10: bf27746 (run 48414456928): flow review, LHCb fly-in and the SciFi light-injection render, ten 3D explainers; green, URL 200, live walk clean. Venue zip (480.7 MB, 13 clips local) built from bf27746, copied to the owner's Windows desktop.
+- 57 slides, 91.4 min timed (lint gate 94.5); three parts.
 - Clips: six talk-owned CERN clips on release `videos-2026-12-10-smarttechcern` (raws copied from the pptx into `videos/raw/`, not on gdrive), the rest library clips.
 - Sound: `<SoundBed>` in `global-bottom.vue`, a low hum from the first key press, silent under clips with sound, a swell on the part cards and scenes; `m` mutes. The Timepix and PET scenes click per hit. Checked headless on the live site: no audio before a key press, running after.
-- 3D scenes (built on an RTX 5080; not timed on an iGPU or the owner's laptop): slide 16 Timepix, 19 PET, 45 Bragg peak. Rehearse those three on the show laptop.
+- 3D scenes, ten (not timed on an iGPU or the owner's laptop): cloud chamber, magnetic tracks, Timepix, PET, colour X-ray, touch, the Web, trigger, dipole, Bragg peak. Seven were finished after the Fable limit stopped their agents; checked headless at 2/15/30 s, no page errors. Rehearse them on the show laptop.
 - Open: the old deck's Mars, Cassini, electric-aircraft and Café au CERN slides are out (see Decisions); `cern_history_animation.mp4` and `kt_fpga_ml.mp4` have no CDS record found yet; the scanning film has a burned-in subtitle.
 
 ## Arc
