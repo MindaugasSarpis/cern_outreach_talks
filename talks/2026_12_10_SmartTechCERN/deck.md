@@ -68,7 +68,7 @@ layout: default
 <PhotoSlide src="/figures/glory-brocken-spectre.jpg" />
 
 <!--
-(~2 min) Glories and coronae: light on cloud droplets.
+(~1 min) Glories and coronae: light on cloud droplets.
 -->
 
 ---
@@ -80,7 +80,7 @@ layout: default
 <!-- facts: wilson-ben-nevis-1894 -->
 
 <!--
-(~2 min) Wilson on the summit for a few weeks; he wanted to make clouds in the lab.
+(~1 min) Wilson on the summit for a few weeks; he wanted to make clouds in the lab.
 Sources: https://www.nobelprize.org/uploads/2018/06/wilson-lecture.pdf
 -->
 
@@ -112,6 +112,15 @@ Sources: https://www.nobelprize.org/prizes/physics/1927/summary/
 
 ---
 
+<!-- 3D: how a cloud chamber works. Cooled, supersaturated vapour; a charged particle knocks electrons off molecules; droplets grow on the ions and a track appears -->
+<CloudChamberScene fallback="/figures/wilson-cloud-chamber-apparatus.jpg" />
+
+<!--
+(~1 min) Supersaturated vapour condenses on the ions a charged particle leaves behind; the track is a line of droplets.
+-->
+
+---
+
 <!-- A cloud chamber today, with audio (library, 2:29) -->
 <VideoPlayer src="cloud_chamber_audio.mp4" />
 
@@ -129,6 +138,18 @@ Sources: https://www.nobelprize.org/prizes/physics/1927/summary/
 
 <!--
 (~2 min) The positron: the curvature through the lead plate gives the direction and the sign. Antimatter comes back in Part I's end: PET.
+Sources: https://www.nobelprize.org/prizes/physics/1936/anderson/facts/
+-->
+
+---
+
+<!-- 3D: tracks in a magnetic field. Opposite charges curl opposite ways; fast particles curve less; a lead plate slows a particle and its curve tightens: that gives the direction and the sign -->
+<MagneticTracksScene fallback="/figures/anderson-positron-1932.jpg" />
+
+<!-- facts: anderson-positron-1932 -->
+
+<!--
+(~1 min) How Anderson read his photograph: the track curves more above the lead plate, so the particle came from below and lost energy in the plate; for that direction the curl means a positive charge, with the electron's mass.
 Sources: https://www.nobelprize.org/prizes/physics/1936/anderson/facts/
 -->
 
@@ -214,18 +235,6 @@ Sources: https://medipix.web.cern.ch/medipix2, https://kt-report-2025.web.cern.c
 
 ---
 
-<!-- CERN's PET detector demonstrator (AX-PET), 2012; the first PET images at CERN were in 1977 -->
-<PhotoSlide src="/figures/cern-pet-demonstrator-2012.jpg" />
-
-<!-- facts: ktbest-pet-1977 -->
-
-<!--
-(~1 min) Positron emission tomography: the antimatter of 1932, now in hospitals. Townsend and Jeavons at CERN, 1977.
-Sources: https://kt.cern/?p=1341
--->
-
----
-
 <!-- 3D: PET. A positron meets an electron; two photons leave back to back and
      hit the ring of crystals; the lines between the hits cross at the source,
      and the image builds up from them -->
@@ -262,6 +271,18 @@ Sources: https://www.siemens-healthineers.com/en-uk/molecular-imaging/news/pet-c
 
 <!--
 (~2 min) The first 3D colour X-ray of a human, with Medipix3.
+Sources: https://kt.cern/?p=1333
+-->
+
+---
+
+<!-- 3D: colour X-ray. Each photon's energy measured in its pixel; low, middle and high energies sorted into colours; bone, soft tissue and a contrast agent come apart -->
+<SpectralXrayScene fallback="/figures/mars-scanner-hug-geneva.jpg" />
+
+<!-- facts: gave-medipix-mars-2018 -->
+
+<!--
+(~1 min) An ordinary X-ray counts how much light arrives; a Medipix pixel also measures each photon's energy, so materials can be told apart.
 Sources: https://kt.cern/?p=1333
 -->
 
@@ -362,6 +383,15 @@ Sources: https://cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/
 
 ---
 
+<!-- 3D: capacitive touch. A grid of transparent electrodes under glass; a finger changes the electric field over the nearest ones; the controller finds the place -->
+<TouchScene fallback="/figures/cern-touchscreens-1972-1977.jpg" />
+
+<!--
+(~1 min) A finger is a conductor: it changes the capacitance of the electrodes under it, and the electronics measure where.
+-->
+
+---
+
 <!-- Bent Stumpe with one of his panels and a smartphone, 2016 -->
 <PhotoSlide src="/figures/bent-stumpe-touchscreen-2016.jpg" />
 
@@ -391,8 +421,17 @@ Sources: https://www.w3.org/History.html
 <!-- facts: www-first-website-1991 -->
 
 <!--
-(~2 min) "This machine is a server. DO NOT POWER IT DOWN!!"
+(~1 min) "This machine is a server. DO NOT POWER IT DOWN!!"
 Sources: https://home.cern/science/computing/the-birth-of-the-web/short-history-web/
+-->
+
+---
+
+<!-- 3D: the Web. Documents on servers in different places, joined by links; a click sends a request to a far server and the page comes back -->
+<WebScene fallback="/figures/first-web-server-1990.jpg" />
+
+<!--
+(~1 min) Three pieces from 1990: addresses (URL), a way to ask for a page (HTTP), and pages with links (HTML).
 -->
 
 ---
@@ -571,7 +610,7 @@ Sources: https://home.cern/science/accelerators/large-hadron-collider
 <!-- facts: cern-lhc-cold -->
 
 <!--
-(~2 min) Superconducting magnets, colder than outer space.
+(~1 min) Superconducting magnets, colder than outer space.
 Sources: https://home.cern/science/accelerators/large-hadron-collider
 -->
 
