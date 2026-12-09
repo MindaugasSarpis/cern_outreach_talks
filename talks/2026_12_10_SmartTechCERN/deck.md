@@ -102,8 +102,8 @@ Sources: https://www.nobelprize.org/prizes/physics/1927/summary/
 ---
 
 <!-- One of Wilson's first track photographs -->
-<div class="ph contain"><img src="/figures/wilson-alpha-tracks-1912.png" alt="" /></div>
-<div class="num tr">1911<span>first tracks</span></div>
+<div class="ph contain neg"><img src="/figures/wilson-alpha-tracks-1912.png" alt="" /></div>
+<div class="num tr side">1911<span>first tracks</span></div>
 
 <!-- facts: wilson-cloud-chamber-1911 -->
 
@@ -124,8 +124,8 @@ Sources: https://www.nobelprize.org/uploads/2018/06/wilson-lecture.pdf
 ---
 
 <!-- Anderson's positron track, 1932 -->
-<div class="ph contain"><img src="/figures/anderson-positron-1932.jpg" alt="" /></div>
-<div class="num tr">1932<span>antimatter</span></div>
+<div class="ph contain soft"><img src="/figures/anderson-positron-1932.jpg" alt="" /></div>
+<div class="num tr side">1932<span>antimatter</span></div>
 
 <!-- facts: anderson-positron-1932 -->
 
@@ -160,7 +160,7 @@ Sources: https://home.cern/science/experiments/gargamelle
 
 <!-- The Big European Bubble Chamber -->
 <div class="ph"><img src="/figures/bebc.jpg" alt="BEBC" /></div>
-<div class="veil tr"></div>
+<div class="veil tr strong"></div>
 <div class="num tr">6.3 million<span>photographs</span></div>
 
 <!-- facts: bebc-cern -->
@@ -202,9 +202,9 @@ Sources: https://web.archive.org/web/20251212003555/https://home.cern/news/serie
 
 ---
 
-<!-- Medipix: a pixel chip from the LHC detectors, counting single photons -->
-<div class="ph contain"><img src="/figures/medipix2-assembly.png" alt="Medipix2" /></div>
-<div class="num tr">2006<span>Timepix</span></div>
+<!-- Medipix and Timepix: pixel chips from the LHC detectors, counting single photons (over the VELO, dimmed) -->
+<div class="ph dim still"><img src="/figures/lhcb-velo-install-2022-b.jpg" alt="" /></div>
+<div class="nums"><div class="num">2006<span>Timepix</span></div><div class="num">30<span>licences</span></div></div>
 
 <!-- facts: gave-timepix-2006, ktbest-medipix-licences, gave-timepix-iss-orion -->
 
@@ -343,8 +343,8 @@ Sources: https://quoteinvestigator.com/2017/09/14/home-computer/
 ---
 
 <!-- CERN's touchscreens: the 1972 self-capacitance screen and the 1977 x-y prototype -->
-<div class="ph"><img src="/figures/cern-touchscreens-1972-1977.jpg" alt="" /></div>
-<div class="veil tr"></div>
+<div class="ph soft"><img src="/figures/cern-touchscreens-1972-1977.jpg" alt="" /></div>
+<div class="veil tr strong"></div>
 <div class="num tr">1972<span>touchscreen</span></div>
 
 <!-- facts: gave-touch-stumpe-1972, gave-touch-sps-1976 -->
@@ -430,10 +430,8 @@ Sources: https://www.netcraft.com/blog/november-2026-web-server-survey
 
 <!-- The grid: WLCG globe (library, 0:23), the numbers over it -->
 <VideoPlayer src="cern_footage_2025_048_001.mp4" muted loop />
-<div class="veil tl"></div>
-<div class="num tl">1.4 million<span>CPU cores</span></div>
-<div class="veil br"></div>
-<div class="num br">170<span>sites, 42 countries</span></div>
+<div class="shade"></div>
+<div class="nums low"><div class="num">1.4 million<span>CPU cores</span></div><div class="num">170<span>sites, 42 countries</span></div></div>
 
 <!-- facts: cern-wlcg -->
 
@@ -471,7 +469,7 @@ Sources: https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/
 ---
 
 <!-- 40 million crossings a second -->
-<div class="ph dim"><img src="/figures/lhcb-cavern-2024.jpg" alt="" /></div>
+<div class="ph dim strong" style="--focus: 30% 50%"><img src="/figures/lhcb-cavern-2024.jpg" alt="" /></div>
 <div class="nums"><div class="num">40 million<span>bunch crossings per second</span></div><div class="num">5 TB/s<span>into LHCb’s trigger</span></div></div>
 
 <!-- facts: lhcb-hlt1-30mhz, lhcb-trigger-5tbs-10gbs -->
@@ -535,8 +533,8 @@ Sources: https://home.cern/science/accelerators/large-hadron-collider
 
 <!-- The HL-LHC superconducting link on its test bench, SM18 -->
 <div class="ph"><img src="/figures/superconducting-link-sm18-2019.jpg" alt="" /></div>
-<div class="veil tr"></div>
-<div class="num tr">20 kA<span>MgB₂ line, 24 K</span></div>
+<div class="veil tl strong"></div>
+<div class="num tl">20 kA<span>MgB₂ line, 24 K</span></div>
 
 <!-- facts: hllhc-mgb2-line-2014, ktnews-airbus-samba -->
 
@@ -548,7 +546,7 @@ Sources: https://cerncourier.com/?p=108277, https://kt-report-2025.web.cern.ch/c
 ---
 
 <!-- Accelerators in the world -->
-<div class="ph dim"><img src="/figures/lhc-tunnel-dipoles-2021.jpg" alt="" /></div>
+<div class="ph dim"><img src="/figures/cern-control-centre.jpg" alt="" /></div>
 <div class="nums"><div class="num">45,000<span>accelerators</span></div><div class="num">&lt;0.5%<span>for research</span></div></div>
 
 <!-- facts: accelerators-worldwide -->
@@ -561,11 +559,10 @@ Sources: https://e-publishing.cern.ch/index.php/CYRSP/article/view/1630
 ---
 
 <!-- MedAustron's synchrotron, based on CERN's PIMMS design -->
-<div class="ph"><img src="/figures/medaustron-synchrotron.jpg" alt="MedAustron" /></div>
-<div class="veil tr"></div>
-<div class="num tr">6,200<span>patients at CNAO</span></div>
+<div class="ph dim"><img src="/figures/medaustron-synchrotron.jpg" alt="MedAustron" /></div>
+<div class="nums"><div class="num">120+<span>proton centres</span></div><div class="num">6,200<span>patients, CNAO</span></div></div>
 
-<!-- facts: gave-hadron-pimms, ktbest-cnao-6200, ktbest-medaustron-550 -->
+<!-- facts: gave-hadron-pimms, ktbest-cnao-6200, ktbest-medaustron-550, hadron-therapy-centres-world -->
 
 <!--
 (~2 min) Hadron therapy: protons and carbon ions stop inside the tumour.
@@ -645,7 +642,7 @@ Sources: https://zenodo.org/api/records?size=1
   corner-tr="Autumn 2026"
   corner-br="10 December 2026"
 />
-<div class="credit">Photo: Carl D. Anderson (1905–1991), public domain, via Wikimedia Commons · Photo: Photochrom Print Collection, public domain, via Wikimedia Commons · Photo: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · Photo: SimonWaldherr, CC BY-SA 4.0, via Wikimedia Commons · Photo: Maximilien Brice, CC BY 2.0 · Photo: CERN, CC BY 4.0, via Wikimedia Commons · Photo: Juris Seņņikovs, CC BY-SA 4.0, via Wikimedia Commons · Photo: MaGIc2laNTern, CC BY 3.0, via Wikimedia Commons · IEAP CTU Prague, public domain, via Wikimedia Commons · Photo: Romainbehar, CC0, via Wikimedia Commons · Image: Popular Science Monthly vol. 87 (1915), public domain, via Wikimedia Commons · Photo: Rolf Kickuth, CC BY-SA 4.0, via Wikimedia Commons · Photo: Sailko, CC BY 3.0, via Wikimedia Commons · Photographs and clips without a credit: CERN.</div>
+<div class="credit">Photo: Carl D. Anderson (1905–1991), public domain, via Wikimedia Commons · Photo: Photochrom Print Collection, public domain, via Wikimedia Commons · Photo: Sophia Elizabeth Bennett/CERN, CC BY 4.0 · Photo: SimonWaldherr, CC BY-SA 4.0, via Wikimedia Commons · Photo: Maximilien Brice, CC BY 2.0 · Photo: CERN, CC BY 4.0, via Wikimedia Commons · Photo: Juris Seņņikovs, CC BY-SA 4.0, via Wikimedia Commons · Photo: MaGIc2laNTern, CC BY 3.0, via Wikimedia Commons · Photo: Romainbehar, CC0, via Wikimedia Commons · Image: Popular Science Monthly vol. 87 (1915), public domain, via Wikimedia Commons · Photo: Rolf Kickuth, CC BY-SA 4.0, via Wikimedia Commons · Photo: Sailko, CC BY 3.0, via Wikimedia Commons · Photographs and clips without a credit: CERN.</div>
 
 <!--
 (~2 min) Questions.

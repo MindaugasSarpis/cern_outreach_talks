@@ -75,6 +75,18 @@
 
 /* the credits a licence asks for: tiny print on the last slide */
 .slidev-layout .credit {
-  position: absolute; left: 40px; right: 40px; bottom: 12px; z-index: 30; pointer-events: none;
+  position: absolute; left: 40px; right: 300px; top: 12px; z-index: 30; pointer-events: none;
   font-size: 8.5px; line-height: 1.35; color: rgba(207, 222, 240, .55); text-transform: none;
 }
+
+/* review of 9 Dec: archival white frames darkened, numbers in the black side band */
+.slidev-layout .ph.neg img { filter: invert(1) brightness(.7); }
+.slidev-layout .ph.soft img { filter: brightness(.72); }
+.slidev-layout .num.side { right: 18px; font-size: 54px; }
+.slidev-layout .num.side span { font-size: 20px; }
+.slidev-layout .veil.strong.tr { background: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.75) 45%, rgba(0,0,0,0) 100%); }
+.slidev-layout .veil.strong.tl { background: radial-gradient(ellipse 70% 80% at 0% 0%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.75) 45%, rgba(0,0,0,0) 100%); }
+.slidev-layout .dim.strong::after { background: rgba(0,0,0,.74); }
+/* a clip darkened under centred numbers */
+.slidev-layout .shade { position: absolute; inset: 0; z-index: 24; background: rgba(0,0,0,.55); pointer-events: none; }
+.slidev-layout .nums.low { align-items: flex-start; padding-top: 200px; gap: 64px; }
