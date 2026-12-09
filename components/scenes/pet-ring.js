@@ -1,4 +1,4 @@
-// The PET scene behind scenes/PetRing.vue: a ring of scintillator crystals,
+// The PET scene behind components/PetScene.vue: a ring of scintillator crystals,
 // annihilations inside it, and the image that the lines of response build.
 //
 // What is drawn, and what each thing is:
@@ -310,7 +310,7 @@ function instanced(g, name, n, size) {
 }
 const additive = { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthWrite: false, transparent: true }
 
-export function createPetRing(canvas, container, { onLost, onHit } = {}) {
+export function createPetScene(canvas, container, { onLost, onHit } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
   if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) {
     renderer.dispose()
@@ -779,3 +779,6 @@ export function createPetRing(canvas, container, { onLost, onHit } = {}) {
     },
   }
 }
+
+// the earlier name
+export const createPetRing = createPetScene

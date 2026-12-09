@@ -1,4 +1,4 @@
-// The three.js scene behind scenes/BraggPeak.vue: one block of tissue, two
+// The three.js scene behind components/BraggScene.vue: one block of tissue, two
 // beams entering it from the left, the dose each leaves along its path.
 //
 // Units: 1 = 2 cm. The block is 24 cm of tissue along the beam (x), the
@@ -421,7 +421,7 @@ function cameraAt(t, out) {
 // ---- the scene ---------------------------------------------------------------------------------
 
 // Throws when the canvas gives no WebGL2 context. The scene starts paused.
-export function createScene(canvas, container, { onLost } = {}) {
+export function createBraggScene(canvas, container, { onLost } = {}) {
   const gl = canvas.getContext('webgl2', {
     antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance',
   })
@@ -590,3 +590,6 @@ export function createScene(canvas, container, { onLost } = {}) {
     },
   }
 }
+
+// the earlier name
+export const createScene = createBraggScene

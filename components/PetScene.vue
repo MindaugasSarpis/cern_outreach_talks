@@ -1,5 +1,5 @@
 <script setup>
-// How a PET scanner makes its picture (scenes/petring/scene.js draws it): a
+// How a PET scanner makes its picture (scenes/pet-ring.js draws it): a
 // ring of scintillator crystals; inside it a positron meets an electron and
 // two 511 keV photons leave back to back; the two crystals they stop in
 // flash, and the scanner keeps the line between them. The lines cross where
@@ -7,7 +7,7 @@
 // alone. One camera move, from outside the ring to looking along its axis,
 // over about 26 s; the picture is formed by about 35 s and events go on.
 //
-//   <PetRing fallback="/figures/pet-ct-scanner-cermep.jpg" />
+//   <PetScene fallback="/figures/pet-ct-scanner-cermep.jpg" />
 //
 // position:absolute; inset:0. It runs only while its slide is the active one,
 // in the live slide and the presenter view, and starts again from the
@@ -16,8 +16,9 @@
 // context, it shows the fallback picture, dimmed.
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import { createPetRing } from './scenes/pet-ring.js'
+import { createPetScene } from './scenes/pet-ring.js'
 import { tick } from './kit/sound.js'
+import { asset } from './kit/asset.js'
 
 const props = defineProps({ fallback: { type: String, default: '' } })
 
@@ -28,11 +29,6 @@ const { $renderContext } = useSlideContext()
 const isLive = computed(() => $renderContext.value === 'slide' || $renderContext.value === 'presenter')
 const failed = ref(false)
 const showFallback = computed(() => failed.value || !isLive.value)
-// a root-absolute path in a prop is not rewritten for the deck's base
-const fallbackSrc = computed(() => {
-  const f = props.fallback, base = import.meta.env.BASE_URL || '/'
-  return f.startsWith('/') && !f.startsWith('//') && !f.startsWith(base) ? base + f.slice(1) : f
-})
 
 let scene = null
 let mounted = false
@@ -57,7 +53,7 @@ function boot() {
   if (scene || failed.value || !isLive.value) return
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !webgl2Ok()) { failed.value = true; return }
   try {
-    scene = createPetRing(canvas.value, root.value, { onLost: fail, onHit: (x) => tick({ freq: 2900, gain: 0.035, decay: 0.025, pan: x * 1.6 }) })
+    scene = createPetScene(canvas.value, root.value, { onLost: fail, onHit: (x) => tick({ freq: 2900, gain: 0.035, decay: 0.025, pan: x * 1.6 }) })
   } catch {
     scene = null
     failed.value = true
@@ -94,7 +90,7 @@ onUnmounted(() => {
 <template>
   <div ref="root" class="scene-root" data-full-bleed data-scene="pet">
     <canvas v-show="!showFallback" ref="canvas" class="scene-canvas" aria-hidden="true"></canvas>
-    <img v-if="showFallback && fallback" class="scene-fallback" :src="fallbackSrc" alt="" />
+    <img v-if="showFallback && fallback" class="scene-fallback" :src="asset(fallback)" alt="" />
   </div>
 </template>
 

@@ -1,16 +1,16 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import { createScene } from './scenes/bragg-peak.js'
+import { createBraggScene } from './scenes/bragg-peak.js'
 import { asset } from './kit/asset.js'
 
 // Full-bleed 3D scene: X-rays (upper lane) and protons (lower lane) enter one
 // block of tissue from the left, the tumour at the same depth in both. The
 // X-ray dose is highest just under the surface and goes on through the far
 // side; the protons leave a low dose on the way in, the Bragg peak in the
-// tumour, and stop (bragg-peak/scene.js).
+// tumour, and stop (scenes/bragg-peak.js).
 //
-//   <BraggPeak fallback="/figures/medaustron-synchrotron.jpg" />
+//   <BraggScene fallback="/figures/medaustron-synchrotron.jpg" />
 //
 // The scene runs only while the slide is active, in the live slide and the
 // presenter view, and starts its story again each time the slide is entered.
@@ -38,7 +38,7 @@ function boot() {
   if (scene || still.value) return
   if (!isLive.value || matchMedia('(prefers-reduced-motion: reduce)').matches) { still.value = true; return }
   try {
-    scene = createScene(canvas.value, root.value, { onLost: drop })
+    scene = createBraggScene(canvas.value, root.value, { onLost: drop })
   } catch {
     drop()
   }
