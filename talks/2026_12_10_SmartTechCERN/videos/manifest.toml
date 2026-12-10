@@ -1,0 +1,59 @@
+# Talk-OWNED clips only. Clips from the slidev-videos library
+# (https://github.com/MindaugasSarpis/slidev-videos, src/slidev_videos/shared.toml)
+# are inherited by name — reference them in the deck, never list them here.
+#
+# POLICY (since 2026-07-18): venues play the 1080p H.264 web tier, loudness
+# -16 LUFS. No HQ tier. Run `pnpm videos:preflight` before the talk.
+# Profiles: remux | standard | standard-tight | silent-loop | high-motion
+
+[defaults]
+# release_tag comes from videos.toml (videos-2026-12-10-smarttechcern).
+
+# [[videos]]
+# name    = "example_clip.mp4"
+# profile = "standard"
+# used_in = ["deck"]
+# notes   = "What this clip is and where it came from."
+
+# Talk-owned clips, all CERN productions, taken from the owner's 2025 deck
+# Smart_Techologies_CERN.pptx (its embedded copies are the raws; the CDS record
+# named in each note is the source). Not on gdrive: never run a plain
+# videos:sync here (it would delete them); copy them again from the pptx.
+
+[[videos]]
+name    = "scanning_tracks_1970.mp4"
+profile = "standard"
+used_in = ["deck"]
+notes   = "CDS 2299808, 'Scanning for particle tracks in 1970' (1:30, 640x480, CERN). Bubble-chamber film scanned at projection tables. Source: https://videos.cern.ch/record/2299808 (pptx media3)."
+
+[[videos]]
+name    = "cdc_1960s_data.mp4"
+profile = "standard"
+used_in = ["deck"]
+trim    = ["2:06", "3:27"]
+notes   = "CDS 2721195, 'Analysing experimental data in the 1960's with the Control Data' (3:43, CERN archive film); cut 2:06-3:27: card readers, line printers, the Control Data 1612, program listings, the operator at the console. Source: https://videos.cern.ch/record/2721195 (pptx media7)."
+
+[[videos]]
+name    = "cern_history_animation.mp4"
+profile = "standard"
+used_in = ["deck"]
+trim    = ["1:57", "3:25"]
+notes   = "CERN's '60 years of CERN 1954-2014' animation (3:36, 1080p), year counter top left; cut 1:57-3:25 (owner's review, 9 Dec): the 1953 Convention signing, PS, SPS, LHC, Charpak and Rubbia, the Earth. In the owner's deck as media9; exact CDS record not yet found (CERN 70 material). Check before any reuse outside this talk."
+
+[[videos]]
+name    = "kt_fpga_ml.mp4"
+profile = "standard"
+used_in = ["deck"]
+notes   = "CERN Knowledge Transfer social clip (1:14, 1920x1920 square, captions burned in, ends on kt.cern): real-time ML on FPGAs, uses in driving, data centres, medicine. Contains 'Video credit: Zenseact' footage. pptx media10; CDS record not found yet."
+
+[[videos]]
+name    = "gatoroid_compact.mp4"
+profile = "standard"
+used_in = ["deck"]
+notes   = "CDS 2301172 / CERN-VIDEO-2025-001-001, 'Compact GaToroid' (1:09, CERN). Source: https://videos.cern.ch/record/2301172 (pptx media6)."
+
+[[videos]]
+name    = "hev_at_cern.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = "'At CERN' film on the HEV ventilator, prototype III (1:52, 4K source), CERN; probably cut from CDS 2720666 'High Energy Ventilator (HEV)'. pptx media16."
