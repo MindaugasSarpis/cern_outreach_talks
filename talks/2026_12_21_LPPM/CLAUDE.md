@@ -25,7 +25,7 @@ makes them, Figures as they are checked. The repo is public: private context
   Teams sharing lagged and echoed).
 - Reuse, with provenance, never editing the other talks' directories: Innoday's LHCb point
   cloud with the 1.83 m person; the globe of LHCb institutes with Vilnius last (`setup/globe.js`);
-  the SciFi module and `lis_flag_50.mp4`; LDFK's LHCb
+  the SciFi module (the flag clip `lis_flag_50.mp4` was cut on 10 Dec); LDFK's LHCb
   Week stills (`lw_*.jpg`) and group portraits (`public/team/`).
 - Facts bank, first: lhcb-week-vilnius, lhcb-week-vilnius-attendance-sources (the attendance
   forecasts disagree), lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-vilnius-racz,
@@ -140,23 +140,26 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-14 slides, 13.8 min timed (8 Dec 2026, evening), in a 15-min slot. A quiet Starfire bed from slide 3 on; the
-aftermovie has its own sound.
+Run sheet A (the owner, 10 Dec 2026): 16 slides, 15.8 min timed. A quiet Starfire bed from the globe on; the
+aftermovie and the LRT clips have their own sound.
 
-1. Cover: Tokyo's detailed pentaquark (`pentaquark-cc`) gathering as the camera comes in; title and name. 0.3 min.
+1. Cover: Tokyo's pentaquark (`pentaquark-cc`) gathering; title and name. 0.3 min.
 2. The LHCb Week aftermovie, whole (2:28). 2.5 min.
-3. The globe, close on Europe, Lithuania's outline bright, institute points sharp, a slow turn. 1 min.
-4. LDFK's honeycomb, a click a year. 1.5 min.
-5. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
-6. AUGUSTAS in detail (`setup/AugustasFlow.vue`): tools, the agent's loop, gates, the spectrum, the log. 1 min.
-7. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
-8. Results: the three pictures of a pentaquark's inside (`interior`), "Penta-Charm / Lithuania · Japan". 1 min.
-9. LHCb as Innoday drew it, side on, the person. 0.7 min.
-10. The SciFi white; "SciFi". 0.7 min.
-11. The module render and the flag (silent). 0.7 min.
-12. The module's end, the light injection pulse; "LIS". 1.2 min.
-13. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
-14. Credits, plain, on their own slide (the owner: "So slide after the last with credits").
+3. The week beyond the sessions: four stills and the social programme as names. 0.5 min.
+4. LRT Labas rytas, Lietuva (with sound). 1.0 min.
+5. LRT Panorama (with sound). 0.8 min.
+6. The globe, close on Europe, Vilnius last. 1.0 min.
+7. LDFK's honeycomb, a click a year. 1.5 min.
+8. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
+9. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
+10. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
+11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
+12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi". 1.0 min.
+13. The module's end through black, the light injection pulse; "LIS". 1.2 min.
+14. Students: the honeycomb of 2026 with the students forward; "13 VU students at CERN, summer 2026";
+    "course · CERN · thesis". 0.8 min.
+15. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
+16. Credits.
 
 ## Figures
 
@@ -249,6 +252,12 @@ The owner's decisions, dated, newest last.
   with sound" (LDFK's two LRT clips after the media slide, Labas rytas then Panorama, published on this
   talk's release; the bed pauses under them as under the aftermovie); the gala still's caption stays;
   "Deploy".
+
+- 2026-12-10, the owner via Home: run sheet A. The media slide (trolleybus, 52 mentions, 11.9 M) and the flag clip
+  cut; the SciFi slide merged into LHCb as a click; a students slide before "Thank you" (the number 13 and the route).
+  "Xicc not ours": no Ξcc⁺ anywhere in the deck. No membership or other-groups line (no facts given).
+  Fact lhcb-vilnius-students corrected: VU says "the largest number of VU students", not "a record".
+
 ## Verify
 
 ```bash
