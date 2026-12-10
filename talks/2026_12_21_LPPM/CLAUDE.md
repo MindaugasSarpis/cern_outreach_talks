@@ -132,6 +132,14 @@ Before the day, on the owner's Mac (the show machine):
   48167118378 green, the URL 200. Live, iPhone 15 emulation with ?stage-force=no-webgl2: slide 8 shows 08.jpg and
   its plate loaded (stands at its end frame, 25.4 s); slides 5 and 6 show their stills and the clip does not start
   on a tap or a key (no controls; ArrowRight goes to the next slide). Not seen on a real phone.
+- 10 Dec 2026: run sheet A (the owner via Home): 16 slides, 15.8 min timed. Stills for all 16 and plates at --max 30
+  (12 plates, 55.9 MB) re-made, the renumbered plates published. Deployed e2e99b0 (merge of origin/main): Pages run
+  48655988817 green, the URL 200, the live walk 16/16 slides with no failed request and no lost context. `ready` passed
+  with plate warnings only: five "cut off unsettled" (expected at --max 30) and "stale" (the fingerprint moved with
+  this file's notes and main's new components/, nothing the plates show). Release assets no longer used:
+  04-, 05-, 18-plate.mp4 and lis_flag_50.mp4 (prune with talk-videos when Home says).
+  Rehearse: slide 12's click (SciFi white) and slide 13's entry through black (it came from the flag clip's black
+  before); slide 14's honeycomb entry from the LIS world.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
