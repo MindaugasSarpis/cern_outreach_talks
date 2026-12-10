@@ -97,33 +97,6 @@ Sources: lhcb-week-vilnius-programme (Indico), lhcb-week-vilnius-social (Freibur
 -->
 
 ---
-onscreen: words          # outlets' names and LDFK's two counts (the owner, 8 Dec: "Can have numbers")
-space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }
-steps: { pq: 0 }
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The week in the media: the LHCb Week trolleybus large, the outlets that covered it as names. -->
-<div class="lw-media">
-  <figure><img src="/figures/lw_trolleybus.jpg" alt="A Vilnius trolleybus wrapped for LHCb Week with the CERN logo"><figcaption>Trolleybus</figcaption></figure>
-  <div class="lw-outlets">
-    <div class="lw-kpi"><b>52</b> mentions, 10–17 Sep</div>
-    <div class="lw-kpi"><b>11.9 M</b> audience, summed over mentions</div>
-    <div class="lw-names">LRT Panorama · LRT Labas rytas, Lietuva · LRT Radio · LRT.lt · Delfi · 15min · Lrytas · TV3 · BNS · ELTA</div>
-  </div>
-</div>
-
-<!-- facts: lhcb-week-vilnius-media, lhcb-week-vilnius -->
-
-<!--
-Picture: a VVT trolleybus in the LHCb Week livery, on Vilnius streets from 7 Sep (a frame from VU's communication video, 17 Sep 2026; as on LDFK's slide). Outlets from the event's communication report (VU, 2026) and the public articles: LRT Panorama and Labas rytas, Lietuva (14 Sep, both with Tim Gershon), LRT radio news, LRT.lt (the 14 Sep report and the 17 Sep interview with Gautier Hamel de Monchenault), Delfi diena, 15min, Lrytas, TV3, BNS, ELTA (via Respublika.lt). Most items on the opening day; LRT and Delfi most often. On screen, from the report: 52 mentions on 10–17 Sep (35 on the opening day; LRT 16, Delfi 7); 11.9 M is the sum of the mentions' audiences, not a count of people.
-Sources: lhcb-week-vilnius-media; LDFK's media slide (the communication report, 2026).
-
-(~0.4 min)
--->
-
----
 space: { at: cover, dist: 11, yaw: 0, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black under the clip
 steps: { pq: 0 }
 ---
@@ -313,6 +286,7 @@ space:
     - [1.5, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
     - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
     - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
+clicks: 1
 steps: { globe: 0, det: 1, inside: 0 }
 ---
 
@@ -320,59 +294,18 @@ steps: { globe: 0, det: 1, inside: 0 }
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- LHCb in its real geometry as Innoday drew it (the owner, 8 Dec: "the previous version was better in innoday"): each grain lit by its face against one light, so the magnet and the boxes read as solids, a 1.83 m person baked in at the muon wall's foot; the cavern's floor and the cradles. A change of place: a fade through black. -->
 <BlackDip />
+<!-- The click (merged from the SciFi slide, run sheet A, 10 Dec): the SciFi turns white and the rest fades (the detector's step 3); the camera stays side on. The one word: SciFi. -->
+<StageSteps :set="{ det: 1 }" :clicks="{ 1: { det: 3 } }" />
+<div v-if="$clicks > 0" class="world-name" style="left: 560px; top: 250px">SciFi</div>
 
-<!-- facts: lhcb-collaboration-sep-2026 -->
+<!-- facts: lhcb-collaboration-sep-2026, lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
 
 <!--
 Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoenix), coloured by sub-detector; the person is 1.83 m tall. MasterTalk's 100 m and 18.8 m are not shown (no numbers on screen).
-Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem.
+Click: the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint.
+Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem; lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-vilnius-scifi-lis (the group's service task).
 
-(~0.7 min)
--->
-
----
-space:
-  sway: 0
-  dim: 0
-  ambient: 0
-  hum: false
-  path:   # from LHCb side on, in to the SciFi stations behind the magnet
-    - [0, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
-    - [6, { at: [410.4, -0.6, 0], dist: 14, yaw: 0, pitch: 3 }]       # side on: the three stations edge-on, as separate sheets (review, 7 Dec)
-    - [60, { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3 }]
-steps: { det: 3 }   # Innoday's shaded LHCb (idetector), step 3: the SciFi white, the rest faint
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The same LHCb: the SciFi turns white and the rest fades (the detector's step 3), and the camera moves in on the SciFi stations. The one word: SciFi. -->
-<div class="world-name" style="left: 645px; top: 262px">SciFi</div>
-
-<!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
-
-<!--
-Picture: LHCb's geometry as grains, the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint.
-Sources: lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-vilnius-scifi-lis (the group's service task).
-
-(~0.7 min)
--->
-
----
-space: { at: [410.4, -0.6, 0], dist: 13.6, yaw: 1, pitch: 3, sway: 0, dim: 1, ambient: 0 }
-steps: { det: 0 }
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<VideoPlayer src="lis_flag_50.mp4" muted :controls="false" transition="fade" />
-
-<!-- facts: lhcb-scifi-lis, lhcb-vilnius-scifi-lis -->
-
-<!--
-Clip: a Blender render of one SciFi module, 16,4 s, silent: the camera pans down the module to the cold box that holds the light injection system, and its laser draws the Lithuanian flag on the box (Innoday's render, Užsikrauk karjerai's cut). Not a photograph.
-Sources: lhcb-scifi-lis, lhcb-vilnius-scifi-lis.
-
-(~0.7 min)
+(~1 min)
 -->
 
 ---
@@ -381,15 +314,17 @@ space:
   sway: 0.6
   dim: 0
   ambient: 0
-  path:   # from the clip's black to the module's end, the light injection block in front
-    - [0, { at: [601.14, 0.03, 0.95], dist: 9, yaw: 120, pitch: 18 }]
-    - [5, { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14 }]
-steps: { lis: 1, pulse: 1 }
+  path:   # from LHCb side on, through black (<BlackDip />; the flag clip's black before 10 Dec), to the module's end, the light injection block in front
+    - [0.6, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
+    - [1.5, { at: [601.14, 0.03, 0.95], dist: 9, yaw: 120, pitch: 18 }]
+    - [6.5, { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14 }]
+steps: { det: 0, lis: 1, pulse: 1 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
+<BlackDip />
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
 <div class="world-name" style="left: 640px; top: 410px">LIS</div>
 
@@ -400,6 +335,31 @@ Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake
 Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
 (~1.2 min)
+-->
+
+---
+onscreen: words          # one number and the route (run sheet A, the owner, 10 Dec)
+space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
+steps: { lis: 0, pulse: 0 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- How students join (run sheet A, 10 Dec): the honeycomb of 2026 with the students forward and the rest faded (the directions slide's form); one number and the route in three words. -->
+<div class="team-lppm">
+  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="['ruta', 'sarunas', 'dominykas', 'margarita', 'meda', 'eliza', 'neilas']" />
+</div>
+<div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
+<div class="stud-route">course · CERN · thesis</div>
+
+<!-- facts: lhcb-vilnius-students -->
+
+<!--
+Picture: the group's honeycomb of 2026, its students forward: Rūta and Šarūnas (PhD), Dominykas and Margarita (MSc), Meda, Eliza and Neilas (BSc).
+The route: the course "CERN data-analysis methods" (Physics Faculty and Business School, 140 students over three semesters), a stay at CERN (summer placements, Erasmus+, LMT, the CERN summer student programme), a thesis in the group (MSc: Sophia, Mikas; BSc: Meda, Neilas, Eliza).
+Sources: lhcb-vilnius-students (VU, 20 Aug 2026: most of the group are students; 13 VU students on summer placements at CERN, the largest number of VU students); the course: VU's educational-initiative report, 28 Oct 2026 (LDFK's figures); placements and theses: the owner's words, 1 Dec 2026 (LDFK).
+
+(~0.8 min)
 -->
 
 ---

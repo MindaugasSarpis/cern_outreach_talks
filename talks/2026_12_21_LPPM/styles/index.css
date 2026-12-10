@@ -38,3 +38,7 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .lw-kpi b { display: block; font-size: 2.6rem; line-height: 1; font-weight: 700; color: #fff; }
 .lw-names { margin-top: 0.4rem; font-size: 1.05rem; line-height: 1.5; color: #fff; }
 .clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
+/* the students slide (10 Dec): the one number, top left as the directions' word, and the route at the foot */
+.stud-num { position: absolute; left: 2.2rem; top: 1.4rem; font-size: 1.1rem; color: #cfe2ff; text-transform: none; }
+.stud-num b { display: block; font-size: 3rem; line-height: 1; font-weight: 700; color: #fff; }
+.stud-route { position: absolute; left: 2.2rem; bottom: 1.6rem; font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: 0.03em; text-transform: none; }
