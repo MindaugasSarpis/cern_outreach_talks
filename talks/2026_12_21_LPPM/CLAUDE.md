@@ -166,6 +166,10 @@ Before the day, on the owner's Mac (the show machine):
     focus); the students slide shows VU's photos (vu.lt, 3 Sep 2026, "Photo from the students' personal archive", no licence
     stated: credited on the credits slide; the owner may want VU's OK). 7 ↔ 8 and 8 ↔ 9 are page crossfades (`transition:
     fade` on slides 7 and 8: Slidev takes the forward step's transition from the slide it leaves).
+  Stills for all 15 and plates at --max 30 (11 plates, 51 MB) re-made, the changed ones published. `ready` passed on
+  fff20fd (plate warnings only: five "cut off unsettled"). Deployed fff20fd: Pages run 49138624425 green, the URL 200,
+  the live walk clean. Release assets no longer used: 04-, 05-, 14-, 16-, 18-plate.mp4 (prune with talk-videos when
+  Home says). Rehearse: slide 6's click, slide 7's six clicks, the crossfades 7 → 8 → 9.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
