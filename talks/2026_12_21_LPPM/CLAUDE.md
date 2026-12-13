@@ -136,8 +136,8 @@ Before the day, on the owner's Mac (the show machine):
   (12 plates, 55.9 MB) re-made, the renumbered plates published. Deployed e2e99b0 (merge of origin/main): Pages run
   48655988817 green, the URL 200, the live walk 16/16 slides with no failed request and no lost context. `ready` passed
   with plate warnings only: five "cut off unsettled" (expected at --max 30) and "stale" (the fingerprint moved with
-  this file's notes and main's new components/, nothing the plates show). Release assets no longer used:
-  04-, 05-, 18-plate.mp4 and lis_flag_50.mp4 (prune with talk-videos when Home says).
+  this file's notes and main's new components/, nothing the plates show). Release assets no longer used then
+  (04-, 05-, 18-plate.mp4, lis_flag_50.mp4) were deleted by Home on 13 Dec.
   Rehearse: slide 12's click (SciFi white) and slide 13's entry through black (it came from the flag clip's black
   before); slide 14's honeycomb entry from the LIS world.
 - 13 Dec 2026, the owner via Home: the cover gets the full title as a subtitle ("A stepping stone to active involvement
@@ -166,10 +166,11 @@ Before the day, on the owner's Mac (the show machine):
     focus); the students slide shows VU's photos (vu.lt, 3 Sep 2026, "Photo from the students' personal archive", no licence
     stated: credited on the credits slide; the owner may want VU's OK). 7 ↔ 8 and 8 ↔ 9 are page crossfades (`transition:
     fade` on slides 7 and 8: Slidev takes the forward step's transition from the slide it leaves).
+  - The owner, 13 Dec: "guste with spectroscopy": Gustė comes forward on slide 7's Spectroscopy click (click 4).
   Stills for all 15 and plates at --max 30 (11 plates, 51 MB) re-made, the changed ones published. `ready` passed on
   fff20fd (plate warnings only: five "cut off unsettled"). Deployed fff20fd: Pages run 49138624425 green, the URL 200,
-  the live walk clean. Release assets no longer used: 04-, 05-, 14-, 16-, 18-plate.mp4 (prune with talk-videos when
-  Home says). Rehearse: slide 6's click, slide 7's six clicks, the crossfades 7 → 8 → 9.
+  the live walk clean. Home deleted the unused release assets (04-, 05-, 14-, 16-, 18-plate.mp4, lis_flag_50.mp4)
+  the same day. Rehearse: slide 6's click, slide 7's six clicks, the crossfades 7 → 8 → 9.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.

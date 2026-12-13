@@ -174,7 +174,7 @@ steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles
 <!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen.
      Clicks 4-6 (13 Dec, the owner: "11 should be after 7", "7 -> 8 shouldn't be a strong jump"): the group's three directions on the same board, one HexTeam, so nothing re-lays out: at each click the people of one direction come forward and the rest fade (LDFK's directions slide, was its own slide 11). -->
 <div class="team-lppm">
-  <HexTeam :year="[2024, 2025, 2026, 2027, 2027, 2027, 2027][$clicks]" :until="2027" :size="130" :focus="[null, null, null, null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
+  <HexTeam :year="[2024, 2025, 2026, 2027, 2027, 2027, 2027][$clicks]" :until="2027" :size="130" :focus="[null, null, null, null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'guste', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
 </div>
 <div v-if="$clicks > 3" class="dir-name">{{ ['Spectroscopy', 'Detectors', 'Data'][$clicks - 4] }}</div>
 
