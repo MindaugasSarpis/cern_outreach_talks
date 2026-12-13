@@ -167,6 +167,14 @@ Before the day, on the owner's Mac (the show machine):
     stated: credited on the credits slide; the owner may want VU's OK). 7 ↔ 8 and 8 ↔ 9 are page crossfades (`transition:
     fade` on slides 7 and 8: Slidev takes the forward step's transition from the slide it leaves).
   - The owner, 13 Dec: "guste with spectroscopy": Gustė comes forward on slide 7's Spectroscopy click (click 4).
+  - The owner, 13 Dec (via Home, item 1): the outlook slide (14) pays off the title: 4 s before the clip ends, top left,
+    "LHCb Upgrade II, planned from 2036", "Lithuania in detector R&D: DRD1, DRD3, DRD6", "FCC decision: possibly 2028"
+    (lhcb-upgrade2-scope, lhcb-upgrade2-uk-funding, lt-greybook-teams, cern-fcc-council-2025); the rings' names at 1.5 s,
+    "Thank you" 2.5 s after them. No group role in Upgrade II or the FCC is claimed.
+  - Item 4 (a single outlet's audience for slide 6): none in anything readable here (LDFK recorded only 52, 11.9 M, 35,
+    LRT 16 and Delfi 7 mentions); slide 6 unchanged.
+  - `ready`'s "stale" plate warning: the plates' fingerprint hashes every file of the talk (deck.md and this file too),
+    so any edit marks the plates stale even when the world they show is unchanged.
   Stills for all 15 and plates at --max 30 (11 plates, 51 MB) re-made, the changed ones published. `ready` passed on
   fff20fd (plate warnings only: five "cut off unsettled"). Deployed fff20fd: Pages run 49138624425 green, the URL 200,
   the live walk clean. Home deleted the unused release assets (04-, 05-, 14-, 16-, 18-plate.mp4, lis_flag_50.mp4)
@@ -200,6 +208,8 @@ aftermovie and the LRT clips have their own sound.
 13. The module's end through black, the light injection pulse; "LIS". 1.2 min.
 14. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
 15. Credits.
+
+Slide 14's clip ends on three lines (Upgrade II, detector R&D, the FCC decision), the rings' names, then "Thank you".
 
 ## Figures
 

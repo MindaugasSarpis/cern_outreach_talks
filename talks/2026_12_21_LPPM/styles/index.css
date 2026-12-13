@@ -51,3 +51,5 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .stud-photos img { width: 400px; height: 300px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 24px rgba(0, 0, 0, 0.8); }
 /* the globe slide: LHCb Week's media reach, top left over the black (13 Dec) */
 .world-facts.reach { left: 1.6rem; top: 1rem; font-size: 0.95rem; line-height: 1.4; }
+/* the outlook slide: what comes next, top left over the dark corner of the clip's end (13 Dec) */
+.next-lines { left: 2.5rem; top: 1.6rem; font-size: 1rem; line-height: 1.5; }

@@ -364,19 +364,26 @@ steps: { lis: 0, pulse: 0 }
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The last slide, a look to the future (the owner, 8 Dec: "then outlook and thankyou slide", "Last slide should be something like lookout to the future"); it stays up through the questions: LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
 <VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
+<!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines, top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
+<AtClipEnd :lead="4">
+  <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuania in detector R&amp;D: DRD1, DRD3, DRD6</div><div>FCC decision: possibly 2028</div></div>
+</AtClipEnd>
 <AtClipEnd :lead="1.5">
   <div class="ring-lbl" style="left: 53%; top: 15%">LHC</div>
   <div class="ring-lbl" style="left: 80%; top: 42%">FCC</div>
+</AtClipEnd>
+<AtClipEnd :lead="1.5" style="transition-delay: 2.5s">
   <div class="thanks">Thank you</div>
 </AtClipEnd>
 
 
-<!-- facts: cern-ls3-hllhc, cern-fcc-council-2025 -->
+<!-- facts: cern-ls3-hllhc, cern-fcc-council-2025, lhcb-upgrade2-scope, lt-greybook-teams -->
 
 <!--
 Clip: LHCb, a collision, the climb out to the LHC's ring and the FCC's (28 s, silent; Licėjus' recorded close as LDFK cut it). The words come with its last frame: the two rings' names and "Thank you".
 Credits (not on the slide: the owner, 8 Dec, "No credits on last slide"): Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project.
-Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision by 2028).
+Next, before "Thank you": LHCb Upgrade II (the Middle scenario endorsed by CERN's Research Board in 2025; installation in LS4, 2034–35, data from Run 5 in 2036; the UK's funding was withdrawn in 2026, so "planned"); Lithuania's teams in CERN's detector R&D collaborations (DRD1, Kaunas University of Technology; DRD3 and DRD6, VU), beside VU's LHCb team; the CERN Council's FCC decision, possibly in 2028.
+Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision, possibly in 2028), lhcb-upgrade2-scope, lhcb-upgrade2-uk-funding, lt-greybook-teams (CERN's Grey Book, 7 Oct 2026).
 
 (~0.8 min)
 -->
