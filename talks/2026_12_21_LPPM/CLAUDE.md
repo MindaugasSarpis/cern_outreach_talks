@@ -151,6 +151,21 @@ Before the day, on the owner's Mac (the show machine):
   group picture"); it takes the honeycomb's pose and black world, so nothing moves between 7 and 8; "Thank you" now
   follows LIS (the same LIS-to-black change the students slide had). Stills 8-15 and plates 8-15 re-made (--max 30).
   Slide 13 is now 14 (LIS): its rework (more resolved, a moving camera) waits for Fable (the owner, 13 Dec).
+- 13 Dec 2026, the owner's three requests via Home (A, B, C) and two follow-ups:
+  - A, slide 6: on its click, top left, "52 media reports, 10–17 Sep", "~12 million combined audience", "CERN's Research
+    Director on LRT.lt", "International: Quantum Zeitgeist" (facts lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media,
+    lhcb-week-vilnius-quantum-zeitgeist). The owner's "~12 million views" is VU's communication report's 11.9 M potential
+    audience: a sum over mentions, not views or people; the slide says "combined audience".
+  - B, slide 6's globe: the UK had no coastline drawn at the camera's distance (Natural Earth 1:50m in tenths of a degree,
+    each grain jittered 0.14°, the land haze jittered 1.6° off the coasts). `bake/globe_hires.py` re-bakes globe.json:
+    1:10m coastlines inside lon -26..50, lat 34..72 (simplified to 0.012°), 1:50m elsewhere, hundredths of a degree;
+    land points on an equal-area grid kept on 1:50m land. space.json: coastJitter 0.0006, landJitter 0.12, landPer 1,
+    spacing 0.1, coast 0.55, land 0.22 (the denser coast bloomed into a haze at full strength). Shots: /tmp/lppm-before/06.png,
+    /tmp/lppm-after2/06.png and their UK-Baltic crops. No shader change.
+  - C: the directions slide is now clicks 4-6 of the honeycomb (one HexTeam, year 2027 throughout, so no tile moves but the
+    focus); the students slide shows VU's photos (vu.lt, 3 Sep 2026, "Photo from the students' personal archive", no licence
+    stated: credited on the credits slide; the owner may want VU's OK). 7 ↔ 8 and 8 ↔ 9 are page crossfades (`transition:
+    fade` on slides 7 and 8: Slidev takes the forward step's transition from the slide it leaves).
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -159,7 +174,8 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-Run sheet A (the owner, 10 Dec 2026), the students slide moved after the honeycomb (13 Dec): 16 slides, 15.8 min timed. A quiet Starfire bed from the globe on; the
+Run sheet A (the owner, 10 Dec 2026), reordered 13 Dec (the students after the honeycomb; "11 should be after 7": the
+directions merged into the honeycomb as clicks 4-6): 15 slides. A quiet Starfire bed from the globe on; the
 aftermovie and the LRT clips have their own sound.
 
 1. Cover: Tokyo's pentaquark (`pentaquark-cc`) gathering; title and name. 0.3 min.
@@ -167,18 +183,18 @@ aftermovie and the LRT clips have their own sound.
 3. The week beyond the sessions: four stills and the social programme as names. 0.5 min.
 4. LRT Labas rytas, Lietuva (with sound). 1.0 min.
 5. LRT Panorama (with sound). 0.8 min.
-6. The globe, close on Europe, Vilnius last. 1.0 min.
-7. LDFK's honeycomb, a click a year. 1.5 min.
-8. Students: the honeycomb of 2026 with the students forward; "13 VU students at CERN, summer 2026";
-   "course · CERN · thesis". 0.8 min. (After the group's honeycomb since 13 Dec.)
+6. The globe, close on Europe, Vilnius last; the click: four lines on LHCb Week's media reach. 1.2 min.
+7. LDFK's honeycomb, a click a year (clicks 1-3), then the three directions on the same board (clicks 4-6:
+   Spectroscopy, Detectors, Data). 2.7 min.
+8. Students: two of VU's photos of the 2026 summer students at CERN; "13 VU students at CERN, summer 2026";
+   "course · CERN · thesis". A crossfade in from 7 and out to 9. 0.8 min.
 9. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
 10. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
-11. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
-12. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
-13. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi" and three facts. 1.0 min.
-14. The module's end through black, the light injection pulse; "LIS". 1.2 min.
-15. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
-16. Credits.
+11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
+12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi" and three facts. 1.0 min.
+13. The module's end through black, the light injection pulse; "LIS". 1.2 min.
+14. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
+15. Credits.
 
 ## Figures
 
@@ -215,6 +231,8 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
 - `setup/globe.js` additions (marked LPPM): Lithuania's ring, the stop at `focusLon`, the project arcs, the institutes'
   knot and core sizes.
+- `bake/globe_hires.py` (LPPM's own, 13 Dec): globe.json's coast and land from Natural Earth 1:10m / 1:50m (see Status).
+- `public/figures/students_cern.jpg`, `students_alice.jpg`: VU's article of 3 Sep 2026 (fact vu-students-cern-2026-photos).
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
@@ -282,6 +300,11 @@ The owner's decisions, dated, newest last.
   individual planes and how many cold boxes"; "slide 14 belongs with overall group picture" (the students slide after
   the honeycomb); "slide 13 could be more resolved and dynamic, some panning, orbitting" held: "When I have fable
   tokens I will want to do the 3d renderings on fable, and everything else on opus".
+- 2026-12-13, the owner via Home: slide 6 "a few numbers about national and international reach, ~12 million views,
+  quantumzeitgeist report and so on"; "Make UK better resolved and the earth less blurry overall"; "7 -> 8 shouldn't be a
+  strong jump like this"; "maybe we want something else like photos about these 13 students, not the hexes"; "11 should
+  be after 7". Session's calls: the reach lines on a click; "combined audience", not "views"; the directions as clicks of
+  the honeycomb (15 slides); two public VU photos.
 
 ## Verify
 

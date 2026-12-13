@@ -46,3 +46,8 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .stud-num { position: absolute; left: 2.2rem; top: 1.4rem; font-size: 1.1rem; color: #cfe2ff; text-transform: none; }
 .stud-num b { display: block; font-size: 3rem; line-height: 1; font-weight: 700; color: #fff; }
 .stud-route { position: absolute; right: 2.2rem; bottom: 1.6rem; font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: 0.03em; text-transform: none; }
+/* the students slide: two of VU's photos side by side, under the number and above the route (13 Dec) */
+.stud-photos { position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: center; gap: 14px; }
+.stud-photos img { width: 400px; height: 300px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 24px rgba(0, 0, 0, 0.8); }
+/* the globe slide: LHCb Week's media reach, top left over the black (13 Dec) */
+.world-facts.reach { left: 1.6rem; top: 1rem; font-size: 0.95rem; line-height: 1.4; }

@@ -141,65 +141,76 @@ space:
     - [6, { at: [200, 1.5, 0], dist: 7.6, yaw: 0, pitch: 0 }]   # (the owner, 8 Dec: "focus on europe - earth spanning the frame") the target lifted to Europe's latitude on the tilted globe, close: the Earth fills the frame
     - [60, { at: [200, 1.5, 0], dist: 7.2, yaw: 2, pitch: 1 }]
 steps: { pq: 0, globe: 1 }
+clicks: 1                # (13 Dec, the owner: "a few numbers about national and international reach") the reach lines on the click, after Vilnius has lit
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- From the Panorama clip's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen. -->
 <BlackDip />
+<!-- The reach of LHCb Week in the media, top left over the black: the VU communication report's two counts, the strongest national item, one international. -->
+<div v-if="$clicks > 0" class="world-facts reach"><div>52 media reports, 10–17 Sep</div><div>~12 million combined audience</div><div>CERN's Research Director on LRT.lt</div><div>International: Quantum Zeitgeist</div></div>
 
-<!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute -->
+<!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilnius-quantum-zeitgeist -->
 
 <!--
 Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the last and brightest; coastlines and land from Natural Earth.
-Sources: T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112 institutes, 28 countries); the LHCb Collaboration Board, 2 Sept 2024 (Vilnius University accepted); LHCb's report to the RRB, April 2025.
+Click: LHCb Week's reach: 52 mentions in the media on 10–17 Sep 2026 with a potential audience of 11.9 million, the sum of each mention's audience, not distinct people (VU's communication report); LRT.lt's interview with Gautier Hamel de Monchenault, CERN's Director for Research and Computing (17 Sep); abroad, Quantum Zeitgeist, "LHCb Week brings hundreds of scientists to Vilnius University" (15 Sep 2026).
+Sources: lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilnius-quantum-zeitgeist; T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112 institutes, 28 countries); the LHCb Collaboration Board, 2 Sept 2024 (Vilnius University accepted); LHCb's report to the RRB, April 2025.
 
 (~1 min)
 -->
 
 ---
-clicks: 3
+clicks: 6
+onscreen: words          # one word per direction on clicks 4-6 (the owner, 8 Dec: "physics directions")
+transition: fade         # 7 ↔ 8 (13 Dec, the owner: "maybe we want something else like photos about these 13 students, not the hexes"): the honeycomb fades out as the students' photos fade in; the world stays black under both. Slidev takes it from the slide left going forward, from the one landed on going back
 space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
-steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles); slide 5 forms it again
+steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles); the projects slide forms it again
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen. -->
+<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen.
+     Clicks 4-6 (13 Dec, the owner: "11 should be after 7", "7 -> 8 shouldn't be a strong jump"): the group's three directions on the same board, one HexTeam, so nothing re-lays out: at each click the people of one direction come forward and the rest fade (LDFK's directions slide, was its own slide 11). -->
 <div class="team-lppm">
-  <HexTeam :year="[2024, 2025, 2026, 2027][$clicks]" :until="2027" :size="130" />
+  <HexTeam :year="[2024, 2025, 2026, 2027, 2027, 2027, 2027][$clicks]" :until="2027" :size="130" :focus="[null, null, null, null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
 </div>
+<div v-if="$clicks > 3" class="dir-name">{{ ['Spectroscopy', 'Detectors', 'Data'][$clicks - 4] }}</div>
 
 <!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
 
 <!--
 Picture: the LHCb Vilnius group as LDFK's honeycomb (setup/team.ts: who, the year each joined, the alumni); portraits from the group's photo folder, re-cut 1 Dec 2026.
+Clicks 4-6, the directions: click 4, exotic hadron spectroscopy (pentaquarks in LHCb data, the ECC method for lost neutral particles, models with the theorists in Japan); click 5, detector technologies (the SciFi's light injection system, VELO work, fibre measurements); click 6, data and software (data flow, simulation, analysis preservation and open data). Who is in which: LDFK's directions slide (the owner, 1 Dec 2026).
 Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (mostly students; 13 VU summer students at CERN in 2026), lhcb-vilnius-racz (the first VU doctoral student on LHCb), lhcb-vilnius-work (data flow, simulation, detector work, analysis).
 
-(~1.5 min)
+(~2.7 min)
 -->
 
 ---
 onscreen: words          # one number and the route (run sheet A, the owner, 10 Dec)
+transition: fade         # (13 Dec) Slidev takes a step's transition from the slide it leaves going forward, from the one it lands on going back: this fade is 8 ↔ 9, the photos out as the projects' globe forms
 space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # as the group's honeycomb before it: the world black, the globe hidden
 steps: { globe: 0 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- How students join (run sheet A, 10 Dec; after the group's honeycomb since 13 Dec, the owner: "slide 14 belongs with overall group picture"): the honeycomb of 2026 with the students forward and the rest faded (the directions slide's form); one number and the route in three words. -->
-<div class="team-lppm">
-  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="['ruta', 'sarunas', 'dominykas', 'margarita', 'meda', 'eliza', 'neilas']" />
+<!-- How students join: two of VU's photos of the summer students at CERN in 2026 (vu.lt, 3 Sep 2026); one number and the route in three words. -->
+<div class="stud-photos">
+  <img src="/figures/students_cern.jpg" alt="VU students at CERN, summer 2026, in front of the Globe of Science and Innovation">
+  <img src="/figures/students_alice.jpg" alt="VU students in hard hats in the ALICE cavern, summer 2026">
 </div>
 <div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
 <div class="stud-route">course · CERN · thesis</div>
 
-<!-- facts: lhcb-vilnius-students -->
+<!-- facts: lhcb-vilnius-students, vu-students-cern-2026-photos -->
 
 <!--
-Picture: the group's honeycomb of 2026, its students forward: Rūta and Šarūnas (PhD), Dominykas and Margarita (MSc), Meda, Eliza and Neilas (BSc).
+Picture: VU's summer students at CERN in 2026: in front of the Globe of Science and Innovation, and in the ALICE cavern (VU, "More Lithuanian Students Than Ever Complete Summer Internships at CERN", 3 Sep 2026; photos from the students' personal archive). Programmes: the CERN Summer Student Programme, IRIS-HEP, Erasmus+.
 The route: the course "CERN data-analysis methods" (Physics Faculty and Business School, 140 students over three semesters), a stay at CERN (summer placements, Erasmus+, LMT, the CERN summer student programme), a thesis in the group (MSc: Sophia, Mikas; BSc: Meda, Neilas, Eliza).
-Sources: lhcb-vilnius-students (VU, 20 Aug 2026: most of the group are students; 13 VU students on summer placements at CERN, the largest number of VU students); the course: VU's educational-initiative report, 28 Oct 2026 (LDFK's figures); placements and theses: the owner's words, 1 Dec 2026 (LDFK).
+Sources: lhcb-vilnius-students (VU, 20 Aug 2026: 13 VU students on summer placements at CERN, the largest number of VU students); vu-students-cern-2026-photos; the course: VU's educational-initiative report, 28 Oct 2026 (LDFK's figures); placements and theses: the owner's words, 1 Dec 2026 (LDFK).
 
 (~0.8 min)
 -->
@@ -248,30 +259,6 @@ Picture: the owner's ERC Starting Grant proposal AUGUSTAS (Autonomous Universal 
 Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026).
 
 (~1 min)
--->
-
----
-clicks: 3
-onscreen: words          # one word per direction (the owner, 8 Dec: "physics directions")
-space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
-steps: { globe: 0 }
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The group's three directions on the honeycomb (LDFK's directions slide): at each click the people of one direction come forward and the rest fade; one word each. -->
-<div class="team-lppm">
-  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="[null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
-</div>
-<div v-if="$clicks > 0" class="dir-name">{{ ['', 'Spectroscopy', 'Detectors', 'Data'][$clicks] }}</div>
-
-<!-- facts: lhcb-vilnius-work -->
-
-<!--
-Picture: the honeycomb of 2026; click 1, exotic hadron spectroscopy (pentaquarks in LHCb data, the ECC method for lost neutral particles, models with the theorists in Japan); click 2, detector technologies (the SciFi's light injection system, VELO work, fibre measurements); click 3, data and software (data flow, simulation, analysis preservation and open data). Who is in which: LDFK's directions slide (the owner, 1 Dec 2026).
-Sources: lhcb-vilnius-work; LDFK's directions slide.
-
-(~1.2 min)
 -->
 
 ---
@@ -407,6 +394,7 @@ space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim:
   <p>LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0)</p>
   <p>SciFi module model: LHCb SciFi project</p>
   <p>Coastlines and borders: Natural Earth</p>
+  <p>Students at CERN, 2026: the students' personal archive, via Vilnius University (vu.lt)</p>
 </div>
 
 <!--

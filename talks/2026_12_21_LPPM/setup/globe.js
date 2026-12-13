@@ -4,6 +4,7 @@
 //   outline?: 'data/lithuania-lonlat.json' (a lon/lat ring), outlineGain?: 1.6, outlineSpacing?: 0.04 (deg): kind 5, the ring bright;
 //   step 2: the spin eases to a stop at `focusLon` (deg, the centre's longitude) over 2.5 s and the `arcs` draw from `from`;
 //   arcs?: [{ to: [lon, lat], lift?: 0.16, dash?: false, delay?: 0 }], from?: [lon, lat] (Vilnius), arcGrains?: 700;
+//   (13 Dec) the data's `scale` (10, or 100 for bake/globe_hires.py's hundredths), coastJitter?: 0.0025 (unit sphere), landJitter?: 1.6 (deg), landPer?: 2;
 //   back at step 1 the spin goes on from where it stopped.
 //   instKnot?: 1, instCore?: 1, instAlpha?: 1, vilGlow?: 1: the institutes' knot radius, core size, brightness, Vilnius' extra size
 //   (the owner, 8 Dec: "point where LHCb institutes are more resolved": a tight knot and a small bright core each).
@@ -212,13 +213,14 @@ function buildGlobe(o, ctx) {
         targets = []
         // coastlines: grains along each line, about every `spacing` degrees of arc
         const sp = (o.spacing ?? 0.3) / f   // MasterTalk: the deck sets 0.2
+        const cs = d.scale || 10, cj = o.coastJitter ?? 0.0025   // LPPM 13 Dec: hundredths of a degree (scale 100), a finer jitter (the owner: "UK better resolved")
         for (const l of d.coast) {
           for (let i = 2; i < l.length; i += 2) {
-            const a = dir(l[i - 2] / 10, l[i - 1] / 10), b = dir(l[i] / 10, l[i + 1] / 10)
+            const a = dir(l[i - 2] / cs, l[i - 1] / cs), b = dir(l[i] / cs, l[i + 1] / cs)
             const ang = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) / D2R
             let n = ang / sp; n = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0)
             for (let k = 0; k < n; k++) {
-              const t = Math.random(), j = 0.0025
+              const t = Math.random(), j = cj
               const q = [a[0] + (b[0] - a[0]) * t + (Math.random() - 0.5) * j, a[1] + (b[1] - a[1]) * t + (Math.random() - 0.5) * j, a[2] + (b[2] - a[2]) * t + (Math.random() - 0.5) * j]
               const L = Math.hypot(...q); q[0] /= L; q[1] /= L; q[2] /= L
               push(q, 0); targets.push(q)
@@ -226,10 +228,10 @@ function buildGlobe(o, ctx) {
           }
         }
         // the land's faint fill
-        const per = Math.max(1, Math.round(2 * f))
+        const per = Math.max(1, Math.round((o.landPer ?? 2) * f)), lj = o.landJitter ?? 1.6   // LPPM 13 Dec: landPer, landJitter (the baked points already sit on land)
         for (let i = 0; i < d.land.length; i += 2) {
           for (let k = 0; k < per; k++) {
-            const q = dir(d.land[i] / 10 + (Math.random() - 0.5) * 1.6, d.land[i + 1] / 10 + (Math.random() - 0.5) * 1.6)
+            const q = dir(d.land[i] / cs + (Math.random() - 0.5) * lj, d.land[i + 1] / cs + (Math.random() - 0.5) * lj)
             push(q, 1); if (k === 0 && Math.random() < 0.5) targets.push(q)
           }
         }
