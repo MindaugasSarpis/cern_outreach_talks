@@ -140,6 +140,13 @@ Before the day, on the owner's Mac (the show machine):
   04-, 05-, 18-plate.mp4 and lis_flag_50.mp4 (prune with talk-videos when Home says).
   Rehearse: slide 12's click (SciFi white) and slide 13's entry through black (it came from the flag clip's black
   before); slide 14's honeycomb entry from the LIS world.
+- 13 Dec 2026, the owner via Home: the cover gets the full title as a subtitle ("A stepping stone to active involvement
+  in FCC experiments and detector development"; headmatter `title:` the full title); slide 12's click shows three lines
+  beside "SciFi": over 11,000 km of fibre, 12 layers in 3 stations, 256 cold boxes (the owner: "how many km of fibers,
+  how many individual planes and how many cold boxes"; facts lhcb-scifi, lhcb-scifi-layout, new lhcb-scifi-cold-boxes:
+  one cold box per readout end, 128 modules × 2, read in arXiv:2305.10515 and a 2017 SciFi talk). The world is
+  unchanged, so stills and plates were not re-made. Next: slide 13 more resolved with a moving camera; the students
+  slide moved after slide 7.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.

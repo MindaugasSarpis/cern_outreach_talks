@@ -20,9 +20,10 @@ stage:
   plugins: [lhcb]           # LHCb's geometry, the cavern floor and cradles, the person
   check: { lang: en }
   motion: floor             # under reduced motion the world runs, floored; without WebGL2 the recorded plates play
-title: LHCb in Lithuania
+title: "LHCb in Lithuania: a stepping stone to active involvement in FCC experiments and detector development"
 info: |
-  LPPM2026 (21 Dec 2026, NFTMC, hybrid): LHCb Week in Vilnius and the LHCb Vilnius group,
+  LHCb in Lithuania - a stepping stone to active involvement in FCC experiments and detector development
+  (the owner's title, 13 Dec). LPPM2026 (21 Dec 2026, NFTMC, hybrid): LHCb Week in Vilnius and the LHCb Vilnius group,
   about 11.5 min of a 15-min slot. Design: docs/superpowers/specs/2026-12-07-lppm-design.md.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
@@ -45,11 +46,13 @@ space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detai
 
 <div class="cover-lppm">
   <h1>LHCb in Lithuania</h1>
+  <div class="sub">A stepping stone to active involvement in FCC experiments and detector development</div>
   <div class="mt-md">Mindaugas Šarpis, Vilnius University</div>
 </div>
 
 <!--
 Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains: five quarks moving inside it, gluons as curls with light running along them, the sea's pairs, a skin round it all; it gathers out of a cloud as the camera comes in, and tumbles (Tokyo's cover pentaquark, `pentaquark-cc`). The first press starts the aftermovie.
+Sources: the title is the owner's (13 Dec 2026); the pentaquark: LHCb 2015, Tokyo's cover.
 
 (~0.3 min)
 -->
@@ -297,13 +300,15 @@ steps: { globe: 0, det: 1, inside: 0 }
 <!-- The click (merged from the SciFi slide, run sheet A, 10 Dec): the SciFi turns white and the rest fades (the detector's step 3); the camera stays side on. The one word: SciFi. -->
 <StageSteps :set="{ det: 1 }" :clicks="{ 1: { det: 3 } }" />
 <div v-if="$clicks > 0" class="world-name" style="left: 560px; top: 250px">SciFi</div>
+<!-- The owner (13 Dec): "how many km of fibers, how many individual planes and how many cold boxes". -->
+<div v-if="$clicks > 0" class="world-facts" style="left: 560px; top: 295px"><div>over 11,000 km of fibre</div><div>12 layers in 3 stations</div><div>256 cold boxes</div></div>
 
-<!-- facts: lhcb-collaboration-sep-2026, lhcb-scifi, lhcb-scifi-layout, lhcb-vilnius-scifi-lis -->
+<!-- facts: lhcb-collaboration-sep-2026, lhcb-scifi, lhcb-scifi-layout, lhcb-scifi-cold-boxes -->
 
 <!--
 Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoenix), coloured by sub-detector; the person is 1.83 m tall. MasterTalk's 100 m and 18.8 m are not shown (no numbers on screen).
-Click: the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint.
-Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem; lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-vilnius-scifi-lis (the group's service task).
+Click: the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint; beside "SciFi" three lines: over 11,000 km of fibre, 12 layers in 3 stations, 256 cold boxes.
+Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem; lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-scifi-cold-boxes (256: one at each readout end of the 128 modules).
 
 (~1 min)
 -->
