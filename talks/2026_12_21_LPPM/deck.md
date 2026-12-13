@@ -180,6 +180,31 @@ Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (most
 -->
 
 ---
+onscreen: words          # one number and the route (run sheet A, the owner, 10 Dec)
+space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # as the group's honeycomb before it: the world black, the globe hidden
+steps: { globe: 0 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- How students join (run sheet A, 10 Dec; after the group's honeycomb since 13 Dec, the owner: "slide 14 belongs with overall group picture"): the honeycomb of 2026 with the students forward and the rest faded (the directions slide's form); one number and the route in three words. -->
+<div class="team-lppm">
+  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="['ruta', 'sarunas', 'dominykas', 'margarita', 'meda', 'eliza', 'neilas']" />
+</div>
+<div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
+<div class="stud-route">course · CERN · thesis</div>
+
+<!-- facts: lhcb-vilnius-students -->
+
+<!--
+Picture: the group's honeycomb of 2026, its students forward: Rūta and Šarūnas (PhD), Dominykas and Margarita (MSc), Meda, Eliza and Neilas (BSc).
+The route: the course "CERN data-analysis methods" (Physics Faculty and Business School, 140 students over three semesters), a stay at CERN (summer placements, Erasmus+, LMT, the CERN summer student programme), a thesis in the group (MSc: Sophia, Mikas; BSc: Meda, Neilas, Eliza).
+Sources: lhcb-vilnius-students (VU, 20 Aug 2026: most of the group are students; 13 VU students on summer placements at CERN, the largest number of VU students); the course: VU's educational-initiative report, 28 Oct 2026 (LDFK's figures); placements and theses: the owner's words, 1 Dec 2026 (LDFK).
+
+(~0.8 min)
+-->
+
+---
 onscreen: words          # the projects' names (the owner, 8 Dec: "projects, MSCA, LMT, 2xERC proposals")
 space:
   sway: 0
@@ -340,31 +365,6 @@ Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake
 Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
 (~1.2 min)
--->
-
----
-onscreen: words          # one number and the route (run sheet A, the owner, 10 Dec)
-space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
-steps: { lis: 0, pulse: 0 }
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- How students join (run sheet A, 10 Dec): the honeycomb of 2026 with the students forward and the rest faded (the directions slide's form); one number and the route in three words. -->
-<div class="team-lppm">
-  <HexTeam :year="2026" :until="2027" :size="130" settled :focus="['ruta', 'sarunas', 'dominykas', 'margarita', 'meda', 'eliza', 'neilas']" />
-</div>
-<div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
-<div class="stud-route">course · CERN · thesis</div>
-
-<!-- facts: lhcb-vilnius-students -->
-
-<!--
-Picture: the group's honeycomb of 2026, its students forward: Rūta and Šarūnas (PhD), Dominykas and Margarita (MSc), Meda, Eliza and Neilas (BSc).
-The route: the course "CERN data-analysis methods" (Physics Faculty and Business School, 140 students over three semesters), a stay at CERN (summer placements, Erasmus+, LMT, the CERN summer student programme), a thesis in the group (MSc: Sophia, Mikas; BSc: Meda, Neilas, Eliza).
-Sources: lhcb-vilnius-students (VU, 20 Aug 2026: most of the group are students; 13 VU students on summer placements at CERN, the largest number of VU students); the course: VU's educational-initiative report, 28 Oct 2026 (LDFK's figures); placements and theses: the owner's words, 1 Dec 2026 (LDFK).
-
-(~0.8 min)
 -->
 
 ---

@@ -147,6 +147,10 @@ Before the day, on the owner's Mac (the show machine):
   one cold box per readout end, 128 modules × 2, read in arXiv:2305.10515 and a 2017 SciFi talk). The world is
   unchanged, so stills and plates were not re-made. Next: slide 13 more resolved with a moving camera; the students
   slide moved after slide 7.
+- 13 Dec 2026: the students slide moved to 8, after the group's honeycomb (the owner: "slide 14 belongs with overall
+  group picture"); it takes the honeycomb's pose and black world, so nothing moves between 7 and 8; "Thank you" now
+  follows LIS (the same LIS-to-black change the students slide had). Stills 8-15 and plates 8-15 re-made (--max 30).
+  Slide 13 is now 14 (LIS): its rework (more resolved, a moving camera) waits for Fable (the owner, 13 Dec).
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -155,7 +159,7 @@ Before the day, on the owner's Mac (the show machine):
 
 ## Arc
 
-Run sheet A (the owner, 10 Dec 2026): 16 slides, 15.8 min timed. A quiet Starfire bed from the globe on; the
+Run sheet A (the owner, 10 Dec 2026), the students slide moved after the honeycomb (13 Dec): 16 slides, 15.8 min timed. A quiet Starfire bed from the globe on; the
 aftermovie and the LRT clips have their own sound.
 
 1. Cover: Tokyo's pentaquark (`pentaquark-cc`) gathering; title and name. 0.3 min.
@@ -165,14 +169,14 @@ aftermovie and the LRT clips have their own sound.
 5. LRT Panorama (with sound). 0.8 min.
 6. The globe, close on Europe, Vilnius last. 1.0 min.
 7. LDFK's honeycomb, a click a year. 1.5 min.
-8. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
-9. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
-10. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
-11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
-12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi". 1.0 min.
-13. The module's end through black, the light injection pulse; "LIS". 1.2 min.
-14. Students: the honeycomb of 2026 with the students forward; "13 VU students at CERN, summer 2026";
-    "course · CERN · thesis". 0.8 min.
+8. Students: the honeycomb of 2026 with the students forward; "13 VU students at CERN, summer 2026";
+   "course · CERN · thesis". 0.8 min. (After the group's honeycomb since 13 Dec.)
+9. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
+10. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
+11. Directions on the honeycomb: Spectroscopy, Detectors, Data. 1.2 min.
+12. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
+13. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi" and three facts. 1.0 min.
+14. The module's end through black, the light injection pulse; "LIS". 1.2 min.
 15. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
 16. Credits.
 
@@ -272,6 +276,12 @@ The owner's decisions, dated, newest last.
   cut; the SciFi slide merged into LHCb as a click; a students slide before "Thank you" (the number 13 and the route).
   "Xicc not ours": no Ξcc⁺ anywhere in the deck. No membership or other-groups line (no facts given).
   Fact lhcb-vilnius-students corrected: VU says "the largest number of VU students", not "a record".
+
+- 2026-12-13, the owner via Home: the full title ("LHCb in Lithuania - a stepping stone to active involvement in FCC
+  experiments and detector development") as the cover's subtitle; on the SciFi click "how many km of fibers, how many
+  individual planes and how many cold boxes"; "slide 14 belongs with overall group picture" (the students slide after
+  the honeycomb); "slide 13 could be more resolved and dynamic, some panning, orbitting" held: "When I have fable
+  tokens I will want to do the 3d renderings on fable, and everything else on opus".
 
 ## Verify
 
