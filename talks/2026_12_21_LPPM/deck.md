@@ -7,6 +7,7 @@ aspectRatio: 16/9
 addons:
   - slidev-addon-videos
   - slidev-addon-stage
+  - slidev-addon-visuals      # the library's lhcb-shaded, lis-module and lhc-fcc-rings (slides 12-15)
 videos:
   repo: MindaugasSarpis/cern_outreach_talks
   release: videos-2026-12-21-lppm
@@ -32,7 +33,7 @@ duration: 17min          # the slot is 15 min with questions; the owner accepts 
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0, rings: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detailed pentaquark, large in the right half; the camera comes in from afar as it gathers, then drifts round it; the station's dust streams in and is shoved out every 6 s
   sway: 4
   dim: 0
@@ -328,22 +329,26 @@ Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem; lhcb-scifi
 ---
 clicks: 1
 space:
-  sway: 0.6
+  sway: 0
   dim: 0
   ambient: 0
-  path:   # from LHCb side on, through black (<BlackDip />; the flag clip's black before 10 Dec), to the module's end, the light injection block in front
+  path:   # from LHCb side on, through black (<BlackDip />), to the module's end; then the library's slow move round it (lis-module's preset `orbit`, 1.5 s later, the station at [600, 0, 0]; the owner, 13 Dec: "more resolved and dynamic, some panning, orbitting")
     - [0.6, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
-    - [1.5, { at: [601.14, 0.03, 0.95], dist: 9, yaw: 120, pitch: 18 }]
-    - [6.5, { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14 }]
+    - [1.5, { at: [599.786, -0.25, 0], dist: 9, yaw: 120, pitch: 18 }]   # the approach
+    - [6.5, { at: [599.786, -0.25, 0], dist: 6.9, yaw: 140, pitch: 14 }]   # the module's end: the fibre up the middle of the frame, the block at its foot
+    - [33.5, { at: [599.88, -0.7, -0.02], dist: 5, yaw: 153, pitch: 9 }]   # closer on the block and the foot of the fibre
+    - [65.5, { at: [599.8, 0.15, 0], dist: 5.9, yaw: 127, pitch: 17 }]   # up and round toward the read-out end
+    - [101.5, { at: [599.45, -0.1, 0], dist: 7.5, yaw: 162, pitch: 7 }]   # low and wide along the mats
+    - [137.5, { at: [599.786, -0.25, 0], dist: 6.6, yaw: 141, pitch: 13 }]   # back to rest; the form's own slow turn goes on
 steps: { det: 0, lis: 1, pulse: 1 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The module's end from its CAD model as grains (LDFK's `lis` form): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The one word: LIS. -->
+<!-- The module's end from its CAD model as grains (the library's `lis-module` 1.1.0, 14 Dec: finer grains lit by their faces; LDFK's form until then): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-module-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The camera moves slowly round the module's end for a little over two minutes, then the form turns a few degrees to and fro. The one word, LIS, stays beside the block (<VisualPin>). -->
 <BlackDip />
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
-<div class="world-name" style="left: 640px; top: 410px">LIS</div>
+<VisualPin of="lis" anchor="block" :dx="10" :dy="16" left="490px" top="384px" class="world-name">LIS</VisualPin>
 
 <!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
@@ -356,21 +361,28 @@ Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched 
 
 ---
 onscreen: words          # the rings' names and "Thank you" (the owner, 8 Dec: "outlook and thankyou slide")
-space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black under the clip
-steps: { lis: 0, pulse: 0 }
+space:   # under the clip the world stands at the clip's last view of the rings (lhc-fcc-rings' preset `clip-end`, the station at [1000, 0, 0]); as the clip ends the live rings take the picture over (<VisualAfterClip>)
+  sway: 0
+  dim: 0
+  ambient: 0
+  path:
+    - [0, { at: [1010.41, -8.124, 35.181], dist: 70.114, yaw: 4.557, pitch: 47.576 }]
+steps: { lis: 0, pulse: 0, rings: 1 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The last slide, a look to the future (the owner, 8 Dec: "then outlook and thankyou slide", "Last slide should be something like lookout to the future"); it stays up through the questions: LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
+<!-- 14 Dec (the owner: "last one shouldn't be static as well"): the clip ends mid-move on the two rings; from its last frame the same scene goes on live (the library's `lhc-fcc-rings`, Karjera's close, which the clip was recorded from): the camera keeps the clip's path and slows to rest over 24 s, the LHC's beams go round, and the whole turns a few degrees to and fro through the questions. The rings' names follow the rings (<VisualPin>). Without WebGL the clip holds its last frame, as before. -->
+<VisualAfterClip visual="lhc-fcc-rings" preset="after" :origin="[1000, 0, 0]" :steps="{ rings: 2 }" />
 <VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
 <!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines, top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
 <AtClipEnd :lead="4">
   <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuania in detector R&amp;D: DRD1, DRD3, DRD6</div><div>FCC decision: possibly 2028</div></div>
 </AtClipEnd>
 <AtClipEnd :lead="1.5">
-  <div class="ring-lbl" style="left: 53%; top: 15%">LHC</div>
-  <div class="ring-lbl" style="left: 80%; top: 42%">FCC</div>
+  <VisualPin of="rings" anchor="lhcEast" :dx="14" :dy="-12" left="57.5%" top="20%" class="ring-lbl">LHC</VisualPin>
+  <VisualPin of="rings" anchor="fcc" :dx="22" :dy="-8" left="82.5%" top="59%" class="ring-lbl">FCC</VisualPin>
 </AtClipEnd>
 <AtClipEnd :lead="1.5" style="transition-delay: 2.5s">
   <div class="thanks">Thank you</div>
@@ -389,7 +401,8 @@ Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 20
 -->
 
 ---
-space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim: 1, ambient: 0 }   # the world black
+space: { at: [1010.56, -10.024, 44.912], dist: 61.317, yaw: 20.478, pitch: 31.384, sway: 0, dim: 0.76, ambient: 0 }   # the rings at rest behind the credits, dimmed (lhc-fcc-rings' preset `drift`), still turning slowly
+steps: { rings: 2 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
@@ -401,6 +414,7 @@ space: { at: [601.14, 0.03, 0.95], dist: 6.9, yaw: 140, pitch: 14, sway: 0, dim:
   <p>LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0)</p>
   <p>SciFi module model: LHCb SciFi project</p>
   <p>Coastlines and borders: Natural Earth</p>
+  <p>Map of the LHC and FCC rings: © OpenStreetMap contributors; Natural Earth</p>
   <p>Students at CERN, 2026: the students' personal archive, via Vilnius University (vu.lt)</p>
 </div>
 

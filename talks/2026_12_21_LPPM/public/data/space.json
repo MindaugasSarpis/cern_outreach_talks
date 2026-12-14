@@ -162,50 +162,12 @@
       },
       "objects": [
         {
-          "type": "idetector",
+          "type": "lhcb-shaded",
           "name": "det",
           "pos": [
             0,
             0,
             0
-          ],
-          "src": "data/lhcb-grains.bin",
-          "sweep": 3.5,
-          "alpha": 0.5,
-          "size": 1.5,
-          "color": "#6fa4ff",
-          "hot": "#ffffff",
-          "out": [
-            16,
-            0,
-            0
-          ],
-          "scale": 1.2,
-          "stretch": 1.0,
-          "light": 4.0,
-          "shape": "data/lhcb-grains.shape.bin",
-          "light3": [
-            -0.35,
-            0.75,
-            0.55
-          ],
-          "shade": 0.45,
-          "edgeGain": 0.8,
-          "person": {
-            "color": "#9cc4ff",
-            "gain": 0.75
-          },
-          "parts": [
-            "#6fa4ff",
-            "#6fa4ff",
-            "#7fb0ff",
-            "#7fb0ff",
-            "#e6efff",
-            "#9cc4ff",
-            "#7fb0ff",
-            "#5b8fe6",
-            "#5487dc",
-            "#4a78c8"
           ]
         },
         {
@@ -292,73 +254,22 @@
       "gather": 0.2,
       "objects": [
         {
-          "type": "detector",
+          "type": "lis-module",
           "name": "lis",
           "pos": [
             0,
             0,
             0
-          ],
-          "src": "data/lis-module.bin",
-          "scale": 8,
-          "stretch": 1,
-          "sweep": 2.0,
-          "alpha": 1.0,
-          "size": 1.2,
-          "color": "#5b93ff",
-          "hot": "#ffffff",
-          "parts": {
-            "velo": {
-              "color": "#9cc4ff",
-              "alpha": 0.9
-            },
-            "pipe": {
-              "color": "#5b93ff",
-              "alpha": 0.2
-            },
-            "rich1": {
-              "color": "#5b93ff",
-              "alpha": 0.28
-            },
-            "ut": {
-              "color": "#7fa9ff",
-              "alpha": 0.25
-            },
-            "magnet": {
-              "color": "#5b93ff",
-              "alpha": 0.35
-            },
-            "scifi": {
-              "color": "#ffffff",
-              "alpha": 0.08
-            },
-            "rich2": {
-              "color": "#6f9fe8",
-              "alpha": 0.8
-            },
-            "ecal": {
-              "color": "#ffffff",
-              "alpha": 0.08
-            }
-          }
+          ]
         },
         {
-          "type": "lis-pulse",
+          "type": "lis-module-pulse",
           "name": "pulse",
           "pos": [
             0,
             0,
             0
-          ],
-          "src": "data/lis-module.bin",
-          "scale": 8,
-          "stretch": 1,
-          "size": 0.8,
-          "alpha": 0.7,
-          "color": "#ffffff",
-          "speed": 0.25,
-          "width": 0.008,
-          "every": 1.6
+          ]
         }
       ]
     },
@@ -449,6 +360,36 @@
           "color": "#cfeaff",
           "upper": false,
           "tracking": 0.06
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "pos": [
+        1000,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          1010.56,
+          -10.024,
+          44.912
+        ],
+        "dist": 61.317,
+        "yaw": 20.478,
+        "pitch": 31.384,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "lhc-fcc-rings",
+          "name": "rings",
+          "pos": [
+            0,
+            0,
+            0
+          ]
         }
       ]
     }

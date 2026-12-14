@@ -15,16 +15,15 @@ import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
 import { installInteriors } from './interiors.js'
 import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
-// LPPM's own: `lis-pulse`, the light injection system's packets along its fibre (slide 8)
-import { installLisPulse } from './lispulse.js'
 // Lifted from LDFK (slide 9, the owner: "the hex interactive one from ldfk"): the group's honeycomb
 import HexTile from './HexTile.vue'
 import HexTeam from './HexTeam.vue'
 // LPPM's own: the AUGUSTAS schematic (slide 6); lifted from LDFK: <AtClipEnd> (slide 12's "Thank you")
 import AugustasFlow from './AugustasFlow.vue'
 import AtClipEnd from './AtClipEnd.vue'
-// Lifted from Innoday: its shaded LHCb with the person (`idetector`, slides 8-9; the owner, 8 Dec)
-import { installIDetector } from './idetector.js'
+// LHCb (`lhcb-shaded`), the module's end and its light (`lis-module`, `lis-module-pulse`) and the rings (`lhc-fcc-rings`)
+// come from the library since 14 Dec (slidev-addon-visuals, an addon: it registers them itself); the talk's own
+// copies (setup/idetector.js, setup/lispulse.js and their data) went with that.
 
 // the honeycomb's portraits, fetched and decoded while the cover and the aftermovie play: decoded on arrival at
 // slide 4 they added to its dropped frames (the owner, 8 Dec: "A hang when switching to slide 4")
@@ -42,8 +41,6 @@ export default ({ app }) => {
   installPentaquarkCC(registerBuilder)
   installInteriors(registerBuilder)
   installGlobe(registerBuilder)
-  installLisPulse(registerBuilder)
-  installIDetector(registerBuilder)
   app.component('BlackDip', BlackDip)
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)

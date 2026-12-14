@@ -179,6 +179,34 @@ Before the day, on the owner's Mac (the show machine):
   fff20fd (plate warnings only: five "cut off unsettled"). Deployed fff20fd: Pages run 49138624425 green, the URL 200,
   the live walk clean. Home deleted the unused release assets (04-, 05-, 14-, 16-, 18-plate.mp4, lis_flag_50.mp4)
   the same day. Rehearse: slide 6's click, slide 7's six clicks, the crossfades 7 → 8 → 9.
+- 14 Dec 2026, the 3D slides on Fable (the owner, 14 Dec: "For LPPM whatever needed to be done on fable can be done now"),
+  through the visual library (`slidev-addon-visuals`, tag visuals-v0.3.0, pinned beside the stage's rc.8):
+  - Slide 13 (the owner, 13 Dec: "could be more resolved and dynamic, some panning, orbitting"): `lis-module` 1.1.0, 296 000
+    grains lit by their faces (refined from the published 152 665: the STEP file was not on the machine), a packet of light
+    with a head and a tail that lights the mats beside the fibre, and a camera that moves for 137 s (closer on the block, up
+    toward the read-out end, low along the mats, back) and then a slow turn of the form for as long as the slide is up.
+    "LIS" follows the block (`<VisualPin>`).
+  - Slide 14 (the owner: "last one shouldn't be static as well"): the clip is unchanged; under it the world stands at the
+    clip's last view of the rings (`lhc-fcc-rings`, Karjera's close, which the clip was recorded from) and takes the picture
+    over as the clip ends (`<VisualAfterClip>`): the camera goes on along the clip's own path and slows to rest over 24 s,
+    the LHC's beams go round, the whole turns ±7° through the questions. "LHC" and "FCC" follow the rings. Measured on the
+    RTX 5080: no frame over 17 ms across the hand-off. Without WebGL the clip holds its last frame, as before.
+  - Slide 15: the credits over the same rings, dimmed (0.76), still turning; a credit line for the rings' map (OpenStreetMap).
+  - Slide 12's click: the SciFi as three stations, not a white glow (`lhcb-shaded` 1.1.0).
+  - The talk's own `idetector`, `lis-pulse` and their data (lhcb-grains.bin, .shape.bin, lis-module.bin) went: the library
+    draws them. The globe (slide 6) and the pentaquarks stay the talk's own copies, untouched.
+  - Before and after: /tmp/lppm-fable/ (before/, after/, handoff/, s13/), copied to Downloads/LPPM_fable.
+  Rehearse on the Mac (it starts at tier 1: every second grain of the module): slide 13 through its two minutes, the click;
+  slide 14's clip to its end and a minute beyond; 14 → 15 → 14.
+  Stills 12-15 re-made (14's is the rings at rest, taken after the hand-off: the stills tool photographs that slide under
+  its clip, black); all 11 plates re-recorded at --max 30 (68 MB; the largest, slide 13's, 14.9 MB), the six that changed
+  published. `ready` passed with nothing skipped (plate warnings only: six "cut off unsettled", and "stale", which any
+  edit of the talk's files raises). The deck walked in a GPU headless browser (RTX 5080, d3d12), all 15 slides with their
+  clicks: no console error, no lost context; worst frame on slides 12-15: 33, 17, 17, 17 ms; opened directly on 14, and
+  14 → 15 → 14, hand over as they should. Seen there and not this change's: one 267 ms frame entering slide 10 (AUGUSTAS).
+  The library's review found that LPPM's own `lis-pulse` shader took pow() of a negative number (undefined in GLSL; NaN,
+  a black pixel, on some drivers): the library's does not. Not deployed by this session: Home deploys.
+  To come: `lis-module` from the CAD itself (the owner gave the STEP file on 14 Dec, in the session), as a later tag.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -204,10 +232,10 @@ aftermovie and the LRT clips have their own sound.
 9. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
 10. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
 11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
-12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white, "SciFi" and three facts. 1.0 min.
-13. The module's end through black, the light injection pulse; "LIS". 1.2 min.
-14. A look to the future: the clip to the LHC and FCC rings, "Thank you". 0.8 min.
-15. Credits.
+12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white (three stations), "SciFi" and three facts. 1.0 min.
+13. The module's end through black, the camera moving slowly round it, the light injection pulse; "LIS" beside the block. 1.2 min.
+14. A look to the future: the clip to the LHC and FCC rings, then the same rings live, turning slowly; "Thank you". 0.8 min.
+15. Credits, over the rings dimmed.
 
 Slide 14's clip ends on three lines (Upgrade II, detector R&D, the FCC decision), the rings' names, then "Thank you".
 
@@ -225,23 +253,22 @@ Every number on a slide, with its source. Search the facts bank first
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
 
-- `setup/lispulse.js` (LPPM's own): `lis-pulse`, the light injection block and fibre of the module's
-  end (`public/data/lis-module.bin`, groups 5 and 7), placed in the kit detector's frame; step 1 lit,
-  step 2 packets of light along the fibre every 1.6 s.
+- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.3.0; `stage:check --types` lists them): `lhcb-shaded`
+  (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on
+  `public/data/lis-module.bin` and `setup/lispulse.js`), `lhc-fcc-rings` (slides 14 and 15). Their data come with the
+  addon at `visual-data/`. `<VisualPin>` and `<VisualAfterClip>` are the addon's components. To take a newer look: move
+  the tag in package.json, `pnpm install`, check `git diff pnpm-lock.yaml` keeps every `path: /packages/stage`, review.
 - Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
   `setup/pentaquark.js` (`kpentaquark`), `setup/globe.js` + `setup/view.js` (`collab-globe`),
   `setup/BlackDip.vue`; `public/data/globe.json`, `public/figures/person_grains.png`.
 - Lifted from LDFK, unchanged: `setup/HexTeam.vue`, `setup/HexTile.vue`, `setup/team.ts` (who, the
-  year each joined, the alumni), `public/team/*.jpg`; `public/data/lis-module.bin`;
+  year each joined, the alumni), `public/team/*.jpg`;
   `public/figures/scifi.jpg`, `public/figures/lw_hall.jpg`.
 - `styles/index.css`: the cover's title, `.world-name` (one word beside a thing in the world),
   `.full-photo`, `.team-lppm`, `.credits`.
-- `public/data/space.json`: stations `cover`, `globe`, `lhcb` (detector `det`, detector `scifi`
-  with the SciFi white, cradles, floor, person), `lis` (the module's end `lis` and `pulse`).
+- `public/data/space.json`: stations `cover`, `globe`, `lhcb` (`det`, the library's `lhcb-shaded`; cradles, floor),
+  `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]).
 
-- `setup/idetector.js` (lifted from Innoday's setup/detector.js, 8 Dec): `idetector`, Innoday's shaded LHCb with the
-  person baked in (`public/data/lhcb-grains.bin`, `.shape.bin`, `.NOTICE.txt`), on the kit's step bus; step 3 the
-  SciFi white and the rest faint. The kit's `detector` (plugins: [lhcb]) no longer draws LHCb here.
 - `setup/AugustasFlow.vue` (LPPM's own): the AUGUSTAS schematic, SVG with SMIL motion.
 - `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
 - `setup/globe.js` additions (marked LPPM): Lithuania's ring, the stop at `focusLon`, the project arcs, the institutes'
@@ -320,6 +347,14 @@ The owner's decisions, dated, newest last.
   strong jump like this"; "maybe we want something else like photos about these 13 students, not the hexes"; "11 should
   be after 7". Session's calls: the reach lines on a click; "combined audience", not "views"; the directions as clicks of
   the honeycomb (15 slides); two public VU photos.
+
+- 2026-12-14, the owner via Home: "For LPPM whatever needed to be done on fable can be done now": slide 13 finer and
+  moving, the last slide not static, slide 12's SciFi highlight as structure. Session's calls (the owner may undo each):
+  the FCC ring stays orange, as in the clip it takes over from; the camera on slide 13 moves for 137 s, then the form
+  turns ±4°; on slide 14 the rest pose stands a little right of the middle so "Thank you" and the three lines are clear
+  of the rings; the credits slide shows the rings dimmed to 0.76; a credit line for OpenStreetMap (the rings' map is
+  derived from it: its licence asks for it). Undo for all of it: `git revert` the adoption commit (the talk's own
+  copies come back with it).
 
 ## Verify
 
