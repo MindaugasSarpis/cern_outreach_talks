@@ -33,7 +33,7 @@ duration: 17min          # the slot is 15 min with questions; the owner accepts 
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0, rings: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0, rings: 0, channels: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
 space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detailed pentaquark, large in the right half; the camera comes in from afar as it gathers, then drifts round it; the station's dust streams in and is shoved out every 6 s
   sway: 4
   dim: 0
@@ -245,20 +245,40 @@ Sources: CORDIS, project 101244743 (PHANTOM, HORIZON-TMA-MSCA-PF-EF, host Vilnia
 -->
 
 ---
-onscreen: words          # the owner, 8 Dec: "something cool schematic on AUGUSTAS erc diagram"; the layer names, the input and the output
-space: { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8, sway: 0, dim: 1, ambient: 0 }
-steps: { globe: 0 }
+onscreen: words          # the owner, 8 Dec: "something cool schematic on AUGUSTAS erc diagram"; the layer names, the input and the output; 14 Dec: the channels' names and the legend
+clicks: 1
+space:   # the camera stands over the channels' field (the library's `pentaquark-channels`, the station at [1200, 0, 0]: hidden until the click) and sweeps slowly a few degrees to and fro (its preset `drift`)
+  sway: 0
+  dim: 0
+  ambient: 0
+  path:
+    - [0, { at: [1199.25, 0, 1.45], dist: 13.1, yaw: 4, pitch: 54 }]
+    - [45, { at: [1199.25, 0, 1.45], dist: 12.6, yaw: 13, pitch: 50 }]
+    - [100, { at: [1199.25, 0, 1.45], dist: 13.0, yaw: 4, pitch: 53 }]
+    - [160, { at: [1199.25, 0, 1.45], dist: 12.7, yaw: 12, pitch: 51 }]
+    - [230, { at: [1199.25, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }]
+steps: { globe: 0, channels: 0 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<AugustasFlow />
+<!-- The click (the owner, 14 Dec: "show like a heatmap with possible pentaquark channels in 3d where the output is"): the schematic draws back into the top right corner and, out of its output, the field of search channels comes up live and takes the frame: one tower a b-hadron decay channel, its height and colour its status, nothing else. The channels with an observed state or with evidence rise first (Λb⁰ → J/ψ p K⁻ leading), then the ones searched without a signal, then the open field: decays seen with no pentaquark search published, and channels proposed in print whose decay is not yet published. 27 channels, each with its source (the library's pentaquark-channels/input/channels.json; the facts below). -->
+<!-- Where the world does not run (no WebGL: the plate is the slide before its click; print), the field at rest as a picture (the library's golden shot of the preset `look`, which is also the labels' pose), under the schematic and the labels. Hidden over the live world (styles/index.css). -->
+<img class="field-still" :class="{ on: $clicks > 0 }" src="/figures/channels_field.jpg" alt="" />
+<AugustasFlow :class="{ 'aug-aside': $clicks > 0 }" />
+<StageSteps :set="{ channels: 0 }" :clicks="{ 1: { channels: 1 } }" />
+<PentaquarkChannelLabels of="channels" :shown="$clicks > 0" :pose="{ at: [-0.75, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }" />
+<!-- One line (the owner, 14 Dec, via Home), once the open field has come up (10 s after the click; at once in print): arithmetic on the table, fact lhcb-pentaquark-channel-pace. -->
+<div class="pace-line" :class="{ on: $clicks > 0 }">At today’s pace (9 channels in 11 years), the 18 open channels take about 23 years.</div>
+
+<!-- facts: lhcb-pentaquark-2019, lhcb-pentaquark-channels-observed, lhcb-pentaquark-channels-evidence, lhcb-pentaquark-channels-searched, lhcb-pcs4338-2022, lhcb-pcs4459-evidence-2020, lhcb-pc4337-bs-evidence-2021, lhcb-jpsippi-exotic-evidence-2016, lhcb-lambdab-lcdbar0k-2023, lhcb-lambdab-sigmacdk-2024, lhcb-jpsi-xi-next-step-2025, lhcb-upgrade2-pentaquark-channels, lhcb-b0-jpsippbar-2019, lhcb-lambdab-chic1ppi-2021, cms-lambdab-jpsixik-2024, lhcb-pentaquark-channel-pace -->
 
 <!--
 Picture: the owner's ERC Starting Grant proposal AUGUSTAS (Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches, 60 months, Vilnius University) as a moving schematic: deterministic physics tools at the bottom (datasets, calibration, the amplitude-model generator with GPU fits, anomaly statistics; no physics computed by a language model), the agent in the middle (plans, calls the tools, verifies, documents), physicists on top releasing or routing back at four gates (analysis strategy, blind results, unblinding, publication); every action into an append-only provenance log. The programme: rediscover the known Pc states blind, then at least 20 unexplored channels.
-Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026).
+Click: the field of b-hadron decay channels for hidden-charm pentaquarks, 27 of them in five rows by the system a state would show in (J/ψ p; ψ(2S) p, χc p, ηc p; Σc D̄ and Λc D̄; J/ψ Λ; J/ψ Ξ and ηc Ξ). Height and colour are the channel's status only. Observed: Λb⁰ → J/ψ p K⁻ (2015, 2019) and B⁻ → J/ψ Λ p̄ (2022). Evidence: Ξb⁻ → J/ψ Λ K⁻, Bs⁰ → J/ψ p p̄, Λb⁰ → J/ψ p π⁻ (the last for exotic contributions together, not one state). Searched without a signal: Λb⁰ → ηc p K⁻, Λb⁰ → ψ(2S) p π⁻, Λb⁰ → χc1 p π⁻, Λb⁰ → Λc⁺ Ds⁻ K⁺ K⁻. Ten decays are observed with no pentaquark search published (Λc⁺ D̄⁽*⁾⁰ K⁻ and Σc⁽*⁾⁺⁺ D⁽*⁾⁻ K⁻, whose papers say they prepare such searches, among them; Λb⁰ → J/ψ Λ φ is CMS's observation, Λb⁰ → J/ψ Ξ⁻ K⁺ CMS's first, and B⁰ → J/ψ p p̄ is seen with only its Bs⁰ sister analysed). Eight channels are proposed in print and their decay is not yet published. That is 18 open channels from public sources, as of 14 Dec 2026; the proposal's own list of "at least 20" is not public and is not what is drawn. The line: 9 channels with a published analysis (2 + 3 + 4) between LHCb's first pentaquark paper (July 2015) and December 2026 is about 0.79 a year; the 18 open ones (10 + 8) at that rate take about 23 years. It counts channels, not papers; counting only the 5 channels with a signal gives about 41 years.
+Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026); for the channels, each one's papers in the library's table (LHCb and CMS; the PDG's 2026 review of pentaquarks; the proposing papers), and the facts cited above.
 
-(~1 min)
+(~1.3 min)
 -->
 
 ---
@@ -272,7 +292,7 @@ space:
     - [1.5, { at: [800, -0.2, 0], dist: 24, yaw: -10, pitch: 34 }]
     - [7, { at: [800, -1.3, 0], dist: 21.5, yaw: 0, pitch: 28 }]   # MasterTalk's pose, a little further and lower: the nearest label stays in the frame
     - [80, { at: [800, -1.3, 0], dist: 20.5, yaw: 8, pitch: 26 }]
-steps: { inside: 1 }
+steps: { inside: 1, channels: 0 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />

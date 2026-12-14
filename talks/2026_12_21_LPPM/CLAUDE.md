@@ -228,6 +228,36 @@ Before the day, on the owner's Mac (the show machine):
     motion starts two frames after the photos are painted: started with the slide it put one black frame into the 7 → 8
     crossfade (measured: luma 19, 3, 21 …; now 19, 29, 35 … 56, as on the live deck).
   - Recordings: Downloads/LPPM_fable/slide2_end_to_slide3.mp4, slide7_to_slide8.mp4.
+- 14 Dec 2026, night, the owner via Home: "slide 10 show like a heatmap with possible pentaquark channels in 3d where the
+  output is". Slide 10 has one click. Before it: the AUGUSTAS schematic, as it was. On it: the schematic draws back to
+  the top right corner (30 % of its size) and the field of channels comes up live over the whole frame: the library's
+  `pentaquark-channels` 1.0.0 (visuals-v0.5.0), 27 b-hadron decay channels in five rows by the system a state would
+  show in, a tile each; a tower's height and colour are the channel's status and nothing else (2 state observed,
+  3 evidence, 4 searched without a signal, 10 decay seen with no search published, 8 proposed in print with the decay
+  not yet published; no sensitivities, no yields). The towers rise in that order over about 8 s; the camera sweeps a few
+  degrees to and fro and comes to rest at 230 s. Names beside the towers and the rows, the legend bottom right
+  (`<PentaquarkChannelLabels>`: they follow the towers; without WebGL they stand where the rest pose puts them, over
+  the plate). The table with a source per channel is the library's `pentaquark-channels/input/channels.json`; the
+  research that made it is in the facts bank (ids on the slide).
+  - The owner's line, via Home, top left, 10 s after the click (at once in print and on a back-step): "At today's pace
+    (9 channels in 11 years), the 18 open channels take about 23 years." Fact `lhcb-pentaquark-channel-pace`: 9
+    channels with a published analysis between arXiv:1507.03414 (13 July 2015) and December 2026, 11.4 years, 0.79 a
+    year; 18 open; 18 / 0.79 = 23. It counts channels, not papers; with only the 5 channels that gave a signal it is 41.
+    The owner's line as Home sent it had 8, 17 and 24: the review before the library's tag found two published
+    decays the table lacked (Λb⁰ → χc1 p π⁻, searched without a signal, 2021; B⁰ → J/ψ p p̄, seen, 2019), and the
+    line's numbers follow the table.
+  - Public sources name 18 open channels (10 + 8), not the "20+" of the proposal, whose own list is not public: the field
+    shows what is in print.
+  - Without WebGL the plate of a slide is the slide before its click (plates are per slide), so the click would show
+    the names over black: there the field at rest stands as a picture (`public/figures/channels_field.jpg`, the
+    library's golden shot of the preset `look`, which is also the labels' pose), and the names come up by the clock.
+    The same in print. Seen under `?stage-force=no-webgl2`.
+  - The library's review before the tag (Opus, two passes) changed what is seen: the open tiles' grains no longer rise
+    as high as a tower; the legend's words ("no search published", "decay not yet published", the date, the sources);
+    Λb⁰ → Λc⁺ D⁻ K̄*⁰ has its bar; rows with tall towers stand further back, so no tower covers a name; the same
+    light on a weak GPU.
+  - Recording and still: Downloads/LPPM_fable/slide10_click_channel_field.mp4, slide10_channel_field.png. In a GPU
+    headless browser the worst frame of the click was 50 ms; no console error.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -251,7 +281,8 @@ aftermovie and the LRT clips have their own sound.
 8. Students: two of VU's photos of the 2026 summer students at CERN; "13 VU students at CERN, summer 2026";
    "course · CERN · thesis". A crossfade in from 7 and out to 9. 0.8 min.
 9. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
-10. AUGUSTAS (`setup/AugustasFlow.vue`). 1.0 min.
+10. AUGUSTAS (`setup/AugustasFlow.vue`); the click: the schematic to the corner, the field of 27 pentaquark search
+    channels by status, then one line on the pace. 1.3 min.
 11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
 12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white (three stations), "SciFi" and three facts. 1.0 min.
 13. The module's end through black, the camera moving slowly round it, the light injection pulse; "LIS" beside the block. 1.2 min.
@@ -274,10 +305,11 @@ Every number on a slide, with its source. Search the facts bank first
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
 
-- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.4.0; `stage:check --types` lists them): `lhcb-shaded`
+- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.5.0; `stage:check --types` lists them): `lhcb-shaded`
   (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on
-  `public/data/lis-module.bin` and `setup/lispulse.js`), `lhc-fcc-rings` (slides 14 and 15). Their data come with the
-  addon at `visual-data/`. `<VisualPin>` and `<VisualAfterClip>` are the addon's components. To take a newer look: move
+  `public/data/lis-module.bin` and `setup/lispulse.js`), `lhc-fcc-rings` (slides 14 and 15), `pentaquark-channels`
+  (slide 10's click). Their data come with the addon at `visual-data/`. `<VisualPin>`, `<VisualAfterClip>` and
+  `<PentaquarkChannelLabels>` are the addon's components. To take a newer look: move
   the tag in package.json, `pnpm install`, check `git diff pnpm-lock.yaml` keeps every `path: /packages/stage`, review.
 - Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
   `setup/pentaquark.js` (`kpentaquark`), `setup/globe.js` + `setup/view.js` (`collab-globe`),
@@ -286,9 +318,10 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   year each joined, the alumni), `public/team/*.jpg`;
   `public/figures/scifi.jpg`, `public/figures/lw_hall.jpg`.
 - `styles/index.css`: the cover's title, `.world-name` (one word beside a thing in the world),
-  `.full-photo`, `.team-lppm`, `.credits`.
+  `.full-photo`, `.team-lppm`, `.credits`; `.aug.aug-aside` (slide 10's schematic in the corner after the click),
+  `.pace-line` (slide 10's one line) and `.field-still` (slide 10's field as a picture where the world does not run).
 - `public/data/space.json`: stations `cover`, `globe`, `lhcb` (`det`, the library's `lhcb-shaded`; cradles, floor),
-  `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]).
+  `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]), `channels` (slide 10's field, at [1200, 0, 0]).
 
 - `setup/LoopTile.vue`, `setup/SlowDrift.vue`, `setup/motion.js` (LPPM's own, 14 Dec): slide 3's looping tiles and
   slide 8's moving photos; `motion.js` reads the stage's layer and Slidev's render context for both. The four
@@ -299,6 +332,8 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   knot and core sizes.
 - `bake/globe_hires.py` (LPPM's own, 13 Dec): globe.json's coast and land from Natural Earth 1:10m / 1:50m (see Status).
 - `public/figures/students_cern.jpg`, `students_alice.jpg`: VU's article of 3 Sep 2026 (fact vu-students-cern-2026-photos).
+- `public/figures/channels_field.jpg`: the library's golden `pentaquark-channels/golden/look.png` (visuals-v0.5.0) as a
+  JPEG; re-make it when the pin or the table moves.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
@@ -379,6 +414,11 @@ The owner's decisions, dated, newest last.
   of the rings; the credits slide shows the rings dimmed to 0.76; a credit line for OpenStreetMap (the rings' map is
   derived from it: its licence asks for it). Undo for all of it: `git revert` the adoption commit (the talk's own
   copies come back with it).
+- 2026-12-14, the owner via Home: slide 10 shows the possible pentaquark channels "like a heatmap … in 3d where the
+  output is", and the line on the pace (wording the owner's). Session's calls (the owner may undo each): height and
+  colour carry the status only, since no public source gives a sensitivity per channel; the field takes the whole
+  frame and the schematic stays, small, top right; the line comes 10 s after the click, when the open tiles are lit;
+  18 open channels, as in print (the line's numbers follow the table). Undo: `git revert` the slide-10 commit.
 
 ## Verify
 

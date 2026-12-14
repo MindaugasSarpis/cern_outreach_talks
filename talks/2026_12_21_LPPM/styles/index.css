@@ -74,3 +74,16 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .world-facts.reach { left: 1.6rem; top: 1rem; font-size: 0.95rem; line-height: 1.4; }
 /* the outlook slide: what comes next, top left over the dark corner of the clip's end (13 Dec) */
 .next-lines { left: 2.5rem; top: 1.6rem; font-size: 1rem; line-height: 1.5; }
+
+/* slide 10 (14 Dec): on the click the AUGUSTAS schematic draws back into the top right corner (the field's rows are
+   short there), and the channels' field takes the frame */
+.slidev-layout .aug { transform-origin: 100% 0%; transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.5s ease; }
+.slidev-layout .aug.aug-aside { transform: translate(-1%, 2.5%) scale(0.3); opacity: 0.85; }
+/* slide 10's one line, top left, clear of the field; it comes 10 s after the click, when the open field is up */
+.slidev-layout .pace-line { position: absolute; left: 1.8rem; top: 1.5rem; width: 9.6rem; font-size: 1rem; line-height: 1.35; color: #fff; text-transform: none; letter-spacing: 0.01em; opacity: 0; text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+.slidev-layout .pace-line.on { opacity: 1; transition: opacity 1.4s ease 10s; }
+.print .pace-line.on, html.print .pace-line.on { transition: none; }
+/* slide 10's field as a picture, only where the world does not run (the stage marks <html> with what stands under the slide) */
+.slidev-layout .field-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+html:not([data-stage-layer="world"]):not([data-stage-layer="world-floor"]) .slidev-layout .field-still.on { opacity: 1; transition: opacity 1.6s ease 1.2s; }
+.print .field-still.on, html.print .field-still.on { transition: none; }

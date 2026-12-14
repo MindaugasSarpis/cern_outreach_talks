@@ -392,6 +392,41 @@
           ]
         }
       ]
+    },
+    {
+      "id": "channels",
+      "pos": [
+        1200,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          1199.25,
+          0,
+          1.45
+        ],
+        "dist": 12.8,
+        "yaw": 8,
+        "pitch": 52,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "pentaquark-channels",
+          "name": "channels",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "from": [
+            6.96,
+            3.44,
+            -0.76
+          ]
+        }
+      ]
     }
   ]
 }
