@@ -82,12 +82,11 @@ steps: { pq: 0 }
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The week beyond the sessions: four stills from the aftermovie (as LDFK's programme slide), a name under each; the rest of the social programme as names on one line. No dates, no numbers. -->
-<div class="lw-grid">
-  <figure><img src="/figures/lw_president.jpg" alt="The President's video greeting on the screens at the opening"><figcaption>President's greeting</figcaption></figure>
-  <figure><img src="/figures/lw_panel.jpg" alt="The opening panel on stage"><figcaption>AI Factory panel</figcaption></figure>
-  <figure><img src="/figures/lw_mapping.jpg" alt="A laser projection on Vilnius University's Old Campus at the reception"><figcaption>Old Campus reception</figcaption></figure>
-  <figure><img src="/figures/lw_gala.jpg" alt="On stage at the gala dinner"><figcaption>Gala dinner</figcaption></figure>
+<!-- The week beyond the sessions: four moments from the aftermovie (as LDFK's programme slide), a name under each; the rest of the social programme as names on one line. No dates, no numbers. Each tile shows its still at once and a short muted slow-motion loop of the same shot over it once that plays (<LoopTile>, setup/LoopTile.vue; stills only in print, the overview, the presenter window and without the live world). --><div class="lw-grid">
+  <figure><LoopTile src="lw_president_loop.mp4" still="figures/lw_president.jpg" alt="The President's video greeting on the screens at the opening" /><figcaption>President's greeting</figcaption></figure>
+  <figure><LoopTile src="lw_panel_loop.mp4" still="figures/lw_panel.jpg" alt="The opening panel on stage" /><figcaption>AI Factory panel</figcaption></figure>
+  <figure><LoopTile src="lw_mapping_loop.mp4" still="figures/lw_mapping.jpg" alt="A laser projection on Vilnius University's Old Campus at the reception" /><figcaption>Old Campus reception</figcaption></figure>
+  <figure><LoopTile src="lw_gala_loop.mp4" still="figures/lw_gala.jpg" alt="On stage at the gala dinner" /><figcaption>Gala dinner</figcaption></figure>
 </div>
 <div class="lw-line">skrabalai · Vilnius tour · Trakai · Molėtai Observatory</div>
 
@@ -198,10 +197,10 @@ steps: { globe: 0 }
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- How students join: two of VU's photos of the summer students at CERN in 2026 (vu.lt, 3 Sep 2026); one number and the route in three words. -->
+<!-- How students join: two of VU's photos of the summer students at CERN in 2026 (vu.lt, 3 Sep 2026); one number and the route in three words. The photos push in slowly over 30 s and then drift by about one per cent (<SlowDrift>, setup/SlowDrift.vue; at rest in print, the overview and the presenter window); the text stays still. -->
 <div class="stud-photos">
-  <img src="/figures/students_cern.jpg" alt="VU students at CERN, summer 2026, in front of the Globe of Science and Innovation">
-  <img src="/figures/students_alice.jpg" alt="VU students in hard hats in the ALICE cavern, summer 2026">
+  <SlowDrift src="figures/students_cern.jpg" path="a" alt="VU students at CERN, summer 2026, in front of the Globe of Science and Innovation" />
+  <SlowDrift src="figures/students_alice.jpg" path="b" alt="VU students in hard hats in the ALICE cavern, summer 2026" />
 </div>
 <div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
 <div class="stud-route">course · CERN · thesis</div>
@@ -345,7 +344,7 @@ steps: { det: 0, lis: 1, pulse: 1 }
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The module's end from its CAD model as grains (the library's `lis-module` 1.1.0, 14 Dec: finer grains lit by their faces; LDFK's form until then): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-module-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The camera moves slowly round the module's end for a little over two minutes, then the form turns a few degrees to and fro. The one word, LIS, stays beside the block (<VisualPin>). -->
+<!-- The module's end from its CAD model as grains (the library's `lis-module` 1.2.0, 14 Dec: grains sampled from the CAD's own surfaces and edges, lit by their faces; LDFK's form until then): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-module-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The camera moves slowly round the module's end for a little over two minutes, then the form turns a few degrees to and fro. The one word, LIS, stays beside the block (<VisualPin>). -->
 <BlackDip />
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
 <VisualPin of="lis" anchor="block" :dx="10" :dy="16" left="490px" top="384px" class="world-name">LIS</VisualPin>
@@ -353,7 +352,7 @@ steps: { det: 0, lis: 1, pulse: 1 }
 <!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
 <!--
-Picture: the end of one SciFi module (FreeCAD from the module's STEP file, `bake/lis_module.py` in LDFK) as grains; white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
+Picture: the end of one SciFi module (FreeCAD from the module's STEP file; the library's `lis-module`) as grains; white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
 Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
 (~1.2 min)

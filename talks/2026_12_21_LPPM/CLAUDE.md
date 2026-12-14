@@ -214,6 +214,20 @@ Before the day, on the owner's Mac (the show machine):
   LHCb SciFi project's; anything finer waits for the owner's and the group's word); the builder dithers them as it
   draws. The STEP file is in no repository and on no release. Slide 13's still and the plates re-made. Before and
   after: Downloads/LPPM_fable/slide13_click_v0.3.0_live_vs_v0.4.0_CAD.png.
+- 14 Dec 2026, late, the owner via Home: "lppm slide 3 is too static after a nice dynamic movie", "same for slide 8".
+  - Slide 3: each of the four tiles shows its still at once and, over it, a muted slow-motion loop of the same shot of the
+    aftermovie (`<LoopTile>`; lw_president_loop, lw_panel_loop, lw_mapping_loop, lw_gala_loop.mp4 on the talk's release,
+    640×360, 0.14-0.40 MB each, 4-5 s, read forward and back with the speed easing to zero at each end, so the loop point
+    has no jump). The aftermovie cuts every 0.5-1 s, so a real-time loop of a moment was not to be had: each loop is one
+    shot interpolated to slow motion (ffmpeg minterpolate). The loops load while slide 2 plays, once the aftermovie has its
+    buffer; in a GPU headless browser all four were ready during slide 2 and playing 1.2 s after the step. They are plain
+    <video> elements, so the stage does not rest under them and the bed is not held. Stills only in print, the overview,
+    the presenter window and when the stage's layer is not the live world.
+  - Slide 8: the two photos push in by 6 % over 30 s with an ease that comes to rest, each toward its group, the second
+    0.6 s later, then drift by about 1 % on two slow alternating eases (`<SlowDrift>`, CSS). The text does not move. The
+    motion starts two frames after the photos are painted: started with the slide it put one black frame into the 7 → 8
+    crossfade (measured: luma 19, 3, 21 …; now 19, 29, 35 … 56, as on the live deck).
+  - Recordings: Downloads/LPPM_fable/slide2_end_to_slide3.mp4, slide7_to_slide8.mp4.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -276,6 +290,9 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/data/space.json`: stations `cover`, `globe`, `lhcb` (`det`, the library's `lhcb-shaded`; cradles, floor),
   `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]).
 
+- `setup/LoopTile.vue`, `setup/SlowDrift.vue`, `setup/motion.js` (LPPM's own, 14 Dec): slide 3's looping tiles and
+  slide 8's moving photos; `motion.js` reads the stage's layer and Slidev's render context for both. The four
+  `lw_*_loop.mp4` are in `videos/manifest.toml` as `generated` (no raw: made from the aftermovie's web copy).
 - `setup/AugustasFlow.vue` (LPPM's own): the AUGUSTAS schematic, SVG with SMIL motion.
 - `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
 - `setup/globe.js` additions (marked LPPM): Lithuania's ring, the stop at `focusLon`, the project arcs, the institutes'

@@ -21,6 +21,9 @@ import HexTeam from './HexTeam.vue'
 // LPPM's own: the AUGUSTAS schematic (slide 6); lifted from LDFK: <AtClipEnd> (slide 12's "Thank you")
 import AugustasFlow from './AugustasFlow.vue'
 import AtClipEnd from './AtClipEnd.vue'
+// LPPM's own (14 Dec): <LoopTile> (slide 3's tiles, a muted loop over each still) and <SlowDrift> (slide 8's photos)
+import LoopTile from './LoopTile.vue'
+import SlowDrift from './SlowDrift.vue'
 // LHCb (`lhcb-shaded`), the module's end and its light (`lis-module`, `lis-module-pulse`) and the rings (`lhc-fcc-rings`)
 // come from the library since 14 Dec (slidev-addon-visuals, an addon: it registers them itself); the talk's own
 // copies (setup/idetector.js, setup/lispulse.js and their data) went with that.
@@ -46,4 +49,6 @@ export default ({ app }) => {
   app.component('HexTeam', HexTeam)
   app.component('AugustasFlow', AugustasFlow)
   app.component('AtClipEnd', AtClipEnd)
+  app.component('LoopTile', LoopTile)
+  app.component('SlowDrift', SlowDrift)
 }

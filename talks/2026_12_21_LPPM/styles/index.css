@@ -33,6 +33,11 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .lw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.1rem; max-width: 640px; margin: 1.6rem auto 0; }
 .lw-grid figure, .lw-media figure { margin: 0; }
 .lw-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
+/* slide 3's tiles (<LoopTile>, 14 Dec): the still, and over it the loop, shown once a frame of it is presented */
+.lw-tile { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; }
+.lw-grid .lw-tile img, .lw-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
+.lw-tile video { opacity: 0; transition: opacity 0.3s linear; pointer-events: none; }
+.lw-tile video.on { opacity: 1; }
 .lw-grid figcaption, .lw-media figcaption { margin-top: 0.3rem; font-size: 1rem; color: #fff; text-transform: none; }
 .lw-line { max-width: 640px; margin: 0.9rem auto 0; font-size: 1.05rem; color: #cfe2ff; text-transform: none; letter-spacing: 0.02em; }
 .lw-media { height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; padding: 0 2.5rem; }
@@ -48,7 +53,23 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .stud-route { position: absolute; right: 2.2rem; bottom: 1.6rem; font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: 0.03em; text-transform: none; }
 /* the students slide: two of VU's photos side by side, under the number and above the route (13 Dec) */
 .stud-photos { position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: center; gap: 14px; }
-.stud-photos img { width: 400px; height: 300px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 24px rgba(0, 0, 0, 0.8); }
+.stud-photos .sd { width: 400px; height: 300px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 24px rgba(0, 0, 0, 0.8); }
+/* <SlowDrift> (14 Dec): a push-in of 6 % over 30 s that comes to rest, then a drift of ~1 % on two alternating
+   eases of different periods. a: toward the group at the Globe (origin left of centre, low); b: toward the group in
+   the ALICE cavern (origin right, a little low), 0.6 s later. The origins keep every face and the frame's edges
+   inside the photo at the push's end, and each drift's shift is smaller than the margin the push leaves on that side. */
+.sd-drift, .sd img { width: 100%; height: 100%; display: block; }
+.sd img { object-fit: cover; }
+.sd-a img { transform-origin: 30% 65%; }
+.sd-b img { transform-origin: 75% 55%; }
+.sd.run img { animation: sd-push 30s ease forwards; }
+.sd-b.run img { animation-delay: 0.6s; }
+.sd-a.run .sd-drift { animation: sd-breathe 53s ease-in-out 30s infinite alternate, sd-slide-a 71s ease-in-out 30s infinite alternate; }
+.sd-b.run .sd-drift { animation: sd-breathe 59s ease-in-out 30.6s infinite alternate, sd-slide-b 83s ease-in-out 30.6s infinite alternate; }
+@keyframes sd-push { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes sd-breathe { from { scale: 1; } to { scale: 1.012; } }
+@keyframes sd-slide-a { from { translate: 0 0; } to { translate: -0.5% 0.25%; } }
+@keyframes sd-slide-b { from { translate: 0 0; } to { translate: 0.5% -0.25%; } }
 /* the globe slide: LHCb Week's media reach, top left over the black (13 Dec) */
 .world-facts.reach { left: 1.6rem; top: 1rem; font-size: 0.95rem; line-height: 1.4; }
 /* the outlook slide: what comes next, top left over the dark corner of the clip's end (13 Dec) */
