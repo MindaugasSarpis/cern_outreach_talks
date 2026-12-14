@@ -180,7 +180,7 @@ Before the day, on the owner's Mac (the show machine):
   the live walk clean. Home deleted the unused release assets (04-, 05-, 14-, 16-, 18-plate.mp4, lis_flag_50.mp4)
   the same day. Rehearse: slide 6's click, slide 7's six clicks, the crossfades 7 → 8 → 9.
 - 14 Dec 2026, the 3D slides on Fable (the owner, 14 Dec: "For LPPM whatever needed to be done on fable can be done now"),
-  through the visual library (`slidev-addon-visuals`, tag visuals-v0.3.0, pinned beside the stage's rc.8):
+  through the visual library (`slidev-addon-visuals`, tag visuals-v0.3.0 then, pinned beside the stage's rc.8):
   - Slide 13 (the owner, 13 Dec: "could be more resolved and dynamic, some panning, orbitting"): `lis-module` 1.1.0, 296 000
     grains lit by their faces (refined from the published 152 665: the STEP file was not on the machine), a packet of light
     with a head and a tail that lights the mats beside the fibre, and a camera that moves for 137 s (closer on the block, up
@@ -206,7 +206,14 @@ Before the day, on the owner's Mac (the show machine):
   14 → 15 → 14, hand over as they should. Seen there and not this change's: one 267 ms frame entering slide 10 (AUGUSTAS).
   The library's review found that LPPM's own `lis-pulse` shader took pow() of a negative number (undefined in GLSL; NaN,
   a black pixel, on some drivers): the library's does not. Not deployed by this session: Home deploys.
-  To come: `lis-module` from the CAD itself (the owner gave the STEP file on 14 Dec, in the session), as a later tag.
+  Deployed by Home the same evening: c14dfd6, Pages run 49348710493 green, the URL 200.
+- 14 Dec 2026, late: slide 13 from the CAD itself. The owner gave the module's STEP file in the session; `lis-module`
+  1.2.0 (visuals-v0.4.0) samples its surfaces and its parts' real edges (296 000 grains, each with its face's normal):
+  the mats' outlines, the cold box, the pipes and the injection block read as drawn parts, and the sheets are even. The
+  published grains hold positions in whole millimetres, as LDFK's have since 2 Dec (Home for the owner: the CAD is the
+  LHCb SciFi project's; anything finer waits for the owner's and the group's word); the builder dithers them as it
+  draws. The STEP file is in no repository and on no release. Slide 13's still and the plates re-made. Before and
+  after: Downloads/LPPM_fable/slide13_click_v0.3.0_live_vs_v0.4.0_CAD.png.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -253,7 +260,7 @@ Every number on a slide, with its source. Search the facts bank first
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
 
-- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.3.0; `stage:check --types` lists them): `lhcb-shaded`
+- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.4.0; `stage:check --types` lists them): `lhcb-shaded`
   (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on
   `public/data/lis-module.bin` and `setup/lispulse.js`), `lhc-fcc-rings` (slides 14 and 15). Their data come with the
   addon at `visual-data/`. `<VisualPin>` and `<VisualAfterClip>` are the addon's components. To take a newer look: move

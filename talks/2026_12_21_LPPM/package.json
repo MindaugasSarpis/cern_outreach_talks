@@ -24,6 +24,6 @@
   "devDependencies": {
     "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8",
     "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8&path:/packages/stage",
-    "slidev-addon-visuals": "github:MindaugasSarpis/slidev-videos#visuals-v0.3.0&path:/packages/visuals"
+    "slidev-addon-visuals": "github:MindaugasSarpis/slidev-videos#visuals-v0.4.0&path:/packages/visuals"
   }
 }
