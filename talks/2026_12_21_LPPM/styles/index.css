@@ -21,6 +21,13 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 /* slide 5: a project's name by its arc, its funder small under it */
 .proj-name { position: absolute; font-size: 1.5rem; font-weight: 600; color: #fff; line-height: 1.1; text-transform: none; text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 .proj-name small { display: block; font-size: 0.95rem; font-weight: 400; color: #cfe2ff; margin-top: 0.2rem; letter-spacing: 0.03em; }
+/* slide 9 (15 Dec): a project's name follows its arc (<VisualPin>) and comes up as the camera draws back; at once in print */
+.slidev-layout .proj-pin { animation: proj-in 1.1s ease both; }
+.slidev-layout .proj-pin.p1 { animation-delay: 5.6s; }
+.slidev-layout .proj-pin.p2 { animation-delay: 6.4s; }
+.slidev-layout .proj-pin.p3 { animation-delay: 7.4s; }
+@keyframes proj-in { from { opacity: 0; } to { opacity: 1; } }
+.print .proj-pin, html.print .proj-pin { animation: none; }
 /* slide 7: the direction's one word */
 .dir-name { position: absolute; left: 2.2rem; top: 1.6rem; font-size: 1.9rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
 /* slide 12: the rings' names and "Thank you" over the clip's last frame */

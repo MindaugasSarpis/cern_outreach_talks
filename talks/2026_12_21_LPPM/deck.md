@@ -138,15 +138,15 @@ space:
   path:
     - [0.6, { at: [-3.6, 0, 0], dist: 11, yaw: 0, pitch: 4 }]   # near the cover's pose, held while the page goes to black (<BlackDip>)
     - [1.5, { at: globe, dist: 17, yaw: -14, pitch: 6 }]        # unseen, under the black: to the globe
-    - [6, { at: [200, 1.5, 0], dist: 7.6, yaw: 0, pitch: 0 }]   # (the owner, 8 Dec: "focus on europe - earth spanning the frame") the target lifted to Europe's latitude on the tilted globe, close: the Earth fills the frame
-    - [60, { at: [200, 1.5, 0], dist: 7.2, yaw: 2, pitch: 1 }]
+    - [6, { at: [200, 1.85, 0], dist: 7.1, yaw: 0, pitch: 2 }]   # (the owner, 8 Dec: "focus on europe - earth spanning the frame") the target lifted to Europe's latitude on the tilted globe, close: the Earth fills the frame
+    - [70, { at: [200, 1.85, 0], dist: 6.5, yaw: 0, pitch: 2 }]   # a slow push in (the library's preset `europe`, globe 2.0.0) while the globe turns
 steps: { pq: 0, globe: 1 }
 clicks: 1                # (13 Dec, the owner: "a few numbers about national and international reach") the reach lines on the click, after Vilnius has lit
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- From the Panorama clip's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth's coasts and land in grains (finer than MasterTalk's), Lithuania's outline bright white, the institutes' cities lighting one after another, Vilnius last and brightest; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen. -->
+<!-- From the Panorama clip's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth in grains (the library's `globe` 2.0.0, 15 Dec: crisp coasts, the land lit by its relief), appearing outward from Europe; the institutes light from CERN outward, a spark to each, Vilnius last and brightest, and with it Lithuania's outline turns bright white; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen before the click. -->
 <BlackDip />
 <!-- The reach of LHCb Week in the media, top left over the black: the VU communication report's two counts, the strongest national item, one international. -->
 <div v-if="$clicks > 0" class="world-facts reach"><div>52 media reports, 10–17 Sep</div><div>~12 million combined audience</div><div>CERN's Research Director on LRT.lt</div><div>International: Quantum Zeitgeist</div></div>
@@ -154,7 +154,7 @@ clicks: 1                # (13 Dec, the owner: "a few numbers about national and
 <!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilnius-quantum-zeitgeist -->
 
 <!--
-Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the last and brightest; coastlines and land from Natural Earth.
+Picture: the institutes' cities from CERN's Greybook (21 Oct 2026; 111 institutes at 92 places), Vilnius University's the last and brightest; coastlines, land and Lithuania's outline from Natural Earth, the land's relief from NOAA's ETOPO5 (both public domain).
 Click: LHCb Week's reach: 52 mentions in the media on 10–17 Sep 2026 with a potential audience of 11.9 million, the sum of each mention's audience, not distinct people (VU's communication report); LRT.lt's interview with Gautier Hamel de Monchenault, CERN's Director for Research and Computing (17 Sep); abroad, Quantum Zeitgeist, "LHCb Week brings hundreds of scientists to Vilnius University" (15 Sep 2026).
 Sources: lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilnius-quantum-zeitgeist; T. Gershon, LHCb report to CERN's SPC, 22 Sept 2026 (1 891 members, 112 institutes, 28 countries); the LHCb Collaboration Board, 2 Sept 2024 (Vilnius University accepted); LHCb's report to the RRB, April 2025.
 
@@ -221,24 +221,27 @@ space:
   sway: 0
   dim: 0
   ambient: 0
-  path:
-    - [0, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]
-    - [3, { at: [200, 0.9, 0], dist: 9.6, yaw: 0, pitch: 8 }]   # the globe a little low in the frame: the arcs' tops stay in it
-    - [60, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]
+  path:   # the library's preset `arcs` (globe 2.0.0), after a hold under the black
+    - [0.7, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]              # the pose of the slide before, held while the page goes to black (<BlackDip>)
+    - [1.5, { at: [200, 1.85, 0], dist: 6.6, yaw: 0, pitch: 2 }]      # unseen, under the black: close on Europe, where the arcs leave Vilnius
+    - [3.4, { at: [200, 1.85, 0], dist: 6.4, yaw: 0, pitch: 2 }]
+    - [10.2, { at: [200, 1.25, 0], dist: 7.9, yaw: 4, pitch: 8 }]     # back and east after the long arc: Vilnius and Japan in one view
+    - [60, { at: [200, 1.25, 0], dist: 7.7, yaw: 4, pitch: 8 }]
 steps: { globe: 2 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The projects on the globe (the owner, 8 Dec: "some slide (but figurative) on projects, MSCA, LMT, 2xERC proposals"): the turn stops with Lithuania and Japan in view, and arcs of light leave Vilnius: to Japan (Penta-Charm, LMT and JSPS, with the theorists in Japan), to Brussels (MSCA: PHANTOM, a postdoctoral fellowship at VU), and two dashed arcs to Brussels (two ERC proposals, pending). Names only; no money on screen. -->
-<div class="proj-name" style="left: 775px; top: 195px">Penta-Charm<small>LMT · JSPS</small></div>
-<div class="proj-name" style="left: 178px; top: 184px">MSCA<small>PHANTOM</small></div>
-<div class="proj-name" style="left: 233px; top: 86px">ERC<small>proposals</small></div>
+<!-- The projects on the globe (the owner, 8 Dec: "some slide (but figurative) on projects, MSCA, LMT, 2xERC proposals"), one movement (globe 2.0.0, 15 Dec): through black to Europe close, where light leaves Vilnius: a packet to Japan (Penta-Charm, LMT and JSPS, with the theorists in Japan), one to Brussels (MSCA: PHANTOM, a postdoctoral fellowship at VU), and two dashed arcs to Brussels (two ERC proposals, pending: no packet travels them); then the globe turns and the camera draws back after the long arc, to Vilnius and Japan in one view, where packets go on leaving. The names follow their arcs (<VisualPin>; `left`, `top`: where the view at rest puts them, for the plate and print). Names only; no money on screen. -->
+<BlackDip />
+<VisualPin of="globe" anchor="arc0" :dx="-52" :dy="-78" left="682px" top="69px" class="proj-name proj-pin p3">Penta-Charm<small>LMT · JSPS</small></VisualPin>
+<VisualPin of="globe" anchor="to1" :dx="-196" :dy="-12" left="86px" top="188px" class="proj-name proj-pin p1">MSCA<small>PHANTOM</small></VisualPin>
+<VisualPin of="globe" anchor="arc3" :dx="-104" :dy="-104" left="178px" top="64px" class="proj-name proj-pin p2">ERC<small>proposals</small></VisualPin>
 
 <!-- facts: lhcb-vilnius-phantom-msca -->
 
 <!--
-Picture: the globe stops with Lithuania and Japan in view; arcs from Vilnius to Japan (Penta-Charm: the LMT and JSPS bilateral project, 2026–2028, with theorists in Japan), to Brussels (PHANTOM, an MSCA Postdoctoral Fellowship at Vilnius University, 2025–2027), and two dashed arcs (two ERC proposals, submitted in 2026, decisions pending).
+Picture: the globe comes to rest with Lithuania and Japan in view; arcs from Vilnius to Japan (Penta-Charm: the LMT and JSPS bilateral project, 2026–2028, with theorists in Japan), to Brussels (PHANTOM, an MSCA Postdoctoral Fellowship at Vilnius University, 2025–2027), and two dashed arcs (two ERC proposals, submitted in 2026, decisions pending).
 Sources: CORDIS, project 101244743 (PHANTOM, HORIZON-TMA-MSCA-PF-EF, host Vilniaus universitetas, 1 Aug 2025 – 31 Jul 2027); LDFK's projects slide (Penta-Charm, ERC proposals: the owner's words, 1 Dec 2026).
 
 (~1.2 min)
@@ -432,7 +435,7 @@ steps: { rings: 2 }
   <p>TV clips: LRT</p>
   <p>LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0)</p>
   <p>SciFi module model: LHCb SciFi project</p>
-  <p>Coastlines and borders: Natural Earth</p>
+  <p>Coastlines and borders: Natural Earth; relief: NOAA ETOPO5</p>
   <p>Map of the LHC and FCC rings: © OpenStreetMap contributors; Natural Earth</p>
   <p>Students at CERN, 2026: the students' personal archive, via Vilnius University (vu.lt)</p>
 </div>

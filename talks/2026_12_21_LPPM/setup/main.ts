@@ -3,8 +3,6 @@
 // Lifted 2026-12-07 from MasterTalk (same engine, v1.0.0-rc.7), each file with its provenance line:
 //   setup/kgrains.js    Karjera's forms on the kit's step bus (pentaquark.js builds on it)
 //   setup/pentaquark.js `kpentaquark`, the cover's pentaquark (MasterTalk's `pq5`)
-//   setup/globe.js      `collab-globe`, the globe of LHCb's institutes, Vilnius last (Innoday's builder)
-//   setup/view.js       the globe's point-size helpers
 //   setup/BlackDip.vue  <BlackDip />, a fade through black for a change of place
 import { registerBuilder } from 'slidev-addon-stage'
 import { installKGrains } from './kgrains.js'
@@ -13,7 +11,6 @@ import { installPentaquark } from './pentaquark.js'
 import { installPentaquark as installPentaquarkCC } from './pentaquarkcc.js'
 // the three pictures of a pentaquark's inside (Tokyo's, MasterTalk's copy): the results slide
 import { installInteriors } from './interiors.js'
-import { installGlobe } from './globe.js'
 import BlackDip from './BlackDip.vue'
 // Lifted from LDFK (slide 9, the owner: "the hex interactive one from ldfk"): the group's honeycomb
 import HexTile from './HexTile.vue'
@@ -24,8 +21,8 @@ import AtClipEnd from './AtClipEnd.vue'
 // LPPM's own (14 Dec): <LoopTile> (slide 3's tiles, a muted loop over each still) and <SlowDrift> (slide 8's photos)
 import LoopTile from './LoopTile.vue'
 import SlowDrift from './SlowDrift.vue'
-// LHCb (`lhcb-shaded`), the module's end and its light (`lis-module`, `lis-module-pulse`) and the rings (`lhc-fcc-rings`)
-// come from the library since 14 Dec (slidev-addon-visuals, an addon: it registers them itself); the talk's own
+// The globe (`globe`, since 15 Dec: was setup/globe.js, `collab-globe`), LHCb (`lhcb-shaded`), the module's end and its light
+// (`lis-module`, `lis-module-pulse`) and the rings (`lhc-fcc-rings`) come from the library since 14 Dec (slidev-addon-visuals, an addon: it registers them itself); the talk's own
 // copies (setup/idetector.js, setup/lispulse.js and their data) went with that.
 
 // the honeycomb's portraits, fetched and decoded while the cover and the aftermovie play: decoded on arrival at
@@ -43,7 +40,6 @@ export default ({ app }) => {
   installPentaquark(registerBuilder)
   installPentaquarkCC(registerBuilder)
   installInteriors(registerBuilder)
-  installGlobe(registerBuilder)
   app.component('BlackDip', BlackDip)
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)
