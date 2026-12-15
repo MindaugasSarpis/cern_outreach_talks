@@ -258,6 +258,28 @@ Before the day, on the owner's Mac (the show machine):
     light on a weak GPU.
   - Recording and still: Downloads/LPPM_fable/slide10_click_channel_field.mp4, slide10_channel_field.png. In a GPU
     headless browser the worst frame of the click was 50 ms; no console error.
+- 15 Dec 2026, the globe on Fable (the owner picked it, 15 Dec; before: 8 Dec "focus on europe - earth spanning the frame",
+  "sharper globe points"; 13 Dec "Make UK better resolved and the earth less blurry overall"). Slides 6 and 9 now draw the
+  library's `globe` 2.0.0 (visuals-v0.7.0); the talk's own `collab-globe` (setup/globe.js, view.js, bake/, its two data
+  files) is gone.
+  - The Earth: grains placed by the library's bake and drawn as crisp 2 px discs: coasts as lines (Natural Earth 1:10m over
+    Europe and Japan), the land as an even field lit by its height and its slopes (NOAA ETOPO5: the Alps, Norway, the
+    Caucasus read), lake shores, a faint graticule over the sea, a thin lit limb. No border but Lithuania's.
+  - Slide 6: the Earth appears outward from Europe; the institutes light from CERN outward over about 4 s, a spark from CERN
+    to each, a ring as each lights; Vilnius last, larger, and with it Lithuania's outline turns white and a slow beacon
+    starts. The camera pushes in for a minute (dist 7.1 to 6.5: the Earth spans the frame); the globe turns 14° and then
+    creeps at 0.03°/s, so Europe stays in the frame however long the slide is up. The click's four lines stand in the sky,
+    top left (read at 1280×720 after a Zoom-like encode).
+  - Slide 9, one movement: through black (<BlackDip>) to Europe close; a packet of light leaves Vilnius for Japan
+    (Penta-Charm), one for Brussels (MSCA), two dashed arcs to Brussels draw with no packet (the ERC proposals); from 3.4 s the
+    globe turns and the camera draws back after the long packet, to Vilnius and Japan in one view at 10 s. There a packet
+    leaves for Japan every 7.5 s and for Brussels every 3.4 s, the far end pulsing as each lands. The three names follow
+    their arcs (<VisualPin>) and come up as the camera draws back (5.6, 6.4, 7.4 s; CSS, at once in print).
+  - Slide 9's first path key (0.7 s) is the pose of the slide before it, held while the page goes to black: when slide 8's
+    pose changes, that key changes with it.
+  - On the Mac (tier 1) every grain is drawn: 154 100, within the stage's 160 000. 60 fps on the RTX 5080 (d3d12) at tier 0
+    and tier 2; not measured on the Mac.
+  - Before and after: Downloads/LPPM_fable/globe/.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -305,15 +327,16 @@ Every number on a slide, with its source. Search the facts bank first
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
 
-- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.5.0; `stage:check --types` lists them): `lhcb-shaded`
+- From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.7.0 since 15 Dec; `stage:check --types` lists them): `globe`
+  (slides 6 and 9, since 15 Dec; was `setup/globe.js`, `collab-globe`), `lhcb-shaded`
   (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on
   `public/data/lis-module.bin` and `setup/lispulse.js`), `lhc-fcc-rings` (slides 14 and 15), `pentaquark-channels`
   (slide 10's click). Their data come with the addon at `visual-data/`. `<VisualPin>`, `<VisualAfterClip>` and
   `<PentaquarkChannelLabels>` are the addon's components. To take a newer look: move
   the tag in package.json, `pnpm install`, check `git diff pnpm-lock.yaml` keeps every `path: /packages/stage`, review.
 - Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
-  `setup/pentaquark.js` (`kpentaquark`), `setup/globe.js` + `setup/view.js` (`collab-globe`),
-  `setup/BlackDip.vue`; `public/data/globe.json`, `public/figures/person_grains.png`.
+  `setup/pentaquark.js` (`kpentaquark`), `setup/BlackDip.vue`; `public/figures/person_grains.png`.
+  (`setup/globe.js`, `setup/view.js` and `public/data/globe.json` went on 15 Dec: the library's `globe`.)
 - Lifted from LDFK, unchanged: `setup/HexTeam.vue`, `setup/HexTile.vue`, `setup/team.ts` (who, the
   year each joined, the alumni), `public/team/*.jpg`;
   `public/figures/scifi.jpg`, `public/figures/lw_hall.jpg`.
@@ -328,9 +351,9 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `lw_*_loop.mp4` are in `videos/manifest.toml` as `generated` (no raw: made from the aftermovie's web copy).
 - `setup/AugustasFlow.vue` (LPPM's own): the AUGUSTAS schematic, SVG with SMIL motion.
 - `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
-- `setup/globe.js` additions (marked LPPM): Lithuania's ring, the stop at `focusLon`, the project arcs, the institutes'
-  knot and core sizes.
-- `bake/globe_hires.py` (LPPM's own, 13 Dec): globe.json's coast and land from Natural Earth 1:10m / 1:50m (see Status).
+- The globe's station in `public/data/space.json` holds one object, `{ type: globe, name: globe, arcsDelay: 1.3 }` (the
+  forming on slide 9 waits for the black dip); everything else is the library's default. `.proj-pin` in `styles/index.css`:
+  when slide 9's names come up.
 - `public/figures/students_cern.jpg`, `students_alice.jpg`: VU's article of 3 Sep 2026 (fact vu-students-cern-2026-photos).
 - `public/figures/channels_field.jpg`: the library's golden `pentaquark-channels/golden/look.png` (visuals-v0.5.0) as a
   JPEG; re-make it when the pin or the table moves.
@@ -419,6 +442,14 @@ The owner's decisions, dated, newest last.
   colour carry the status only, since no public source gives a sensitivity per channel; the field takes the whole
   frame and the schematic stays, small, top right; the line comes 10 s after the click, when the open tiles are lit;
   18 open channels, as in print (the line's numbers follow the table). Undo: `git revert` the slide-10 commit.
+
+- 2026-12-15, the owner via Home: the globe on slides 6 and 9 is the next visual on Fable. Session's calls (the owner may
+  undo each): no country borders but Lithuania's (the relief gives the land its texture; borders bring disputed lines);
+  no night-side city lights (they would compete with the institutes); the institutes light outward from CERN by distance,
+  not in a random order, each with a spark from CERN (`sparks: 0` on the object turns the sparks off); slide 9 starts close
+  on Europe and ends wide, so the Brussels arcs are seen large before the long one is followed (in one wide view Europe is
+  small at the limb: Vilnius and Japan are 73° apart); Penta-Charm's arc still ends at Nagoya. Undo for all of it: `git
+  revert` the globe commits (the talk's own copy and the v0.5.0 pin come back with them).
 
 ## Verify
 
