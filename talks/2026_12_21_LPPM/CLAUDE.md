@@ -338,6 +338,51 @@ Before the day, on the owner's Mac (the show machine):
   - Before and after (stills, recordings, side-by-side comparisons): Downloads/LPPM_fable/slides_1_7_10_11/.
   Rehearse on the Mac (tier 1): the cover from a cold load; 6 → 7 and the six clicks; 7 → 8 → 7 → 8 → 9; slide 10's
   entry, its click and a back-step; 10 → 11 → 12.
+- 16 Dec 2026, the owner via Home: "time the LHCb detector slide with a culmination in the audio (something like
+  uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)". Slide 12:
+  - Why Karjera's accent missed (its Lessons, 26 Oct): the collision and `drop clock: 'world'` ran on the world's clock,
+    which falls behind the music on any frame over 83 ms. Here the slide has `space.clock: music`: the world, and so
+    the camera's path, keeps the playing track's time (a frame's step is the music's, up to 0.5 s), so the camera's
+    arrival at 12 s is the music's arrival, whatever the frames do.
+  - The music: `public/audio/starfire_lhcb.m4a` (scripts/starfire_lhcb.py). Starfire's own crescendo, the track from
+    1:26.28 (Karjera's starfire_finale.m4a, the master's cut), into its 1:37.4 arrival, which the bed leaves out; the
+    arrival at 11.10 s in the file, the boom mixed in at 11.12 s, where the arrival's bass comes in. As heard against
+    the bed: -1 dB at the start of the build, +10 dB at the arrival, back to the bed's loudness about 12 s later; from
+    the track's 2:36.84 on, the file is the bed itself, sample for sample (12.5 min in all). The deck plays it at 0.85
+    on slides 12-15, where its bed part sounds as the bed at 0.15 (the music in it is 15.1 dB under the bed file).
+  - The drop on slide 12 (`<StageSoundtrack :drop>`, clock `world`): on the press the bed dips to 0.12 under the
+    black, at 0.88 s the file comes in by a 0.9 s cross-fade, `hit` 11.12, `at` 12. No level step at the peak
+    (`quiet: 1`): the rise is in the file. Slides 13-15 name the same file, so the music goes on; back to 11, the bed
+    starts again from its top; back from 13 to 12, the drop starts the file again and the arrival lands again.
+  - The boom: `audio/lhcb_boom.wav` (scripts/lhcb_boom.py), synthesised, so no licence: a sine falling from 92 to
+    41 Hz, its saturated partials, an octave and a 190→105 Hz knock for laptops, a 16 ms low-passed thud, a low
+    rumble; nothing above 2.5 kHz; 2.2 s; true peak -3 dBFS. In the file, not a separate Web Audio voice: played as one
+    in a headless walk it sounded 33-39 ms before the music's arrival (the music's clock and its element's sound differ
+    by machine), and in the file it cannot.
+  - The collision: the library's `lhcb-shaded` collision (`pulse: lppm-crossing`, `light: 8` in space.json: a debris
+    front from the interaction point that flares each station, about 3 s down the detector), set off by
+    `<ArrivalHit>` (setup/ArrivalHit.vue) on the music's 11.12 s, in world seconds. Without music it comes at the
+    world's 12 s; a track whose clock stands still 2 s lets the camera go on wall time. No new 3D.
+  - Levels at the arrival, as played (the file at 0.85; ffmpeg ebur128 and BS.1770 momentary, 400 ms): the bed
+    -33.8 LUFS momentary median; the music at the arrival -22.0; with the boom -13.4 (+8.6 LU). Through a 150 Hz
+    high-pass (a laptop) +2.6 LU; through Opus 32 kb/s, 16 kHz mono (a Zoom-like path) +11.5 LU, and with the high-pass
+    as well +4.7 LU. The file: -30.8 LUFS integrated, true peak -1.3 dBFS (about -2.7 as played). For reference the
+    clips are at -16 LUFS. The presenter's `+` has little room on 12-15 (0.85 is near 1); `-` works as before.
+  - Measured in a GPU headless walk (RTX 5080, d3d12, full Chromium with its sound captured from a PulseAudio null
+    sink), 11 → 12, the click, → 13, back to 12, ← 11, → 12: the camera's arrival (where its speed falls from the
+    flight's to the drift's) 12.016-12.037 s after the press, at world 11.998-12.023 s; the music element there at
+    11.075-11.108 s (the boom at 11.12: 12-45 ms after the arrival frame is drawn); the crossing within a frame of the
+    arrival (-18.5 to +4.9 ms). In the captured sound the arrival with its boom matched the file each time (r 0.9998+).
+  - Frames: the whole deck walked on this build and on ccdbf1c: each step within a few ms of the other except first
+    entries, which vary run to run; the first cold entry of slide 12 has two frames of about 50 ms in both builds
+    (48.5 and 49.8 ms before, 56.7 and 55.1 after: the detector's first draw, under the black dip); pixel ratio 1,
+    guard 0, no console error.
+  - Recording with sound and the audio files: Downloads/LPPM_fable/audio/ (slide11_to_12_arrival_boom.mp4, the screen
+    from the walk and the sound Chromium played, placed by the music; starfire_lhcb.m4a; lhcb_boom.wav; the file's
+    first 30 s at the deck's level as a WAV).
+  - Plates not re-recorded: slide 12's plate (without WebGL) shows the flight without the collision, as before.
+  Rehearse on the Mac with Zoom sharing on: 11 → 12 (the arrival, the boom), 12 → 13 → 12, the level of the boom in
+  the room against the aftermovie.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -421,6 +466,10 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/figures/channels_field.jpg`: this deck's own still of slide 10 at its click (`public/stills/10.jpg`: the field
   at rest with AUGUSTAS small behind it, at the labels' pose); copy it again when that still is re-made.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
+- `public/audio/starfire_lhcb.m4a` (16 Dec): slide 12's culmination and the rest of the talk's music, the same track
+  (scripts/starfire_lhcb.py, from Karjera's starfire_finale.m4a, this talk's bed and `audio/lhcb_boom.wav`);
+  `audio/lhcb_boom.wav` (scripts/lhcb_boom.py, synthesised; not served). `setup/ArrivalHit.vue`: the detector's
+  collision on the music's arrival.
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
   (55 MB in all). iPhone 15 emulation, fallback forced (`?stage-force=no-webgl2`): slide 8 shows its still, then its
@@ -522,6 +571,14 @@ The owner's decisions, dated, newest last.
   black dip; the interiors keep Tokyo's tints (u light blue, d cyan, c rose, c̄ violet) and soft cores, the cover its
   colour charges and solid quarks. Undo for all of it: `git revert` the adoption commit (the talk's own copies and
   the SVG come back with it).
+- 2026-12-16, the owner via Home: slide 12 with "a culmination in the audio (something like uzsikrauk karjerai)" and
+  "a collision sound (clean, low-tone boom, but substantial)". Session's calls (the owner may undo each): Starfire's
+  1:37 arrival (Karjera's finale accent), the bed's unused crescendo, so the music stays one piece; the arrival at
+  the camera's arrival (12 s), the boom on the same second; the boom mixed into the music file rather than played
+  apart (it lands on the music to the sample); +10 dB at the arrival against the bed, back to the bed in about 12 s,
+  so the slide can be spoken over; the collision is the library's existing one (a front from the interaction point),
+  `light: 8` (about 3 s down the detector); the bed's credit line unchanged (the same track, cut). Undo: `git revert`
+  the slide-12 commit.
 
 ## Verify
 

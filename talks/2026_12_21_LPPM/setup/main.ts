@@ -22,6 +22,8 @@ import SlowDrift from './SlowDrift.vue'
 // LPPM's own (16 Dec): <RestWorld> (slide 3: the world rests under the page's own looping tiles, so the stage's
 // frame-rate guard is not fed there)
 import RestWorld from './RestWorld.vue'
+// LPPM's own (16 Dec): <ArrivalHit> (slide 12: the boom and the detector's collision on the music's arrival)
+import ArrivalHit from './ArrivalHit.vue'
 // The globe (`globe`, since 15 Dec: was setup/globe.js, `collab-globe`), LHCb (`lhcb-shaded`), the module's end and its light
 // (`lis-module`, `lis-module-pulse`) and the rings (`lhc-fcc-rings`) come from the library since 14 Dec (slidev-addon-visuals, an addon: it registers them itself); the talk's own
 // copies (setup/idetector.js, setup/lispulse.js and their data) went with that.
@@ -61,4 +63,5 @@ export default ({ app }) => {
   app.component('LoopTile', LoopTile)
   app.component('SlowDrift', SlowDrift)
   app.component('RestWorld', RestWorld)
+  app.component('ArrivalHit', ArrivalHit)
 }
