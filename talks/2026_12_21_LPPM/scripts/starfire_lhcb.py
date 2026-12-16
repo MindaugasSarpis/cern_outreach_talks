@@ -21,9 +21,11 @@ public/audio/starfire_lhcb.m4a:
   - the suspense (the owner on 9e081e1, via Home, 16 Dec: "Boom is nice but it was not on bunch crossing but on first
     interaction with detector. I want slowmo effect and the sound on bunch crossing"): over the RISE s before the
     crossing the music pulls back to DIP_DB while the riser (audio/lhcb_riser.wav, scripts/lhcb_boom.py) swells, then
-    GAP s of silence, and the boom on the crossing (CROSS, DEBRIS s before the arrival: the slow motion's crossing to
-    the debris' bloom on the detector, measured in the clip); the music then rises from silence through the slowed
-    debris (a raised cosine over DEBRIS s) into the arrival's chord (HIT), as the debris reaches the detector;
+    a breath of GAP s (the music at GAP_DB), and the boom on the crossing (CROSS, DEBRIS s before the arrival: the slow
+    motion's crossing to the debris' bloom on the detector, measured in the clip); the music then rises from BACK_DB
+    through the slowed debris (a raised cosine over DEBRIS s) into the arrival's chord (HIT), as the debris reaches the
+    detector (17 Dec, the owner: "don't quiet the soundtrack that much, it's a bit of a junp": the dips were -10 dB,
+    silence and from silence);
   - the boom (audio/lhcb_boom.wav, scripts/lhcb_boom.py) mixed in at CROSS s, BOOM_DB under its own level: in the file, so it lands on the music to the sample
     on any machine (played as a separate Web Audio voice it came 33-39 ms before the music's arrival in a
     headless walk: the music's clock and its element's sound are not the same on every machine);
@@ -47,7 +49,9 @@ CROSS = HIT - DEBRIS      # s into the file: the boom's onset, on the bunch cros
 BOOM_DB = -1.0            # the boom's gain in the file (its own true peak is -1 dBFS)
 RISE = 3.2                # s of riser before the silence (lhcb_riser.wav's length)
 GAP = 0.14                # s of silence before the hit
-DIP_DB = -10.0            # the music at the end of its pull-back under the riser
+DIP_DB = -4.0             # the music at the end of its pull-back under the riser (-10 until 17 Dec: the owner, "don't quiet the soundtrack that much, it's a bit of a junp")
+GAP_DB = -9.0             # the music in the breath before the hit (silence until 17 Dec)
+BACK_DB = -6.0            # the music just after the hit, rising from there to full at the arrival (from silence until 17 Dec)
 RISER_DB = -13.0          # the riser's gain in the file (its own true peak is -3 dBFS)
 BED_OFF = 66.011          # bed position = track - BED_OFF (the bed's second part, 2:27.84-5:00.87)
 JOIN = 156.84             # track s: a bar line (2:54.85 - 6 bars of 3.0005 s), after the climax
@@ -140,9 +144,10 @@ def main(finale, bed_path, sfx, outdir):
     g0s, gs = CROSS - GAP - RISE, CROSS - GAP
     pull = np.clip((tt - g0s) / RISE, 0, 1)
     amp = 10 ** (DIP_DB * (0.5 - 0.5 * np.cos(np.pi * pull)) / 20)
-    amp = np.where((tt >= gs) & (tt < CROSS), 0.0, amp)
+    amp = np.where((tt >= gs) & (tt < CROSS), 10 ** (GAP_DB / 20), amp)
     u = np.clip((tt - CROSS) / DEBRIS, 0, 1)
-    amp = np.where(tt >= CROSS, np.sin(np.pi / 2 * u) ** 2, amp)
+    a0 = 10 ** (BACK_DB / 20)
+    amp = np.where(tt >= CROSS, a0 + (1 - a0) * np.sin(np.pi / 2 * u) ** 2, amp)
     out *= amp[:, None]
     r0 = int(round(gs * SR)) - len(riser)
     out[r0:r0 + len(riser)] += riser * 10 ** (RISER_DB / 20)

@@ -375,6 +375,12 @@ Before the day, on the owner's Mac (the show machine):
   - The boom and the riser (audio/, scripts/lhcb_boom.py, synthesised): 9e081e1's, which the owner called nice: an
     85 → 31 Hz body over ~2 s, its saturated partials, an octave and a 210 → 90 Hz knock for laptops and Zoom, a thud,
     a thunder-like roll, a 4 s dark room; the riser noise swept 70 → 700 Hz with a sine rising 30 → 62 Hz.
+  - 17 Dec, the owner after the deploy of 7a50874: "a slightly longer boom sound, and don't quiet the soundtrack that
+    much, it's a bit of a junp"; "timing and animation is all good, zooming in is really good, boom can continue a bit
+    with the music". The boom 12 s (its body decaying over 0.8 and 3.4 s, the roll over ~5.5 s, a 7 s room; it was
+    6.5 s): as played it stands clear of the music for about 2 s, is level with the rising music at 3 s and stays 4-8 dB
+    under it to 9 s. The music no longer falls away: 4 dB down under the riser (was 10), -9 dB in the breath before
+    the hit (was silence), back from -6 dB after it (was from silence).
   - Levels as played (BS.1770 momentary, 400 ms): the bed about -33 LUFS; round the crossing the riser and the music
     about -28.5; the boom -13.6 (+14.9 LU; the aftermovie's loudest moment is -10.5); through a 150 Hz high-pass (a
     laptop) -23.1 (+8.6 LU); through Opus 32 kb/s 16 kHz mono (a Zoom-like path) -13.8 (+14.9 LU), with the high-pass
