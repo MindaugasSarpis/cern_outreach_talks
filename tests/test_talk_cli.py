@@ -1797,3 +1797,55 @@ def test_ready_can_skip_the_plates(od_worktree, counted):
     plates_json(od_worktree, [3])
     code, step, _ = ready_plates(od_worktree, env, "--skip", "plates")
     assert code == 0 and step == {"name": "plates", "ok": True, "skipped": "--skip plates"}
+
+
+# ---------------------------------------------------------------- open --lane: a second worktree per talk (T5)
+
+def test_open_lane_makes_a_second_worktree_on_its_own_branch(repo, od_worktree, env):
+    commit_change(od_worktree, env, "# on the talk's branch\n")
+    code, obj, err = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    assert code == 0, err
+    lane = repo / ".claude" / "worktrees" / "opendata-globe"
+    assert obj["created"] is True and obj["branch"] == "talk/opendata-globe" and obj["worktree"] == str(lane)
+    assert obj["base"] == "talk/opendata"
+    assert "# on the talk's branch" in (lane / "talks" / TALK / "deck.md").read_text()    # from talk/<slug>, not main
+    assert sh(["git", "branch", "--show-current"], lane, env).stdout.strip() == "talk/opendata-globe"
+    # found again, and plain open still gives the talk's own worktree, never the lane
+    code, obj, _ = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    assert code == 0 and obj["created"] is False and obj["worktree"] == str(lane)
+    code, obj, _ = talk(repo, "open", "opendata", "--no-install", env=env)
+    assert code == 0 and obj["worktree"] == str(od_worktree) and obj["others"] == []
+    code, obj, _ = talk(repo, "open", "opendata", "--lane", "Bad_Name", "--no-install", env=env)
+    assert code == 2 and "--lane" in obj["error"]
+
+
+def test_two_lanes_have_two_build_dirs(repo, od_worktree, env, monkeypatch):
+    for lane in ("a", "b"):
+        code, _, err = talk(repo, "open", "opendata", "--lane", lane, "--no-install", env=env)
+        assert code == 0, err
+    monkeypatch.setattr(talk_cli, "cfg", lambda: {"TALK_TMP": env["TALK_TMP"]})
+    dirs = {}
+    for name in ("opendata", "opendata-a", "opendata-b"):
+        talk_cli.lane_of.cache_clear()
+        monkeypatch.setitem(talk_cli.RUN, "worktree", str(repo / ".claude" / "worktrees" / name))
+        dirs[name] = talk_cli.build_dir(TALK)
+    assert dirs == {"opendata": Path(env["TALK_TMP"]) / "talk-opendata", "opendata-a": Path(env["TALK_TMP"]) / "talk-opendata-a",
+                    "opendata-b": Path(env["TALK_TMP"]) / "talk-opendata-b"}
+
+
+def test_ready_and_deploy_refuse_in_a_lane(repo, od_worktree, env):
+    code, obj, err = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    lane = Path(obj["worktree"])
+    code, obj, _ = talk(lane, "ready", "opendata", cwd=lane, env=env)
+    assert code == 2 and "lane globe" in obj["error"] and "never in a lane" in obj["error"]
+    assert obj["candidates"] == [str(od_worktree)]
+    code, obj, _ = talk(lane, "ready", cwd=lane, env=env)            # the lane's talk is the default one
+    assert code == 2 and obj["lane"] == "globe"
+    code, obj, _ = talk(lane, "deploy", "opendata", "--dry-run", cwd=lane, env=env)
+    assert code == 2 and "deploy runs in the talk's own worktree" in obj["error"]
+    # a lane made by hand (no marker) is a lane by its name and branch
+    sh(["git", "worktree", "add", "-q", repo / ".claude" / "worktrees" / "opendata-s1-7", "-b", "talk/opendata-s1-7", "origin/main"],
+       repo, env)
+    hand = repo / ".claude" / "worktrees" / "opendata-s1-7"
+    code, obj, _ = talk(hand, "ready", "opendata", cwd=hand, env=env)
+    assert code == 2 and "lane s1-7" in obj["error"]

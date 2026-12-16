@@ -693,21 +693,61 @@ def own_talks(wt: Path) -> list[str]:
     return talks_touched(wt) or talks_touched(wt, notes=True)
 
 
+LANE_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
+LANE_MARK = "talk-lane"           # in a lane worktree's own git dir: {"talk", "lane"}
+
+
+@functools.lru_cache(maxsize=None)
+def lane_of(wt: Path, branch: str | None = None) -> dict | None:
+    """{talk, lane} when the worktree is a lane, a second worktree of one talk (`open NAME --lane L`:
+    .claude/worktrees/<slug>-<L> on talk/<slug>-<L>): its marker in the worktree's git dir, or that
+    naming (a lane made by hand). Else None."""
+    gitdir = git_out(["rev-parse", "--absolute-git-dir"], wt) if wt.is_dir() else None
+    if gitdir:
+        mark = read_json(Path(gitdir) / LANE_MARK)
+        if mark.get("talk") and mark.get("lane"):
+            return {"talk": mark["talk"], "lane": mark["lane"]}
+    if branch is None:
+        branch = git_out(["branch", "--show-current"], wt) if wt.is_dir() else None
+    for t in talks_in(wt) if wt.is_dir() else []:
+        slug = wt_slug(t)
+        if wt.name.startswith(slug + "-") and branch == f"talk/{wt.name}" and LANE_RE.match(wt.name[len(slug) + 1:]):
+            return {"talk": t, "lane": wt.name[len(slug) + 1:]}
+    return None
+
+
 def owns(path: Path, branch: str | None, talk: str) -> bool:
-    """The worktree is the talk's own: named after it, on its talk/<slug> branch, or changing
-    that talk and no other (own_talks). A branch that changes several talks (tooling, a toolkit
-    move, every talk's notes) is none of theirs, so open, session, deploy and pin never pick it."""
+    """The worktree is the talk's own: named after it, on its talk/<slug> branch, one of its lanes,
+    or changing that talk and no other (own_talks). A branch that changes several talks (tooling, a
+    toolkit move, every talk's notes) is none of theirs, so open, session, deploy and pin never pick it."""
     slug = wt_slug(talk)
-    return path.name == slug or branch == f"talk/{slug}" or own_talks(path) == [talk]
+    return (path.name == slug or branch == f"talk/{slug}" or (lane_of(path, branch) or {}).get("talk") == talk
+            or own_talks(path) == [talk])
 
 
-def owners(repo: Repo, talk: str) -> list[Worktree]:
-    """Linked worktrees that are the talk's own (owns)."""
+def owners(repo: Repo, talk: str, lanes: bool = False) -> list[Worktree]:
+    """Linked worktrees that are the talk's own (owns); its lanes only with lanes=True, last."""
     slug = wt_slug(talk)
     res = [w for w in worktrees(repo)
            if not (w.main or w.prunable or not w.path.is_dir()) and owns(w.path, w.branch, talk)]
-    res.sort(key=lambda w: (w.path.name != slug, w.branch != f"talk/{slug}"))   # the one named after the talk first
+    if not lanes:
+        res = [w for w in res if (lane_of(w.path, w.branch) or {}).get("talk") != talk]
+    res.sort(key=lambda w: ((lane_of(w.path, w.branch) or {}).get("talk") == talk,
+                            w.path.name != slug, w.branch != f"talk/{slug}"))   # the one named after the talk first
     return res
+
+
+def refuse_in_lane(repo: Repo, talk: str, verb: str) -> None:
+    """ready and deploy run in the talk's own worktree, never in a lane: a lane's take or stamp
+    would ship work the talk's branch has not got."""
+    lane = lane_of(repo.here)
+    if lane and lane["talk"] == talk:
+        slug = wt_slug(talk)
+        own = owners(repo, talk)
+        raise UsageError(f"{repo.here.name} is lane {lane['lane']} of {talk}: {verb} runs in the talk's own worktree"
+                         f"{' (' + str(own[0].path) + ')' if own else ''}, never in a lane. Merge talk/{slug}-{lane['lane']} "
+                         f"into talk/{slug} there, then {verb} from it", lane=lane["lane"],
+                         candidates=[str(w.path) for w in own])
 
 
 def default_talk(repo: Repo, cwd: Path) -> str | None:
@@ -724,6 +764,9 @@ def default_talk(repo: Repo, cwd: Path) -> str | None:
         named = [t for t in talks_in(repo.here) if wt_slug(t) == repo.here.name]
         if len(named) == 1 and not touched:         # the talk's own worktree, nothing changed yet
             return named[0]
+        lane = lane_of(repo.here)
+        if lane and not touched:                    # a lane of the talk, nothing changed yet
+            return lane["talk"]
     return None
 
 
@@ -879,7 +922,12 @@ plates_fingerprint = take_fingerprint      # the plates' name for it (record --p
 
 
 def build_dir(talk: str) -> Path:
-    return Path(cfg()["TALK_TMP"]) / f"talk-{wt_slug(talk)}"
+    """$TALK_TMP/talk-<slug>, or talk-<slug>-<lane> in a lane: two worktrees of one talk never share
+    a build, a plates take or shots."""
+    here = RUN.get("worktree")
+    lane = lane_of(Path(here)) if here else None
+    suffix = f"-{lane['lane']}" if lane and lane["talk"] == talk else ""
+    return Path(cfg()["TALK_TMP"]) / f"talk-{wt_slug(talk)}{suffix}"
 
 
 def installed(root: Path, talkdir: Path) -> bool:
@@ -1809,10 +1857,63 @@ def known_talks(repo: Repo) -> dict[str, list[str]]:
     return where
 
 
-def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool = False) -> tuple[int, dict]:
-    """The talk's worktree, made from origin/main (or its talk/<slug> branch) when it has none."""
+def open_lane(repo: Repo, talk: str, lane: str, no_install: bool = False, dry_run: bool = False) -> tuple[int, dict]:
+    """A second worktree of the talk: .claude/worktrees/<slug>-<lane> on talk/<slug>-<lane>, made from
+    talk/<slug> (origin/main when the talk has no branch yet), with its own build dir; ready and
+    deploy refuse there. Found again when it exists."""
+    if not LANE_RE.match(lane):
+        raise UsageError(f"--lane {lane!r}: lower-case letters, digits, '.' and '-'")
+    slug = wt_slug(talk)
+    name = f"{slug}-{lane}"
+    wt, branch = repo.main / ".claude" / "worktrees" / name, f"talk/{name}"
+    data = {"talk": talk, "lane": lane}
+    for w in worktrees(repo):
+        if w.path.resolve() == wt.resolve() or w.branch == branch:
+            data.update(worktree=str(w.path), branch=w.branch, created=False)
+            return 0, data
+    if git(["cat-file", "-e", f"origin/main:talks/{talk}"], repo.main).returncode != 0 and \
+            git(["rev-parse", "--verify", "--quiet", f"refs/heads/talk/{slug}"], repo.main).returncode != 0:
+        data["error"] = f"talks/{talk} is on neither origin/main nor talk/{slug}: a lane starts from one of them"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    has_branch = git(["rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"], repo.main).returncode == 0
+    base = f"talk/{slug}" if git(["rev-parse", "--verify", "--quiet", f"refs/heads/talk/{slug}"], repo.main).returncode == 0 \
+        else "origin/main"
+    add = ["git", "worktree", "add", wt, branch] if has_branch else \
+        ["git", "worktree", "add", wt, "-b", branch, base, "--no-track"]
+    data["base"] = None if has_branch else base
+    if dry_run:
+        OUT.say("dry run: would run " + shlex.join(str(x) for x in add))
+        data.update(worktree=str(wt), branch=branch, created=False, would_create=True)
+        return 0, data
+    r = run(add, cwd=repo.main, capture=True)
+    if r.returncode:
+        data["error"] = f"git worktree add failed: {r.stderr.strip()}"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    gitdir = git_out(["rev-parse", "--absolute-git-dir"], wt)
+    if gitdir:
+        (Path(gitdir) / LANE_MARK).write_text(json.dumps({"talk": talk, "lane": lane}) + "\n", encoding="utf-8")
+    lane_of.cache_clear()
+    data.update(worktree=str(wt), branch=branch, created=True, installed=False)
+    OUT.say(f"lane {lane} of {talk}: {wt} on {branch}" + (f", from {base}" if not has_branch else "")
+            + f"; its builds go to {Path(cfg()['TALK_TMP']) / ('talk-' + name)}; ready and deploy run in the talk's own worktree")
+    if not no_install:
+        LOG.begin(wt, name, "open")
+        data["installed"] = install(wt) == 0
+        if LOG.path:
+            data["log"] = str(LOG.path)
+    return (0 if no_install or data["installed"] else 1), data
+
+
+def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool = False,
+                  lane: str | None = None) -> tuple[int, dict]:
+    """The talk's worktree, made from origin/main (or its talk/<slug> branch) when it has none;
+    with lane, a second one (open_lane)."""
     where = known_talks(repo)
     talk = match_talk(name, sorted(where))
+    if lane:
+        return open_lane(repo, talk, lane, no_install, dry_run)
     found = owners(repo, talk)
     data = {"talk": talk}
     if found:
@@ -1850,7 +1951,7 @@ def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool
 
 
 def cmd_open(repo: Repo, a, extra) -> tuple[int, dict]:
-    code, data = open_worktree(repo, a.name, a.no_install)
+    code, data = open_worktree(repo, a.name, a.no_install, lane=getattr(a, "lane", None))
     if data.get("worktree"):
         OUT.show(data["worktree"])
     return code, data
@@ -2116,6 +2217,7 @@ def ready_stamp(repo: Repo, talk: str) -> Path:
 
 def cmd_ready(repo: Repo, a, extra) -> tuple[int, dict]:
     talk, d = resolve_talk(repo, a.name, invocation_dir())
+    refuse_in_lane(repo, talk, "ready")
     skip = {x.strip() for v in (a.skip or []) for x in v.split(",") if x.strip()}   # --skip a --skip b, or --skip a,b
     unknown = skip - {"lint", "check", "shots", "pages", "preflight", "venue", "plates", "pptx", "safe"}
     if unknown:
@@ -2734,6 +2836,8 @@ def cmd_deploy(repo: Repo, a, extra) -> tuple[int, dict]:
     talk = match_talk(a.name, where) if a.name else default_talk(repo, invocation_dir())
     if not talk:
         raise UsageError("which talk? deploy NAME")
+    if repo.in_worktree:
+        refuse_in_lane(repo, talk, "deploy")
     wt = deploy_worktree(repo, talk)
     data = {"talk": talk, "worktree": str(wt), "dry_run": a.dry_run, "url": f"{new_talk.PAGES}/{talk}/"}
     LOG.begin(wt, wt_slug(talk), "deploy")
@@ -3516,6 +3620,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = verb("open", "print the talk's worktree; make one from origin/main if it has none", talk=False)
     sp.add_argument("name")
     sp.add_argument("--no-install", action="store_true")
+    sp.add_argument("--lane", metavar="L", help="a second worktree <slug>-L on talk/<slug>-L, from talk/<slug>; "
+                                                "its own build dir; ready and deploy refuse there")
     verb("list", "the talks, their pins and worktrees", talk=False)
     sp = verb("status", "every worktree and the last Pages run", talk=False)
     sp.add_argument("--no-fetch", action="store_true")
