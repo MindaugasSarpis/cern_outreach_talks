@@ -15,7 +15,8 @@
   `pnpm talk open <name>`. The main checkout stays on `main`: never switch
   its branch or build a talk in it.
 - Never merge `pnpm-lock.yaml` by hand: take main's (`git checkout
-  origin/main -- pnpm-lock.yaml`), run `pnpm install`, commit the result.
+  origin/main -- pnpm-lock.yaml`), `pnpm install`, `pnpm talk lock --fix`,
+  commit the result.
 - The shell is zsh: quote globs (`'talks/*'`). Never `pkill -f` a pattern
   that is also in your own command line; use `kill $!` or `fuser -k PORT/tcp`.
 - Search the facts bank (`pnpm talk facts search <words>`) before
@@ -122,20 +123,21 @@ a talk's directory name. README's "Day to day" pairs each step with its skill.
 
 | Verb | Does |
 | ---- | ---- |
-| `new NAME`, `open NAME` | a worktree on `talk/<slug>` with the scaffold; find or make one |
+| `new NAME`, `open NAME` | a worktree on `talk/<slug>` with the scaffold; find or make one (`--lane L`: a second) |
 | `list`, `status` | talks and pins; every worktree, the last deploys and Pages run |
 | `dev`, `build` | live reload; a build into `$TALK_TMP/talk-<slug>/site`, never `dist/` |
-| `check`, `shots`, `review` | the lockfile, videos:check, stage:check, build; shots into `shots/`; check, then shots of changed slides |
+| `check`, `shots`, `review` | the lockfile (`lock --fix` mends it), videos:check, stage:check, build; shots into `shots/`; check, then shots of changed slides |
 | `lint`, `map`, `facts …` | the deck lint; the slide map; the facts bank (`search`, `show`, `add`, `check`) |
 | `ready`, `deploy` | before the venue (lint --release, check, shots, preflight, plates); deploy, when asked |
 | `record`, `safe` | MP4s per slide, or `--plates`; the TV safe area |
 | `render -- CMD` | the render slot: srun, condor_run, or this machine's lock |
-| `pin [NAME] REF`, `bump-toolkit` | one talk's two addon pins; all pins, env.yaml and the scaffolder |
+| `pin [NAME] REF`, `bump-toolkit` | one talk's addon pins (`--visuals TAG`); all pins, env.yaml, the scaffolder |
 | `session`, `sessions` | Claude in a window of the tmux session `talks`; the windows, status lines |
 | `config`, `doctor` | the resolved settings; tool versions |
 
 Every verb takes `--json` (`pnpm -s talk … --json`): one object on stdout;
-exit 0 ok, 1 problems, 2 usage. Output:
+exit 0 ok, 1 problems, 2 usage, 75 when `--wait-max S` (the render lock)
+ran out. Output:
 `$OUTREACH_STATE/logs/<slug>-<verb>-<sha>-<time>.log`; the terminal gets a
 summary and the log's path.
 
@@ -146,8 +148,8 @@ clips' `pnpm videos:sync`, `encode`, `frames` (stage talks), `publish`,
 `pull`, `check`, `preflight` (the venue lint) and `clean`; `pnpm venue`
 makes the offline zip. Encodes and strips go through `pnpm talk render --
 …`. Notes: `docs/authoring.md`; the clip workflow: skill talk-videos. From
-the repo root: `pnpm videos:check-all`, `pnpm new-talk <YYYY_MM_DD_Name>`;
-`slidev-videos discover <keywords>` (any dir) searches open archives.
+the repo root: `pnpm videos:check-all`; `slidev-videos discover <keywords>`
+(any dir) searches open archives.
 
 ## Videos
 
