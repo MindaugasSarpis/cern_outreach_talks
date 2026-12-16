@@ -38,8 +38,9 @@ from scipy.signal import lfilter
 SR = 48000
 FIN_T0 = 81.38            # starfire_finale.m4a starts at the track's 1:21.38
 ARRIVAL = 16.00           # s into the finale file: the track's 1:37.38
-HIT = 11.1                # s of crescendo before the arrival (the chord change at finale 16.00)
-BOOM = 11.12              # s into the file: the boom's onset, as the arrival's bass comes in (the drop's `hit`)
+HIT = 16.0                # s of crescendo before the arrival (the chord change at finale 16.00): the whole of it, from the
+                          # finale's top (the track's 1:21.38, where the bed's first part ends): the clip's 19 s before LHCb's collision hold it
+BOOM = 16.02              # s into the file: the boom's onset, as the arrival's bass comes in (the drop's `hit`)
 BOOM_DB = -1.0            # the boom's gain in the file (its own true peak is -1 dBFS)
 RISE = 3.2                # s of riser before the silence (lhcb_riser.wav's length)
 GAP = 0.14                # s of silence before the hit

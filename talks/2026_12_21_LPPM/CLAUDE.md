@@ -351,31 +351,35 @@ Before the day, on the owner's Mac (the show machine):
     The view count is not in the facts bank: `facts add` refuses while `lhcb-week-vilnius-media-reach` has no public
     source (VU's report is the owner's file). A credit line for the frame on the credits slide. Slides 12-15 are 13-16.
   - The detector slide (13) is as it was at ccdbf1c: the bed, no music clock, no collision.
-  - Slide 15, the outlook: the clip starts 10 s earlier in Licėjus' recorded close, so there is time to build
-    (`lhcb_to_fcc3.mp4`: close2.mp4 from 7.0 to 45.3 s, the camera drawing back through LHCb to the whole detector, the
-    beams converging, the collision at 11.96 s, the same end and last frame as lhcb_to_fcc2.mp4, SSIM 0.984).
+  - Slide 15, the outlook (then the owner: "Also can use that blender rendered scifi"): the clip is Licėjus' recorded
+    close from its first frame, so there is time to build (`lhcb_to_fcc4.mp4`: close2.mp4 from 0 to 45.3 s: the Blender
+    render of a SciFi module with the Lithuanian flag, turning to grains, the camera drawing back through LHCb, the beams
+    converging, the collision at 18.96 s; the same end and last frame as lhcb_to_fcc2.mp4, SSIM 0.981).
   - The music (`public/audio/starfire_lhcb.m4a`, scripts/starfire_lhcb.py): Starfire's own crescendo into its 1:37.4
-    arrival (Karjera's starfire_finale.m4a, the master's cut; the bed leaves this part out); then the suspense: over
+    arrival, the whole 16 s of it (Karjera's starfire_finale.m4a from its top, the master's cut; the bed leaves this part
+    out); then the suspense: over
     3.2 s the music pulls back 10 dB while a low riser swells (audio/lhcb_riser.wav: noise swept 70 → 700 Hz and a sine
-    rising 30 → 62 Hz), 0.14 s of silence, and the boom (audio/lhcb_boom.wav) with the arrival's chord at 11.12 s of the
+    rising 30 → 62 Hz), 0.14 s of silence, and the boom (audio/lhcb_boom.wav) with the arrival's chord at 16.02 s of the
     file; then about 12 s down to the bed's loudness, and from the track's 2:36.84 on the bed itself, sample for sample
     (12.5 min). The deck plays it at 0.85 on slides 15-16, where it sounds as the bed at 0.15.
   - The boom, synthesised (scripts/lhcb_boom.py, no licence): a sine gliding 85 → 31 Hz with a body over ~2 s, its
     saturated partials, an octave and a 210 → 90 Hz knock for laptops and Zoom, a 25 ms thud, a thunder-like roll over
     ~3 s, a 4 s dark room; 6.5 s; nothing above 2.5 kHz. In the music file, so it is on the music to the sample on any
     machine.
-  - The timing: the drop on slide 15 counts on the clip's clock (`clock: 'clip'`, `at` 11.96, `hit` 11.12): the file
-    starts at 0.86-0.90 s of the clip and the stage nudges the clip's rate (0.963-1.009 measured) so the collision lands
+  - The timing: the drop on slide 15 counts on the clip's clock (`clock: 'clip'`, `at` 18.93, 30 ms before the collision's first bright frame, `hit` 16.02): the file
+    starts at 2.94 s of the clip and the stage nudges the clip's rate so the collision lands
     on the boom (Innoday's close did this; Karjera's missed because its collision ran on the world's clock).
   - Levels as played (BS.1770 momentary, 400 ms): the bed -32.8 LUFS; the build to about -26; the riser's end -26;
     the boom -13.8 (12.4 LU over the riser's end), through a 150 Hz high-pass (a laptop) -21.0; its tail above -25 for
     about 4 s; the file's true peak -1.4 dBFS.
-  - Measured in a GPU headless walk with the sound captured (14 → click → 15, back to 14, → 15 again): the boom 38-41 ms
-    after the collision's first bright frame (the sound after the light), the captured sound matching the file
-    (r 0.9993-0.9998), no frame over 26 ms, no console error. Recording: Downloads/LPPM_fable/audio/
-    slide14to15_collision_boom.mp4 (the screen and the sound Chromium played), with the audio files.
+  - Measured in a GPU headless walk with the sound captured (14 → click → 15, back to 14, → 15 again), on the clip from
+    the Blender render: the file from 2.94-2.95 s of the clip, the clip's rate 0.970-1.022 during the build, the boom
+    +11.5 and +24.4 ms after the collision's first bright frame (with `at` 18.96 it was +58 and +81, with 18.91 -15 and
+    -23: about 60 ms of spread from run to run), the captured sound matching the file (r 0.9998), no frame over 29 ms, no
+    console error. Recording: Downloads/LPPM_fable/audio/slide14to15_collision_boom.mp4 (the screen and the sound
+    Chromium played; the boom at 23.030 s, the flash rising at 23.033 s), with the audio files.
   - Gone: setup/ArrivalHit.vue and the detector's `pulse` (the library's collision front, unused now); lhcb_to_fcc2.mp4
-    left the manifest (its asset stays on the release until Home deletes it).
+    and lhcb_to_fcc3.mp4 (a first cut from 7.0 s) left the manifest (their assets stay on the release until Home deletes them).
   - Stills: 12 new (the interiors dimmed), 13-16 the old 12-15 renamed. Plates re-recorded for 16 slides.
   Rehearse on the Mac with Zoom sharing on: 14 → 15 (the build, the silence, the boom on the collision), the boom's
   level in the room against the aftermovie.
@@ -465,7 +469,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 - `public/audio/starfire_lhcb.m4a` (16 Dec): slide 15's culmination and the rest of the talk's music, the same track
   (scripts/starfire_lhcb.py, from Karjera's starfire_finale.m4a, this talk's bed and `audio/`); `audio/lhcb_boom.wav`
-  and `audio/lhcb_riser.wav` (scripts/lhcb_boom.py, synthesised; not served). `lhcb_to_fcc3.mp4` (videos/manifest.toml):
+  and `audio/lhcb_riser.wav` (scripts/lhcb_boom.py, synthesised; not served). `lhcb_to_fcc4.mp4` (videos/manifest.toml):
   slide 15's clip. `public/figures/veritasium.jpg` (LDFK's): slide 12. `.vt-frame` in styles/index.css.
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
