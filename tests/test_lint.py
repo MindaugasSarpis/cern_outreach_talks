@@ -385,6 +385,25 @@ class Map(unittest.TestCase):
         self.assertEqual(lt["slides"][2]["at"], "hero")
         self.assertEqual(lt["slides"][3]["minutes"], 1.0)
 
+    def test_map_lists_the_forward_transition_from_the_slide_left(self):
+        # LPPM put `transition: fade` on slides 7 and 8 to get 7 -> 8 and 8 -> 9 (T12)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            talk = Path(tmp) / "2099_01_01_T"
+            talk.mkdir()
+            (talk / "deck.md").write_text(
+                "---\ntitle: T\ntransition: none\n---\n\n# One\n\n---\ntransition: fade\n---\n\n# Two\n\n"
+                "---\ntransition: slide-left\n---\n\n# Three\n\n---\nhide: true\n---\n\n# Hidden\n\n"
+                "---\ntransition: fade-out | zoom\n---\n\n# Four\n\n# Five is the same slide\n\n---\n\n# Five\n")
+            m = talk_map.build(talk)
+            self.assertEqual([(t["from"], t["to"], t["forward"], t["backward"], t["set_by"]) for t in m["transitions"]], [
+                (1, 2, "none", "none", "deck"),                 # slide 1's is the headmatter's
+                (2, 3, "fade", "fade", "slide 2"),              # the slide left sets it, both ways
+                (3, 4, "slide-left", "slide-right", "slide 3"),  # a named reverse; the hidden slide is not a boundary
+                (4, 5, "fade-out", "zoom", "slide 4"),          # forward | backward
+            ])
+            self.assertIn("3 | 4", talk_map.human(m))
+
 
 if __name__ == "__main__":
     unittest.main()

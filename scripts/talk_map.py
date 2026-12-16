@@ -10,6 +10,12 @@ pose (a dot where the slide keeps the previous pose), the clip a
 VideoPlayer plays, and minutes (timed notes plus the clip's length, as
 talk_lint.py counts them). So "slide 14" resolves without reading the deck.
 
+Then the transition at each slide boundary, both ways. Slidev takes a
+forward step's transition from the slide it leaves and a backward step's
+from the slide it lands on, so both ways across N | N+1 are slide N's
+(its `transition`, else the headmatter's), the backward one reversed
+(`slide-left` back is `slide-right`; `a | b` is a forward, b backward).
+
 Exit 0, or 2 on a usage error. --json prints one JSON object on stdout.
 """
 from __future__ import annotations
@@ -64,6 +70,41 @@ def clicks_of(s: td.Slide):
     return n
 
 
+# Slidev's resolveTransition: the names that have a reverse of their own
+REVERSE = {"slide-left": "slide-left | slide-right", "slide-right": "slide-right | slide-left",
+           "slide-up": "slide-up | slide-down", "slide-down": "slide-down | slide-up"}
+
+
+def transition_name(v) -> str | None:
+    if isinstance(v, dict):
+        v = v.get("name")
+    return str(v).strip() if v not in (None, "") else None
+
+
+def resolve_transition(name: str | None, backward: bool) -> str | None:
+    if not name:
+        return None
+    name = name if "|" in name else REVERSE.get(name, name)
+    if "|" in name:
+        fwd, back = (x.strip() for x in name.split("|", 1))
+        return back if backward else fwd
+    return name
+
+
+def boundaries(deck) -> list[dict]:
+    """Per boundary of visible slides: the transition forward (from the slide left) and backward (from
+    the slide landed on, the same slide), and which slide sets it ("deck" for the headmatter's)."""
+    default = transition_name(deck.headmatter.get("transition"))
+    vis = deck.visible
+    out = []
+    for a, b in zip(vis, vis[1:]):
+        own = transition_name(a.frontmatter.get("transition")) if a.index != 0 else None
+        name, by = (own, f"slide {a.number}") if own else (default, "deck")
+        out.append({"from": a.number, "to": b.number, "forward": resolve_transition(name, False) or "none",
+                    "backward": resolve_transition(name, True) or "none", "set_by": by})
+    return out
+
+
 def build(talk: Path) -> dict:
     deck = td.parse_deck(talk / "deck.md")
     clips = td.clip_durations(talk)
@@ -80,6 +121,7 @@ def build(talk: Path) -> dict:
     dur, where = td.deck_duration(deck)
     hidden = [s.start_line for s in deck.slides if s.number is None]
     return {"talk": talk.name, "path": str(talk), "slides": rows, "hidden_slide_lines": hidden,
+            "transitions": boundaries(deck),
             "total_minutes": round(total, 2), "duration_minutes": dur, "duration_source": where}
 
 
@@ -97,6 +139,10 @@ def human(m: dict) -> str:
         mins = f"{r['minutes']:.2f}" if r["minutes"] is not None else "-"
         lines.append(f"{r['slide']:>3} {r['line']:>5}  {r['title'][:46]:<46} {r['layout'][:9]:<9} {r['clicks']:>3} "
                      f"{fmt_at(r['at'])[:18]:<18} {(r['video'] or '')[:24]:<24} {mins:>5}")
+    if m.get("transitions"):
+        lines.append(f"{'boundary':>9}  {'forward':<22} {'backward':<22} set by")
+        for t in m["transitions"]:
+            lines.append(f"{str(t['from']) + ' | ' + str(t['to']):>9}  {t['forward'][:22]:<22} {t['backward'][:22]:<22} {t['set_by']}")
     dur = f"{m['duration_minutes']:g} min ({m['duration_source']})" if m["duration_minutes"] else "no duration set"
     lines.append(f"{m['talk']}: {len(m['slides'])} slides, {m['total_minutes']:.1f} min timed, {dur}"
                  + (f"; hidden slides at lines {', '.join(map(str, m['hidden_slide_lines']))}" if m["hidden_slide_lines"] else ""))
