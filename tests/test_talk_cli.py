@@ -582,6 +582,140 @@ def test_two_renders_at_one_commit_keep_their_own_logs(repo, env, tmp_path):
     assert a["summary"]["lines"] == 2 and b["summary"]["lines"] == 2
 
 
+# ---------------------------------------------------------------- the render lock: holder, queue, --wait-max (T4)
+
+def wait_for(pred, timeout=30.0):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if pred():
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def render_proc(repo, env, script, *flags):
+    return subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", *flags, "render", "--", "sh", "-c", script],
+                            cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def test_render_lock_writes_and_clears_its_holder(repo, env, tmp_path):
+    lock = tmp_path / "render.lock"
+    code, obj, err = talk(repo, "render", "--", "sh", "-c", f'cat "{lock}.who"', env=env)
+    assert code == 0, err
+    text = next((tmp_path / "state" / "logs").glob("outreach-render-*.log")).read_text()
+    who = json.loads(next(l for l in text.splitlines() if l.startswith("{")))
+    assert who["verb"] == "render" and who["worktree"] == str(repo) and who["priority"] == 3
+    assert isinstance(who["pid"], int) and who["started"] and who["talk"] == "outreach"
+    assert not Path(f"{lock}.who").exists()                       # cleared on release
+
+
+def test_a_waiter_reports_the_holder_and_gives_up_after_wait_max(repo, env, tmp_path):
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        holder = json.loads(Path(f"{lock}.who").read_text())
+        t0 = time.time()
+        code, obj, err = talk(repo, "--wait-max", "1", "render", "--", "true", env=env)
+        assert code == 75 and obj["exit"] == 75 and 0.9 < time.time() - t0 < 15
+        assert f"held by pid {holder['pid']} (render, outreach, {repo})" in err and "giving up after 1 s" in err
+        assert "--wait-max 1" in obj["error"] and obj["holder"]["pid"] == holder["pid"]
+        assert not any(Path(f"{lock}.q").glob("*.json"))          # its ticket went with it
+        code, obj, err = talk(repo, "render", "--wait-max=0", "--", "true", env={**env})
+        assert code == 75
+        code, obj, err = talk(repo, "render", "--", "true", env={**env, "TALK_WAIT_MAX": "0.3"})
+        assert code == 75
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+    code, obj, err = talk(repo, "--wait-max", "1", "render", "--", "true", env=env)
+    assert code == 0, err
+
+
+def test_render_tickets_run_in_priority_order(repo, env, tmp_path):
+    lock, go, order = tmp_path / "render.lock", tmp_path / "go", tmp_path / "order"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    waiters = []
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        q = Path(f"{lock}.q")
+        for name, prio in (("rest", "3"), ("shots", "2"), ("deploy", "0")):     # queued in this order
+            waiters.append(subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", "render", "--priority", prio,
+                                             "--", "sh", "-c", f"echo {name} >> {order}"],
+                                            cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
+            assert wait_for(lambda n=len(waiters): len(list(q.glob("*.json"))) == n)
+        assert sorted(p.name[0] for p in q.glob("*.json")) == ["0", "2", "3"]
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+    for w in waiters:
+        w.communicate(timeout=60)
+    assert order.read_text().split() == ["deploy", "shots", "rest"]
+
+
+def test_a_stale_ticket_of_a_dead_pid_is_cleaned(repo, env, tmp_path):
+    q = Path(f"{tmp_path / 'render.lock'}.q")
+    q.mkdir(parents=True)
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    stale = q / f"0-{time.time_ns():020d}-{dead.pid}.json"
+    stale.write_text("{}")
+    code, obj, err = talk(repo, "--wait-max", "5", "render", "--", "true", env=env)
+    assert code == 0, err
+    assert not stale.exists()
+
+
+def test_a_bare_flock_by_hand_still_excludes_and_is_named(repo, env, tmp_path):
+    # a session that takes `flock <lock> cmd` by hand: no ticket, no holder record, the flock itself excludes
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    hold = ("import fcntl, os, sys, time\nf = open(sys.argv[1], 'a')\nfcntl.flock(f, fcntl.LOCK_EX)\nprint('held', flush=True)\n"
+            "while not os.path.exists(sys.argv[2]): time.sleep(0.05)\n")
+    bare = subprocess.Popen([sys.executable, "-c", hold, lock, go], stdout=subprocess.PIPE, text=True)
+    try:
+        assert bare.stdout.readline().strip() == "held"
+        code, obj, err = talk(repo, "--wait-max", "0.5", "render", "--", "true", env=env)
+        assert code == 75
+        assert f"held by pid {bare.pid}" in err and "no holder record: a hand-run flock?" in err
+        assert obj["holder"]["bare"] is True
+        # and a run of ours excludes the hand-run flock in turn
+    finally:
+        go.touch()
+        bare.wait(timeout=30)
+    probe = ("import fcntl, sys\nf = open(sys.argv[1], 'a')\n"
+             "try:\n    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); print('FREE')\nexcept BlockingIOError:\n    print('HELD')\n")
+    hold_ours = render_proc(repo, env, f"while [ ! -e {go}2 ]; do sleep 0.05; done")
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        r = subprocess.run([sys.executable, "-c", probe, lock], capture_output=True, text=True)
+        assert r.stdout.strip() == "HELD"
+    finally:
+        Path(f"{go}2").touch()
+        hold_ours.communicate(timeout=60)
+
+
+def test_sessions_shows_the_render_holder_and_queue(repo, env, tmp_path):
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    w = None
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        w = subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", "render", "--priority", "1", "--", "true"],
+                             cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        assert wait_for(lambda: any(Path(f"{lock}.q").glob("*.json")))
+        only_git = tmp_path / "only-git"                     # no tmux: the owner's own tmux server is never asked
+        only_git.mkdir()
+        (only_git / "git").symlink_to(shutil.which("git"))
+        code, obj, err = talk(repo, "sessions", env={**env, "PATH": str(only_git)})
+        rl = obj["render_lock"]
+        assert rl["holder"]["verb"] == "render" and [t["priority"] for t in rl["queue"]] == [1]
+        assert "render lock" in err and "held by pid" in err and "priority 1" in err
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+        if w:
+            w.communicate(timeout=60)
+
+
 # ---------------------------------------------------------------- the stage tools get the GL settings
 
 def test_stage_tools_get_the_gl_settings(repo, env, tmp_path):

@@ -135,6 +135,19 @@ class UsageError(Exception):
         self.data = data
 
 
+class RenderWaitTimeout(Exception):
+    """Exit 75 (EX_TEMPFAIL): --wait-max ran out before the render slot was free."""
+
+    def __init__(self, msg: str, **data):
+        super().__init__(msg)
+        self.data = data
+
+
+WAIT_EXIT = 75
+# what this run is, for the render lock's holder record and queue: main() fills it in
+RUN: dict = {"verb": None, "worktree": None, "wait_max": None, "priority": None}
+
+
 class Out:
     """--json: the result object alone on stdout, everything else on stderr."""
 
@@ -986,19 +999,27 @@ def stage_bin(kind: str, talkdir: Path) -> Path | None:
 
 # ---------------------------------------------------------------- the render slot
 
-def proc_locks_held_by_ancestor(lock: Path) -> bool:
-    """An ancestor of this process holds a flock on `lock` (a run started inside `flock <lock> ...`)."""
+def flock_holders(lock: Path) -> set[int]:
+    """The pids /proc/locks names as holding a flock on `lock` (flock(1) by hand included)."""
     try:
         ino = lock.stat().st_ino
         text = Path("/proc/locks").read_text()
     except OSError:
-        return False
+        return set()
     holders = set()
     for line in text.splitlines():
         parts = line.split()
         if len(parts) > 5 and parts[1] == "FLOCK" and "->" not in parts:
             if parts[5].rsplit(":", 1)[-1] == str(ino):
                 holders.add(int(parts[4]))
+    return holders
+
+
+def proc_locks_held_by_ancestor(lock: Path) -> bool:
+    """An ancestor of this process holds a flock on `lock` (a run started inside `flock <lock> ...`)."""
+    holders = flock_holders(lock)
+    if not holders:
+        return False
     pid = os.getppid()
     for _ in range(64):
         if pid in holders:
@@ -1013,35 +1034,184 @@ def proc_locks_held_by_ancestor(lock: Path) -> bool:
     return False
 
 
+def pid_alive(pid) -> bool:
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return True
+
+
+def proc_age(pid: int) -> float | None:
+    """Seconds since the process started (/proc/<pid>/stat's starttime, /proc/stat's btime)."""
+    try:
+        start = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19])
+        btime = next(int(l.split()[1]) for l in Path("/proc/stat").read_text().splitlines() if l.startswith("btime "))
+        return max(0.0, time.time() - (btime + start / os.sysconf("SC_CLK_TCK")))
+    except (OSError, ValueError, IndexError, StopIteration):
+        return None
+
+
+def ago(seconds: float | None) -> str:
+    if seconds is None:
+        return "?"
+    s = int(seconds)
+    return f"{s // 3600}h{s % 3600 // 60:02d}m" if s >= 3600 else f"{s // 60}m{s % 60:02d}s" if s >= 60 else f"{s}s"
+
+
+# The render queue's order: what blocks a venue first (deploy, ready), then recordings, then looks
+# (shots, review), then the rest (render, export, safe, a suite run through talk render).
+PRIORITY = {"deploy": 0, "ready": 0, "record": 1, "pptx": 1, "shots": 2, "review": 2}
+PRIORITY_REST = 3
+
+
 class RenderLock:
     """The machine's render lock ($RENDER_LOCK; flock(1) and flock(2) agree). A run already in
-    the slot (talk render, a stage tool told so, a hand-run `flock <lock> ...`) does not take it again."""
+    the slot (talk render, a stage tool told so, a hand-run `flock <lock> ...`) does not take it again.
 
-    def __init__(self, path: Path | None = None):
+    Beside the lock: `<lock>.who`, the holder (pid, worktree, talk, verb, started), written on
+    acquire and removed on release, so a waiter can say who it waits for and how long they have
+    held it; and `<lock>.q/`, one ticket per waiter, `<priority>-<ns>-<pid>.json`, so waiters go in
+    priority order (PRIORITY), first come first within one. Only the first ticket tries the lock; a
+    ticket whose pid is dead is removed by whoever sees it. A hand-run `flock <lock> cmd` takes no
+    ticket and writes no holder: it still excludes and is excluded by the flock itself, it only
+    does not queue (a waiter names it by its pid from /proc/locks). `wait_max` seconds of waiting
+    raise RenderWaitTimeout (exit 75)."""
+
+    POLL = 0.2
+
+    def __init__(self, path: Path | None = None, *, verb: str | None = None, talk: str | None = None,
+                 wait_max: float | None = None, priority: int | None = None):
         self.path = Path(path or cfg()["RENDER_LOCK"])
+        self.who = Path(f"{self.path}.who")
+        self.queue = Path(f"{self.path}.q")
+        self.verb = verb or RUN.get("verb") or "render"
+        self.talk = talk if talk is not None else (LOG.ctx[1] if LOG.ctx else None)
+        self.wait_max = wait_max if wait_max is not None else RUN.get("wait_max")
+        pr = priority if priority is not None else RUN.get("priority")
+        self.priority = int(pr) if pr is not None else PRIORITY.get(self.verb, PRIORITY_REST)
         self.f = None
+        self.ticket: Path | None = None
 
     def held(self) -> bool:
         return (os.environ.get("TALK_RENDER_SLOT") is not None
                 or os.environ.get("SLIDEV_STAGE_SHOTS_LOCKED") == str(self.path)
                 or proc_locks_held_by_ancestor(self.path))
 
+    # ---- the holder record and the queue, also read by `talk sessions`
+    def holder(self) -> dict | None:
+        """The live holder: its record, else a bare flock's pid from /proc/locks; None when free."""
+        rec = read_json(self.who)
+        if rec and pid_alive(rec.get("pid")) and int(rec["pid"]) in (flock_holders(self.path) or {int(rec["pid"])}):
+            started = rec.get("started_ts")
+            return {**rec, "age": time.time() - started if isinstance(started, (int, float)) else None}
+        pids = sorted(flock_holders(self.path) - {os.getpid()})
+        if pids:
+            return {"pid": pids[0], "bare": True, "age": proc_age(pids[0])}
+        return None
+
+    def tickets(self) -> list[dict]:
+        """The live tickets in queue order; dead ones removed."""
+        out = []
+        try:
+            names = sorted(p.name for p in self.queue.iterdir() if p.suffix == ".json")
+        except OSError:
+            return out
+        for n in names:
+            p = self.queue / n
+            try:
+                prio, ns, pid = n[:-5].split("-")
+                rec = {**read_json(p), "ticket": n, "priority": int(prio), "pid": int(pid), "since_ns": int(ns)}
+            except ValueError:
+                continue
+            if not pid_alive(rec["pid"]):
+                p.unlink(missing_ok=True)
+                continue
+            out.append(rec)
+        return out
+
+    def describe(self, h: dict | None) -> str:
+        if not h:
+            return "free"
+        if h.get("bare"):
+            return f"held by pid {h['pid']} for {ago(h.get('age'))} (no holder record: a hand-run flock?)"
+        what = ", ".join(x for x in (h.get("verb"), h.get("talk"), h.get("worktree")) if x)
+        return f"held by pid {h['pid']} ({what}) for {ago(h.get('age'))}"
+
+    def record(self) -> dict:
+        return {"pid": os.getpid(), "worktree": str(RUN.get("worktree") or os.getcwd()), "talk": self.talk,
+                "verb": self.verb, "priority": self.priority, "started_ts": time.time(),
+                "started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+
+    def _try(self) -> bool:
+        try:
+            fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return True
+        except BlockingIOError:
+            return False
+
+    def _write_who(self) -> None:
+        tmp = Path(f"{self.who}.{os.getpid()}")
+        try:
+            tmp.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+            os.replace(tmp, self.who)
+        except OSError:
+            tmp.unlink(missing_ok=True)
+
     def __enter__(self):
         if self.held():
             return self
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.f = open(self.path, "a")
+        if not self.tickets() and self._try():          # free, and nobody queued before us
+            self._write_who()
+            return self
+        self.queue.mkdir(parents=True, exist_ok=True)
+        self.ticket = self.queue / f"{self.priority}-{time.time_ns():020d}-{os.getpid()}.json"
+        self.ticket.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+        t0, said = time.monotonic(), None
         try:
-            fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            OUT.say(f"waiting for {self.path} (another render) ...")
-            fcntl.flock(self.f, fcntl.LOCK_EX)
+            while True:
+                line = self.tickets()
+                mine = next((i for i, t in enumerate(line) if t["ticket"] == self.ticket.name), None)
+                if mine is None:                       # removed by someone (a cleanup): take a place again
+                    self.ticket.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+                    continue
+                if mine == 0 and self._try():
+                    break
+                h = self.holder()
+                news = (self.describe(h), mine)
+                if news != said:
+                    ahead = f"; {mine} ahead in the queue" if mine else ""
+                    OUT.say(f"waiting for {self.path} (another render): {news[0]}{ahead}"
+                            + (f"; giving up after {self.wait_max:g} s" if self.wait_max is not None else ""))
+                    said = news
+                waited = time.monotonic() - t0
+                if self.wait_max is not None and waited >= self.wait_max:
+                    raise RenderWaitTimeout(
+                        f"the render slot was not free within --wait-max {self.wait_max:g} s: {self.describe(h)}",
+                        lock=str(self.path), holder=h, waited=round(waited, 1))
+                time.sleep(self.POLL)
+        except BaseException:
+            self.f.close()
+            self.f = None
+            raise
+        finally:
+            self.ticket.unlink(missing_ok=True)
+        self._write_who()
         return self
 
     def __exit__(self, *exc):
         if self.f:
+            if read_json(self.who).get("pid") == os.getpid():
+                self.who.unlink(missing_ok=True)
             fcntl.flock(self.f, fcntl.LOCK_UN)
             self.f.close()
+            self.f = None
 
 
 def truthy(v: str | None) -> bool | None:
@@ -3283,8 +3453,15 @@ def cmd_sessions(repo: Repo, a, extra) -> tuple[int, dict]:
         OUT.show(f"{w['index'] + ':' + w['name']:<22} {fmt(w['status'])}")
     for st in status_only:
         OUT.show(f"{'-:' + st['name']:<22} {fmt(st)}  (no window)")
+    lock = RenderLock(Path(cfg()["RENDER_LOCK"]))
+    holder, queue = lock.holder(), lock.tickets()
+    OUT.show(f"{'render lock':<22} {lock.path}: {lock.describe(holder)}")
+    for t in queue:
+        OUT.show(f"{'  queued':<22} priority {t['priority']}: pid {t['pid']} ({', '.join(str(t[k]) for k in ('verb', 'talk', 'worktree') if t.get(k))}) "
+                 f"for {ago(time.time() - t['since_ns'] / 1e9)}")
     return 0, {"session": TMUX_SESSION, "running": windows is not None, "windows": rows,
-               "status_only": status_only, "status_file": str(status_path)}
+               "status_only": status_only, "status_file": str(status_path),
+               "render_lock": {"path": str(lock.path), "holder": holder, "queue": queue}}
 
 
 def cmd_config(repo: Repo, a, extra) -> tuple[int, dict]:
@@ -3314,7 +3491,9 @@ class Parser(argparse.ArgumentParser):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = Parser(prog="talk", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = Parser(prog="talk", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+               epilog="Any verb that takes the render slot also takes --wait-max S: wait at most S seconds "
+                      "for the render lock, then exit 75 ($TALK_WAIT_MAX sets a default).")
     sub = p.add_subparsers(dest="verb", metavar="verb", parser_class=Parser)
 
     def verb(name: str, help: str, talk: bool = True) -> argparse.ArgumentParser:
@@ -3401,6 +3580,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--gpu", dest="gpu", action="store_const", const=True, default=None,
                     help="ask the scheduler for a GPU (default: when the cluster has GPUs; RENDER_GPUS)")
     sp.add_argument("--no-gpu", dest="gpu", action="store_const", const=False)
+    sp.add_argument("--priority", type=int, choices=range(0, 4), metavar="0-3",
+                    help="its place in the render queue (0 deploy/ready, 1 record, 2 shots/review, 3 the rest: default)")
     sp.add_argument("--dry-run", action="store_true", help="print how it would run")
     sp = verb("pin", "both addon pins of one talk to a toolkit tag (and/or the library's, --visuals), "
                      "then pnpm install and lock --fix", talk=False)
@@ -3444,6 +3625,35 @@ def split_json_flag(argv: list[str]) -> list[str]:
     return head + argv[cut:]
 
 
+def split_wait_max(argv: list[str]) -> tuple[list[str], float | None]:
+    """--wait-max S (or --wait-max=S) anywhere before a `--` belongs to talk itself, for any verb
+    that takes the render slot: wait at most S seconds for it, then exit 75. $TALK_WAIT_MAX is
+    the default."""
+    cut = argv.index("--") if "--" in argv else len(argv)
+    head, val, i = [], os.environ.get("TALK_WAIT_MAX") or None, 0
+    while i < cut:
+        x = argv[i]
+        if x == "--wait-max":
+            if i + 1 >= cut:
+                raise UsageError("--wait-max takes a number of seconds")
+            val, i = argv[i + 1], i + 2
+            continue
+        if x.startswith("--wait-max="):
+            val = x.split("=", 1)[1]
+        else:
+            head.append(x)
+        i += 1
+    if val is None:
+        return head + argv[cut:], None
+    try:
+        secs = float(val)
+    except ValueError:
+        raise UsageError(f"--wait-max {val!r}: a number of seconds") from None
+    if secs < 0:
+        raise UsageError("--wait-max takes a number of seconds, 0 or more")
+    return head + argv[cut:], secs
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["--"]:           # pnpm forwards the -- delimiter verbatim
@@ -3461,9 +3671,12 @@ def main(argv: list[str] | None = None) -> int:
         verb = "facts"
     else:
         argv = split_json_flag(argv)
-        verb = next((x for x in argv if not x.startswith("-")), None)
+        verb = None
     result: dict = {"verb": verb}
     try:
+        if not facts:
+            argv, RUN["wait_max"] = split_wait_max(argv)
+            verb = result["verb"] = next((x for x in argv if not x.startswith("-")), None)
         parser = build_parser()
         if facts:
             a, extra = argparse.Namespace(verb="facts", rest=rest), []
@@ -3479,6 +3692,7 @@ def main(argv: list[str] | None = None) -> int:
         if extra and a.verb not in PASSTHROUGH:
             raise UsageError(f"unrecognized arguments: {' '.join(extra)}")
         repo = find_repo(invocation_dir())
+        RUN.update(verb=a.verb, worktree=str(repo.here), priority=getattr(a, "priority", None))
         if (repo.here / ".gitattributes").is_file():
             ensure_lock_driver(repo.here)   # so git never text-merges pnpm-lock.yaml (.gitattributes)
         code, data = VERBS[a.verb](repo, a, extra)
@@ -3496,6 +3710,11 @@ def main(argv: list[str] | None = None) -> int:
         code, printed = 2, False
         result.update(e.data)
         result.update(ok=False, exit=2, error=str(e))
+    except RenderWaitTimeout as e:
+        OUT.say(f"error: {e}")
+        code, printed = WAIT_EXIT, False
+        result.update(e.data)
+        result.update(ok=False, exit=WAIT_EXIT, error=str(e))
     except KeyboardInterrupt:
         code, printed = 130, False
         result.update(ok=False, exit=130, error="interrupted")
