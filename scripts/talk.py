@@ -536,7 +536,7 @@ def ensure_lock_driver(root: Path) -> None:
 
 
 def lock_fix(wt: Path) -> list[str]:
-    return [f"git -C {wt} checkout origin/main -- pnpm-lock.yaml && (cd {wt} && pnpm install) "
+    return [f"git -C {wt} checkout origin/main -- pnpm-lock.yaml && (cd {wt} && pnpm install && python3 scripts/talk.py lock --fix) "
             f"&& git -C {wt} add pnpm-lock.yaml && git -C {wt} commit -m 'chore: pnpm-lock.yaml from main, reinstalled'"]
 
 
@@ -1269,11 +1269,13 @@ def stage_types(d: Path) -> list[str]:
 # (fixed on main, e3a23df). A missing `gitHosted` alone is sound: 10.33 writes new
 # blocks without it, and they build.
 LOCK_KEY_RE = re.compile(r"^  '?([^\s'][^']*?)'?:\s*$")
-LOCK_FIX = "take main's (git checkout origin/main -- pnpm-lock.yaml), pnpm install, and check again"
+# a tarball key ends `…#path:/packages/stage`, a git one `…#<sha>&path:/packages/stage`
+LOCK_SUBPATH_RE = re.compile(r"[#&]path:([^&#\s]+)$")
+LOCK_FIX = "pnpm talk lock --fix (puts each lost `path:` back, then pnpm install --frozen-lockfile)"
 
 
 def lock_subpath_problems(text: str) -> list[dict]:
-    """Every block in `packages:` keyed `…#path:P` whose resolution lacks `path: P`:
+    """Every block in `packages:` keyed `…#path:P` or `…&path:P` whose resolution lacks `path: P`:
     [{package, missing, line}], in the file's order."""
     problems: list[dict] = []
     section, key = None, None
@@ -1288,11 +1290,39 @@ def lock_subpath_problems(text: str) -> list[dict]:
             key = m.group(1)
             continue
         if key and line.startswith("    resolution:"):
-            want = "path: " + key.split("#path:", 1)[1] if "#path:" in key else ""
+            sub = LOCK_SUBPATH_RE.search(key)
+            want = f"path: {sub.group(1)}" if sub else ""
             if want and not re.search(r"[{,]\s*" + re.escape(want) + r"\s*[,}]", line.split(":", 1)[1]):
                 problems.append({"package": key, "missing": want, "line": n})
             key = None
     return problems
+
+
+def lock_restore_paths(text: str) -> tuple[str, list[dict]]:
+    """Put `path: P` back into every `packages:` resolution whose key ends in `#path:P` or `&path:P`
+    (lock_subpath_problems). The other keys stay as pnpm wrote them; `path` goes before the first
+    key that sorts after it, as pnpm orders them (git: commit, path, repo, type; tarball: gitHosted,
+    integrity, path, tarball). → the text, and the problems it fixed."""
+    probs = lock_subpath_problems(text)
+    if not probs:
+        return text, []
+    lines = text.splitlines(keepends=True)
+    fixed = []
+    for p in probs:
+        i = p["line"] - 1
+        line = lines[i]
+        body = line.rstrip("\r\n")
+        nl = line[len(body):]
+        head, brace, rest = body.partition("{")
+        if not brace or "}" not in rest:
+            continue                                   # not pnpm's flow form: left for a person
+        inner, _, tail = rest.rpartition("}")
+        items = [x.strip() for x in inner.split(",") if x.strip()]
+        at = next((j for j, x in enumerate(items) if x.split(":", 1)[0].strip() > "path"), len(items))
+        items.insert(at, p["missing"])
+        lines[i] = head + "{" + ", ".join(items) + "}" + tail + nl
+        fixed.append(p)
+    return "".join(lines), fixed
 
 
 def lock_step(root: Path) -> dict:
@@ -1308,8 +1338,73 @@ def lock_step(root: Path) -> dict:
     return res
 
 
+def pnpm_install(wt: Path, *args: str) -> int:
+    """pnpm install in a checkout, never prompting (agents have no TTY, and a prompt there exits 0
+    having done nothing); its output goes to the verb's log."""
+    env = tool_env()
+    pnpm = which("pnpm", env)
+    if not pnpm:
+        OUT.say("error: pnpm not found")
+        return 127
+    r = run([pnpm, "install", *args, "--config.confirm-modules-purge=false"], cwd=wt, env=env,
+            stdin=subprocess.DEVNULL, log=True)
+    if r.returncode:
+        say_summary(summarize(r.stdout, False))
+    return r.returncode
+
+
+def lock_repair(root: Path, frozen: bool = True) -> dict:
+    """lock --fix: restore the lost `path:` keys (lock_restore_paths), then `pnpm install
+    --frozen-lockfile` must pass, which also installs what the restored keys name. A failure there
+    means the lockfile is wrong for another reason: the file goes back as it was. pin, install()
+    (open, new) and the post-merge hook run this after every plain `pnpm install`, the operation
+    that drops the keys (pnpm 10.33, e3a23df)."""
+    lock = root / "pnpm-lock.yaml"
+    res: dict = {"name": "lockfile", "restored": 0, "fixed": []}
+    if not lock.is_file():
+        return {**res, "ok": True, "problems": [], "note": "no pnpm-lock.yaml"}
+    before = lock.read_text(encoding="utf-8")
+    after, fixed = lock_restore_paths(before)
+    left = lock_subpath_problems(after)
+    res.update(restored=len(fixed), fixed=fixed)
+    if not fixed:
+        res.update(ok=not left, problems=left)
+        if left:
+            res["error"] = f"{len(left)} resolution(s) lack their `path:` and are not in pnpm's flow form: edit them by hand"
+        return res
+    if left:
+        res.update(ok=False, problems=left, error=f"{len(left)} resolution(s) could not be restored; nothing written")
+        return res
+    lock.write_text(after, encoding="utf-8")
+    for p in fixed:
+        OUT.say(f"pnpm-lock.yaml:{p['line']}: {p['package']}: `{p['missing']}` restored")
+    res.update(ok=True, problems=[], frozen=frozen)
+    if not frozen:
+        OUT.say("not checked with pnpm install --frozen-lockfile (--no-install): run it before committing")
+        return res
+    code = pnpm_install(root, "--frozen-lockfile")
+    if code:
+        lock.write_text(before, encoding="utf-8")
+        res.update(ok=False, frozen_exit=code,
+                   error=(f"pnpm install --frozen-lockfile failed (exit {code}) after restoring {len(fixed)} `path:` "
+                          "key(s): the lockfile disagrees with the pins for another reason; put back as it was. Take "
+                          "main's (git checkout origin/main -- pnpm-lock.yaml), pnpm install, pnpm talk lock --fix"))
+    return res
+
+
 def cmd_lock(repo: Repo, a, extra) -> tuple[int, dict]:
-    """The lockfile check alone: deploy.yml's plan job runs it before any build."""
+    """The lockfile check alone: deploy.yml's plan job runs it before any build. --fix repairs it."""
+    if getattr(a, "fix", False):
+        LOG.begin(repo.here, "outreach", "lock")
+        res = lock_repair(repo.here, frozen=not a.no_install)
+        if res.get("error"):
+            OUT.say(f"error: {res['error']}")
+        elif res["restored"]:
+            OUT.say(f"restored {res['restored']} `path:` key(s) in pnpm-lock.yaml"
+                    + (", and pnpm install --frozen-lockfile passed: commit it" if res.get("frozen") else ""))
+        else:
+            OUT.say("pnpm-lock.yaml: every subpath is there; nothing to restore")
+        return (0 if res["ok"] else 1), res
     res = lock_step(repo.here)
     if res["ok"]:
         OUT.say("pnpm-lock.yaml: every tarball keeps its subpath")
@@ -1506,18 +1601,23 @@ def cmd_new(repo: Repo, a, extra) -> tuple[int, dict]:
     return 0, data
 
 
-def install(wt: Path) -> int:
-    env = tool_env()
-    pnpm = which("pnpm", env)
-    if not pnpm:
-        OUT.say("error: pnpm not found")
-        return 1
+def install(wt: Path, report: dict | None = None) -> int:
+    """pnpm install, then the lockfile repair (lock_repair): a plain install may drop other talks'
+    `path:` keys, and nothing that installs leaves them dropped. `report` gets the repair's result."""
     LOG.begin(wt, wt.name, "install")
-    # Never prompt (agents have no TTY, and a prompt there exits 0 having done nothing).
-    r = run([pnpm, "install", "--config.confirm-modules-purge=false"], cwd=wt, env=env, stdin=subprocess.DEVNULL, log=True)
-    if r.returncode:
-        say_summary(summarize(r.stdout, False))
-    return r.returncode
+    code = pnpm_install(wt)
+    if code:
+        return 1 if code == 127 else code
+    rep = lock_repair(wt)
+    if report is not None:
+        report["lockfile"] = rep
+    if rep["restored"] and rep["ok"]:
+        OUT.say(f"pnpm install dropped {rep['restored']} `path:` key(s) from pnpm-lock.yaml; restored, "
+                "and pnpm install --frozen-lockfile passed")
+    if not rep["ok"]:
+        OUT.say(f"error: {rep.get('error', 'pnpm-lock.yaml lost its subpaths')}")
+        return 1
+    return 0
 
 
 def known_talks(repo: Repo) -> dict[str, list[str]]:
@@ -2859,7 +2959,8 @@ def cmd_bump(repo: Repo, a, extra) -> tuple[int, dict]:
         data["note"] = "no talks named: only env.yaml and the scaffolder (--active or --talk NAME for talks)"
     OUT.say(f"{len(changes)} pin{'s' * (len(changes) != 1)} to move to {ref}" + (" (dry run)" if a.dry_run else ""))
     if written:
-        OUT.say("next: pnpm install (the lockfile follows the pins), then pnpm talk check <talk> for each")
+        OUT.say("next: pnpm install && pnpm talk lock --fix (the lockfile follows the pins, the subpaths kept), "
+                "then pnpm talk check <talk> for each")
     if not OUT.json:
         print(json.dumps(data, indent=2))      # the diff is this verb's human output too
         data["_printed"] = True
@@ -2908,22 +3009,27 @@ def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
         return 0, data
     if not a.no_install:
         LOG.begin(repo.here, wt_slug(talk), "pin")
-        code = install(repo.here)
-        data["installed"] = code == 0
+        # pnpm may rewrite other talks' tarball blocks as it reinstalls (e3a23df): install() restores
+        # their `path:` keys and checks the result with pnpm install --frozen-lockfile
+        rep: dict = {}
+        code = install(repo.here, report=rep)
+        data["installed"] = code == 0 or "lockfile" in rep
         data["log"] = str(LOG.path) if LOG.path else None
         data["lockfile_changed"] = "pnpm-lock.yaml" in porcelain_paths(git_out(["status", "--porcelain"], repo.here) or "")
-        if code:
+        if "lockfile" in rep:
+            data["lockfile"] = rep["lockfile"]
+            data["restored"] = rep["lockfile"]["restored"]
+        if code and "lockfile" not in rep:
             data["error"] = "pnpm install failed; the pins are written (fix it and run pnpm install again)"
             OUT.say(f"error: {data['error']}")
             return 1, data
-        # pnpm may rewrite other talks' tarball blocks as it reinstalls (e3a23df)
-        data["lockfile"] = lock_step(repo.here)
-        if not data["lockfile"]["ok"]:
-            missing = sorted({p["missing"] for p in data["lockfile"]["problems"]})
-            data["error"] = (f"pnpm install rewrote pnpm-lock.yaml: {len(data['lockfile']['problems'])} tarball block(s) "
-                             f"lack {', '.join(missing)}; commit nothing and {LOCK_FIX}")
+        if code:
+            data["error"] = (f"pnpm install rewrote pnpm-lock.yaml and the repair failed: {rep['lockfile'].get('error')}; "
+                             "commit nothing")
             OUT.say(f"error: {data['error']}")
             return 1, data
+        if data.get("restored"):
+            OUT.say(f"restored {data['restored']} `path:` key(s) pnpm install dropped; pnpm install --frozen-lockfile passed")
     OUT.say(f"next: pnpm talk review {wt_slug(talk)}, then commit talks/{talk}/package.json and pnpm-lock.yaml")
     return 0, data
 
@@ -3198,7 +3304,10 @@ def build_parser() -> argparse.ArgumentParser:
     verb("dev", "pnpm dev in the talk (more args after --)")
     sp = verb("build", "build into $TALK_TMP/talk-<slug>/site")
     sp.add_argument("--pages", action="store_true", help="the Pages base /<repo>/<talk>/ instead of /")
-    verb("lock", "pnpm-lock.yaml: every tarball keeps its #path: subpath (deploy.yml runs it)", talk=False)
+    sp = verb("lock", "pnpm-lock.yaml: every tarball keeps its #path: subpath (deploy.yml runs it)", talk=False)
+    sp.add_argument("--fix", action="store_true",
+                    help="put each lost `path:` back, then pnpm install --frozen-lockfile (a failure restores the file)")
+    sp.add_argument("--no-install", action="store_true", help="with --fix: write the repair, skip the frozen install")
     sp = verb("check", "the lockfile's subpaths, videos:check, stage:check, build")
     sp.add_argument("--pages", action="store_true")
     sp = verb("shots", "slidev-stage-shots of the build into talks/<t>/shots/")

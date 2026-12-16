@@ -828,15 +828,34 @@ packages:
 """
 
 
-def test_pin_fails_when_the_install_drops_a_tarballs_subpath(od_worktree, env, tmp_path):
+def pnpm_dropping_subpaths(tmp_path, frozen_exit=0):
+    """A pnpm whose plain install writes the lockfile pnpm 10.33 wrote (the stage tarball without its
+    path), and whose --frozen-lockfile install exits frozen_exit; both log their args."""
     b = tmp_path / "bin"
     (tmp_path / "lock.yaml").write_text(LOCK_NO_SUBPATH)
-    fake_bin(b, "pnpm", f'cp "{tmp_path / "lock.yaml"}" pnpm-lock.yaml\n')
+    fake_bin(b, "pnpm", f'echo "$*" >> "{tmp_path / "pnpm.log"}"\n'
+                        f'case "$*" in *--frozen-lockfile*) exit {frozen_exit};; esac\n'
+                        f'cp "{tmp_path / "lock.yaml"}" pnpm-lock.yaml\n')
+    return b
+
+
+def test_pin_reports_restored_keys_and_runs_frozen_lockfile(od_worktree, env, tmp_path):
+    b = pnpm_dropping_subpaths(tmp_path)
     code, obj, err = talk(od_worktree, "pin", "v0.6.0", cwd=od_worktree, env=path_with(b, env))
-    assert code == 1 and obj["installed"] is True
-    assert obj["lockfile"]["ok"] is False
-    assert [p["missing"] for p in obj["lockfile"]["problems"]] == ["path: /packages/stage"]
-    assert "pnpm-lock.yaml" in obj["error"] and "path: /packages/stage" in obj["error"]
+    assert code == 0, err
+    assert obj["installed"] is True and obj["restored"] == 1 and obj["lockfile"]["ok"] is True
+    assert "path: /packages/stage, tarball:" in (od_worktree / "pnpm-lock.yaml").read_text()
+    assert [l.split()[:2] for l in (tmp_path / "pnpm.log").read_text().splitlines()] == [["install", "--config.confirm-modules-purge=false"],
+                                                                                    ["install", "--frozen-lockfile"]]
+    assert "restored 1 `path:` key(s)" in err
+
+
+def test_pin_fails_when_the_repaired_lockfile_does_not_install_frozen(od_worktree, env, tmp_path):
+    b = pnpm_dropping_subpaths(tmp_path, frozen_exit=1)
+    code, obj, err = talk(od_worktree, "pin", "v0.6.0", cwd=od_worktree, env=path_with(b, env))
+    assert code == 1 and obj["installed"] is True and obj["lockfile"]["ok"] is False
+    assert "repair failed" in obj["error"] and "commit nothing" in obj["error"]
+    assert (od_worktree / "pnpm-lock.yaml").read_text() == LOCK_NO_SUBPATH        # put back as the install left it
 
 
 def test_check_reads_the_lockfile_first(repo, env, tmp_path):
@@ -1213,6 +1232,36 @@ def test_a_merge_that_moves_the_lockfile_reinstalls(tmp_path):
     g("checkout", "-q", "main"); (repo / "deck.md").write_text("y\n"); g("commit", "-qam", "deck")
     g("checkout", "-q", "talk"); g("merge", "-q", "--no-edit", "main")
     assert (tmp_path / "pnpm.log").read_text().strip() == "install"
+
+
+def test_the_post_merge_hook_restores_the_subpaths_after_its_install(tmp_path):
+    # the hook's plain pnpm install drops the stage tarball's path; talk.py lock --fix puts it back
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "TALK_TMP": str(tmp_path / "tmp"),
+           "OUTREACH_STATE": str(tmp_path / "state"), "OUTREACH_CONFIG": str(tmp_path / "cfg" / "env"),
+           "OUTREACH_ENV_BIN": str(tmp_path / "no-env"),
+           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    b = pnpm_dropping_subpaths(tmp_path)
+    env["PATH"] = f"{b}:{env['PATH']}"
+    g = lambda *a: subprocess.run(["git", "-C", str(repo), *a], env=env, capture_output=True, text=True, check=True)
+    g("init", "-q", "-b", "main")
+    (repo / "scripts").mkdir()
+    for f in ("lockfile-merge.sh", "post-merge.sh", "talk.py", "new_talk.py"):
+        shutil.copy(ROOT / "scripts" / f, repo / "scripts" / f)
+    (repo / ".gitattributes").write_text((ROOT / ".gitattributes").read_text())
+    good = LOCK_NO_SUBPATH.replace("{integrity: sha512-x, tarball:", "{integrity: sha512-x, path: /packages/stage, tarball:")
+    (repo / "pnpm-lock.yaml").write_text(good)
+    g("add", "."); g("commit", "-q", "-m", "base")
+    g("checkout", "-q", "-b", "talk"); (repo / "a.txt").write_text("talk\n"); g("add", "."); g("commit", "-qm", "talk")
+    g("checkout", "-q", "main"); (repo / "package.json").write_text("{}\n"); g("add", "."); g("commit", "-qm", "main")
+    g("update-ref", "refs/remotes/origin/main", "main")
+    talk_cli.ensure_lock_driver(repo)
+    g("checkout", "-q", "talk")
+    out = g("merge", "-q", "--no-edit", "main")
+    assert (repo / "pnpm-lock.yaml").read_text() == good, out.stderr
+    calls = [l.split()[:2] for l in (tmp_path / "pnpm.log").read_text().splitlines()]
+    assert calls[0] == ["install"] and calls[-1] == ["install", "--frozen-lockfile"]
 
 
 def test_someone_elses_hook_is_left_alone(tmp_path):
