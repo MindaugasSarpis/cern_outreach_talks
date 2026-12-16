@@ -2124,3 +2124,39 @@ def test_ready_counts_click_plates_and_wants_the_index(od_worktree, counted, tmp
     assert any("public/plates.json (the stage's plate index) is missing" in w for w in step["warnings"])
     (talkdir / "public" / "plates.json").write_text('{"version": 1, "plates": []}\n')
     assert stale_of(od_worktree, env)["warnings"] == []
+
+
+# ---------------------------------------------------------------- a cut the talk asked for is info (T7)
+
+@pytest.mark.parametrize("space, want", [
+    ({"path": [[0, {"at": [0, 0, 0], "dist": 30, "yaw": 0, "pitch": 0}], [10, {"at": [0, 0, 0], "dist": 14, "yaw": 0, "pitch": 0}],
+               [300, {"at": [0, 0, 0], "dist": 13.9, "yaw": 2, "pitch": 0}]]}, 10.0),
+    ({"path": [[0, {"at": [0, 0, 0], "dist": 30}], [60, {"at": [20, 0, 0], "dist": 30}]]}, 60.0),
+    ({"arrive": 7, "path": []}, 7.0),
+    ({"at": "rings", "dist": 8}, None),
+    ({"path": [[0, {"at": "rings"}]]}, None),
+])
+def test_arrival_is_the_first_key_after_which_the_camera_stays_within_5_percent(space, want):
+    assert talk_cli.arrival_seconds(space) == want
+
+
+def test_capped_after_arrival_at_the_asked_max_is_info(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = od_worktree / "talks" / TALK
+    (talkdir / "deck.md").write_text(
+        "---\ntitle: T\nspace:\n  path:\n    - [0, { at: [0, 0, 0], dist: 30, yaw: 0, pitch: 0 }]\n"
+        "    - [10, { at: [0, 0, 0], dist: 14, yaw: 0, pitch: 0 }]\n    - [300, { at: [0, 0, 0], dist: 13.9, yaw: 1, pitch: 0 }]\n---\n\n# One\n\n"
+        "---\nspace:\n  path:\n    - [0, { at: [0, 0, 0], dist: 30 }]\n    - [60, { at: [40, 0, 0], dist: 30 }]\n---\n\n# Two\n")
+    plates_json(od_worktree, [1, 2], max=30, capped={"01-plate.mp4": True, "02-plate.mp4": True},
+                settle={"01-plate.mp4": None, "02-plate.mp4": None})
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", size=5)
+    code, step, err = ready_plates(od_worktree, env, "--strict-plates")
+    assert code == 1                                                  # slide 2 arrives at 60 s, after the 30 s cut
+    assert step["warnings"] == [talk_cli.capped_warning(TALK, "02-plate.mp4")]
+    assert step["info"][-1] == "01-plate.mp4: cut at the asked --max 30 s, after the camera arrived at 10 s (the drift goes on past the cut)"
+    assert "info: 01-plate.mp4" in err
+    # a take that did not record its --max: both are warnings, as before
+    plates_json(od_worktree, [1, 2], capped={"01-plate.mp4": True, "02-plate.mp4": True})
+    code, step, _ = ready_plates(od_worktree, env)
+    assert len([w for w in step["warnings"] if "cut off unsettled" in w]) == 2

@@ -2519,6 +2519,62 @@ def take_names(take: dict) -> list[str]:
     return sorted(names, key=lambda x: (plate_no(x), plate_click(x)))
 
 
+ARRIVE_SHARE = 0.05     # the camera has arrived once no later key moves it more than 5 % of its distance
+
+
+def camera_at(pose: dict) -> tuple[float, float, float] | None:
+    """Where a pose puts the camera: `at` plus `dist` along yaw and pitch (degrees); None if it is not
+    numbers (a station's name, a relative pose)."""
+    try:
+        at = [float(x) for x in pose["at"]]
+        dist, yaw, pitch = float(pose.get("dist", 0)), math.radians(float(pose.get("yaw", 0))), math.radians(float(pose.get("pitch", 0)))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if len(at) != 3:
+        return None
+    return (at[0] + dist * math.cos(pitch) * math.sin(yaw), at[1] + dist * math.sin(pitch),
+            at[2] + dist * math.cos(pitch) * math.cos(yaw))
+
+
+def arrival_seconds(space) -> float | None:
+    """When a slide's camera arrives: `space.arrive` (seconds), else the first key of `space.path` after
+    which no key moves the camera more than ARRIVE_SHARE of that key's distance (the rule E6 gives the
+    stage). None without a path of numeric poses."""
+    if not isinstance(space, dict):
+        return None
+    if isinstance(space.get("arrive"), (int, float)) and not isinstance(space.get("arrive"), bool):
+        return float(space["arrive"])
+    path = space.get("path")
+    if not isinstance(path, list) or not path:
+        return None
+    keys = []
+    for k in path:
+        if not (isinstance(k, list) and len(k) == 2 and isinstance(k[1], dict)):
+            return None
+        try:
+            t = float(k[0])
+        except (TypeError, ValueError):
+            return None
+        pos = camera_at(k[1])
+        if pos is None:
+            return None
+        keys.append((t, pos, float(k[1].get("dist", 0) or 0)))
+    for i, (t, pos, dist) in enumerate(keys):
+        if all(math.dist(pos, p) <= ARRIVE_SHARE * max(dist, 1e-9) for _, p, _ in keys[i + 1:]):
+            return t
+    return None
+
+
+def slide_arrivals(d: Path) -> dict[int, float | None]:
+    """{slide number: arrival_seconds} of the deck."""
+    import talk_deck
+    try:
+        deck = talk_deck.parse_deck(d / "deck.md")
+    except OSError:
+        return {}
+    return {s.number: arrival_seconds(s.frontmatter.get("space")) for s in deck.visible}
+
+
 def capped_warning(talk: str, name: str) -> str:
     """The recorder stopped this plate at its --max before the slide settled: it ends mid-flight."""
     return (f"{name}: cut off unsettled at the recorder's --max "
@@ -2587,7 +2643,16 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
                         f"(restore it from the last take, or pnpm talk record {slug} --plates)")
     capped = take.get("capped") if isinstance(take.get("capped"), dict) else {}
     cut = [n for n in names if capped.get(n) is True]       # a take before the settle report says nothing: no warning
-    warnings += [capped_warning(talk, n) for n in cut]
+    # a plate cut at the --max the take asked for, on a slide whose camera had arrived before it, is the
+    # cut the talk asked for (a slow drift that never settles): info. Unknown arrival, or after the cut: a warning
+    asked = take.get("max") if isinstance(take.get("max"), (int, float)) and not isinstance(take.get("max"), bool) else None
+    arrivals = slide_arrivals(d) if cut and asked is not None else {}
+    for n in cut:
+        arr = arrivals.get(plate_no(n)) if not plate_click(n) else None
+        if arr is not None and arr <= asked:
+            info.append(f"{n}: cut at the asked --max {asked:g} s, after the camera arrived at {arr:g} s (the drift goes on past the cut)")
+        else:
+            warnings.append(capped_warning(talk, n))
     recorded = take.get("bytes") if isinstance(take.get("bytes"), dict) else {}
     sizes = {n: local[n] if n in local else released[n] if n in released else int(recorded.get(n) or 0) for n in names}
     warnings += [f"{n}: {sizes[n] / MB:.1f} MB, over the {PLATE_MB} MB a plate may take" for n in names if sizes[n] > PLATE_MB * MB]
