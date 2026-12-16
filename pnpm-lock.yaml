@@ -188,8 +188,8 @@ importers:
         specifier: github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8
         version: git+https://github.com/MindaugasSarpis/slidev-videos.git#6bd8ca6df4e9950346464d054954fdd12b9e4f45(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))
       slidev-addon-visuals:
-        specifier: github:MindaugasSarpis/slidev-videos#visuals-v0.7.0&path:/packages/visuals
-        version: git+https://github.com/MindaugasSarpis/slidev-videos.git#00d40c608afa99d074e15a6fd78e7d578e76e0a6&path:/packages/visuals(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(slidev-addon-stage@git+https://github.com/MindaugasSarpis/slidev-videos.git#6bd8ca6df4e9950346464d054954fdd12b9e4f45&path:/packages/stage(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(playwright-chromium@1.59.1))(three@0.185.1)
+        specifier: github:MindaugasSarpis/slidev-videos#visuals-v0.8.1&path:/packages/visuals
+        version: git+https://github.com/MindaugasSarpis/slidev-videos.git#7cb3993e49890d0f1aff61a2db003ba77341643b&path:/packages/visuals(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(slidev-addon-stage@git+https://github.com/MindaugasSarpis/slidev-videos.git#6bd8ca6df4e9950346464d054954fdd12b9e4f45&path:/packages/stage(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(playwright-chromium@1.59.1))(three@0.185.1)
 
 packages:
 
@@ -2689,9 +2689,9 @@ packages:
     peerDependencies:
       '@slidev/cli': '>=52'
 
-  slidev-addon-visuals@git+https://github.com/MindaugasSarpis/slidev-videos.git#00d40c608afa99d074e15a6fd78e7d578e76e0a6&path:/packages/visuals:
-    resolution: {commit: 00d40c608afa99d074e15a6fd78e7d578e76e0a6, path: /packages/visuals, repo: https://github.com/MindaugasSarpis/slidev-videos.git, type: git}
-    version: 0.7.0
+  slidev-addon-visuals@git+https://github.com/MindaugasSarpis/slidev-videos.git#7cb3993e49890d0f1aff61a2db003ba77341643b&path:/packages/visuals:
+    resolution: {commit: 7cb3993e49890d0f1aff61a2db003ba77341643b, path: /packages/visuals, repo: https://github.com/MindaugasSarpis/slidev-videos.git, type: git}
+    version: 0.8.1
     hasBin: true
     peerDependencies:
       '@slidev/cli': '>=52'
@@ -6055,7 +6055,7 @@ snapshots:
     dependencies:
       '@slidev/cli': 52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9)
 
-  slidev-addon-visuals@git+https://github.com/MindaugasSarpis/slidev-videos.git#00d40c608afa99d074e15a6fd78e7d578e76e0a6&path:/packages/visuals(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(slidev-addon-stage@git+https://github.com/MindaugasSarpis/slidev-videos.git#6bd8ca6df4e9950346464d054954fdd12b9e4f45&path:/packages/stage(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(playwright-chromium@1.59.1))(three@0.185.1):
+  slidev-addon-visuals@git+https://github.com/MindaugasSarpis/slidev-videos.git#7cb3993e49890d0f1aff61a2db003ba77341643b&path:/packages/visuals(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(slidev-addon-stage@git+https://github.com/MindaugasSarpis/slidev-videos.git#6bd8ca6df4e9950346464d054954fdd12b9e4f45&path:/packages/stage(@slidev/cli@52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9))(playwright-chromium@1.59.1))(three@0.185.1):
     dependencies:
       '@slidev/cli': 52.14.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@nuxt/kit@3.21.2)(@types/markdown-it@14.1.2)(@types/node@22.19.17)(@vue/compiler-sfc@3.5.32)(markdown-it@14.1.1)(playwright-chromium@1.59.1)(postcss@8.5.9)
       meshoptimizer: 0.25.0
