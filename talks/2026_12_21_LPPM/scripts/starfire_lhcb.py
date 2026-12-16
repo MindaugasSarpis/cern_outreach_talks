@@ -1,6 +1,7 @@
-"""Slide 12's music: Starfire's own crescendo into its 1:37.38 arrival, landed on LHCb's arrival
-(the owner, 16 Dec 2026: "time the LHCb detector slide with a culmination in the audio (something
-like uzsikrauk karjerai)").
+"""Slide 15's music: Starfire's own crescendo into its 1:37.38 arrival, landed on the collision in LHCb in the
+outlook clip (the owner, 16 Dec 2026: "time the LHCb detector slide with a culmination in the audio (something
+like uzsikrauk karjerai)"; then "for audio has to be slide 14, boom is too short and not substantial, no
+suspence": slide 14 of the deck as it was, 15 with the Veritasium slide).
 
 Scott Buckley, "Starfire" (CC BY 4.0), the same track as the bed. The bed (starfire_bed.m4a,
 Karjera's: scripts/starfire_bed.py there) leaves out the crescendo, the arrival and the first
@@ -17,6 +18,9 @@ public/audio/starfire_lhcb.m4a:
   - from that bar line on, the bed itself, sample for sample (bed position = track - 66.011 s,
     measured by cross-correlation: r = 0.997), joined by a one-bar linear cross-fade (the same
     material on both sides, so no comb, no bump), to LENGTH s, with the bed's 6 s fade at the end;
+  - the suspense: over the RISE s before the hit the music pulls back to DIP_DB while the riser
+    (audio/lhcb_riser.wav, scripts/lhcb_boom.py) swells, then GAP s of silence, and the music comes back on the
+    arrival's chord change (HIT) with the boom;
   - the boom (audio/lhcb_boom.wav, scripts/lhcb_boom.py) mixed in at BOOM s, where the arrival's bass
     comes in (finale 16.02 s), BOOM_DB under its own level: in the file, so it lands on the music to the sample
     on any machine (played as a separate Web Audio voice it came 33-39 ms before the music's arrival in a
@@ -24,7 +28,7 @@ public/audio/starfire_lhcb.m4a:
   - all of the music K_DB under the bed's level, so the deck plays the file at LEVEL, where its bed part
     sounds exactly as the bed at 0.15, and the boom has the room it needs under full scale.
 
-python3 -I scripts/starfire_lhcb.py <Karjera's starfire_finale.m4a> public/audio/starfire_bed.m4a audio/lhcb_boom.wav public/audio
+python3 -I scripts/starfire_lhcb.py <Karjera's starfire_finale.m4a> public/audio/starfire_bed.m4a audio public/audio
 (in pnpm talk render; ffmpeg on PATH)
 """
 import subprocess, sys, numpy as np
@@ -36,7 +40,11 @@ FIN_T0 = 81.38            # starfire_finale.m4a starts at the track's 1:21.38
 ARRIVAL = 16.00           # s into the finale file: the track's 1:37.38
 HIT = 11.1                # s of crescendo before the arrival (the chord change at finale 16.00)
 BOOM = 11.12              # s into the file: the boom's onset, as the arrival's bass comes in (the drop's `hit`)
-BOOM_DB = 0.5             # the boom's gain in the file (its own true peak is -3 dBFS)
+BOOM_DB = -1.0            # the boom's gain in the file (its own true peak is -1 dBFS)
+RISE = 3.2                # s of riser before the silence (lhcb_riser.wav's length)
+GAP = 0.14                # s of silence before the hit
+DIP_DB = -10.0            # the music at the end of its pull-back under the riser
+RISER_DB = -13.0          # the riser's gain in the file (its own true peak is -3 dBFS)
 BED_OFF = 66.011          # bed position = track - BED_OFF (the bed's second part, 2:27.84-5:00.87)
 JOIN = 156.84             # track s: a bar line (2:54.85 - 6 bars of 3.0005 s), after the climax
 BAR = 3.0005
@@ -45,7 +53,7 @@ BUILD_DB = -2.0           # the build's first seconds against the bed's median l
 ARRIVAL_DB = 9.0          # the arrival's short-term loudness over the bed's median (as heard)
 HOLD = 2.5                # s at the arrival's level
 RELEASE = 8.5             # s down to the bed's loudness
-LEVEL = 0.85              # the deck's level for this file (slides 12-15)
+LEVEL = 0.85              # the deck's level for this file (slides 15-16)
 K_DB = 20 * np.log10(0.15 / LEVEL)   # the music under the bed's level: at LEVEL it sounds as the bed at 0.15
 LENGTH = 12.5 * 60        # s
 
@@ -80,9 +88,10 @@ def short_term(x, hop=0.1, win=3.0):
     return (starts + w / 2) / SR, L
 
 
-def main(finale, bed_path, boom_path, outdir):
+def main(finale, bed_path, sfx, outdir):
     fin, bed = decode(finale), decode(bed_path)
-    boom = decode(boom_path, 1)   # mono, into both channels at unity (ffmpeg's upmix would set it 3 dB down)
+    boom = decode(f'{sfx}/lhcb_boom.wav', 1)   # mono, into both channels at unity (ffmpeg's upmix would set it 3 dB down)
+    riser = decode(f'{sfx}/lhcb_riser.wav', 1)
     _, Lb = short_term(bed)
     bmed = float(np.median(Lb[Lb > Lb.max() - 30]))                   # the bed's median short-term loudness
 
@@ -121,10 +130,22 @@ def main(finale, bed_path, boom_path, outdir):
     out[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade))[:, None]
     out *= 10 ** (K_DB / 20)
     music = out.copy()
+    # the suspense: the music pulls back under the riser, a breath of silence, then the arrival and the boom
+    tt = np.arange(len(out)) / SR
+    g0s, gs = HIT - GAP - RISE, HIT - GAP
+    pull = np.clip((tt - g0s) / RISE, 0, 1)
+    d = DIP_DB * (0.5 - 0.5 * np.cos(np.pi * pull))
+    d = np.where((tt >= gs) & (tt < HIT), -60.0, d)
+    up = (tt >= HIT) & (tt < HIT + 0.01)
+    d = np.where(tt >= HIT, 0.0, d); d[up] = -60.0 * (1 - (tt[up] - HIT) / 0.01)
+    d = np.where(tt > HIT + 0.01, 0.0, d)
+    out *= (10 ** (d / 20))[:, None]
+    r0 = int(round(gs * SR)) - len(riser)
+    out[r0:r0 + len(riser)] += riser * 10 ** (RISER_DB / 20)
     b0 = int(round(BOOM * SR))
     out[b0:b0 + len(boom)] += boom * 10 ** (BOOM_DB / 20)
     from scipy.signal import resample_poly
-    w0, w1 = b0 - SR // 2, b0 + len(boom)
+    w0, w1 = r0, b0 + len(boom)
     tp = 20 * np.log10(max(np.abs(resample_poly(out[w0:w1, c], 4, 1)).max() for c in (0, 1)))
     if tp > -1.0:
         sys.exit(f'true peak at the boom {tp:.2f} dBFS: over -1 dBFS')
@@ -144,4 +165,4 @@ def main(finale, bed_path, boom_path, outdir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:5])  # finale, bed, the folder with lhcb_boom.wav and lhcb_riser.wav, out

@@ -344,27 +344,45 @@ Sources: pc-molecule-deuteron-like (PDG's pentaquark review), pc-hadrocharmonium
 -->
 
 ---
+onscreen: words          # (16 Dec, the owner: "Also need a slide on veritasium paper") the name and one number, as slide 11's
+space: { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23, sway: 0, dim: 0.7, ambient: 0 }   # slide 11's last pose, held, the three interiors dimmed behind the frame (slide 13's flight starts from this pose: change the two together)
+steps: { inside: 1, channels: 0, aug: 0 }
+---
+
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- (16 Dec, the owner: "Also need a slide on veritasium paper") The group's review with VU's Faculty of Mathematics and Informatics, „Monte Carlo simulation for the LHC experiments at CERN: A comprehensive overview“ (Physics Open 29 (2026) 100478), as Veritasium showed its first page in „Randomness is a lie. Let me explain“ (Nov 2026). The frame is LDFK's (cut from the owner's screenshot, 26 Nov); it pushes in slowly as slide 8's photos did (<SlowDrift>). "over 5.5 million": the owner's count of 1 Dec; it only grows. -->
+<div class="vt-frame"><SlowDrift src="figures/veritasium.jpg" path="a" alt="The first page of the review in Physics Open, as shown in Veritasium's video" /></div>
+<div class="proj-name" style="left: 40px; top: 34px">Veritasium<small>over 5.5 million views</small></div>
+
+<!-- facts: physics-open-mc-overview-2026 -->
+
+<!--
+Picture: the first page of our review „Monte Carlo simulation for the LHC experiments at CERN: A comprehensive overview“ (M. Rapševičiūtė, A. Šilalė, M. Šarpis, V. Rapševičius; Physics Open 29 (2026) 100478), with VU's Faculty of Mathematics and Informatics, as it appears in Veritasium's video „Randomness is a lie. Let me explain“ (November 2026), over 5.5 million views.
+Sources: physics-open-mc-overview-2026 (Crossref); the video, youtube.com/watch?v=uXuQF_PPg5U (the frame: the owner's screenshot, 26 Nov 2026, as in LDFK); "over 5.5 million views": the owner's count of 1 Dec 2026 (not in the facts bank: the bank refuses new entries while lhcb-week-vilnius-media-reach has no public source).
+
+(~0.4 min)
+-->
+
+---
 space:
   sway: 0
   dim: 0
   ambient: 0
   hum: false
-  clock: music   # (16 Dec) the world, and so this path, keeps the music's time: the camera's arrival at 12 s is the music's arrival (<ArrivalHit>)
   path:   # (8 Dec, the owner: "magnet is not visible ... reimagine") from the black to LHCb side on, centred on the magnet, the whole detector in frame
     - [0.25, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]   # slide 11's view (15 Dec: its new pose), held while the page goes to black (three keys: the curve stands still)
     - [0.5, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
     - [0.75, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
     - [1.6, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
-    - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective; the arrival: the music's peak, the boom and the collision land here
+    - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
     - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
 clicks: 1
 steps: { globe: 0, det: 1, inside: 0 }
 ---
 
-<!-- (16 Dec, the owner: "time the LHCb detector slide with a culmination in the audio (something like uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)") The music: on the press the bed dips a little (`duck`; `out` is of this slide's level, 0.85: 0.12) as the page goes black, and at 0.88 s, under the black, it cross-fades into starfire_lhcb.m4a (scripts/starfire_lhcb.py): Starfire's own crescendo, the track from 11.12 s before its arrival at 1:37.4, rising about 11 dB in the file; the arrival with the boom mixed in (audio/lhcb_boom.wav, synthesised: scripts/lhcb_boom.py) lands at 12 s, on the camera's arrival (`space.clock: music`: the camera keeps the music's time). After it the file eases back to the bed's loudness over about 10 s and goes on as the bed (played at 0.85, it sounds as the bed at 0.15). No `start` and no clip-at line here: with nothing playing the drop starts the track; with the bed's clip-at line a step back from 13 would begin the bed before the drop. -->
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :drop="{ clock: 'world', at: 12, file: 'audio/starfire_lhcb.m4a', hit: 11.12, duck: 0, out: 0.14, fade: 700, xfade: 900, quiet: 1 }" />
-<!-- The collision: on the music's arrival, the detector's debris front from the interaction point (lhcb-shaded's `pulse`, space.json); setup/ArrivalHit.vue. -->
-<ArrivalHit track="audio/starfire_lhcb.m4a" :hit="11.12" pulse="lppm-crossing" :at="12" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- LHCb in its real geometry as Innoday drew it (the owner, 8 Dec: "the previous version was better in innoday"): each grain lit by its face against one light, so the magnet and the boxes read as solids, a 1.83 m person baked in at the muon wall's foot; the cavern's floor and the cradles. A change of place: a fade through black. -->
 <BlackDip :down="0.5" :hold="1.1" />
 <!-- The click (merged from the SciFi slide, run sheet A, 10 Dec): the SciFi turns white and the rest fades (the detector's step 3); the camera stays side on. The one word: SciFi. -->
@@ -400,8 +418,8 @@ space:
 steps: { det: 0, lis: 1, pulse: 1 }
 ---
 
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" start />
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :clip-at="0" />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- The module's end from its CAD model as grains (the library's `lis-module` 1.2.0, 14 Dec: grains sampled from the CAD's own surfaces and edges, lit by their faces; LDFK's form until then): the fibre mats, panels, the cold box, the electronics; the light injection block and its fibre across the mats white (`lis-module-pulse`, step 1). The click (step 2): pulses of light run from the block along the injection fibre across the mats, one every 1.6 s. The camera moves slowly round the module's end for a little over two minutes, then the form turns a few degrees to and fro. The one word, LIS, stays beside the block (<VisualPin>). -->
 <BlackDip />
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
@@ -427,12 +445,12 @@ space:   # under the clip the world stands at the clip's last view of the rings 
 steps: { lis: 0, pulse: 0, rings: 1 }
 ---
 
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" start />
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :clip-at="0" />
+<!-- (16 Dec, the owner: "time the LHCb detector slide with a culmination in the audio (something like uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)"; then, on the first version on the detector slide: "for audio has to be slide 14, boom is too short and not substantial, no suspence") The clip now starts 10 s earlier in Licėjus' recorded close (lhcb_to_fcc3.mp4: the camera drawing back through LHCb, the collision at 11.96 s; the same end). The music: on the press the bed dips (`duck`, `out` of this slide's 0.85: 0.12), and at 0.84 s of the clip it cross-fades into starfire_lhcb.m4a (scripts/starfire_lhcb.py): Starfire's crescendo, then the suspense (the music pulls back and a low riser swells for 3 s, a breath of silence), then the boom (audio/lhcb_boom.wav, synthesised) with the track's 1:37 arrival, on the collision: `at` 11.96 s of the clip, `hit` 11.12 s of the file, counted on the clip's clock with the clip's rate nudged to the music (the stage's `clock: clip`, as Innoday's close). After it the file eases to the bed's loudness and goes on as the bed through "Thank you", the credits and the questions (at 0.85 it sounds as the bed at 0.15). -->
+<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :drop="{ clock: 'clip', at: 11.96, file: 'audio/starfire_lhcb.m4a', hit: 11.12, duck: 0, out: 0.14, fade: 700, xfade: 900, quiet: 1 }" />
 <!-- The last slide, a look to the future (the owner, 8 Dec: "then outlook and thankyou slide", "Last slide should be something like lookout to the future"); it stays up through the questions: LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
 <!-- 14 Dec (the owner: "last one shouldn't be static as well"): the clip ends mid-move on the two rings; from its last frame the same scene goes on live (the library's `lhc-fcc-rings`, Karjera's close, which the clip was recorded from): the camera keeps the clip's path and slows to rest over 24 s, the LHC's beams go round, and the whole turns a few degrees to and fro through the questions. The rings' names follow the rings (<VisualPin>). Without WebGL the clip holds its last frame, as before. -->
 <VisualAfterClip visual="lhc-fcc-rings" preset="after" :origin="[1000, 0, 0]" :steps="{ rings: 2 }" />
-<VideoPlayer src="lhcb_to_fcc2.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="lhcb_to_fcc3.mp4" muted :controls="false" transition="fade" />
 <!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines, top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
 <AtClipEnd :lead="4">
   <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuania in detector R&amp;D: DRD1, DRD3, DRD6</div><div>FCC decision: possibly 2028</div></div>
@@ -473,6 +491,7 @@ steps: { rings: 2 }
   <p>Coastlines and borders: Natural Earth; relief: NOAA ETOPO5</p>
   <p>Map of the LHC and FCC rings: © OpenStreetMap contributors; Natural Earth</p>
   <p>Students at CERN, 2026: the students' personal archive, via Vilnius University (vu.lt)</p>
+  <p>Video frame: Veritasium, “Randomness is a lie. Let me explain” (YouTube)</p>
 </div>
 
 <!--

@@ -26,13 +26,15 @@ published it on its release videos-2026-12-00-ldfk; downloaded from there on 7 D
 and published on this talk's release unchanged (LDFK's manifest has the history)."""
 
 [[videos]]
-name    = "lhcb_to_fcc2.mp4"
-profile = "remux"
-used_in = ["deck"]
-notes   = """\
-LHCb, a collision, the climb to the LHC and FCC rings: the middle of Licėjus' recorded close (LDFK's cut \
-of close2.mp4, 17,0 to 45,3 s, silent). LDFK's web copy from its release videos-2026-12-00-ldfk, \
-downloaded on 8 Dec 2026 and published here unchanged; LPPM's outlook, "Thank you" over its last frame."""
+name      = "lhcb_to_fcc3.mp4"
+profile   = "remux"
+used_in   = ["deck"]
+generated = true
+notes     = """\
+LHCb, a collision, the climb to the LHC and FCC rings: Licėjus' recorded close (close2.mp4 on the release \
+videos-2026-12-02-licejus) from 7,0 to 45,3 s, silent; 10 s more before the collision (at 11.96 s) than LDFK's \
+lhcb_to_fcc2.mp4 (17,0 s), the same end. Cut on 16 Dec 2026 for slide 15's music: ffmpeg -ss 7.0 -t 38.3 -an \
+libx264 slow crf 18 maxrate 8M, 50 fps (the owner: "for audio has to be slide 14 ... no suspence")."""
 
 [[videos]]
 name    = "labas_rytas_lhcb.mp4"
@@ -156,9 +158,16 @@ generated = true
 notes     = "the world of slide 13 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 
 [[videos]]
-name      = "15-plate.mp4"
+name      = "14-plate.mp4"
 profile   = "remux"
-used_in   = ["slide 15"]
+used_in   = ["slide 14"]
 generated = true
-notes     = "the world of slide 15 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+notes     = "the world of slide 14 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "16-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 16"]
+generated = true
+notes     = "the world of slide 16 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
 # <<< plates

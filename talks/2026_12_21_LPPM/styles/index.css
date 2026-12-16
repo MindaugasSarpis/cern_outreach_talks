@@ -107,3 +107,8 @@ html[data-stage-layer="world-floor"] .slidev-layout .stud-num, html[data-stage-l
 html[data-stage-layer="world"] .slidev-layout .after-dip, html[data-stage-layer="world-floor"] .slidev-layout .after-dip,
 html[data-stage-layer="world"] .slidev-layout .after-dip-text, html[data-stage-layer="world-floor"] .slidev-layout .after-dip-text { animation: stud-in 0.8s ease 1.5s both; }
 .slidev-layout .after-dip { position: absolute; inset: 0; pointer-events: none; }
+
+/* slide 12 (16 Dec): the Veritasium frame, the paper's first page, pushing in slowly (<SlowDrift>) right of the name */
+.vt-frame { position: absolute; left: 170px; top: 104px; z-index: 1; }
+.vt-frame .sd { width: 640px; height: 348px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 28px rgba(0, 0, 0, 0.85); }
+.vt-frame .sd img { transform-origin: 38% 28%; }   /* the push goes toward the title and the authors, so the journal's name stays in */

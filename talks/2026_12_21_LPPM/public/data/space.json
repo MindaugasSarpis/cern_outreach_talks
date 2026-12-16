@@ -154,8 +154,6 @@
         {
           "type": "lhcb-shaded",
           "name": "det",
-          "pulse": "lppm-crossing",
-          "light": 8,
           "pos": [
             0,
             0,

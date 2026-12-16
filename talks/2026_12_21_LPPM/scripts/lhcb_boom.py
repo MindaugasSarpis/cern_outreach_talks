@@ -1,57 +1,91 @@
-"""Slide 12's collision sound (the owner, 16 Dec 2026: "a collision sound (clean, low-tone boom, but
-substantial)"), synthesised here, so there is no licence to clear.
+"""Slide 15's collision sound and the suspense before it (the owner, 16 Dec 2026: "a collision sound (clean, low-tone
+boom, but substantial)"; on the first version: "boom is too short and not substantial, no suspence"), synthesised
+here, so there is no licence to clear. scripts/starfire_lhcb.py mixes both into the music; neither is served.
 
-audio/lhcb_boom.wav (not served: scripts/starfire_lhcb.py mixes it into starfire_lhcb.m4a), 48 kHz mono, 16-bit:
-  - the body: a sine falling from 92 Hz to 41 Hz (a fast exponential glide), 4 ms raised-cosine
-    attack, decaying over about 1.5 s;
-  - its harmonics for small speakers and Zoom (laptops give little below ~150 Hz): the body through
-    a tanh saturation (odd partials, 120-280 Hz), an octave partial and a knock (190 Hz falling to
-    105 Hz) that die sooner;
-  - the hit's weight: low-passed noise (1.1 kHz), 16 ms: a thud, not a crack;
-  - the room: a low rumble (noise below 90 Hz) swelling in 60 ms and dying over ~1.6 s;
-  - high-passed at 28 Hz (no subsonic), low-passed at 2.5 kHz (nothing harsh); the last 0.3 s faded;
-  - set to a true peak of PEAK_DB (ffmpeg's ebur128 checks it), so with the music's arrival under it the
-    sum stays well under full scale.
+audio/lhcb_boom.wav, 48 kHz mono, 16-bit, 6.5 s:
+  - the impact: a sine gliding from 85 Hz down to 31 Hz, 3 ms raised-cosine attack, a body that holds (decays over
+    about 0.6 s and 2 s): a low, long tone, not a click;
+  - what laptops and Zoom carry (little below ~150 Hz there): the body through a tanh saturation (its odd partials,
+    90-300 Hz), an octave partial and a knock gliding 210 → 90 Hz, both dying sooner;
+  - the hit's weight: low-passed noise (1 kHz), 25 ms: a thud, not a crack;
+  - the roll: noise below 140 Hz swelling in 0.12 s and rolling away over ~3 s, its loudness wandering slowly, like
+    far thunder;
+  - a dark room: the whole through a 4 s decaying noise tail low-passed at 500 Hz (30 % wet);
+  - high-passed at 25 Hz, low-passed at 2.5 kHz (nothing harsh); the last second faded; true peak PEAK_DB.
+audio/lhcb_riser.wav, 48 kHz mono, 16-bit, RISE s: the suspense into it, ending at its last sample (the hit's
+  silence comes after it): noise through a band-pass sweeping 70 → 700 Hz and a sine rising 30 → 62 Hz, both
+  swelling (slow at first, steep at the end), low-passed at 3 kHz.
 
-python3 -I scripts/lhcb_boom.py audio/lhcb_boom.wav
+python3 -I scripts/lhcb_boom.py audio
 """
 import subprocess, sys, numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 
 SR = 48000
-DUR = 2.2
-PEAK_DB = -3.0
+DUR = 6.5
+RISE = 3.2
+PEAK_DB = -1.0
 SEED = 21
 
 
-def main(out):
-    rng = np.random.default_rng(SEED)
-    n = int(DUR * SR)
-    t = np.arange(n) / SR
-    f = 41 + (92 - 41) * np.exp(-t / 0.075)                  # Hz
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    att = np.clip(t / 0.004, 0, 1); att = 0.5 - 0.5 * np.cos(np.pi * att)
-    env = att * (0.62 * np.exp(-t / 0.32) + 0.38 * np.exp(-t / 0.9))
-    body = np.sin(ph) * env
-    sat = np.tanh(4.0 * body) / np.tanh(4.0)                  # odd partials for small speakers
-    octave = np.sin(2 * ph + 0.4) * att * np.exp(-t / 0.16) * 0.30
-    fk = 105 + (190 - 105) * np.exp(-t / 0.05)                # the knock: what a laptop and Zoom carry
-    knock = np.sin(2 * np.pi * np.cumsum(fk) / SR) * att * np.exp(-t / 0.11) * 0.42
-    thud = sosfilt(butter(2, 1100, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-t / 0.016) * 0.8
-    rum = sosfilt(butter(4, 90, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n))
-    rum = rum / np.abs(rum).max() * (1 - np.exp(-t / 0.06)) * np.exp(-t / 0.55) * 0.35
-    x = 0.5 * body + 0.5 * sat + octave + knock + thud + rum
-    x = sosfilt(butter(4, 28, 'highpass', fs=SR, output='sos'), x)
-    x = sosfilt(butter(2, 2500, 'lowpass', fs=SR, output='sos'), x)
-    fo = int(0.3 * SR); x[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo))
-    # true peak (4x oversampled) to PEAK_DB
-    from scipy.signal import resample_poly
-    tp = np.abs(resample_poly(x, 4, 1)).max()
-    x *= 10 ** (PEAK_DB / 20) / tp
+def write(x, out, peak_db):
+    tp = np.abs(resample_poly(x, 4, 1)).max()          # true peak, 4x oversampled
+    x = x * 10 ** (peak_db / 20) / tp
     pcm = np.clip(np.round(x * 32767), -32768, 32767).astype('<i2')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s16le', out],
                    input=pcm.tobytes(), check=True)
-    print(f'{out}: {DUR} s, true peak {PEAK_DB} dBFS (sample peak {20 * np.log10(np.abs(x).max()):.2f})')
+
+
+def boom(rng):
+    n = int(DUR * SR); t = np.arange(n) / SR
+    f = 31 + (85 - 31) * np.exp(-t / 0.11)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    att = np.clip(t / 0.003, 0, 1); att = 0.5 - 0.5 * np.cos(np.pi * att)
+    env = att * (0.55 * np.exp(-t / 0.6) + 0.45 * np.exp(-t / 2.0))
+    body = np.sin(ph) * env
+    sat = np.tanh(5.0 * body) / np.tanh(5.0)
+    octave = np.sin(2 * ph + 0.4) * att * np.exp(-t / 0.35) * 0.42
+    fk = 90 + (210 - 90) * np.exp(-t / 0.07)
+    knock = np.sin(2 * np.pi * np.cumsum(fk) / SR) * att * np.exp(-t / 0.2) * 0.62
+    thud = sosfilt(butter(2, 1000, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-t / 0.025) * 0.75
+    roll = sosfilt(butter(4, 140, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n))
+    wander = 0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * t + 1.0) * np.sin(2 * np.pi * 0.37 * t)
+    roll = roll / np.abs(roll).max() * (1 - np.exp(-t / 0.12)) * np.exp(-t / 1.3) * wander * 0.55
+    dry = 0.5 * body + 0.5 * sat + octave + knock + thud + roll
+    ir_t = np.arange(int(4.0 * SR)) / SR
+    ir = sosfilt(butter(2, 500, 'lowpass', fs=SR, output='sos'), rng.standard_normal(len(ir_t))) * np.exp(-ir_t / 0.75)
+    wet = fftconvolve(dry, ir)[:n]
+    x = 0.7 * dry + 0.3 * wet / np.abs(wet).max() * np.abs(dry).max()
+    x = sosfilt(butter(4, 25, 'highpass', fs=SR, output='sos'), x)
+    x = sosfilt(butter(2, 2500, 'lowpass', fs=SR, output='sos'), x)
+    fo = int(1.0 * SR); x[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
+    return x
+
+
+def riser(rng):
+    n = int(RISE * SR); t = np.arange(n) / SR; u = t / RISE
+    amp = (np.exp(3.2 * u) - 1) / (np.exp(3.2) - 1)        # slow, then steep
+    noise = rng.standard_normal(n); out = np.zeros(n); hop = 2400
+    for a in range(0, n, hop):                               # the band-pass sweeps in 50 ms blocks, each filtered with its lead-in
+        fc = 70 * (10 ** u[a])
+        sos = butter(2, [fc * 0.7, fc * 1.4], 'bandpass', fs=SR, output='sos')
+        b0, b1 = max(0, a - hop), min(n, a + hop)
+        y = sosfilt(sos, noise[b0:b1])[a - b0:]
+        out[a:a + len(y)] = y
+    fs = 30 + 32 * u ** 1.5
+    sub = np.sin(2 * np.pi * np.cumsum(fs) / SR) * 0.6
+    x = (out / (np.abs(out).max() + 1e-9) + sub) * amp
+    x = sosfilt(butter(2, 3000, 'lowpass', fs=SR, output='sos'), x)
+    x[:int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))
+    x[-int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))   # cut, not faded: the silence before the hit
+    return x
+
+
+def main(outdir):
+    rng = np.random.default_rng(SEED)
+    write(boom(rng), f'{outdir}/lhcb_boom.wav', PEAK_DB)
+    write(riser(rng), f'{outdir}/lhcb_riser.wav', -3.0)
+    print(f'{outdir}/lhcb_boom.wav {DUR} s, {outdir}/lhcb_riser.wav {RISE} s')
 
 
 if __name__ == '__main__':
