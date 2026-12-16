@@ -21,29 +21,13 @@
       },
       "objects": [
         {
-          "type": "pentaquark-cc",
+          "type": "pentaquark-colour",
           "name": "pq",
           "pos": [
             0,
             0,
             0
-          ],
-          "spread": 2.9,
-          "radius": 1.05,
-          "heavy": 1.25,
-          "grains": 8000,
-          "gluon": 2800,
-          "loops": 4,
-          "sea": 12000,
-          "bag": 26000,
-          "size": 0.8,
-          "alpha": 0.7,
-          "gluonSize": 0.55,
-          "gluonAlpha": 0.9,
-          "spin": 0.16,
-          "tumble": 0.35,
-          "orbit": 1,
-          "crisp": true
+          ]
         }
       ],
       "gather": 3.6,
@@ -72,6 +56,79 @@
             0
           ],
           "arcsDelay": 1.3
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "pos": [
+        220,
+        0,
+        0
+      ],
+      "look": {
+        "dist": 9.6,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "hex-board",
+          "name": "team",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "arrive": 1.1
+        },
+        {
+          "type": "photo-panel",
+          "name": "students",
+          "pos": [
+            -2.07,
+            0,
+            -16
+          ],
+          "src": "figures/students_cern.jpg",
+          "origin": [
+            0.3,
+            0.65
+          ],
+          "breathe": [
+            0.012,
+            53
+          ],
+          "slide": [
+            -0.005,
+            0.0025,
+            71
+          ]
+        },
+        {
+          "type": "photo-panel",
+          "name": "students",
+          "pos": [
+            2.07,
+            0,
+            -16
+          ],
+          "src": "figures/students_alice.jpg",
+          "origin": [
+            0.75,
+            0.55
+          ],
+          "delay": 0.6,
+          "breathe": [
+            0.012,
+            59
+          ],
+          "slide": [
+            0.005,
+            -0.0025,
+            83
+          ]
         }
       ]
     },
@@ -226,42 +283,42 @@
       },
       "objects": [
         {
-          "type": "interior",
+          "type": "pentaquark-interior",
           "name": "inside",
           "kind": "molecule",
           "pos": [
-            -5.8,
+            -6.7,
             0,
-            -3.4
+            -2.4
           ]
         },
         {
-          "type": "interior",
+          "type": "pentaquark-interior",
           "name": "inside",
           "kind": "compact",
           "pos": [
             0,
             0,
-            6.7
+            4.4
           ]
         },
         {
-          "type": "interior",
+          "type": "pentaquark-interior",
           "name": "inside",
           "kind": "hadroquarkonium",
           "pos": [
-            5.8,
+            6.7,
             0,
-            -3.4
+            -2.4
           ]
         },
         {
           "type": "label",
           "text": "molecule",
           "pos": [
-            -5.8,
-            -2.9,
-            -3.4
+            -6.7,
+            -3.9,
+            -2.4
           ],
           "height": 0.85,
           "color": "#cfeaff",
@@ -273,10 +330,10 @@
           "text": "compact",
           "pos": [
             0,
-            -2.9,
-            6.7
+            -2.25,
+            4.4
           ],
-          "height": 0.85,
+          "height": 0.72,
           "color": "#cfeaff",
           "upper": false,
           "tracking": 0.06
@@ -285,9 +342,9 @@
           "type": "label",
           "text": "hadroquarkonium",
           "pos": [
-            5.8,
-            -2.9,
-            -3.4
+            6.7,
+            -3.45,
+            -2.4
           ],
           "height": 0.85,
           "color": "#cfeaff",
@@ -346,6 +403,15 @@
       },
       "objects": [
         {
+          "type": "augustas-flow",
+          "name": "aug",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "type": "pentaquark-channels",
           "name": "channels",
           "pos": [
@@ -354,9 +420,9 @@
             0
           ],
           "from": [
-            6.96,
-            3.44,
-            -0.76
+            9.17,
+            0.24,
+            -5.45
           ]
         }
       ]

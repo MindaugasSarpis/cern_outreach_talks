@@ -33,16 +33,23 @@ duration: 17min          # the slot is 15 min with questions; the owner accepts 
 sources: notes
 layout: default
 onscreen: words          # the cover: a plain title and the owner's name (the owner, 7 Dec: "some generic title with my name"); the theme's `cover` layout would add its photograph
-steps: { pq: 1, globe: 0, det: 0, lis: 0, pulse: 0, inside: 0, rings: 0, channels: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
-space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detailed pentaquark, large in the right half; the camera comes in from afar as it gathers, then drifts round it; the station's dust streams in and is shoved out every 6 s
-  sway: 4
+steps: { pq: 1, globe: 0, team: 0, students: 0, aug: 0, det: 0, lis: 0, pulse: 0, inside: 0, rings: 0, channels: 0 }   # headmatter = slide 1: the cover's pentaquark gathers
+space:   # (15 Dec, the owner: "Yes to all for fable visuals") the library's `pentaquark` 1.1.0, preset `cover`: the cloud stands first, the camera comes in through it as the five quarks light and the gluons draw them together (7.6 s), then a slow drift for five minutes; no quark leaves the frame or reaches the title. The station's dust streams in and is shoved out every 6 s
   dim: 0
   ambient: 1
   hum: false
   path:
-    - [0, { at: [-3.2, 0, 0], dist: 28, yaw: -30, pitch: 14 }]
-    - [5, { at: [-3.6, 0, 0], dist: 11.5, yaw: -12, pitch: 6 }]   # far enough that no quark leaves the frame or reaches the title as it tumbles
-    - [90, { at: [-3.6, 0, 0], dist: 10.8, yaw: 10, pitch: 3 }]
+    - [0, { at: [-9, -0.3, 0], dist: 31, yaw: -34, pitch: 13 }]
+    - [2.5, { at: [-7.1, -0.3, 0], dist: 24.65, yaw: -25.7, pitch: 10.4 }]
+    - [5, { at: [-5.16, -0.3, 0], dist: 18.15, yaw: -17.3, pitch: 7.7 }]
+    - [7.5, { at: [-4.28, -0.3, 0], dist: 15.19, yaw: -12.9, pitch: 6.4 }]
+    - [10, { at: [-4.02, -0.3, 0], dist: 14.31, yaw: -11.2, pitch: 5.9 }]
+    - [15, { at: [-3.95, -0.3, 0], dist: 14.08, yaw: -10, pitch: 5.6 }]
+    - [25, { at: [-3.95, -0.3, 0], dist: 14.05, yaw: -8.1, pitch: 5.3 }]
+    - [45, { at: [-3.95, -0.3, 0], dist: 14.02, yaw: -5.1, pitch: 4.8 }]
+    - [85, { at: [-3.95, -0.3, 0], dist: 13.97, yaw: -1, pitch: 4.1 }]
+    - [165, { at: [-3.95, -0.3, 0], dist: 13.92, yaw: 3.1, pitch: 3.3 }]
+    - [300, { at: [-3.95, -0.3, 0], dist: 13.9, yaw: 5, pitch: 3 }]
 ---
 
 <div class="cover-lppm">
@@ -52,7 +59,7 @@ space:   # (8 Dec, the owner: "Cover slide much more spectacular") Tokyo's detai
 </div>
 
 <!--
-Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains: five quarks moving inside it, gluons as curls with light running along them, the sea's pairs, a skin round it all; it gathers out of a cloud as the camera comes in, and tumbles (Tokyo's cover pentaquark, `pentaquark-cc`). The first press starts the aftermovie.
+Picture: LHCb's 2015 pentaquark (uudcc̄) in the colour-charge picture, in grains: a cloud first; five quarks condense in it and light in turn, the gluons draw them together as curls with light running along them, the sea's pairs, and the cloud's rim closes into a skin round it all, as the camera comes in; then it tumbles (Tokyo's cover pentaquark, the library's `pentaquark` 1.1.0). The first press starts the aftermovie.
 Sources: the title is the owner's (13 Dec 2026); the pentaquark: LHCb 2015, Tokyo's cover.
 
 (~0.3 min)
@@ -82,6 +89,8 @@ steps: { pq: 0 }
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
+<!-- The world rests under this slide (16 Dec, Home's finding: with it drawing under the four looping tiles the stage's frame-rate guard halved the deck's resolution for every slide after this one; setup/RestWorld.vue). The world is black here, so nothing shows. -->
+<RestWorld src="lw-grid" />
 <!-- The week beyond the sessions: four moments from the aftermovie (as LDFK's programme slide), a name under each; the rest of the social programme as names on one line. No dates, no numbers. Each tile shows its still at once and a short muted slow-motion loop of the same shot over it once that plays (<LoopTile>, setup/LoopTile.vue; stills only in print, the overview, the presenter window and without the live world). --><div class="lw-grid">
   <figure><LoopTile src="lw_president_loop.mp4" still="figures/lw_president.jpg" alt="The President's video greeting on the screens at the opening" /><figcaption>President's greeting</figcaption></figure>
   <figure><LoopTile src="lw_panel_loop.mp4" still="figures/lw_panel.jpg" alt="The opening panel on stage" /><figcaption>AI Factory panel</figcaption></figure>
@@ -165,23 +174,30 @@ Sources: lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilni
 clicks: 6
 onscreen: words          # one word per direction on clicks 4-6 (the owner, 8 Dec: "physics directions")
 transition: fade         # 7 ↔ 8 (13 Dec, the owner: "maybe we want something else like photos about these 13 students, not the hexes"): the honeycomb fades out as the students' photos fade in; the world stays black under both. Slidev takes it from the slide left going forward, from the one landed on going back
-space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # the world black behind the honeycomb
-steps: { globe: 0 }   # hidden (dim alone left its coasts faintly over the tiles); the projects slide forms it again
+space:   # the board's own station, 20 units to the globe's right: the camera pans across in 2.2 s as the globe's coasts fade, and the first year's tiles are still flying in as it arrives; a path, so the camera then stands still (the board has its own slow sway). The board is drawn over the world's finished frame, so `dim: 0` (the scrim would lie over the faces)
+  sway: 0
+  dim: 0
+  ambient: 0.35
+  path:
+    - [2.2, { at: [220, 0, 0], dist: 9.6, yaw: 0, pitch: 0 }]
+steps: { globe: 1, team: 1, students: 0 }   # the globe stays as the camera pans off it (it is out of the frame from the board's place; the first click puts it away, so it is not drawn unseen through the slide); the board's first state (2024); the photographs behind it wait for slide 8
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- LDFK's honeycomb of the group, unchanged: a click a year (2024, 2025, 2026, 2027), the tiles flying to their places, alumni dimmed in place; the 2027 step brings Gustė and two open places. First names only; no year on screen.
-     Clicks 4-6 (13 Dec, the owner: "11 should be after 7", "7 -> 8 shouldn't be a strong jump"): the group's three directions on the same board, one HexTeam, so nothing re-lays out: at each click the people of one direction come forward and the rest fade (LDFK's directions slide, was its own slide 11). -->
-<div class="team-lppm">
+<!-- The group's honeycomb, live in the world (15 Dec, the owner: "Yes to all for fable visuals"; the library's `hex-board`): the same portraits (setup/team.ts, public/team/) as solid hexagonal tiles, drawn after the stage's post-processing so a face keeps its photograph's colours. A click a year (2024, 2025, 2026, 2027): the year's people fly in from behind the board, turning, alumni grey in place; the 2027 step brings Gustė and two open places. First names only; no year on screen.
+     Clicks 4-6 (13 Dec, the owner: "11 should be after 7"): the three directions on the same board: the direction's people come forward together on the left, the rest of the board steps back to the right; who is in two directions stays forward.
+     Where the world does not run (no WebGL, print, the overview), LDFK's DOM honeycomb with the same clicks (`.dom-only`, styles/index.css). -->
+<StageSteps :set="{ team: 1, globe: 1 }" :clicks="{ 1: { team: 2, globe: 0 }, 2: { team: 3 }, 3: { team: 4 }, 4: { team: 5 }, 5: { team: 6 }, 6: { team: 7 } }" />
+<div class="dom-only"><div class="team-lppm">
   <HexTeam :year="[2024, 2025, 2026, 2027, 2027, 2027, 2027][$clicks]" :until="2027" :size="130" :focus="[null, null, null, null, ['mindaugas', 'adam', 'olegas', 'ruta', 'sarunas', 'anni', 'guste', 'dominykas', 'meda', 'neilas'], ['augustas', 'ramunas', 'margarita', 'eliza'], ['mindaugas', 'olegas', 'adam', 'dominykas']][$clicks]" />
-</div>
+</div></div>
 <div v-if="$clicks > 3" class="dir-name">{{ ['Spectroscopy', 'Detectors', 'Data'][$clicks - 4] }}</div>
 
 <!-- facts: lhcb-vilnius-joined, lhcb-vilnius-students, lhcb-vilnius-racz, lhcb-vilnius-work -->
 
 <!--
-Picture: the LHCb Vilnius group as LDFK's honeycomb (setup/team.ts: who, the year each joined, the alumni); portraits from the group's photo folder, re-cut 1 Dec 2026.
+Picture: the LHCb Vilnius group as a honeycomb of portraits standing in the world (setup/team.ts: who, the year each joined, the alumni; the library's `hex-board`, after LDFK's honeycomb); portraits from the group's photo folder, re-cut 1 Dec 2026.
 Clicks 4-6, the directions: click 4, exotic hadron spectroscopy (pentaquarks in LHCb data, the ECC method for lost neutral particles, models with the theorists in Japan); click 5, detector technologies (the SciFi's light injection system, VELO work, fibre measurements); click 6, data and software (data flow, simulation, analysis preservation and open data). Who is in which: LDFK's directions slide (the owner, 1 Dec 2026).
 Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (mostly students; 13 VU summer students at CERN in 2026), lhcb-vilnius-racz (the first VU doctoral student on LHCb), lhcb-vilnius-work (data flow, simulation, detector work, analysis).
 
@@ -190,18 +206,23 @@ Sources: lhcb-vilnius-joined (accepted 2 Sept 2024), lhcb-vilnius-students (most
 
 ---
 onscreen: words          # one number and the route (run sheet A, the owner, 10 Dec)
-transition: fade         # (13 Dec) Slidev takes a step's transition from the slide it leaves going forward, from the one it lands on going back: this fade is 8 ↔ 9, the photos out as the projects' globe forms
-space: { at: globe, dist: 10.1, yaw: 4, pitch: 2, sway: 0, dim: 1, ambient: 0 }   # as the group's honeycomb before it: the world black, the globe hidden
-steps: { globe: 0 }
+transition: fade         # (13 Dec) Slidev takes a step's transition from the slide it leaves going forward, from the one it lands on going back: this fade is 8 ↔ 9, the words out as the projects' globe forms
+space:   # the camera flies on from the board, through its tiles as they draw apart, to the two photographs standing 16 units behind it (the library's `hex-board` preset `photos`); a path, so the camera then stands still and the photographs' own slow push and drift is all that moves
+  sway: 0
+  dim: 0
+  ambient: 0.35
+  path:
+    - [3.2, { at: [220, 0.025, -16], dist: 5.915, yaw: 0, pitch: 0 }]
+steps: { globe: 0, team: 8, students: 1 }   # the board parted for the camera (its last state), the photographs shown
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- How students join: two of VU's photos of the summer students at CERN in 2026 (vu.lt, 3 Sep 2026); one number and the route in three words. The photos push in slowly over 30 s and then drift by about one per cent (<SlowDrift>, setup/SlowDrift.vue; at rest in print, the overview and the presenter window); the text stays still. -->
-<div class="stud-photos">
+<!-- How students join: two of VU's photos of the summer students at CERN in 2026 (vu.lt, 3 Sep 2026); one number and the route in three words. Live, the photographs stand in the world behind the group's board (the library's `photo-panel`, drawn with the photographs' own colours): the camera flies to them through the board, and they push in slowly over 30 s and then drift by about one per cent; the words come once the camera is there. Where the world does not run (no WebGL, print, the overview), the same two photos on the page (<SlowDrift>, setup/SlowDrift.vue; `.dom-only`). -->
+<div class="dom-only"><div class="stud-photos">
   <SlowDrift src="figures/students_cern.jpg" path="a" alt="VU students at CERN, summer 2026, in front of the Globe of Science and Innovation" />
   <SlowDrift src="figures/students_alice.jpg" path="b" alt="VU students in hard hats in the ALICE cavern, summer 2026" />
-</div>
+</div></div>
 <div class="stud-num"><b>13</b>VU students at CERN, summer 2026</div>
 <div class="stud-route">course · CERN · thesis</div>
 
@@ -222,12 +243,14 @@ space:
   dim: 0
   ambient: 0
   path:   # the library's preset `arcs` (globe 2.0.0), after a hold under the black
-    - [0.7, { at: globe, dist: 10.1, yaw: 4, pitch: 2 }]              # the pose of the slide before, held while the page goes to black (<BlackDip>)
+    - [0.25, { at: [220, 0.025, -16], dist: 5.915, yaw: 0, pitch: 0 }]   # slide 8's pose (the students' photographs), held while the page goes to black (<BlackDip>; three keys: the curve stands still)
+    - [0.5, { at: [220, 0.025, -16], dist: 5.915, yaw: 0, pitch: 0 }]
+    - [0.7, { at: [220, 0.025, -16], dist: 5.915, yaw: 0, pitch: 0 }]
     - [1.5, { at: [200, 1.85, 0], dist: 6.6, yaw: 0, pitch: 2 }]      # unseen, under the black: close on Europe, where the arcs leave Vilnius
     - [3.4, { at: [200, 1.85, 0], dist: 6.4, yaw: 0, pitch: 2 }]
     - [10.2, { at: [200, 1.25, 0], dist: 7.9, yaw: 4, pitch: 8 }]     # back and east after the long arc: Vilnius and Japan in one view
     - [60, { at: [200, 1.25, 0], dist: 7.7, yaw: 4, pitch: 8 }]
-steps: { globe: 2 }
+steps: { globe: 2, team: 0, students: 0 }   # the board and the photographs of slides 7 and 8 go (left on, they would stand in the world beside the globe)
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
@@ -250,26 +273,31 @@ Sources: CORDIS, project 101244743 (PHANTOM, HORIZON-TMA-MSCA-PF-EF, host Vilnia
 ---
 onscreen: words          # the owner, 8 Dec: "something cool schematic on AUGUSTAS erc diagram"; the layer names, the input and the output; 14 Dec: the channels' names and the legend
 clicks: 1
-space:   # the camera stands over the channels' field (the library's `pentaquark-channels`, the station at [1200, 0, 0]: hidden until the click) and sweeps slowly a few degrees to and fro (its preset `drift`)
+space:   # the camera stands over the channels' station at [1200, 0, 0] from the first frame (`pentaquark-channels`' preset `drift`: a slow sweep of a few degrees to and fro): before the click AUGUSTAS fills this view, on the click it draws back and the field comes up, and the camera does not move for it
   sway: 0
   dim: 0
   ambient: 0
-  path:
-    - [0, { at: [1199.25, 0, 1.45], dist: 13.1, yaw: 4, pitch: 54 }]
+  path:   # the first three keys hold the globe's view while the page goes to black (<BlackDip />; three, so the curve stands still: with one, it swings back before it leaves)
+    - [0.25, { at: [200, 1.25, 0], dist: 7.7, yaw: 4, pitch: 8 }]   # slide 9's last pose
+    - [0.5, { at: [200, 1.25, 0], dist: 7.7, yaw: 4, pitch: 8 }]
+    - [0.75, { at: [200, 1.25, 0], dist: 7.7, yaw: 4, pitch: 8 }]
+    - [1.6, { at: [1199.25, 0, 1.45], dist: 13.1, yaw: 4, pitch: 54 }]   # unseen, under the black
     - [45, { at: [1199.25, 0, 1.45], dist: 12.6, yaw: 13, pitch: 50 }]
     - [100, { at: [1199.25, 0, 1.45], dist: 13.0, yaw: 4, pitch: 53 }]
     - [160, { at: [1199.25, 0, 1.45], dist: 12.7, yaw: 12, pitch: 51 }]
     - [230, { at: [1199.25, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }]
-steps: { globe: 0, channels: 0 }
+steps: { globe: 2, aug: 1, channels: 0 }   # AUGUSTAS at work; the field waits for the click; the globe keeps slide 9's step, so it darkens with the black dip instead of going out at the page change (from here it is 1000 units off and is not drawn)
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The click (the owner, 14 Dec: "show like a heatmap with possible pentaquark channels in 3d where the output is"): the schematic draws back into the top right corner and, out of its output, the field of search channels comes up live and takes the frame: one tower a b-hadron decay channel, its height and colour its status, nothing else. The channels with an observed state or with evidence rise first (Λb⁰ → J/ψ p K⁻ leading), then the ones searched without a signal, then the open field: decays seen with no pentaquark search published, and channels proposed in print whose decay is not yet published. 27 channels, each with its source (the library's pentaquark-channels/input/channels.json; the facts below). -->
-<!-- Where the world does not run (no WebGL: the plate is the slide before its click; print), the field at rest as a picture (the library's golden shot of the preset `look`, which is also the labels' pose), under the schematic and the labels. Hidden over the live world (styles/index.css). -->
+<!-- AUGUSTAS live in the world (15 Dec, the owner: "Yes to all for fable visuals"; the library's `augustas-flow`, in place of the SVG schematic, whose arrival cost a 267 ms frame): three terraces in grains, the physics tools in front, the agent's loop a step up, the physicists' four gates at the back; LHCb's data streams in, the agent calls a tool, the answer rises to a gate and is released onward or routed back, every action drops an entry into the provenance log, a released result fills a predicted peak of the spectrum. The words follow their parts (<AugustasLabels>, which also carries the name and its spelt-out form, top left).
+     The click (the owner, 14 Dec: "show like a heatmap with possible pentaquark channels in 3d where the output is"): one movement, no camera move: AUGUSTAS draws back behind the field's far right corner and keeps working, and its output runs as one stream along the ground into the field of search channels, which comes up as before: one tower a b-hadron decay channel, its height and colour its status, nothing else. The channels with an observed state or with evidence rise first (Λb⁰ → J/ψ p K⁻ leading), then the ones searched without a signal, then the open field: decays seen with no pentaquark search published, and channels proposed in print whose decay is not yet published. 27 channels, each with its source (the library's pentaquark-channels/input/channels.json; the facts below). -->
+<!-- Where the world does not run (no WebGL: the plate is the slide before its click; print), the field at rest as a picture with AUGUSTAS small behind it (this deck's own still of the slide at its click, public/stills/10.jpg, at the labels' pose), under the labels. Hidden over the live world (styles/index.css). -->
+<BlackDip :down="0.5" :hold="1.1" />
 <img class="field-still" :class="{ on: $clicks > 0 }" src="/figures/channels_field.jpg" alt="" />
-<AugustasFlow :class="{ 'aug-aside': $clicks > 0 }" />
-<StageSteps :set="{ channels: 0 }" :clicks="{ 1: { channels: 1 } }" />
+<StageSteps :set="{ aug: 1, channels: 0 }" :clicks="{ 1: { aug: 2, channels: 1 } }" />
+<div class="after-dip"><AugustasLabels of="aug" :aside="$clicks > 0" :pose="{ at: [-0.75, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }" /></div>
 <PentaquarkChannelLabels of="channels" :shown="$clicks > 0" :pose="{ at: [-0.75, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }" />
 <!-- One line (the owner, 14 Dec, via Home), once the open field has come up (10 s after the click; at once in print): arithmetic on the table, fact lhcb-pentaquark-channel-pace. -->
 <div class="pace-line" :class="{ on: $clicks > 0 }">At today’s pace (9 channels in 11 years), the 18 open channels take about 23 years.</div>
@@ -277,7 +305,7 @@ steps: { globe: 0, channels: 0 }
 <!-- facts: lhcb-pentaquark-2019, lhcb-pentaquark-channels-observed, lhcb-pentaquark-channels-evidence, lhcb-pentaquark-channels-searched, lhcb-pcs4338-2022, lhcb-pcs4459-evidence-2020, lhcb-pc4337-bs-evidence-2021, lhcb-jpsippi-exotic-evidence-2016, lhcb-lambdab-lcdbar0k-2023, lhcb-lambdab-sigmacdk-2024, lhcb-jpsi-xi-next-step-2025, lhcb-upgrade2-pentaquark-channels, lhcb-b0-jpsippbar-2019, lhcb-lambdab-chic1ppi-2021, cms-lambdab-jpsixik-2024, lhcb-pentaquark-channel-pace -->
 
 <!--
-Picture: the owner's ERC Starting Grant proposal AUGUSTAS (Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches, 60 months, Vilnius University) as a moving schematic: deterministic physics tools at the bottom (datasets, calibration, the amplitude-model generator with GPU fits, anomaly statistics; no physics computed by a language model), the agent in the middle (plans, calls the tools, verifies, documents), physicists on top releasing or routing back at four gates (analysis strategy, blind results, unblinding, publication); every action into an append-only provenance log. The programme: rediscover the known Pc states blind, then at least 20 unexplored channels.
+Picture: the owner's ERC Starting Grant proposal AUGUSTAS (Autonomous Universal Generative Unbiased Spectroscopy Toolkit for Anomaly Searches, 60 months, Vilnius University) as a world of grains at work: deterministic physics tools at the bottom (datasets, calibration, the amplitude-model generator with GPU fits, anomaly statistics; no physics computed by a language model), the agent in the middle (plans, calls the tools, verifies, documents), physicists on top releasing or routing back at four gates (analysis strategy, blind results, unblinding, publication); every action into an append-only provenance log. The programme: rediscover the known Pc states blind, then at least 20 unexplored channels.
 Click: the field of b-hadron decay channels for hidden-charm pentaquarks, 27 of them in five rows by the system a state would show in (J/ψ p; ψ(2S) p, χc p, ηc p; Σc D̄ and Λc D̄; J/ψ Λ; J/ψ Ξ and ηc Ξ). Height and colour are the channel's status only. Observed: Λb⁰ → J/ψ p K⁻ (2015, 2019) and B⁻ → J/ψ Λ p̄ (2022). Evidence: Ξb⁻ → J/ψ Λ K⁻, Bs⁰ → J/ψ p p̄, Λb⁰ → J/ψ p π⁻ (the last for exotic contributions together, not one state). Searched without a signal: Λb⁰ → ηc p K⁻, Λb⁰ → ψ(2S) p π⁻, Λb⁰ → χc1 p π⁻, Λb⁰ → Λc⁺ Ds⁻ K⁺ K⁻. Ten decays are observed with no pentaquark search published (Λc⁺ D̄⁽*⁾⁰ K⁻ and Σc⁽*⁾⁺⁺ D⁽*⁾⁻ K⁻, whose papers say they prepare such searches, among them; Λb⁰ → J/ψ Λ φ is CMS's observation, Λb⁰ → J/ψ Ξ⁻ K⁺ CMS's first, and B⁰ → J/ψ p p̄ is seen with only its Bs⁰ sister analysed). Eight channels are proposed in print and their decay is not yet published. That is 18 open channels from public sources, as of 14 Dec 2026; the proposal's own list of "at least 20" is not public and is not what is drawn. The line: 9 channels with a published analysis (2 + 3 + 4) between LHCb's first pentaquark paper (July 2015) and December 2026 is about 0.79 a year; the 18 open ones (10 + 8) at that rate take about 23 years. It counts channels, not papers; counting only the 5 channels with a signal gives about 41 years.
 Sources: the owner's ERC proposal, part B1 (LDFK's AugustasDiagram, 1 Dec 2026); for the channels, each one's papers in the library's table (LHCb and CMS; the PDG's 2026 review of pentaquarks; the proposing papers), and the facts cited above.
 
@@ -291,18 +319,20 @@ space:
   dim: 0
   ambient: 0
   path:
-    - [0.6, { at: [200, 0.9, 0], dist: 9.4, yaw: 0, pitch: 8 }]   # held under the black
-    - [1.5, { at: [800, -0.2, 0], dist: 24, yaw: -10, pitch: 34 }]
-    - [7, { at: [800, -1.3, 0], dist: 21.5, yaw: 0, pitch: 28 }]   # MasterTalk's pose, a little further and lower: the nearest label stays in the frame
-    - [80, { at: [800, -1.3, 0], dist: 20.5, yaw: 8, pitch: 26 }]
-steps: { inside: 1, channels: 0 }
+    - [0.25, { at: [1199.25, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }]   # slide 10's view, held while the page goes to black (three keys: the curve stands still)
+    - [0.5, { at: [1199.25, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }]
+    - [0.75, { at: [1199.25, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }]
+    - [1.6, { at: [800, -0.2, 0.6], dist: 24, yaw: -12, pitch: 34 }]   # unseen, under the black
+    - [7, { at: [800, -1.1, 0.6], dist: 15.6, yaw: -4, pitch: 25 }]   # the library's `pentaquark-interiors` 2.0.0, preset `three`: closer than before, the three across two thirds of the frame
+    - [80, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
+steps: { inside: 1, channels: 0, aug: 0 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- The physics: what is inside LHCb's pentaquarks? Three pictures, each alive in grains (Tokyo's forms): a molecule (a charmed baryon and an anti-charmed meson circling, exchanging grains), a compact state (five quarks in one skin), hadroquarkonium (the c c̄ pair in a small skin inside the light quarks' cloud). Telling them apart is the Lithuania–Japan project Penta-Charm's question: the group's measurements against the Japanese theorists' models. -->
-<BlackDip />
-<div class="proj-name" style="left: 40px; top: 34px">Penta-Charm<small>Lithuania · Japan</small></div>
+<!-- The physics: what is inside LHCb's pentaquarks? Three pictures, each alive in grains (Tokyo's forms rebuilt in the cover's vocabulary, the library's `pentaquark-interiors` 2.0.0, so the three are told apart at a glance): a molecule (a charmed baryon and an anti-charmed meson, each in its own skin, well apart, circling, bunches of grains crossing between them), a compact state (five quarks in one tight skin, gluon curls between them), hadroquarkonium (the c c̄ pair in a small skin deep inside a wide faint cloud, the three light quarks far out in it). Telling them apart is the Lithuania–Japan project Penta-Charm's question: the group's measurements against the Japanese theorists' models. -->
+<BlackDip :down="0.5" :hold="1.1" />
+<div class="proj-name after-dip-text" style="left: 40px; top: 34px">Penta-Charm<small>Lithuania · Japan</small></div>
 
 <!-- facts: pc-molecule-deuteron-like, pc-hadrocharmonium-picture, lhcb-pentaquark-2019 -->
 
@@ -320,8 +350,10 @@ space:
   ambient: 0
   hum: false
   path:   # (8 Dec, the owner: "magnet is not visible ... reimagine") from the black to LHCb side on, centred on the magnet, the whole detector in frame
-    - [0.6, { at: [800, -1.3, 0], dist: 20.5, yaw: 8, pitch: 26 }]
-    - [1.5, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
+    - [0.25, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]   # slide 11's view (15 Dec: its new pose), held while the page goes to black (three keys: the curve stands still)
+    - [0.5, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
+    - [0.75, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
+    - [1.6, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
     - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
     - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
 clicks: 1
@@ -331,7 +363,7 @@ steps: { globe: 0, det: 1, inside: 0 }
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
 <!-- LHCb in its real geometry as Innoday drew it (the owner, 8 Dec: "the previous version was better in innoday"): each grain lit by its face against one light, so the magnet and the boxes read as solids, a 1.83 m person baked in at the muon wall's foot; the cavern's floor and the cradles. A change of place: a fade through black. -->
-<BlackDip />
+<BlackDip :down="0.5" :hold="1.1" />
 <!-- The click (merged from the SciFi slide, run sheet A, 10 Dec): the SciFi turns white and the rest fades (the detector's step 3); the camera stays side on. The one word: SciFi. -->
 <StageSteps :set="{ det: 1 }" :clicks="{ 1: { det: 3 } }" />
 <div v-if="$clicks > 0" class="world-name" style="left: 560px; top: 250px">SciFi</div>
