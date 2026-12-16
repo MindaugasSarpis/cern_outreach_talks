@@ -1531,6 +1531,8 @@ def test_record_plates_records_the_world_alone_and_copies_the_plates_in(repo, re
     assert (talkdir / "public" / "videos" / "04-plate.mp4").read_text() == "plate 04"
     assert not (talkdir / "public" / "videos" / "09-plate.mp4").exists()            # a full take replaces them all
     plates = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert plates.pop("inputs") == {"v": 1, "slides": {}}           # the fixture deck has one slide: plates 3 and 4 draw none of it
+    assert plates.pop("max") == 120
     assert plates == {"fingerprint": talk_cli.plates_fingerprint(repo, TALK), "fps": 25, "hold": 20,
                       "slides": [3, 4], "bytes": {"03-plate.mp4": 8, "04-plate.mp4": 8},
                       "settle": {"03-plate.mp4": 12.5, "04-plate.mp4": 12.5}, "capped": {"03-plate.mp4": False, "04-plate.mp4": False}}
@@ -1849,3 +1851,276 @@ def test_ready_and_deploy_refuse_in_a_lane(repo, od_worktree, env):
     hand = repo / ".claude" / "worktrees" / "opendata-s1-7"
     code, obj, _ = talk(hand, "ready", "opendata", cwd=hand, env=env)
     assert code == 2 and "lane s1-7" in obj["error"]
+
+
+# ---------------------------------------------------------------- a plate's fingerprint: what the plate draws (T3)
+
+STAGE_DECK = """---
+theme: ../../theme
+title: A stage talk
+stage:
+  space: data/space.json
+transition: fade
+space: { at: [0, 0, 0], dist: 10 }
+---
+
+# Cover
+
+<!-- the cover's notes -->
+
+---
+space: { at: [1, 0, 0], dist: 8 }
+---
+
+# Two
+
+<!-- notes two -->
+
+---
+space: { at: [2, 0, 0], dist: 8 }
+---
+
+# Three
+
+<Foo :n="3" />
+
+<!-- facts: a-fact -->
+
+<!-- notes three -->
+
+---
+space: { at: [3, 0, 0], dist: 8 }
+---
+
+# Four
+"""
+
+
+def stage_talk(wt, env):
+    """OpenData as a stage deck of four slides: a space per slide, setup/, data naming a model, a shared
+    component on slide 3 that imports a helper; committed."""
+    talkdir = wt / "talks" / TALK
+    (talkdir / "deck.md").write_text(STAGE_DECK)
+    (talkdir / "setup").mkdir(exist_ok=True)
+    (talkdir / "setup" / "main.ts").write_text("export default {}\n")
+    (talkdir / "public" / "data").mkdir(parents=True, exist_ok=True)
+    (talkdir / "public" / "data" / "space.json").write_text('{"objects": [{"type": "glb", "src": "models/a.glb"}]}\n')
+    (talkdir / "public" / "models").mkdir(exist_ok=True)
+    (talkdir / "public" / "models" / "a.glb").write_bytes(b"glb one")
+    (talkdir / "CLAUDE.md").write_text("# notes\n")
+    (wt / "components" / "foo").mkdir(parents=True, exist_ok=True)
+    (wt / "components" / "Foo.vue").write_text("<script setup>\nimport h from './foo/helper.js'\n</script>\n")
+    (wt / "components" / "foo" / "helper.js").write_text("export default 1\n")
+    (wt / "theme").mkdir(exist_ok=True)
+    (wt / "theme" / "style.css").write_text("h1 { color: white }\n")
+    sh(["git", "add", "-A"], wt, env)
+    sh(["git", "commit", "-q", "-m", "a stage deck"], wt, env)
+    return talkdir
+
+
+def inputs_now(wt):
+    return talk_cli.plate_inputs(talk_cli.FsTree(wt), TALK)
+
+
+def plates_with_inputs(wt, slides, inputs=None):
+    talkdir = plates_json(wt, slides)
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    take["inputs"] = inputs or inputs_now(wt)
+    (talkdir / "videos" / "plates.json").write_text(json.dumps(take))
+    local_plates(talkdir, *slides)
+    return talkdir
+
+
+def stale_of(wt, env):
+    code, step, err = ready_plates(wt, env)
+    assert code == 0, err
+    return step
+
+
+def test_plates_not_stale_after_a_notes_or_claude_md_edit(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("notes three", "notes three, rewritten").replace("a-fact", "another-fact"))
+    (talkdir / "CLAUDE.md").write_text("# notes, more of them\n")
+    (od_worktree / "theme" / "style.css").write_text("h1 { color: lightblue }\n")
+    (od_worktree / "components" / "Unused.vue").write_text("<template>x</template>\n")      # main's new component
+    (od_worktree / "talks" / "2026_10_00_Innoday" / "package.json").write_text('{"name": "another pin"}\n')
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["stale_slides"] == [] and step["inputs"] == "recorded"
+    assert not any("stale" in w for w in step["warnings"])
+    # the old whole-take rule would have called all of that a change
+    assert json.loads((talkdir / "videos" / "plates.json").read_text())["fingerprint"] != talk_cli.plates_fingerprint(od_worktree, TALK)
+    # what a used component imports is an input of its slide alone
+    (od_worktree / "components" / "foo" / "helper.js").write_text("export default 2\n")
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [3] and "03: slide 3 changed" in step["warnings"][0]
+
+
+def test_a_slides_space_edit_stales_that_plate_and_the_next(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("at: [2, 0, 0], dist: 8", "at: [2, 0, 0], dist: 6"))
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is True and step["stale_slides"] == [3, 4]
+    assert step["warnings"] == ["stale: 03, 04 (03: slide 3 changed; 04: slide 3's world changed) "
+                                "(pnpm talk record opendata --plates -- --slides 3-4)"]
+    # a text edit on slide 2 is slide 2's alone: the next plate arrives from slide 2's world, not its words
+    deck.write_text(deck.read_text().replace("# Two", "# Two, retitled"))
+    assert stale_of(od_worktree, env)["stale_slides"] == [2, 3, 4]
+
+
+@pytest.mark.parametrize("edit", ["pin", "data", "setup", "headmatter"])
+def test_a_stage_pin_move_or_a_world_input_stales_all(od_worktree, counted, tmp_path, edit):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    if edit == "pin":
+        pkg = talkdir / "package.json"
+        pkg.write_text(pkg.read_text().replace("#640eaa57fbe882a7f995379c25fa86b85c8a4e2d&path", "#v1.0.0-rc.8&path"))
+    elif edit == "data":
+        (talkdir / "public" / "models" / "a.glb").write_bytes(b"glb two")         # a file the space names
+    elif edit == "setup":
+        (talkdir / "setup" / "main.ts").write_text("export default { more: 1 }\n")
+    else:
+        deck = talkdir / "deck.md"
+        deck.write_text(deck.read_text().replace("transition: fade", "transition: none"))
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [1, 2, 3, 4] and "the world" in step["warnings"][0]
+
+
+def test_a_partial_take_keeps_the_others_inputs(repo, recorder, tmp_path, env):
+    talkdir = stage_talk(repo, env)
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env={**recorder, "REC_PLATES": "01 02 03 04"})
+    assert code == 0, err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert take["inputs"] == inputs_now(repo) and sorted(take["inputs"]["slides"]) == ["1", "2", "3", "4"]
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("# Two", "# Two, retitled").replace("# Four", "# Four, retitled"))
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", "--out", tmp_path / "take2",
+                          "--", "--slides", "2-2", env={**recorder, "REC_PLATES": "02"})
+    assert code == 0, err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    now = inputs_now(repo)["slides"]
+    assert take["inputs"]["slides"]["2"] == now["2"] and take["inputs"]["slides"]["4"] != now["4"]
+    assert talk_cli.stale_plates(take["inputs"], inputs_now(repo), [1, 2, 3, 4]) == {4: "slide 4 changed"}
+
+
+def test_an_old_plates_json_is_read_against_the_commit_it_was_recorded_at(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_json(od_worktree, [1, 2, 3, 4])                  # the whole-take fingerprint alone, as every talk has today
+    local_plates(talkdir, 1, 2, 3, 4)
+    sh(["git", "add", "-A"], od_worktree, env)
+    sh(["git", "commit", "-q", "-m", "plates"], od_worktree, env)
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["inputs"] == "current" and "--adopt" in step["info"][0]
+    (talkdir / "CLAUDE.md").write_text("# notes after the take\n")          # the old rule: every plate stale
+    sh(["git", "commit", "-q", "-am", "notes"], od_worktree, env)
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["inputs"].startswith("commit ") and "approximately" not in step["inputs"]
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("# Three", "# Three, retitled"))
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [3]
+    # the migration: --adopt writes the inputs as at the take; slide 3 stays stale, the rest are current
+    code, obj, err = talk(od_worktree, "record", "opendata", "--plates", "--adopt", cwd=od_worktree, env=env)
+    assert code == 0 and obj["stale_slides"] == [3] and obj["basis"].startswith("commit "), err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert sorted(take["inputs"]["slides"]) == ["1", "2", "3", "4"] and take["inputs_from"].startswith("commit ")
+    step = stale_of(od_worktree, env)
+    assert step["inputs"] == "recorded" and step["stale_slides"] == [3] and "info" not in step
+    code, obj, _ = talk(od_worktree, "record", "opendata", "--adopt", cwd=od_worktree, env=env)
+    assert code == 2 and "--adopt goes with --plates" in obj["error"]
+
+
+def test_an_old_plates_json_without_history_keeps_the_whole_take_rule(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_json(od_worktree, [1, 2])          # never committed: no commit to read it against
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", size=5)
+    (talkdir / "CLAUDE.md").write_text("# changed\n")
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is True and "stale_slides" not in step
+    assert step["warnings"] == ["stale: the talk changed since the plates were recorded (pnpm talk record opendata --plates)"]
+    code, obj, _ = talk(od_worktree, "record", "opendata", "--plates", "--adopt", cwd=od_worktree, env=env)
+    assert code == 1 and "unknown" in obj["error"]
+
+
+# ---------------------------------------------------------------- click plates, once the talk pins a stage that has them
+
+STAGE_RECORD_WITH_INDEX = "# else if (a === '--plate-only') ...; '--clicks'; else if (a === '--plate-index') ...\n"
+
+
+def pin_stage(talkdir, tag):
+    pkg = talkdir / "package.json"
+    pkg.write_text(re.sub(r"(slidev-addon-stage\": \"[^#]+#)[^&]+", rf"\g<1>{tag}", pkg.read_text()))
+
+
+@pytest.mark.parametrize("v, on", [("v1.0.0-rc.8", False), ("v1.0.0-rc.9", True), ("v1.0.0-rc.10", True), ("v1.0.0", True),
+                                    ("v0.9.4", False)])
+def test_click_plates_are_on_from_the_stage_that_has_them(repo, v, on):
+    talkdir = repo / "talks" / TALK
+    pin_stage(talkdir, v)
+    assert talk_cli.click_plates_on(talkdir) is on
+
+
+def test_record_plates_takes_click_plates_on_a_stage_that_has_them(repo, recorder, tmp_path, env):
+    talkdir = stage_talk(repo, env)
+    fake_bin(tmp_path / "stage-bin", "slidev-stage-record", STAGE_RECORD_WITH_INDEX)
+    rec = {**recorder, "REC_PLATES": "01 02 03 04 04-c1"}
+    # pinned at rc.8: one plate a slide, --clicks none, no index; the click's file the recorder left is not taken
+    pin_stage(talkdir, "v1.0.0-rc.8")
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 0, err
+    args = (tmp_path / "rec.args").read_text().split()
+    assert args[args.index("--clicks") + 1] == "none" and "--plate-index" not in args
+    assert obj["plates"] == [f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)] and obj["click_plates"] is False
+    assert "clicks" not in json.loads((talkdir / "videos" / "plates.json").read_text())
+    # pinned at rc.9: --clicks world, the index beside the deck, each slide's inputs as its fingerprint
+    pin_stage(talkdir, "v1.0.0-rc.9")
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 0, err
+    args = (tmp_path / "rec.args").read_text().split()
+    assert args[args.index("--clicks") + 1] == "world"
+    assert args[args.index("--plate-index") + 1] == str(talkdir / "public" / "plates.json")
+    fps = json.loads(args[args.index("--fingerprint") + 1])
+    assert fps == {n: talk_cli.plate_key(v) for n, v in inputs_now(repo)["slides"].items()}
+    assert obj["plates"] == ["01-plate.mp4", "02-plate.mp4", "03-plate.mp4", "04-plate.mp4", "04-c1-plate.mp4"]
+    assert (talkdir / "public" / "videos" / "04-c1-plate.mp4").read_text() == "plate 04-c1"
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert take["slides"] == [1, 2, 3, 4] and take["clicks"] == {"4": [1]} and take["index"] == "public/plates.json"
+    assert "04-c1-plate.mp4" in take["bytes"]
+    entries = tomllib.loads((talkdir / "videos" / "manifest.toml").read_text())["videos"]
+    assert [e["name"] for e in entries][-1] == "04-c1-plate.mp4" and "after its click 1" in entries[-1]["notes"]
+    assert talk_cli.take_names(take)[-1] == "04-c1-plate.mp4"
+    # a recorder without the index under such a pin is refused before anything runs
+    fake_bin(tmp_path / "stage-bin", "slidev-stage-record", STAGE_RECORD_WITH_PLATES)
+    (tmp_path / "rec.args").unlink()
+    code, obj, _ = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 2 and "--plate-index" in obj["error"] and not (tmp_path / "rec.args").exists()
+
+
+def test_ready_counts_click_plates_and_wants_the_index(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2])
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    take.update(clicks={"2": [1]}, index="public/plates.json")
+    take["bytes"]["02-c1-plate.mp4"] = 8
+    (talkdir / "videos" / "plates.json").write_text(json.dumps(take))
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", "02-c1-plate.mp4", size=5)
+    step = stale_of(od_worktree, env)
+    assert step["slides"] == 3 and step["bytes"]["02-c1-plate.mp4"] == 5
+    assert any("public/plates.json (the stage's plate index) is missing" in w for w in step["warnings"])
+    (talkdir / "public" / "plates.json").write_text('{"version": 1, "plates": []}\n')
+    assert stale_of(od_worktree, env)["warnings"] == []

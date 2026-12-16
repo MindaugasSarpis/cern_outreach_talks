@@ -114,7 +114,10 @@ TYPE_RE = re.compile(r"registerBuilder\(\s*['\"]([\w:-]+)['\"]")
 PLATE_FPS, PLATE_HOLD, PLATE_MAX = 25, 20, 120
 PLATE_MB, PLATES_MB = 40, 600
 MB = 1024 * 1024
-PLATE_RE = re.compile(r"^(\d{2,})-plate\.mp4$")
+# a slide's plate NN-plate.mp4, and (a stage from v1.0.0-rc.9 on) a click's NN-cK-plate.mp4
+PLATE_RE = re.compile(r"^(\d{2,})(?:-c(\d+))?-plate\.mp4$")
+PLATE_INDEX = "plates.json"        # the stage's plate index, public/plates.json (the recorder's --plate-index)
+CLICK_PLATES_FROM = "1.0.0-rc.9"   # the first stage that plays click plates and reads the index
 PLATES_BEGIN = "# >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost"
 PLATES_END = "# <<< plates"
 PLATES_BLOCK_RE = re.compile(r"\n*^# >>> plates.*?^# <<< plates[^\n]*\n?", re.S | re.M)
@@ -900,12 +903,7 @@ def take_fingerprint(root: Path, talk: str) -> str:
     after a merge or a pull, where every mtime is new and no byte is. Left out: public/videos* (the
     clips, published on their own, and the plates themselves) and what the takes write (plates.json,
     pptx.json, the manifest). The stills stay in: a plate drifts over its own."""
-    own = {Path("talks", talk, "videos", n) for n in ("plates.json", "pptx.json", "manifest.toml")}
-    public = ("talks", talk, "public")
-
-    def skip(rel: Path) -> bool:
-        return (rel in own or bool(PLATE_RE.match(rel.name))
-                or (rel.parts[:3] == public and len(rel.parts) > 4 and rel.parts[3].startswith("videos")))
+    skip = take_skip(talk)
     h = hashlib.sha1()
     for rel, p in talk_files(root, talk, skip):
         try:
@@ -918,7 +916,368 @@ def take_fingerprint(root: Path, talk: str) -> str:
     return h.hexdigest()
 
 
-plates_fingerprint = take_fingerprint      # the plates' name for it (record --plates, ready's plates step)
+plates_fingerprint = take_fingerprint      # the whole-take rule of plates.json before per-plate inputs
+
+
+def take_skip(talk: str):
+    """What a take's fingerprint leaves out: what the takes write (plates.json, pptx.json, the manifest,
+    the stage's index public/plates.json), the plates, and public/videos*."""
+    own = {Path("talks", talk, "videos", n) for n in ("plates.json", "pptx.json", "manifest.toml")}
+    own.add(Path("talks", talk, "public", PLATE_INDEX))
+    public = ("talks", talk, "public")
+
+    def skip(rel: Path) -> bool:
+        return (rel in own or bool(PLATE_RE.match(rel.name))
+                or (rel.parts[:3] == public and len(rel.parts) > 4 and rel.parts[3].startswith("videos")))
+    return skip
+
+
+# ---------------------------------------------------------------- what a plate draws (its inputs)
+#
+# A plate is the world alone: the recorder hides the slide's DOM (.slidev-layout and the rest of
+# lib/record-page.mjs's PLATE_HIDDEN), so the notes, the theme, styles/, CLAUDE.md, another talk's
+# pins, and shared components a slide does not use cannot change it. Each plate's inputs, as three
+# hashes, are kept per slide in videos/plates.json ("inputs"):
+#   deck  what every plate's world is made of: the headmatter's world keys (stage:, videos:, the
+#         aspect, the addons, the default transition), setup/**, public/data/** and the files the data
+#         names, vite.config.*, the talk's package.json dependencies and its own importer in
+#         pnpm-lock.yaml (the pins as resolved; no other talk's entries)
+#   own   the slide: its frontmatter (less the deck's metadata on slide 1), its content with every
+#         HTML comment (notes, facts ids) taken out, and the shared components it names, with the
+#         files they import
+#   prev  the slide before: its world keys (space, steps, clicks, transition, stage) and its component
+#         tags with their attributes (a plate arrives from the slide before at its last click, its
+#         clip run out, under the transition the slide before names)
+
+HEAD_WORLD = ("stage", "videos", "aspectRatio", "canvasWidth", "addons", "transition", "colorSchema")
+HEAD_META = {"title", "titleTemplate", "info", "lang", "htmlAttrs", "duration", "sources", "onscreen", "author",
+             "keywords", "exportFilename", "download", "fonts", "theme", "routerMode", "drawings", "record",
+             "presenter", "favicon", "seoMeta", "mdc", "highlighter", "lineNumbers", "monaco", "remoteAssets",
+             "selectable", "contextMenu", "wakeLock", "browserExporter", "export", "info"}
+SLIDE_WORLD = ("space", "steps", "clicks", "transition", "stage")
+COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+COMPONENT_TAG_RE = re.compile(r"<([A-Z][A-Za-z0-9]*|[a-z][a-z0-9]*(?:-[a-z0-9]+)+)\b([^>]*)>")
+IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}/[^'"]+)['"]""")
+CODE_SUFFIXES = (".vue", ".js", ".mjs", ".ts", ".json", ".glsl", ".frag", ".vert")
+
+
+class FsTree:
+    """The checkout's files by path relative to its root (posix strings)."""
+
+    def __init__(self, root: Path):
+        self.root = root
+
+    def read(self, rel: str) -> bytes | None:
+        try:
+            p = self.root / rel
+            return None if p.is_symlink() and p.is_dir() else p.read_bytes()
+        except OSError:
+            return None
+
+    def files(self, rel: str) -> list[str]:
+        base = self.root / rel
+        out = []
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+            for f in sorted(filenames):
+                out.append((Path(dirpath) / f).relative_to(self.root).as_posix())
+        return out
+
+
+class GitTree:
+    """The same at a commit (git ls-tree, git cat-file): the take a plates.json was committed with."""
+
+    def __init__(self, root: Path, rev: str):
+        self.root, self.rev = root, rev
+        out = git(["ls-tree", "-r", "-z", rev], root).stdout or ""
+        self.blobs: dict[str, str] = {}
+        for entry in out.split("\0"):
+            if "\t" in entry:
+                meta, path = entry.split("\t", 1)
+                mode, kind, _sha = meta.split()
+                if kind == "blob" and mode != "120000":          # a symlink (a talk's components/) is not followed
+                    self.blobs[path] = _sha
+
+    def read(self, rel: str) -> bytes | None:
+        if rel not in self.blobs:
+            return None
+        r = subprocess.run(["git", "cat-file", "blob", self.blobs[rel]], cwd=self.root, capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+
+    def files(self, rel: str) -> list[str]:
+        """Under rel, in os.walk's order (a directory's files, then its subdirectories), SKIP_DIRS left out."""
+        pre = rel.rstrip("/") + "/"
+        tree: dict = {}
+        for p in self.blobs:
+            if p.startswith(pre):
+                parts = p[len(pre):].split("/")
+                if any(x in SKIP_DIRS for x in parts[:-1]):
+                    continue
+                node = tree
+                for x in parts[:-1]:
+                    node = node.setdefault(x, {})
+                node.setdefault("\0files", []).append(parts[-1])
+
+        def walk(node, prefix):
+            for f in sorted(node.get("\0files", [])):
+                yield prefix + f
+            for d in sorted(k for k in node if k != "\0files"):
+                yield from walk(node[d], prefix + d + "/")
+        return list(walk(tree, pre))
+
+
+def tree_take_fingerprint(tree, talk: str) -> str:
+    """take_fingerprint, read from a tree (a commit): the old whole-take rule, to find the commit a
+    plates.json of before the per-plate inputs was recorded at."""
+    skip = take_skip(talk)
+    h = hashlib.sha1()
+    rels = [r for base in (f"talks/{talk}", "theme", "components") for r in tree.files(base)] + ["pnpm-lock.yaml", "package.json"]
+    for rel in rels:
+        if skip(Path(rel)):
+            continue
+        data = tree.read(rel)
+        if data is None:
+            continue
+        h.update(f"{rel}\0{len(data)}\0{hashlib.sha1(data).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
+def canon(v) -> str:
+    return json.dumps(v, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def lock_importer(text: str, importer: str) -> str:
+    """The importer block of one workspace package in pnpm-lock.yaml (its specifiers and resolved
+    versions), as text: the talk's own lock entries, no other talk's."""
+    out, inside, in_importers = [], False, False
+    for line in text.splitlines():
+        if line and not line[0].isspace():
+            in_importers = line.rstrip() == "importers:"
+            inside = False
+            continue
+        if not in_importers:
+            continue
+        if line.startswith("  ") and not line.startswith("   ") and line.strip():
+            inside = line.strip().rstrip(":").strip("'\"") == importer
+            continue
+        if inside:
+            out.append(line.rstrip())
+    return "\n".join(l for l in out if l.strip())
+
+
+def json_strings(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from json_strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from json_strings(x)
+
+
+def component_files(tree, talk: str):
+    """{component name: [files]} of the shared components/ (and a talk's own components/ when it is a
+    directory, not the symlink), and the tree's code files there, for imports."""
+    files = tree.files("components") + tree.files(f"talks/{talk}/components")
+    by_name: dict[str, list[str]] = {}
+    for f in files:
+        if f.endswith(".vue"):
+            by_name.setdefault(Path(f).stem, []).append(f)
+    return by_name, set(files)
+
+
+def with_imports(tree, start: list[str], known: set[str]) -> list[str]:
+    """The files, and the relative imports they make (transitively) that the tree has."""
+    seen, todo = [], list(start)
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.append(f)
+        data = tree.read(f)
+        if data is None or not f.endswith(CODE_SUFFIXES):
+            continue
+        for m in IMPORT_RE.finditer(data.decode("utf-8", "replace")):
+            target = os.path.normpath(str(Path(f).parent / m.group(1))).replace(os.sep, "/")
+            for cand in (target, *(target + s for s in CODE_SUFFIXES), target + "/index.js", target + "/index.ts"):
+                if cand in known:
+                    todo.append(cand)
+                    break
+    return seen
+
+
+def pascal(tag: str) -> str:
+    return "".join(x[:1].upper() + x[1:] for x in tag.split("-")) if "-" in tag else tag
+
+
+def world_of(slide) -> str:
+    """What of a slide the next slide's plate arrives from: its world keys and its component tags."""
+    if slide is None:
+        return ""
+    fm = {k: slide.frontmatter[k] for k in SLIDE_WORLD if k in slide.frontmatter}
+    body = COMMENT_RE.sub("", slide.body)
+    tags = [(pascal(m.group(1)), " ".join(m.group(2).split())) for m in COMPONENT_TAG_RE.finditer(body)]
+    return canon({"fm": fm, "tags": tags})
+
+
+def slide_text(slide) -> str:
+    """The slide's content without notes or comments, whitespace evened out."""
+    body = COMMENT_RE.sub("", slide.content)
+    return "\n".join(l.rstrip() for l in body.splitlines() if l.strip())
+
+
+def sha(*parts: str) -> str:
+    h = hashlib.sha1()
+    for p in parts:
+        h.update(p.encode("utf-8", "replace") + b"\0")
+    return h.hexdigest()
+
+
+def plate_inputs(tree, talk: str) -> dict:
+    """{"v": 1, "slides": {"N": {"deck", "own", "prev"}}} for every slide of the deck, by Slidev's
+    number (hidden slides left out): what each plate draws (see above)."""
+    import talk_deck
+    t = f"talks/{talk}"
+    text = (tree.read(f"{t}/deck.md") or b"").decode("utf-8", "replace")
+    deck = talk_deck.parse_deck_text(text, Path(t) / "deck.md")
+    head = deck.headmatter or {}
+    h = hashlib.sha1()
+    h.update(canon({k: head.get(k) for k in HEAD_WORLD if k in head}).encode())
+    data_files = tree.files(f"{t}/public/data")
+    named = []
+    for f in data_files:
+        if f.endswith(".json"):
+            try:
+                named += [x.lstrip("/") for x in json_strings(json.loads(tree.read(f) or b"null"))]
+            except ValueError:
+                pass
+    refs = sorted({f"{t}/public/{x}" for x in named if "." in x and tree.read(f"{t}/public/{x}") is not None} - set(data_files))
+    vite = [f for f in tree.files(t) if f.count("/") == 2 and Path(f).name.startswith("vite.config.")]
+    for f in tree.files(f"{t}/setup") + data_files + refs + vite:
+        data = tree.read(f)
+        if data is not None:
+            h.update(f"{f}\0{hashlib.sha1(data).hexdigest()}\n".encode())
+    pkg = {}
+    try:
+        pkg = json.loads(tree.read(f"{t}/package.json") or b"{}")
+    except ValueError:
+        pass
+    h.update(canon({k: pkg.get(k) for k in ("dependencies", "devDependencies", "optionalDependencies")}).encode())
+    h.update(lock_importer((tree.read("pnpm-lock.yaml") or b"").decode("utf-8", "replace"), t).encode())
+    deck_hash = h.hexdigest()
+    by_name, known = component_files(tree, talk)
+    slides, prev = {}, None
+    for s in deck.visible:
+        fm = {k: v for k, v in s.frontmatter.items() if k not in HEAD_META and not (s.index == 0 and k in HEAD_WORLD)}
+        used = sorted({pascal(m.group(1)) for m in COMPONENT_TAG_RE.finditer(COMMENT_RE.sub("", s.body))})
+        comp = with_imports(tree, [f for n in used for f in sorted(by_name.get(n, []))], known)
+        ch = hashlib.sha1()
+        for f in comp:
+            ch.update(f"{f}\0{hashlib.sha1(tree.read(f) or b'').hexdigest()}\n".encode())
+        slides[str(s.number)] = {"deck": deck_hash, "own": sha(canon(fm), slide_text(s), ch.hexdigest()),
+                                 "prev": sha(world_of(prev))}
+        prev = s
+    return {"v": 1, "slides": slides}
+
+
+def plate_key(inputs: dict) -> str:
+    """One string for a plate's three hashes (the stage index's fingerprint of the plate)."""
+    return sha(inputs.get("deck", ""), inputs.get("own", ""), inputs.get("prev", ""))[:16]
+
+
+def take_commits(root: Path, talk: str) -> list[str]:
+    """The commits a plates.json of the old rule may have been recorded at: the last that wrote it,
+    and its parent."""
+    last = git_out(["log", "-1", "--format=%H", "--", f"talks/{talk}/videos/plates.json"], root)
+    if not last:
+        return []
+    parent = git_out(["rev-parse", "--verify", "--quiet", f"{last}^"], root)
+    return [last] + ([parent] if parent else [])
+
+
+def take_inputs(root: Path, talk: str, take: dict) -> tuple[dict | None, str | None]:
+    """The inputs a take was recorded with, and how they are known: "recorded" (plates.json has them),
+    "current" (an old plates.json whose whole-take fingerprint still matches the checkout), "commit
+    <sha>" (one whose fingerprint matches the tree of the commit that wrote it, or its parent),
+    "commit <sha>, approximately" (none matches: the commit that wrote it). (None, None) without a
+    fingerprint or a git history: the whole-take rule applies."""
+    rec = take.get("inputs")
+    if isinstance(rec, dict) and isinstance(rec.get("slides"), dict):
+        return rec, "recorded"
+    fp = take.get("fingerprint")
+    if not isinstance(fp, str):
+        return None, None
+    if fp == take_fingerprint(root, talk):
+        return plate_inputs(FsTree(root), talk), "current"
+    commits = take_commits(root, talk)
+    for c in commits:
+        tree = GitTree(root, c)
+        if tree_take_fingerprint(tree, talk) == fp:
+            return plate_inputs(tree, talk), f"commit {c[:12]}"
+    if commits:
+        return plate_inputs(GitTree(root, commits[0]), talk), f"commit {commits[0][:12]}, approximately"
+    return None, None
+
+
+def stale_plates(was: dict, now: dict, slides: list[int]) -> dict[int, str]:
+    """{slide: why} for the plates whose inputs differ."""
+    out = {}
+    for n in slides:
+        a, b = (was.get("slides") or {}).get(str(n)), (now.get("slides") or {}).get(str(n))
+        if a == b:
+            continue
+        if not a:
+            out[n] = "no inputs recorded"
+        elif not b:
+            out[n] = "the slide is gone"
+        else:
+            why = [w for k, w in (("deck", "the world"), ("own", f"slide {n}"), ("prev", f"slide {n - 1}'s world")) if a.get(k) != b.get(k)]
+            if why:
+                out[n] = " and ".join(why) + " changed"
+    return out
+
+
+def ranges(ns: list[int]) -> str:
+    """[7, 8, 10] → "7-8,10"."""
+    out, ns = [], sorted(set(ns))
+    i = 0
+    while i < len(ns):
+        j = i
+        while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1:
+            j += 1
+        out.append(f"{ns[i]}-{ns[j]}" if j > i else str(ns[i]))
+        i = j + 1
+    return ",".join(out)
+
+
+def version_key(v: str) -> tuple:
+    """Semver precedence: 1.0.0-rc.9 < 1.0.0-rc.10 < 1.0.0."""
+    v = v.lstrip("v").split("+", 1)[0]
+    main, _, pre = v.partition("-")
+    nums = tuple(int(x) if x.isdigit() else 0 for x in main.split(".")[:3])
+    if not pre:
+        return (nums, 1, ())
+    return (nums, 0, tuple((0, int(x), "") if x.isdigit() else (1, 0, x) for x in pre.split(".")))
+
+
+def stage_version(d: Path) -> str | None:
+    """The stage the talk pins: the tag in its slidev-addon-stage spec, else the installed package's version."""
+    deps = {**read_json(d / "package.json").get("dependencies", {}), **read_json(d / "package.json").get("devDependencies", {})}
+    spec = deps.get("slidev-addon-stage") or ""
+    ref = spec.split("#", 1)[1].split("&", 1)[0] if "#" in spec else ""
+    if TAG_RE.match(ref):
+        return ref.lstrip("v")
+    return read_json(d / "node_modules" / "slidev-addon-stage" / "package.json").get("version")
+
+
+def click_plates_on(d: Path) -> bool:
+    """The talk pins a stage that plays click plates and reads the plate index (CLICK_PLATES_FROM)."""
+    v = stage_version(d)
+    try:
+        return bool(v) and version_key(v) >= version_key(CLICK_PLATES_FROM)
+    except ValueError:
+        return False
 
 
 def build_dir(talk: str) -> Path:
@@ -2130,17 +2489,34 @@ def cmd_delegate(repo: Repo, a, extra) -> tuple[int, dict | None]:
     return code, None
 
 
-def plate_name(no: int) -> str:
-    return f"{int(no):02d}-plate.mp4"
+def plate_name(no: int, click: int = 0) -> str:
+    return f"{int(no):02d}{f'-c{int(click)}' if click else ''}-plate.mp4"
 
 
 def plate_no(name: str) -> int:
     return int(PLATE_RE.match(name).group(1))
 
 
-def plates_in(d: Path) -> list[str]:
-    """The NN-plate.mp4 in a directory, by slide number (lexical order would put 100 before 11)."""
-    return sorted((p.name for p in d.glob("*-plate.mp4") if PLATE_RE.match(p.name)), key=plate_no)
+def plate_click(name: str) -> int:
+    return int(PLATE_RE.match(name).group(2) or 0)
+
+
+def plates_in(d: Path, clicks: bool = False) -> list[str]:
+    """The NN-plate.mp4 in a directory (and the NN-cK-plate.mp4 with clicks), by slide and click
+    number (lexical order would put 100 before 11)."""
+    return sorted((p.name for p in d.glob("*-plate.mp4") if PLATE_RE.match(p.name) and (clicks or not plate_click(p.name))),
+                  key=lambda n: (plate_no(n), plate_click(n)))
+
+
+def take_names(take: dict) -> list[str]:
+    """The plates a take lists: a slide's own (`slides`), then its clicks' (`clicks`: {"10": [1]})."""
+    slides = take.get("slides") if isinstance(take.get("slides"), list) else []
+    clicks = take.get("clicks") if isinstance(take.get("clicks"), dict) else {}
+    names = [plate_name(n) for n in slides if isinstance(n, int)]
+    for n in slides:
+        if isinstance(n, int):
+            names += [plate_name(n, k) for k in clicks.get(str(n), []) if isinstance(k, int) and k > 0]
+    return sorted(names, key=lambda x: (plate_no(x), plate_click(x)))
 
 
 def capped_warning(talk: str, name: str) -> str:
@@ -2161,9 +2537,10 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
         return step("plates", None, d, skip="no plates")
     OUT.say("-- plates (each on the release or local, the take current, within budget)")
     take = read_json(pj)
-    slides = take.get("slides") if isinstance(take.get("slides"), list) else []
-    names = [plate_name(n) for n in slides if isinstance(n, int)]
+    slides = [n for n in take.get("slides") or [] if isinstance(n, int)] if isinstance(take.get("slides"), list) else []
+    names = take_names(take)
     warnings: list[str] = []
+    info: list[str] = []
     if not names:       # a merge's conflict markers, a hand edit: a warning like the rest, the file state named
         warnings.append("videos/plates.json is unreadable or lists no slides (a merge conflict, a hand edit?): "
                         f"restore it from the last take, or pnpm talk record {wt_slug(talk)} --plates")
@@ -2186,9 +2563,28 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
                 warnings.append(f"{n}: local only, not on release {tag} (pnpm videos:publish --only {n})")
             elif n in missing and n not in assets:
                 warnings.append(f"{n}: not local, not on release {tag} (pnpm talk record {wt_slug(talk)} --plates, then publish)")
-    stale = bool(names) and take.get("fingerprint") != plates_fingerprint(repo.here, talk)
-    if stale:
-        warnings.append(f"stale: the talk changed since the plates were recorded (pnpm talk record {wt_slug(talk)} --plates)")
+    # stale: per plate, by what it draws (plate_inputs); a plates.json of before the inputs is read
+    # against the commit it was recorded at, else by the whole-take rule
+    slug = wt_slug(talk)
+    inputs, basis = take_inputs(repo.here, talk, take) if names else (None, None)
+    why: dict[int, str] = {}
+    if inputs is None:
+        stale = bool(names) and take.get("fingerprint") != plates_fingerprint(repo.here, talk)
+        if stale:
+            warnings.append(f"stale: the talk changed since the plates were recorded (pnpm talk record {slug} --plates)")
+    else:
+        why = stale_plates(inputs, plate_inputs(FsTree(repo.here), talk), slides)
+        stale = bool(why)
+        if stale:
+            warnings.append(f"stale: {', '.join(f'{n:02d}' for n in sorted(why))} ("
+                            + "; ".join(f"{n:02d}: {w}" for n, w in sorted(why.items()))
+                            + f") (pnpm talk record {slug} --plates -- --slides {ranges(list(why))})")
+        if basis != "recorded":
+            info.append(f"videos/plates.json has the whole-take fingerprint of before the per-plate inputs; read per plate "
+                        f"against {basis}. pnpm talk record {slug} --plates --adopt writes them in (then commit it)")
+    if take.get("index") and not (d / "public" / PLATE_INDEX).is_file():
+        warnings.append(f"public/{PLATE_INDEX} (the stage's plate index) is missing: the stage asks for no click plate "
+                        f"(restore it from the last take, or pnpm talk record {slug} --plates)")
     capped = take.get("capped") if isinstance(take.get("capped"), dict) else {}
     cut = [n for n in names if capped.get(n) is True]       # a take before the settle report says nothing: no warning
     warnings += [capped_warning(talk, n) for n in cut]
@@ -2200,9 +2596,15 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
         warnings.append(f"{total / MB:.1f} MB of plates, over the {PLATES_MB} MB a deck may take")
     for w in warnings:
         OUT.say(f"   warning: {w}")
+    for i in info:
+        OUT.say(f"   info: {i}")
     ok = not (strict and warnings)
     res = {"name": "plates", "ok": ok, "slides": len(names), "local": len(local), "released": len(released),
            "stale": stale, "capped": cut, "bytes": sizes, "warnings": warnings}
+    if inputs is not None:
+        res.update(stale_slides=sorted(why), inputs=basis)
+    if info:
+        res["info"] = info
     if unpublished:
         res["publish"] = f"pnpm videos:publish --only {' '.join(unpublished)}"
         OUT.say(f"   to put the local plates on the release, in talks/{talk}: {res['publish']}")
@@ -2354,10 +2756,11 @@ def plates_block(names: list[str], fps, hold) -> str:
     """The manifest's [[videos]] entries for the plates, between markers write_plates_block replaces."""
     lines = [PLATES_BEGIN]
     for n in names:
-        no = plate_no(n)
+        no, k = plate_no(n), plate_click(n)
+        what = f"slide {no}" + (f" after its click {k}" if k else "")
         lines += ["", "[[videos]]", f'name      = "{n}"', 'profile   = "remux"', f'used_in   = ["slide {no}"]',
                   "generated = true",
-                  f'notes     = "the world of slide {no} alone, recorded by slidev-stage-record at 1080p{fps} with a '
+                  f'notes     = "the world of {what} alone, recorded by slidev-stage-record at 1080p{fps} with a '
                   f'{hold} s hold: the stage plays it where WebGL is missing"']
     return "\n".join(lines + [PLATES_END, ""])
 
@@ -2415,31 +2818,85 @@ def plate_report(out: Path, names: list[str]) -> dict[str, tuple[int | float | N
     return report
 
 
+def adopt_inputs(repo: Repo, talk: str) -> tuple[int, dict]:
+    """record --plates --adopt: write the per-plate inputs into a plates.json of before them, as they
+    were when the take was recorded (take_inputs), without recording. The plates whose inputs have
+    changed since stay stale; the rest are current under the new rule."""
+    d = repo.here / "talks" / talk
+    pj = d / "videos" / "plates.json"
+    take = read_json(pj)
+    data: dict = {"talk": talk, "adopt": True}
+    if not take_names(take):
+        data["error"] = f"talks/{talk}/videos/plates.json lists no plates: nothing to adopt (pnpm talk record {wt_slug(talk)} --plates)"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    inputs, basis = take_inputs(repo.here, talk, take)
+    data["basis"] = basis
+    if basis == "recorded":
+        OUT.say("videos/plates.json has its per-plate inputs already")
+        return 0, data
+    if inputs is None:
+        data["error"] = ("the take's whole-take fingerprint matches neither this checkout nor a commit that wrote "
+                         f"plates.json: what its plates were drawn from is unknown. Record them: pnpm talk record {wt_slug(talk)} --plates")
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    slides = [n for n in take["slides"] if isinstance(n, int)]
+    take["inputs"] = {"v": 1, "slides": {str(n): inputs["slides"][str(n)] for n in slides if str(n) in inputs["slides"]}}
+    take["inputs_from"] = basis
+    pj.write_text(json.dumps(take, indent=2) + "\n", encoding="utf-8")
+    why = stale_plates(take["inputs"], plate_inputs(FsTree(repo.here), talk), slides)
+    data.update(stale_slides=sorted(why), written=str(pj))
+    OUT.say(f"videos/plates.json: the per-plate inputs of {len(take['inputs']['slides'])} plate(s), as at {basis}; commit it"
+            + (f". Stale since: {ranges(list(why))} (pnpm talk record {wt_slug(talk)} --plates -- --slides {ranges(list(why))})"
+               if why else "; every plate current"))
+    return 0, data
+
+
 def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     """record --plates: the world alone for every non-clip slide (the recorder's --plate-only, at
     1080p25 with a 20 s hold and 120 s at most, unless the args after -- say otherwise: a deck's close
     can take 50 s to settle, and the recorder's own --max 40 cut it off mid-flight) into
     $TALK_TMP/talk-<slug>/plates, copied to public/videos/NN-plate.mp4 (gitignored; local first in dev
     and the venue build, else the talk's videos release). videos/plates.json records the take for ready
-    (per plate its bytes, when it settled and whether --max cut it off, from the recorder's index.json;
-    a plate cut off is warned here and in ready's plates step); the manifest's plates block
-    carries the files through videos:publish, pull, venue and preflight. A take without --slides
-    replaces the last one, plates of slides that are gone included; a take with --slides adds its
-    plates to those in public/videos/, which both files then list in full (the recorder's out dir
-    holds this take alone, and $TALK_TMP does not survive a reboot)."""
+    (per plate its bytes, when it settled and whether --max cut it off, from the recorder's index.json,
+    and what it draws, plate_inputs; a plate cut off is warned here and in ready's plates step); the
+    manifest's plates block carries the files through videos:publish, pull, venue and preflight. A take
+    without --slides replaces the last one, plates of slides that are gone included; a take with
+    --slides adds its plates to those in public/videos/, which both files then list in full (the
+    recorder's out dir holds this take alone, and $TALK_TMP does not survive a reboot), and marks only
+    its own slides' inputs current.
+
+    A talk that pins a stage from CLICK_PLATES_FROM on (click_plates_on) also gets a plate for each
+    click on which the world changes (--clicks world, NN-cK-plate.mp4) and the stage's plate index,
+    public/plates.json (the recorder's --plate-index, with each slide's inputs as --fingerprint);
+    plates.json then lists the clicks' plates (`clicks`). An older pin keeps one plate per slide."""
+    if getattr(a, "adopt", False):
+        return adopt_inputs(repo, talk)
     d = repo.here / "talks" / talk
     b = stage_bin("record", d)
     if b and not supports(b, "--plate-only"):
         raise UsageError(f"this slidev-stage-record has no --plate-only ({b}): pin the talk to the release that carries "
                          f"the live fallback (pnpm talk pin {wt_slug(talk)} <tag>), or SLIDEV_STAGE_BIN")
+    clicks = click_plates_on(d)
+    if clicks and b and not supports(b, "--plate-index"):
+        raise UsageError(f"talks/{talk} pins stage {stage_version(d)}, which plays click plates from public/{PLATE_INDEX}, "
+                         f"and this slidev-stage-record has no --plate-index ({b}): install the talk (pnpm install), "
+                         "or point SLIDEV_STAGE_BIN at that release's packages/stage/bin")
     videos_cli_knows_generated(tool_env())
     out = (invocation_dir() / a.out).resolve() if a.out else build_dir(talk) / "plates"
     given = {x.split("=")[0] for x in extra}
     args = [] if "--plate-only" in given else ["--plate-only"]
-    # --clicks none: the stage plays NN-plate.mp4 alone, never the recorder's NN-cK-plate.mp4 of a click
-    for flag, default in (("--fps", PLATE_FPS), ("--hold", PLATE_HOLD), ("--max", PLATE_MAX), ("--clicks", "none")):
+    now = plate_inputs(FsTree(repo.here), talk)
+    # --clicks none before the click plates: such a stage plays NN-plate.mp4 alone, never a click's
+    for flag, default in (("--fps", PLATE_FPS), ("--hold", PLATE_HOLD), ("--max", PLATE_MAX),
+                          ("--clicks", "world" if clicks else "none")):
         if flag not in given:
             args += [flag, str(default)]
+    if clicks:
+        if "--plate-index" not in given:
+            args += ["--plate-index", d / "public" / PLATE_INDEX]
+        if "--fingerprint" not in given:
+            args += ["--fingerprint", json.dumps({n: plate_key(v) for n, v in now["slides"].items()}, separators=(",", ":"))]
     full = "--slides" not in given
     if full and out.is_dir():
         for p in out.glob("*-plate.mp4"):
@@ -2447,9 +2904,10 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     LOG.begin(repo.here, wt_slug(talk), "record")
     code, data = run_stage_bin(repo, "record", talk, [out, *args, *extra], no_build=a.no_build, rebuild=a.rebuild)
     data["out"] = str(out)
+    data["click_plates"] = clicks
     if code:
         return code, data
-    taken = plates_in(out)
+    taken = plates_in(out, clicks=clicks)
     if not taken:
         data["error"] = f"the recorder wrote no NN-plate.mp4 into {out}"
         OUT.say(f"error: {data['error']}")
@@ -2459,10 +2917,10 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     for n in taken:
         shutil.copy2(out / n, dest / n)
     if full:
-        for n in plates_in(dest):
+        for n in plates_in(dest, clicks=clicks):
             if n not in taken:
                 (dest / n).unlink()
-    names = plates_in(dest)         # what the talk has now: this take, and the earlier plates a partial take keeps
+    names = plates_in(dest, clicks=clicks)    # what the talk has now: this take, and the earlier plates a partial take keeps
     fps, hold = number(flag_value(extra, "--fps"), PLATE_FPS), number(flag_value(extra, "--hold"), PLATE_HOLD)
     report = plate_report(out, taken)                                   # this take's settle, per plate
     last = read_json(d / "videos" / "plates.json")                     # a partial take keeps the earlier plates' entries
@@ -2470,9 +2928,27 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     last_capped = last.get("capped") if isinstance(last, dict) and isinstance(last.get("capped"), dict) else {}
     settle = {n: report[n][0] if n in taken else last_settle.get(n) for n in names}
     capped = {n: report[n][1] if n in taken else last_capped.get(n) is True for n in names}
-    take = {"fingerprint": plates_fingerprint(repo.here, talk), "fps": fps, "hold": hold,
-            "slides": [plate_no(n) for n in names], "bytes": {n: (dest / n).stat().st_size for n in names},
+    # what each plate draws: this take's slides as they are now; a partial take keeps the others' as recorded
+    last_inputs, _ = take_inputs(repo.here, talk, last) if not full and take_names(last) else (None, None)
+    took = {plate_no(n) for n in taken}
+    per = {}
+    for no in sorted({plate_no(n) for n in names}):
+        if full or no in took:
+            if str(no) in now["slides"]:
+                per[str(no)] = now["slides"][str(no)]
+        elif last_inputs and str(no) in last_inputs.get("slides", {}):
+            per[str(no)] = last_inputs["slides"][str(no)]
+    take = {"fingerprint": plates_fingerprint(repo.here, talk), "inputs": {"v": 1, "slides": per}, "fps": fps, "hold": hold,
+            "max": number(flag_value(extra, "--max"), PLATE_MAX),
+            "slides": [plate_no(n) for n in names if not plate_click(n)], "bytes": {n: (dest / n).stat().st_size for n in names},
             "settle": settle, "capped": capped}
+    if clicks:
+        by: dict[str, list[int]] = {}
+        for n in names:
+            if plate_click(n):
+                by.setdefault(str(plate_no(n)), []).append(plate_click(n))
+        take["clicks"] = by
+        take["index"] = f"public/{PLATE_INDEX}"
     (d / "videos").mkdir(exist_ok=True)
     (d / "videos" / "plates.json").write_text(json.dumps(take, indent=2) + "\n", encoding="utf-8")
     write_plates_block(d / "videos" / "manifest.toml", names, fps, hold)
@@ -2483,7 +2959,8 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     data.update(plates=names, taken=taken, copied=str(dest), fps=fps, hold=hold, publish=publish,
                 bytes=sum(take["bytes"].values()), capped=cut)
     OUT.say(f"{len(taken)} plate(s) recorded, {len(names)} in {dest} ({data['bytes'] / MB:.1f} MB); videos/plates.json "
-            f"and the manifest's plates block written (commit them). To put this take on the release, in talks/{talk}:")
+            f"{'and public/' + PLATE_INDEX + ' ' if clicks else ''}and the manifest's plates block written (commit them). "
+            f"To put this take on the release, in talks/{talk}:")
     OUT.show(f"{'publish':<14} {publish}")
     return 0, data
 
@@ -2491,6 +2968,8 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
 def cmd_stage(repo: Repo, a, extra) -> tuple[int, dict]:
     """record / safe: the stage package's bins against the talk's build."""
     talk, d = resolve_talk(repo, a.name, invocation_dir())
+    if a.verb == "record" and getattr(a, "adopt", False) and not getattr(a, "plates", False):
+        raise UsageError("--adopt goes with --plates: pnpm talk record NAME --plates --adopt")
     if a.verb == "record" and getattr(a, "plates", False):
         return record_plates(repo, talk, a, extra)
     args = list(extra)
@@ -3662,7 +4141,10 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--out")
             sp.add_argument("--plates", action="store_true",
                             help="the world alone for every non-clip slide (--plate-only --fps 25 --hold 20 --max 120, each "
-                                 "unless given after --) into public/videos/, videos/plates.json and the manifest's plates block")
+                                 "unless given after --) into public/videos/, videos/plates.json and the manifest's plates block; "
+                                 "a stage from v1.0.0-rc.9 on: click plates too (--clicks world) and public/plates.json")
+            sp.add_argument("--adopt", action="store_true",
+                            help="with --plates: write the per-plate inputs into an older plates.json (as at the take), recording nothing")
     sp = verb("pptx", "the deck as a PPTX of the stage's takes, one autoplaying video per slide and click, on the "
                       "talk's videos release, and videos/pptx.json (the recorder's flags after --)")
     sp.add_argument("--rerecord", action="store_true", help="record the takes again though the take is current")

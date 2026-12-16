@@ -62,7 +62,7 @@ def write_talk(root: Path, name: str, ref: str = SHA, stage: bool = True) -> Non
 
 def seed_tree(root: Path, talks: dict[str, tuple[str, bool]]) -> None:
     (root / "scripts").mkdir(parents=True)
-    for f in ("talk.py", "new_talk.py"):
+    for f in ("talk.py", "new_talk.py", "talk_deck.py"):
         shutil.copy(ROOT / "scripts" / f, root / "scripts" / f)
     (root / "package.json").write_text('{"name": "outreach-talks", "private": true}\n')
     (root / ".gitignore").write_text(".claude/worktrees/\n__pycache__/\n")

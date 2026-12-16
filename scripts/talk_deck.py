@@ -356,7 +356,11 @@ _NOTE = re.compile(r"<!--([\s\S]*?)-->")
 
 
 def parse_deck(path: Path) -> Deck:
-    text = path.read_text(encoding="utf-8")
+    return parse_deck_text(path.read_text(encoding="utf-8"), path)
+
+
+def parse_deck_text(text: str, path: Path) -> Deck:
+    """parse_deck on a text already read (a file at another commit: talk.py's plate inputs)."""
     lines = text.split("\n")
     raw: list[tuple[int, int, int, int]] = []   # (start, content_start, end, fm_end) as 0-based line idx
     start = content_start = 0
