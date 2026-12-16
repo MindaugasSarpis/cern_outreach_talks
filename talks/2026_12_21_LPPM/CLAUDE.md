@@ -381,6 +381,10 @@ Before the day, on the owner's Mac (the show machine):
     6.5 s): as played it stands clear of the music for about 2 s, is level with the rising music at 3 s and stays 4-8 dB
     under it to 9 s. The music no longer falls away: 4 dB down under the riser (was 10), -9 dB in the breath before
     the hit (was silence), back from -6 dB after it (was from silence).
+  - 17 Dec, the owner: "Don't need the text \"lithuanian teams in drd...\" that line, Just \"LHCb Vilnius is a stepping stone
+    to Lithuania's long term future in particle physics\" something like that". Slide 14's three lines at the clip's end:
+    "LHCb Upgrade II, planned from 2036", "FCC decision possibly in 2028", "LHCb Vilnius is a stepping stone to
+    Lithuania's long-term future in particle physics" (his words; the DRD teams are in the notes, to say if asked).
   - Levels as played (BS.1770 momentary, 400 ms): the bed about -33 LUFS; round the crossing the riser and the music
     about -28.5; the boom -13.6 (+14.9 LU; the aftermovie's loudest moment is -10.5); through a 150 Hz high-pass (a
     laptop) -23.1 (+8.6 LU); through Opus 32 kb/s 16 kHz mono (a Zoom-like path) -13.8 (+14.9 LU), with the high-pass

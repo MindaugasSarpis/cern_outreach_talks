@@ -426,9 +426,10 @@ steps: { lis: 0, pulse: 0, rings: 1 }
 <!-- 14 Dec (the owner: "last one shouldn't be static as well"): the clip ends mid-move on the two rings; from its last frame the same scene goes on live (the library's `lhc-fcc-rings`, Karjera's close, which the clip was recorded from): the camera keeps the clip's path and slows to rest over 24 s, the LHC's beams go round, and the whole turns a few degrees to and fro through the questions. The rings' names follow the rings (<VisualPin>). Without WebGL the clip holds its last frame, as before. -->
 <VisualAfterClip visual="lhc-fcc-rings" preset="after" :origin="[1000, 0, 0]" :steps="{ rings: 2 }" />
 <VideoPlayer src="lhcb_to_fcc6.mp4" muted :controls="false" transition="fade" />
-<!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines, top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
+<!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines (since 17 Dec: Upgrade II, the FCC decision and the owner's own line on LHCb Vilnius), top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
 <AtClipEnd :lead="4">
-  <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuanian teams in DRD1, DRD3 and DRD6</div><div>FCC decision possibly in 2028</div></div>
+  <!-- 17 Dec, the owner: "Don't need the text \"lithuanian teams in drd...\" that line, Just \"LHCb Vilnius is a stepping stone to Lithuania's long term future in particle physics\" something like that": his sentence, last, in place of the DRD line -->
+  <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>FCC decision possibly in 2028</div><div>LHCb Vilnius is a stepping stone to Lithuania's long-term future in particle physics</div></div>
 </AtClipEnd>
 <AtClipEnd :lead="1.5">
   <VisualPin of="rings" anchor="lhcEast" :dx="14" :dy="-12" left="57.5%" top="20%" class="ring-lbl">LHC</VisualPin>
@@ -439,12 +440,12 @@ steps: { lis: 0, pulse: 0, rings: 1 }
 </AtClipEnd>
 
 
-<!-- facts: cern-ls3-hllhc, cern-fcc-council-2025, lhcb-upgrade2-scope, lt-greybook-teams -->
+<!-- facts: cern-ls3-hllhc, cern-fcc-council-2025, lhcb-upgrade2-scope -->
 
 <!--
 Clip: the SciFi module rendered in Blender with the Lithuanian flag, turning to grains, LHCb whole, then the camera in on the interaction point, the two bunches meeting at 18 s in slow motion (the world at a twelfth of its speed for 2.6 s, back to full speed by 24 s; the debris lights the detector at 22 s), the climb out to the LHC's ring and the FCC's (49 s, no sound of its own; Licėjus' recorded close, taken again with the slow motion). Starfire's crescendo, a breath, and the collision's long low hit on the crossing play over it. The words come with its last frame: the two rings' names and "Thank you".
 Credits (not on the slide: the owner, 8 Dec, "No credits on last slide"): Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project.
-Next, before "Thank you": LHCb Upgrade II (the Middle scenario endorsed by CERN's Research Board in 2025; installation in LS4, 2034–35, data from Run 5 in 2036; the UK's funding was withdrawn in 2026, so "planned"); Lithuania's teams in CERN's detector R&D collaborations (DRD1, Kaunas University of Technology; DRD3 and DRD6, VU), beside VU's LHCb team; the CERN Council's FCC decision, possibly in 2028.
+Next, before "Thank you": LHCb Upgrade II (the Middle scenario endorsed by CERN's Research Board in 2025; installation in LS4, 2034–35, data from Run 5 in 2036; the UK's funding was withdrawn in 2026, so "planned"); the CERN Council's FCC decision, possibly in 2028; then, the owner's own line (17 Dec), LHCb Vilnius as a stepping stone to Lithuania's long-term future in particle physics (to say if asked: Lithuania's teams in CERN's detector R&D collaborations, DRD1 at Kaunas University of Technology, DRD3 and DRD6 at VU, fact lt-greybook-teams; off the screen since 17 Dec).
 Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision, possibly in 2028), lhcb-upgrade2-scope, lhcb-upgrade2-uk-funding, lt-greybook-teams (CERN's Grey Book, 7 Oct 2026).
 
 (~0.8 min)
