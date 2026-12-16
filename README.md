@@ -136,7 +136,7 @@ several and nothing else, is none of theirs.
 | Edit with live reload | `pnpm talk dev NAME` | |
 | Clips: find, encode, publish, frames | `slidev-videos discover WORDS`, then `pnpm videos:*` in the talk | talk-videos |
 | Language, slop, timing, sources | `pnpm talk lint NAME` | lt-copy, talk-quality |
-| What each slide shows, poses, timing, the transition at each boundary | `pnpm talk map NAME` | talk-quality |
+| What each slide shows, poses, timing, the transition at each boundary; its stable id | `pnpm talk map NAME` (`--ids`: the ids alone; it writes `slides.ids.json`, commit it) | talk-quality |
 | Videos, stage and build in one go | `pnpm talk check NAME` | talk-verify |
 | Look at the slides | `pnpm talk shots NAME --slides 3-5` | talk-verify |
 | A review round | `pnpm talk review NAME` | talk-quality |
@@ -156,6 +156,16 @@ several and nothing else, is none of theirs.
 - `talk VERB …` does the same from any directory once linked (from the repo
   root: `ln -s "$PWD/scripts/talk" ~/.local/bin/talk`). It also puts the env's
   `bin` first, ahead of a Windows pnpm shim a bare WSL shell may find.
+- A slide has a stable id besides its number: its frontmatter `id:`, else a
+  slug of its heading (or first notes line) and four hex of its content at
+  first sight. `talk map` and `record --plates` keep them in the talk's
+  `slides.ids.json` (commit it), and they find an edited or moved slide again
+  by its content, its heading, then its place. The map, the lint and the
+  plates step print `slide 14 [globe-3f2a]`; once the file exists, the lint
+  warns (`SLIDE-NUM-REF`) on a slide named by number alone in the talk's
+  CLAUDE.md Status.
+- A fact the bank keeps without a source URL is a warning in `facts check`
+  and an error (`FACT-NO-URL`) only in the lint of a talk that cites it.
 - Every verb takes `--json`: one JSON object on stdout, the rest on stderr;
   exit 0 ok, 1 problems found, 2 usage error, 75 when `--wait-max` ran out
   waiting for the render lock. Through pnpm, add `-s`

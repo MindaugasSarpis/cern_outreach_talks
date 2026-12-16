@@ -2547,6 +2547,7 @@ def cmd_delegate(repo: Repo, a, extra) -> tuple[int, dict | None]:
         return code, None
     talk, d = resolve_talk(repo, a.name, invocation_dir())
     args = [str(d)] + (["--release"] if getattr(a, "release", False) else [])
+    args += [f for f, on in (("--ids", getattr(a, "ids", False)), ("--no-write", getattr(a, "no_write", False))) if on]
     if a.verb != "lint":
         code, _ = run_delegate(repo, a.verb, args)
         return code, None
@@ -2656,9 +2657,24 @@ def slide_arrivals(d: Path) -> dict[int, float | None]:
     return {s.number: arrival_seconds(s.frontmatter.get("space")) for s in deck.visible}
 
 
-def capped_warning(talk: str, name: str) -> str:
+def slide_ids_of(d: Path, write: bool = False) -> dict[int, str]:
+    """{number: stable id} of the talk's slides (talk_deck.slide_ids); {} when the deck cannot be read."""
+    try:
+        import talk_deck
+        return talk_deck.slide_ids(d, write=write)
+    except (OSError, ValueError):
+        return {}
+
+
+def tagged(name: str, ids: dict[int, str]) -> str:
+    """A plate, or a slide number, with the slide's stable id: "07-plate.mp4 [globe-3f2a]"."""
+    no = plate_no(name) if PLATE_RE.match(name) else int(name)
+    return f"{name} [{ids[no]}]" if no in ids else name
+
+
+def capped_warning(talk: str, name: str, ids: dict[int, str] | None = None) -> str:
     """The recorder stopped this plate at its --max before the slide settled: it ends mid-flight."""
-    return (f"{name}: cut off unsettled at the recorder's --max "
+    return (f"{tagged(name, ids or {})}: cut off unsettled at the recorder's --max "
             f"(re-record: pnpm talk record {wt_slug(talk)} --plates -- --max N)")
 
 
@@ -2703,6 +2719,7 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
     # stale: per plate, by what it draws (plate_inputs); a plates.json of before the inputs is read
     # against the commit it was recorded at, else by the whole-take rule
     slug = wt_slug(talk)
+    ids = slide_ids_of(d)
     inputs, basis = take_inputs(repo.here, talk, take) if names else (None, None)
     why: dict[int, str] = {}
     if inputs is None:
@@ -2713,7 +2730,7 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
         why = stale_plates(inputs, plate_inputs(FsTree(repo.here), talk), slides)
         stale = bool(why)
         if stale:
-            warnings.append(f"stale: {', '.join(f'{n:02d}' for n in sorted(why))} ("
+            warnings.append(f"stale: {', '.join(tagged(f'{n:02d}', ids) for n in sorted(why))} ("
                             + "; ".join(f"{n:02d}: {w}" for n, w in sorted(why.items()))
                             + f") (pnpm talk record {slug} --plates -- --slides {ranges(list(why))})")
         if basis != "recorded":
@@ -2731,9 +2748,10 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
     for n in cut:
         arr = arrivals.get(plate_no(n)) if not plate_click(n) else None
         if arr is not None and arr <= asked:
-            info.append(f"{n}: cut at the asked --max {asked:g} s, after the camera arrived at {arr:g} s (the drift goes on past the cut)")
+            info.append(f"{tagged(n, ids)}: cut at the asked --max {asked:g} s, after the camera arrived at {arr:g} s "
+                        "(the drift goes on past the cut)")
         else:
-            warnings.append(capped_warning(talk, n))
+            warnings.append(capped_warning(talk, n, ids))
     recorded = take.get("bytes") if isinstance(take.get("bytes"), dict) else {}
     sizes = {n: local[n] if n in local else released[n] if n in released else int(recorded.get(n) or 0) for n in names}
     warnings += [f"{n}: {sizes[n] / MB:.1f} MB, over the {PLATE_MB} MB a plate may take" for n in names if sizes[n] > PLATE_MB * MB]
@@ -3093,11 +3111,13 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
         data["error"] = f"the recorder wrote no NN-plate.mp4 into {out}"
         OUT.say(f"error: {data['error']}")
         return 1, data
+    ids = slide_ids_of(d, write=True)          # the take names its slides by id too; slides.ids.json, commit it
     black = black_plates(out, d / "public" / "stills", taken, tool_env())
     if black:
         data["black"] = black
         for b_ in black:
-            OUT.say(f"error: {b_['plate']}: its last frame is black (mean luma {b_['luma']:g}) where its still "
+            b_["id"] = ids.get(plate_no(b_["plate"]))
+            OUT.say(f"error: {tagged(b_['plate'], ids)}: its last frame is black (mean luma {b_['luma']:g}) where its still "
                     f"{b_['still']} is lit ({b_['still_luma']:g})")
         bad = sorted({plate_no(b_["plate"]) for b_ in black})
         data["error"] = (f"{len(black)} plate(s) came out black (a lost WebGL context in the headless browser?); nothing "
@@ -3148,7 +3168,8 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     publish = f"pnpm videos:publish --only {' '.join(taken)}"
     cut = [n for n in names if capped[n]]
     for n in cut:
-        OUT.say(f"warning: {capped_warning(talk, n)}")
+        OUT.say(f"warning: {capped_warning(talk, n, ids)}")
+    data["ids"] = {plate_no(n): ids[plate_no(n)] for n in taken if plate_no(n) in ids}
     data.update(plates=names, taken=taken, copied=str(dest), fps=fps, hold=hold, publish=publish,
                 bytes=sum(take["bytes"].values()), capped=cut)
     OUT.say(f"{len(taken)} plate(s) recorded, {len(names)} in {dest} ({data['bytes'] / MB:.1f} MB); videos/plates.json "
@@ -4318,7 +4339,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--release", action="store_true")
     sp = verb("facts", "scripts/facts.py search|add|show|check ...", talk=False)
     sp.add_argument("rest", nargs=argparse.REMAINDER)
-    verb("map", "scripts/talk_map.py")
+    sp = verb("map", "scripts/talk_map.py: one line per slide with its stable id (writes slides.ids.json), the transitions")
+    sp.add_argument("--ids", action="store_true", help="the slides' stable ids only")
+    sp.add_argument("--no-write", action="store_true", help="leave slides.ids.json as it is")
     sp = verb("ready", "lint --release, check, shots, pages, videos:preflight, venue --dry-run, the plates, the PPTX")
     sp.add_argument("--skip", action="append", metavar="STEP", help="lint, check, shots, pages, preflight, venue, plates, pptx, safe")
     sp.add_argument("--safe", action="store_true", help="run the safe-area check even if the talk is not marked broadcast")

@@ -1970,7 +1970,9 @@ def test_a_slides_space_edit_stales_that_plate_and_the_next(od_worktree, counted
     deck.write_text(deck.read_text().replace("at: [2, 0, 0], dist: 8", "at: [2, 0, 0], dist: 6"))
     step = stale_of(od_worktree, env)
     assert step["stale"] is True and step["stale_slides"] == [3, 4]
-    assert step["warnings"] == ["stale: 03, 04 (03: slide 3 changed; 04: slide 3's world changed) "
+    ids = talk_cli.slide_ids_of(talkdir)
+    assert ids[3].startswith("three-") and ids[4].startswith("four-")
+    assert step["warnings"] == [f"stale: 03 [{ids[3]}], 04 [{ids[4]}] (03: slide 3 changed; 04: slide 3's world changed) "
                                 "(pnpm talk record opendata --plates -- --slides 3-4)"]
     # a text edit on slide 2 is slide 2's alone: the next plate arrives from slide 2's world, not its words
     deck.write_text(deck.read_text().replace("# Two", "# Two, retitled"))
@@ -2155,8 +2157,9 @@ def test_capped_after_arrival_at_the_asked_max_is_info(od_worktree, counted, tmp
     env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", size=5)
     code, step, err = ready_plates(od_worktree, env, "--strict-plates")
     assert code == 1                                                  # slide 2 arrives at 60 s, after the 30 s cut
-    assert step["warnings"] == [talk_cli.capped_warning(TALK, "02-plate.mp4")]
-    assert step["info"][-1] == "01-plate.mp4: cut at the asked --max 30 s, after the camera arrived at 10 s (the drift goes on past the cut)"
+    ids = talk_cli.slide_ids_of(talkdir)
+    assert step["warnings"] == [talk_cli.capped_warning(TALK, "02-plate.mp4", ids)] and f"02-plate.mp4 [{ids[2]}]" in step["warnings"][0]
+    assert step["info"][-1] == f"01-plate.mp4 [{ids[1]}]: cut at the asked --max 30 s, after the camera arrived at 10 s (the drift goes on past the cut)"
     assert "info: 01-plate.mp4" in err
     # a take that did not record its --max: both are warnings, as before
     plates_json(od_worktree, [1, 2], capped={"01-plate.mp4": True, "02-plate.mp4": True})
@@ -2251,3 +2254,12 @@ def test_without_a_queue_verb_the_render_lock_runs_it(repo, queue_env, tmp_path)
         assert code == 0 and obj["lock"] == str(tmp_path / "render.lock"), err
         assert "# render wait: 0 s, the slot" in Path(obj["log"]).read_text()
     assert not (tmp_path / "q.args").exists()
+
+
+def test_talk_map_ids_writes_the_ids_file(repo, env):
+    shutil.copy(ROOT / "scripts" / "talk_map.py", repo / "scripts" / "talk_map.py")
+    r = subprocess.run([sys.executable, repo / "scripts" / "talk.py", "map", "opendata", "--ids"], cwd=repo, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    ids = json.loads((repo / "talks" / TALK / "slides.ids.json").read_text())["slides"]
+    assert len(ids) == 1 and ids[0]["id"].startswith("opendata-") and ids[0]["id"] in r.stdout

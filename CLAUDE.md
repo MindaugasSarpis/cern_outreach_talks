@@ -127,7 +127,7 @@ a talk's directory name. README's "Day to day" pairs each step with its skill.
 | `list`, `status` | talks and pins; every worktree, the last deploys and Pages run |
 | `dev`, `build` | live reload; a build into `$TALK_TMP/talk-<slug>/site`, never `dist/` |
 | `check`, `shots`, `review` | the lockfile (`lock --fix` mends it), videos:check, stage:check, build; shots into `shots/`; check, then shots of changed slides |
-| `lint`, `map`, `facts …` | the deck lint; the slide map; the facts bank (`search`, `show`, `add`, `check`) |
+| `lint`, `map`, `facts …` | the deck lint; the slide map and ids; the facts bank (`search`, `show`, `add`, `check`) |
 | `ready`, `deploy` | before the venue (lint --release, check, shots, preflight, plates); deploy, when asked |
 | `record`, `safe` | MP4s per slide, or `--plates`; the TV safe area |
 | `render -- CMD` | the render slot: srun, condor_run, or this machine's lock |

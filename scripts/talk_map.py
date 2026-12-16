@@ -2,8 +2,13 @@
 """The map of a talk: one line per slide, numbered as Slidev numbers them.
 
 Usage:
-    python3 scripts/talk_map.py <talk-dir | talk name> [--json]
-    pnpm talk map <talk> [--json]
+    python3 scripts/talk_map.py <talk-dir | talk name> [--json] [--ids] [--no-write]
+    pnpm talk map <talk> [--json] [--ids]
+
+Every row carries the slide's stable id (talk_deck.slide_ids): its frontmatter
+`id:`, else a slug of its heading and a hash of its first sight; the map
+writes them to the talk's slides.ids.json (commit it) unless --no-write.
+--ids lists number, id and how it was found.
 
 Columns: slide number, deck.md line, title, layout, clicks, the `space.at`
 pose (a dot where the slide keeps the previous pose), the clip a
@@ -105,8 +110,9 @@ def boundaries(deck) -> list[dict]:
     return out
 
 
-def build(talk: Path) -> dict:
+def build(talk: Path, write: bool = False) -> dict:
     deck = td.parse_deck(talk / "deck.md")
+    ids = td.slide_ids(talk, deck, write=write)
     clips = td.clip_durations(talk)
     rows, total = [], 0.0
     for s in deck.visible:
@@ -114,7 +120,7 @@ def build(talk: Path) -> dict:
         total += t.minutes
         at = td.frontmatter_at(s)
         rows.append({
-            "slide": s.number, "line": s.start_line, "title": title_of(s), "layout": s.layout,
+            "slide": s.number, "id": ids.get(s.number), "line": s.start_line, "title": title_of(s), "layout": s.layout,
             "clicks": clicks_of(s), "at": at, "video": t.clip,
             "minutes": round(t.minutes, 2) if t.timed else None,
         })
@@ -134,10 +140,10 @@ def fmt_at(at) -> str:
 
 
 def human(m: dict) -> str:
-    lines = [f"{'#':>3} {'line':>5}  {'title':<46} {'layout':<9} {'clk':>3} {'at':<18} {'clip':<24} {'min':>5}"]
+    lines = [f"{'#':>3} {'id':<28} {'line':>5}  {'title':<46} {'layout':<9} {'clk':>3} {'at':<18} {'clip':<24} {'min':>5}"]
     for r in m["slides"]:
         mins = f"{r['minutes']:.2f}" if r["minutes"] is not None else "-"
-        lines.append(f"{r['slide']:>3} {r['line']:>5}  {r['title'][:46]:<46} {r['layout'][:9]:<9} {r['clicks']:>3} "
+        lines.append(f"{r['slide']:>3} {(r.get('id') or '')[:28]:<28} {r['line']:>5}  {r['title'][:46]:<46} {r['layout'][:9]:<9} {r['clicks']:>3} "
                      f"{fmt_at(r['at'])[:18]:<18} {(r['video'] or '')[:24]:<24} {mins:>5}")
     if m.get("transitions"):
         lines.append(f"{'boundary':>9}  {'forward':<22} {'backward':<22} set by")
@@ -153,6 +159,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="talk_map.py", description="One line per slide of a talk.")
     ap.add_argument("talk", help="talk directory, or a talk name under talks/")
     ap.add_argument("--json", action="store_true", help="one JSON object on stdout")
+    ap.add_argument("--ids", action="store_true", help="the slides' stable ids only: number, id, how it was found")
+    ap.add_argument("--no-write", action="store_true", help="do not update the talk's slides.ids.json")
     try:
         args = ap.parse_args(argv)
     except SystemExit as exc:
@@ -162,7 +170,17 @@ def main(argv=None) -> int:
     except td.UsageError as exc:
         print(f"talk_map: {exc}", file=sys.stderr)
         return 2
-    m = build(talk)
+    m = build(talk, write=not args.no_write)
+    if args.ids:
+        deck = td.parse_deck(talk / "deck.md")
+        entries = td.assign_ids(deck, td.read_ids(talk))
+        rows = [{"slide": sl.number, "id": e["id"], "how": e["how"], "line": sl.start_line}
+                for sl, e in zip(deck.slides, entries) if sl.number is not None]
+        if args.json:
+            print(json.dumps({"talk": talk.name, "ids": rows, "file": str(talk / td.IDS_FILE)}, ensure_ascii=False, indent=1))
+        else:
+            print("\n".join(f"{r['slide']:>3}  {r['id']:<32} {r['how']:<12} deck.md:{r['line']}" for r in rows))
+        return 0
     if args.json:
         print(json.dumps(m, ensure_ascii=False, indent=1))
         print(human(m), file=sys.stderr)

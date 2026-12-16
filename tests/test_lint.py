@@ -426,3 +426,73 @@ class Map(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- stable slide ids
+
+IDS_DECK = ("---\ntitle: T\n---\n\n# LHCb in Lithuania\n\n<!-- notes one -->\n\n---\n\n# The group\n\nwords\n\n"
+            "---\nid: globe\n---\n\n# The globe\n\n---\nlayout: default\n---\n\n<Hero />\n\n<!-- The finale, with music -->\n")
+
+
+class SlideIds(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.talk = self.tmp / "2099_01_01_T"
+        self.talk.mkdir()
+        (self.talk / "deck.md").write_text(IDS_DECK)
+
+    def test_first_sight_frontmatter_and_slugs(self):
+        ids = td.slide_ids(self.talk)
+        self.assertRegex(ids[1], r"^lhcb-in-lithuania-[0-9a-f]{4}$")
+        self.assertRegex(ids[2], r"^the-group-[0-9a-f]{4}$")
+        self.assertEqual(ids[3], "globe")                                   # the frontmatter's id wins
+        self.assertRegex(ids[4], r"^the-finale-with-music-[0-9a-f]{4}$")  # no heading: the first notes line
+        self.assertFalse((self.talk / td.IDS_FILE).exists())               # reading writes nothing
+
+    def test_ids_survive_renumbering_and_edits(self):
+        first = td.slide_ids(self.talk, write=True)
+        recorded = json.loads((self.talk / td.IDS_FILE).read_text())
+        self.assertEqual([e["id"] for e in recorded["slides"]], [first[n] for n in (1, 2, 3, 4)])
+        deck = IDS_DECK.replace("# The group\n\nwords", "# The group\n\nother words")         # edited, heading kept
+        deck = deck.replace("---\n\n# The group", "---\n\n# A new slide\n\n---\n\n# The group")  # one inserted before it
+        deck = deck.replace("# LHCb in Lithuania", "# LHCb, Vilnius")                          # a retitled cover
+        (self.talk / "deck.md").write_text(deck)
+        now = td.slide_ids(self.talk, write=True)
+        self.assertEqual(now[1], first[1])                  # its heading and content changed: found at its place
+        self.assertRegex(now[2], r"^a-new-slide-[0-9a-f]{4}$")
+        self.assertEqual((now[3], now[4], now[5]), (first[2], first[3], first[4]))   # renumbered, same ids
+        before = (self.talk / td.IDS_FILE).read_text()
+        td.slide_ids(self.talk, write=True)
+        self.assertEqual((self.talk / td.IDS_FILE).read_text(), before)      # nothing new: the file as it was
+
+    def test_map_writes_and_lists_the_ids(self):
+        out = io.StringIO()
+        with __import__("contextlib").redirect_stdout(out), __import__("contextlib").redirect_stderr(io.StringIO()):
+            talk_map.main([str(self.talk), "--no-write", "--json"])
+        self.assertFalse((self.talk / td.IDS_FILE).exists())
+        rows = json.loads(out.getvalue())["slides"]
+        self.assertEqual(rows[2]["id"], "globe")
+        out = io.StringIO()
+        with __import__("contextlib").redirect_stdout(out):
+            self.assertEqual(talk_map.main([str(self.talk), "--ids"]), 0)
+        self.assertTrue((self.talk / td.IDS_FILE).exists())
+        lines = out.getvalue().splitlines()
+        self.assertEqual(len(lines), 4)
+        self.assertIn("globe", lines[2])
+        self.assertIn("frontmatter", lines[2])
+
+    def test_lint_names_the_id_and_warns_on_a_status_number(self):
+        (self.talk / "CLAUDE.md").write_text("# T\n\n## Status\n\n- slide 2 is done; slides 3 and 4 wait\n"
+                                             "- slide 3 (`globe`) recorded\n\n## Decisions\n\n- slide 2 stays\n")
+        lt = talk_lint.Lint(self.talk, False, BANK).run()
+        self.assertEqual(codes(lt, "SLIDE-NUM-REF"), [])               # no slides.ids.json yet: numbers are all there is
+        ids = td.slide_ids(self.talk, write=True)
+        lt = talk_lint.Lint(self.talk, False, BANK).run()
+        found = codes(lt, "SLIDE-NUM-REF")
+        self.assertEqual([(f.file, f.line, f.severity) for f in found], [("CLAUDE.md", 5, "warning")])
+        self.assertIn(f"`{ids[2]}`", found[0].message)
+        self.assertIn("slide 4", found[0].message)
+        words = [f for f in lt.findings if f.slide == 2]
+        self.assertTrue(all(f.slide_id == ids[2] for f in words))
+        self.assertTrue(any(f"slide 2 [{ids[2]}]" in line for line in lt.human().splitlines()) or not words)
