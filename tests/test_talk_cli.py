@@ -621,6 +621,8 @@ def test_a_waiter_reports_the_holder_and_gives_up_after_wait_max(repo, env, tmp_
         assert f"held by pid {holder['pid']} (render, outreach, {repo})" in err and "giving up after 1 s" in err
         assert "--wait-max 1" in obj["error"] and obj["holder"]["pid"] == holder["pid"]
         assert not any(Path(f"{lock}.q").glob("*.json"))          # its ticket went with it
+        log = Path(obj["log"]).read_text()                         # the wait is in the log, not only on stderr
+        assert "waiting for" in log and f"held by pid {holder['pid']}" in log and "# render wait: gave up after" in log
         code, obj, err = talk(repo, "render", "--wait-max=0", "--", "true", env={**env})
         assert code == 75
         code, obj, err = talk(repo, "render", "--", "true", env={**env, "TALK_WAIT_MAX": "0.3"})
@@ -2183,3 +2185,69 @@ def test_a_black_plate_over_a_lit_still_fails_record(repo, recorder, tmp_path):
     assert not (talkdir / "videos" / "plates.json").exists()
     code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env={**recorder, "FF_LIT": "1"})
     assert code == 0 and "black" not in obj, err
+
+
+# ---------------------------------------------------------------- renders through the toolkit's queue
+
+FAKE_QUEUE = r'''#!PYTHON
+import json, os, subprocess, sys, time
+a = sys.argv[1:]
+state = os.environ["Q_STATE"]
+if a[:1] != ["queue"] or os.environ.get("Q_NONE"):
+    print("slidev-videos: no such command", file=sys.stderr); sys.exit(2)
+if a[1] == "status":
+    recent = json.load(open(state)) if os.path.exists(state) else []
+    print(json.dumps({"lock": os.environ.get("SLIDEV_RENDER_LOCK", "/tmp/x.lock"), "jobs": [], "recent": recent}))
+    sys.exit(0)
+assert a[1] == "run"
+with open(os.environ["Q_ARGS"], "w") as f:
+    json.dump({"argv": a, "locked": os.environ.get("SLIDEV_STAGE_SHOTS_LOCKED")}, f)
+cut = a.index("--")
+name = a[a.index("--name") + 1]
+if "--wait-max" in a[:cut]:
+    print(f"queue: q7 did not start within --wait-max {a[a.index('--wait-max') + 1]} s (render lock pid 9); cancelled", file=sys.stderr)
+    sys.exit(75)
+print("queue: q7 queued, 1 ahead; render lock pid 9 (record, lppm) for 2m00s", file=sys.stderr)
+env = dict(os.environ, **dict(x.split("=", 1) for x in [a[i + 1] for i, v in enumerate(a[:cut]) if v == "--env"]),
+           SLIDEV_STAGE_SHOTS_LOCKED="/tmp/x.lock")
+sub = time.time_ns()
+code = subprocess.run(a[cut + 1:], env=env).returncode
+json.dump([{"id": "q7", "name": name, "state": "done", "submitted_ns": sub, "start_ts": sub / 1e9 + 2.0,
+            "end_ts": sub / 1e9 + 3.5}], open(state, "w"))
+sys.exit(code)
+'''
+
+
+@pytest.fixture
+def queue_env(env, tmp_path):
+    b = tmp_path / "qbin"
+    fake_bin(b, "slidev-videos", "")
+    (b / "slidev-videos").write_text(FAKE_QUEUE.replace("#!PYTHON", "#!" + sys.executable))
+    return {**path_with(b, env), "RENDER_QUEUE": "auto", "Q_STATE": str(tmp_path / "q.json"), "Q_ARGS": str(tmp_path / "q.args")}
+
+
+def test_a_local_render_goes_through_the_queue_and_logs_its_wait(repo, queue_env, tmp_path):
+    code, obj, err = talk(repo, "render", "--priority", "1", "--",
+                          "sh", "-c", 'echo "slot=$TALK_RENDER_SLOT locked=$SLIDEV_STAGE_SHOTS_LOCKED"', env=queue_env)
+    assert code == 0, err
+    q = json.loads((tmp_path / "q.args").read_text())
+    assert q["argv"][:8] == ["queue", "run", "--name", "render outreach", "--priority", "1", "--env", "TALK_RENDER_SLOT=local"]
+    assert q["locked"] is None                                  # the submitter does not carry the slot's variable
+    assert obj["lock"] is None and obj["argv"][1:3] == ["queue", "run"]
+    log = Path(obj["log"]).read_text()
+    assert "slot=local locked=/tmp/x.lock" in log                # the job ran in the slot the worker holds
+    assert "queue: q7 queued, 1 ahead" in log                    # the queue's wait lines reach the log, not only stderr
+    assert "# render wait: 2.0 s in the queue before job q7 started; it ran 1.5 s" in log
+
+
+def test_the_queues_wait_max_exits_75(repo, queue_env):
+    code, obj, err = talk(repo, "--wait-max", "5", "render", "--", "true", env=queue_env)
+    assert code == 75 and "did not start the job within --wait-max 5 s" in obj["error"]
+
+
+def test_without_a_queue_verb_the_render_lock_runs_it(repo, queue_env, tmp_path):
+    for e in ({**queue_env, "Q_NONE": "1"}, {**queue_env, "RENDER_QUEUE": "0"}):
+        code, obj, err = talk(repo, "render", "--", "true", env=e)
+        assert code == 0 and obj["lock"] == str(tmp_path / "render.lock"), err
+        assert "# render wait: 0 s, the slot" in Path(obj["log"]).read_text()
+    assert not (tmp_path / "q.args").exists()

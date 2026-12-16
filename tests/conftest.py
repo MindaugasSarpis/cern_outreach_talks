@@ -33,7 +33,8 @@ def git_env(tmp: Path) -> dict:
                GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid",
                TALK_TMP=str(tmp / "tmp"), OUTREACH_ENV_BIN=str(tmp / "no-env"),
                OUTREACH_CONFIG=str(tmp / "config" / "env"), OUTREACH_STATE=str(tmp / "state"),
-               RENDER_BACKEND="local", RENDER_LOCK=str(tmp / "render.lock"))
+               RENDER_BACKEND="local", RENDER_LOCK=str(tmp / "render.lock"),
+               RENDER_QUEUE="0")     # never the machine's own render queue; the queue tests turn it on
     for k in CLEARED:
         env.pop(k, None)
     return env

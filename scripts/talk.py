@@ -181,7 +181,7 @@ OUT = Out()
 # lock defaults to it and every headless run here keeps one queue.
 TOOLKIT_LOCK = Path("/tmp/slidev-stage-shots.lock")
 CONFIG_KEYS = ("OUTREACH_ROOT", "SLIDEV_VIDEOS_DIR", "OUTREACH_STATE", "OUTREACH_ENV_BIN", "RENDER_BACKEND",
-               "RENDER_LOCK", "RENDER_GPUS", "RENDER_SRUN_ARGS", "RENDER_BROWSERS", "TALK_TMP")
+               "RENDER_LOCK", "RENDER_QUEUE", "RENDER_GPUS", "RENDER_SRUN_ARGS", "RENDER_BROWSERS", "TALK_TMP")
 # the stage launcher's knobs: talk passes them to shots, record, safe and render as they are
 GL_KEYS = ("SLIDEV_STAGE_GL", "SLIDEV_STAGE_MESA_D3D12", "SLIDEV_STAGE_CHROMIUM_ARGS", "SLIDEV_STAGE_CHROMIUM_ENV")
 BACKENDS = ("slurm", "condor", "local")
@@ -318,6 +318,8 @@ def resolve_config(environ: Mapping[str, str], main: Path) -> Config:
     backend = pick("RENDER_BACKEND", lambda: (detect_backend(environ), "detected (sbatch, condor_submit on PATH)"))
     pick("RENDER_LOCK", lambda: (TOOLKIT_LOCK, "default: the stage tools' lock, which exists here")
          if TOOLKIT_LOCK.exists() else state / "render.lock")
+    # local renders through `slidev-videos queue` where the CLI has it (auto), never (0)
+    pick("RENDER_QUEUE", "auto")
     pick("RENDER_GPUS", "auto")
     pick("RENDER_SRUN_ARGS", lambda: default_srun_args(environ) if backend == "slurm" else "")
     # node-local Playwright browsers (scripts/playwright-local.sh); used by a job only where complete
@@ -1503,6 +1505,7 @@ class RenderLock:
         self.priority = int(pr) if pr is not None else PRIORITY.get(self.verb, PRIORITY_REST)
         self.f = None
         self.ticket: Path | None = None
+        self.waited: float | None = None
 
     def held(self) -> bool:
         return (os.environ.get("TALK_RENDER_SLOT") is not None
@@ -1575,6 +1578,8 @@ class RenderLock:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.f = open(self.path, "a")
         if not self.tickets() and self._try():          # free, and nobody queued before us
+            self.waited = 0.0
+            LOG.write(f"# render wait: 0 s, the slot {self.path} was free")
             self._write_who()
             return self
         self.queue.mkdir(parents=True, exist_ok=True)
@@ -1594,11 +1599,14 @@ class RenderLock:
                 news = (self.describe(h), mine)
                 if news != said:
                     ahead = f"; {mine} ahead in the queue" if mine else ""
-                    OUT.say(f"waiting for {self.path} (another render): {news[0]}{ahead}"
+                    line = (f"waiting for {self.path} (another render): {news[0]}{ahead}"
                             + (f"; giving up after {self.wait_max:g} s" if self.wait_max is not None else ""))
+                    OUT.say(line)
+                    LOG.write(f"# {dt.datetime.now().isoformat(timespec='seconds')} {line}")    # the waits, measurable later
                     said = news
                 waited = time.monotonic() - t0
                 if self.wait_max is not None and waited >= self.wait_max:
+                    LOG.write(f"# render wait: gave up after {waited:.1f} s (--wait-max {self.wait_max:g}): {self.describe(h)}")
                     raise RenderWaitTimeout(
                         f"the render slot was not free within --wait-max {self.wait_max:g} s: {self.describe(h)}",
                         lock=str(self.path), holder=h, waited=round(waited, 1))
@@ -1609,6 +1617,9 @@ class RenderLock:
             raise
         finally:
             self.ticket.unlink(missing_ok=True)
+        self.waited = round(time.monotonic() - t0, 1)
+        LOG.write(f"# render wait: {self.waited:g} s for {self.path}")
+        OUT.say(f"render slot: waited {self.waited:g} s")
         self._write_who()
         return self
 
@@ -1624,6 +1635,45 @@ class RenderLock:
 def truthy(v: str | None) -> bool | None:
     v = (v or "").strip().lower()
     return True if v in ("1", "yes", "true", "on") else False if v in ("0", "no", "false", "off") else None
+
+
+def queue_cli(env: dict) -> str | None:
+    """`slidev-videos` with a `queue` verb on the tools' PATH, or None (then the flock, RenderLock, as
+    before). RENDER_QUEUE=0 turns it off. The answer must be the queue's status object, so a CLI
+    without the verb (or a stand-in) is not taken for one."""
+    if truthy(cfg()["RENDER_QUEUE"]) is False:
+        return None
+    exe = which("slidev-videos", env)
+    if not exe:
+        return None
+    r = run([exe, "queue", "status", "--json"], env=env, capture=True, timeout=20, quiet=True)
+    try:
+        status = json.loads(r.stdout) if r.returncode == 0 else None
+    except ValueError:
+        status = None
+    return exe if isinstance(status, dict) and isinstance(status.get("jobs"), list) and "lock" in status else None
+
+
+def queue_wait(q: str, env: dict, name: str, since_ns: int) -> dict | None:
+    """The queue's record of the job `queue run` just ran (by its name, submitted after since_ns):
+    {id, waited_s, ran_s}, for the log; None when the status does not say."""
+    r = run([q, "queue", "status", "--json"], env=env, capture=True, timeout=20, quiet=True)
+    try:
+        status = json.loads(r.stdout)
+    except ValueError:
+        return None
+    jobs = [j for j in (status.get("jobs") or []) + (status.get("recent") or [])
+            if isinstance(j, dict) and j.get("name") == name and (j.get("submitted_ns") or 0) >= since_ns]
+    if not jobs:
+        return None
+    j = max(jobs, key=lambda x: x.get("submitted_ns") or 0)
+    sub = (j.get("submitted_ns") or 0) / 1e9
+    out = {"id": j.get("id"), "state": j.get("state")}
+    if j.get("start_ts") and sub:
+        out["waited_s"] = round(j["start_ts"] - sub, 1)
+    if j.get("start_ts") and j.get("end_ts"):
+        out["ran_s"] = round(j["end_ts"] - j["start_ts"], 1)
+    return out
 
 
 def cluster_gpus(backend: str, env: dict) -> bool:
@@ -1694,6 +1744,20 @@ def render_plan(cmd: list, env: dict, gpu: bool | None = None) -> dict:
         return {"backend": backend, "argv": cmd, "env": {}, "lock": None, "gpu": None, "note": f"already in {inside}"}
     if backend == "local":
         lock = str(cfg()["RENDER_LOCK"])
+        q = queue_cli(env)
+        if q:
+            # the toolkit's queue (docs/render-queue.md there): the same flock, the same records, one
+            # worker; the priority, name and --wait-max are RenderLock's
+            verb = RUN.get("verb") or "render"
+            pr = RUN.get("priority")
+            prio = int(pr) if pr is not None else PRIORITY.get(verb, PRIORITY_REST)
+            name = " ".join(x for x in (verb, LOG.ctx[1] if LOG.ctx else None) if x)
+            wait = ["--wait-max", f"{RUN['wait_max']:g}"] if RUN.get("wait_max") is not None else []
+            argv = [q, "queue", "run", "--name", name, "--priority", str(prio), *wait,
+                    "--env", "TALK_RENDER_SLOT=local", "--", *cmd]
+            # no SLIDEV_STAGE_SHOTS_LOCKED here: the worker sets it for the job
+            return {"backend": "local", "argv": argv, "lock": None, "queue": True, "queue_name": name, "gpu": None,
+                    "env": {"SLIDEV_RENDER_LOCK": lock}}
         return {"backend": "local", "argv": cmd, "lock": lock, "gpu": None,
                 "env": {"TALK_RENDER_SLOT": "local", "SLIDEV_STAGE_SHOTS_LOCKED": lock}}
     if gpu is None:
@@ -1719,8 +1783,25 @@ def render_run(cmd: list, cwd: Path, env: dict, gpu: bool | None = None) -> tupl
         # what runs, --ntasks=1 and --gres included, not only the setting
         OUT.say(f"render slot: {shlex.join(plan['slot'])} (RENDER_SRUN_ARGS: {cfg().sources['RENDER_SRUN_ARGS']})")
     if plan["lock"]:
-        with RenderLock(Path(plan["lock"])):
+        with RenderLock(Path(plan["lock"])) as lk:
+            plan["waited_s"] = lk.waited
             return run(plan["argv"], cwd=cwd, env=env, log=True), plan
+    if plan.get("queue"):
+        env.pop("SLIDEV_STAGE_SHOTS_LOCKED", None)      # else `queue run` takes itself to be in the slot already
+        since = time.time_ns()
+        LOG.write(f"# render: through the queue as {plan['queue_name']!r}, submitted {dt.datetime.now().isoformat(timespec='seconds')}")
+        r = run(plan["argv"], cwd=cwd, env=env, log=True)       # the queue's wait lines (stderr) land in the log too
+        job = queue_wait(plan["argv"][0], env, plan["queue_name"], since)
+        if job:
+            plan["job"] = job
+            if job.get("waited_s") is not None:
+                plan["waited_s"] = job["waited_s"]
+            LOG.write(f"# render wait: {job.get('waited_s', '?')} s in the queue before job {job.get('id')} started"
+                      + (f"; it ran {job['ran_s']} s" if job.get("ran_s") is not None else ""))
+        if r.returncode == WAIT_EXIT and "did not start within --wait-max" in (r.stdout or ""):
+            raise RenderWaitTimeout(f"the render queue did not start the job within --wait-max {RUN['wait_max']:g} s",
+                                    lock=env.get("SLIDEV_RENDER_LOCK"), waited=RUN["wait_max"])
+        return r, plan
     return run(plan["argv"], cwd=cwd, env=env, log=True), plan
 
 
@@ -1764,7 +1845,7 @@ def run_stage_bin(repo: Repo, kind: str, talk: str, args: list, *, no_build=Fals
     data["gl"] = gl_settings(env)
     LOG.begin(repo.here, wt_slug(talk), kind)
     r, plan = render_run([node, b, build_dir(talk) / "site", *args], d, env)
-    data["render"] = {k: plan[k] for k in ("backend", "lock", "gpu") if plan.get(k) is not None}
+    data["render"] = {k: plan[k] for k in ("backend", "lock", "queue", "gpu", "waited_s") if plan.get(k) is not None}
     data["tool_exit"] = r.returncode
     data["summary"] = summarize(r.stdout, r.returncode == 0, keep=r"\b(renderer|backend)\b|WARNING")
     if LOG.path:
@@ -4415,6 +4496,8 @@ def main(argv: list[str] | None = None) -> int:
         code, printed = WAIT_EXIT, False
         result.update(e.data)
         result.update(ok=False, exit=WAIT_EXIT, error=str(e))
+        if LOG.path:
+            result.setdefault("log", str(LOG.path))
     except KeyboardInterrupt:
         code, printed = 130, False
         result.update(ok=False, exit=130, error="interrupted")
