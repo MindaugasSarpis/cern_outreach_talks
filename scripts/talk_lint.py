@@ -524,6 +524,10 @@ class Lint:
                     self.at(s, m.start(), "FACT-UNKNOWN", "error", f"fact {fid!r} is not in the bank")
                 elif e.get("verdict") not in factsbank.USABLE:
                     self.at(s, m.start(), "FACT-UNUSABLE", "error", f"fact {fid!r} is {e.get('verdict')}")
+                elif factsbank.no_url(e):
+                    # the bank keeps a fact without a URL (a warning there); a talk that cites it errs
+                    self.at(s, m.start(), "FACT-NO-URL", "error",
+                            f"fact {fid!r} has no source_url: give it one (facts.py add --replace), or cite another")
 
     def check_lt(self, s: td.Slide, text: str):
         for stem, why in LT_WORDS.items():

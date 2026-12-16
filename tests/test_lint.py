@@ -126,6 +126,25 @@ class LithuanianFixture(unittest.TestCase):
         self.assertEqual([f.message for f in codes(self.l, "FACT-UNKNOWN")], ["fact 'lt-missing-fact' is not in the bank"])
         self.assertEqual(len(codes(self.l, "FACT-UNUSABLE")), 1)
 
+    def test_a_cited_fact_without_a_url_is_an_error_for_this_talk(self):
+        import facts as fx
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            entries = [json.loads(l) for l in BANK.read_text().splitlines() if l.strip()]
+            nourl = dict(entries[0], id="a-private-report", source_url=None, verdict="confirmed",
+                         verified_on="2026-12-14", verified_by="test")
+            fx.write_bank(entries + [nourl], tmp / "facts.jsonl")
+            talk = tmp / "2099_01_01_T"
+            talk.mkdir()
+            (talk / "deck.md").write_text("---\ntitle: T\n---\n\n# One\n\n<!-- facts: a-private-report -->\n\n<!-- notes -->\n")
+            found = codes(talk_lint.Lint(talk, False, tmp / "facts.jsonl").run(), "FACT-NO-URL")
+            self.assertEqual([(f.severity, f.slide) for f in found], [("error", 1)])
+            self.assertIn("'a-private-report' has no source_url", found[0].message)
+            other = tmp / "2099_01_02_U"                  # a talk that does not cite it is not affected
+            other.mkdir()
+            (other / "deck.md").write_text("---\ntitle: U\n---\n\n# One\n")
+            self.assertEqual(codes(talk_lint.Lint(other, True, tmp / "facts.jsonl").run(), "FACT-NO-URL"), [])
+
     def test_lithuanian_typography(self):
         self.assertTrue(any("6,8" in f.message for f in codes(self.l, "LT-DECIMAL")))
         self.assertEqual(len(codes(self.l, "LT-QUOTES")), 1)

@@ -141,8 +141,18 @@ def validate(e) -> list[str]:
 # --------------------------------------------------------------------------
 # The bank file
 
+NO_URL = "source_url is missing"
+
+
+def no_url(e) -> bool:
+    """A fact without a source URL (a private report, LPPM's media reach). The bank keeps it with a
+    warning; a talk that cites it fails its lint (talk_lint FACT-NO-URL), not the whole bank."""
+    return isinstance(e, dict) and public_url_problem(e.get("source_url")) == NO_URL
+
+
 def load_bank(path: Path = BANK) -> tuple[list[dict], list[str]]:
-    """(entries, problems): problems name the line; unreadable lines are skipped."""
+    """(entries, problems): problems name the line; unreadable lines are skipped. A missing source
+    URL is not a problem of the bank (no_url): `check` warns, a citing talk's lint errs."""
     entries, problems = [], []
     if not path.is_file():
         return [], [f"{path}: no facts bank"]
@@ -156,6 +166,8 @@ def load_bank(path: Path = BANK) -> tuple[list[dict], list[str]]:
             continue
         entries.append(e)
         for err in validate(e):
+            if err == NO_URL:
+                continue
             problems.append(f"line {n} ({e.get('id') if isinstance(e, dict) else '?'}): {err}")
     return entries, problems
 
@@ -538,6 +550,12 @@ def cmd_check(args) -> int:
         if fid in seen:
             errors.append(f"duplicate id {fid!r}")
         seen[fid] = e
+    for e in entries:
+        if no_url(e):
+            cited = sorted(d.parent.name for d in (args.facts.resolve().parents[1] / "talks").glob("*/deck.md")
+                           if e.get("id") in cited_ids(d.read_text(encoding="utf-8")))
+            warnings.append(f"{e.get('id')}: {NO_URL}" + (f"; the lint of {', '.join(cited)} fails on it" if cited
+                                                           else "; a talk that cites it fails its lint"))
     for a, b, j in near_duplicates(entries):
         warnings.append(f"near-duplicate claims: {a} ~ {b} ({j:.0%} of words shared)")
     for group in same_page(entries).values():          # two runs that read one page may disagree
