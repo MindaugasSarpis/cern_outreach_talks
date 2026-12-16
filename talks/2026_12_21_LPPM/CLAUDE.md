@@ -338,51 +338,64 @@ Before the day, on the owner's Mac (the show machine):
   - Before and after (stills, recordings, side-by-side comparisons): Downloads/LPPM_fable/slides_1_7_10_11/.
   Rehearse on the Mac (tier 1): the cover from a cold load; 6 → 7 and the six clicks; 7 → 8 → 7 → 8 → 9; slide 10's
   entry, its click and a back-step; 10 → 11 → 12.
-- 16 Dec 2026, the owner via Home: "time the LHCb detector slide with a culmination in the audio (something like
-  uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)". A first version on the detector
-  slide was deployed by Home (7a8b287: the music's arrival on the camera's arrival, the boom in the file, the library's
-  collision front on the detector). The owner the same evening: "for audio has to be slide 14, boom is too short and
-  not substantial, no suspence, and not slide 12 or 11" (slide 14 then: the outlook clip, LHCb's collision and the
-  climb to the rings; 15 now), and "Also need a slide on veritasium paper". Now:
+- 16 Dec 2026, the owner (via Home, then in the session), in order: "time the LHCb detector slide with a culmination in
+  the audio (something like uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)"; on the
+  first version (on the detector slide, deployed 7a8b287) "for audio has to be slide 14, boom is too short and not
+  substantial, no suspence, and not slide 12 or 11"; "Also need a slide on veritasium paper" (e390c4a); "Also can use
+  that blender rendered scifi" (9e081e1); "there was a slomo effect both in sound and collision then clean low tone bang
+  impressive" (the Tokyo talk's finale, 13-14 Nov); "See if overall flow and quality is pristine"; "We can show scifi
+  module directly and only at the very end the full detector. Will be bigger impact. With this zoomout from close up".
+  Now (15 slides, 15.5 min timed):
   - Slide 12, new: the Veritasium frame (LDFK's figures/veritasium.jpg: the review's first page as the video shows it),
     pushing in slowly (<SlowDrift>), "Veritasium / over 5.5 million views" top left (the owner's count of 1 Dec; it only
-    grows), the three interiors of slide 11 dimmed behind it at slide 11's last pose (slide 13's flight starts from that
-    pose: change the two together). The video: youtube.com/watch?v=uXuQF_PPg5U; the paper: physics-open-mc-overview-2026.
-    The view count is not in the facts bank: `facts add` refuses while `lhcb-week-vilnius-media-reach` has no public
-    source (VU's report is the owner's file). A credit line for the frame on the credits slide. Slides 12-15 are 13-16.
-  - The detector slide (13) is as it was at ccdbf1c: the bed, no music clock, no collision.
-  - Slide 15, the outlook (then the owner: "Also can use that blender rendered scifi"): the clip is Licėjus' recorded
-    close from its first frame, so there is time to build (`lhcb_to_fcc4.mp4`: close2.mp4 from 0 to 45.3 s: the Blender
-    render of a SciFi module with the Lithuanian flag, turning to grains, the camera drawing back through LHCb, the beams
-    converging, the collision at 18.96 s; the same end and last frame as lhcb_to_fcc2.mp4, SSIM 0.981).
-  - The music (`public/audio/starfire_lhcb.m4a`, scripts/starfire_lhcb.py): Starfire's own crescendo into its 1:37.4
-    arrival, the whole 16 s of it (Karjera's starfire_finale.m4a from its top, the master's cut; the bed leaves this part
-    out); then the suspense: over
-    3.2 s the music pulls back 10 dB while a low riser swells (audio/lhcb_riser.wav: noise swept 70 → 700 Hz and a sine
-    rising 30 → 62 Hz), 0.14 s of silence, and the boom (audio/lhcb_boom.wav) with the arrival's chord at 16.02 s of the
-    file; then about 12 s down to the bed's loudness, and from the track's 2:36.84 on the bed itself, sample for sample
-    (12.5 min). The deck plays it at 0.85 on slides 15-16, where it sounds as the bed at 0.15.
-  - The boom, synthesised (scripts/lhcb_boom.py, no licence): a sine gliding 85 → 31 Hz with a body over ~2 s, its
-    saturated partials, an octave and a 210 → 90 Hz knock for laptops and Zoom, a 25 ms thud, a thunder-like roll over
-    ~3 s, a 4 s dark room; 6.5 s; nothing above 2.5 kHz. In the music file, so it is on the music to the sample on any
-    machine.
-  - The timing: the drop on slide 15 counts on the clip's clock (`clock: 'clip'`, `at` 18.93, 30 ms before the collision's first bright frame, `hit` 16.02): the file
-    starts at 2.94 s of the clip and the stage nudges the clip's rate so the collision lands
-    on the boom (Innoday's close did this; Karjera's missed because its collision ran on the world's clock).
-  - Levels as played (BS.1770 momentary, 400 ms): the bed -32.8 LUFS; the build to about -26; the riser's end -26;
-    the boom -13.8 (12.4 LU over the riser's end), through a 150 Hz high-pass (a laptop) -21.0; its tail above -25 for
-    about 4 s; the file's true peak -1.4 dBFS.
-  - Measured in a GPU headless walk with the sound captured (14 → click → 15, back to 14, → 15 again), on the clip from
-    the Blender render: the file from 2.94-2.95 s of the clip, the clip's rate 0.970-1.022 during the build, the boom
-    +11.5 and +24.4 ms after the collision's first bright frame (with `at` 18.96 it was +58 and +81, with 18.91 -15 and
-    -23: about 60 ms of spread from run to run), the captured sound matching the file (r 0.9998), no frame over 29 ms, no
-    console error. Recording: Downloads/LPPM_fable/audio/slide14to15_collision_boom.mp4 (the screen and the sound
-    Chromium played; the boom at 23.030 s, the flash rising at 23.033 s), with the audio files.
-  - Gone: setup/ArrivalHit.vue and the detector's `pulse` (the library's collision front, unused now); lhcb_to_fcc2.mp4
-    and lhcb_to_fcc3.mp4 (a first cut from 7.0 s) left the manifest (their assets stay on the release until Home deletes them).
-  - Stills: 12 new (the interiors dimmed), 13-16 the old 12-15 renamed. Plates re-recorded for 16 slides.
-  Rehearse on the Mac with Zoom sharing on: 14 → 15 (the build, the silence, the boom on the collision), the boom's
-  level in the room against the aftermovie.
+    grows), slide 11's three interiors dimmed behind it, at slide 11's last pose. The video: youtube.com/watch?v=uXuQF_PPg5U;
+    the paper: physics-open-mc-overview-2026. The count is not in the facts bank: `facts add` refuses while
+    `lhcb-week-vilnius-media-reach` has no public source (VU's report is the owner's file).
+  - The detector slide is gone (the full detector is first seen in slide 14's clip, drawing back from a SciFi module).
+    Its "SciFi" and three numbers (over 11,000 km of fibre, 12 layers in 3 stations, 256 cold boxes) are on the module
+    slide (13), top left, as the black opens; that slide's path starts from slide 12's pose (three hold keys).
+    The detector slide as it was: /tmp only (git history: e390c4a).
+  - Slide 14, the outlook: `lhcb_to_fcc5.mp4` (50.1 s): Licėjus' recorded close taken again with the collision in slow
+    motion, as Tokyo's finale was (a Fable subagent; the patch to Užsikrauk karjerai's deck and the take's report in
+    videos/recipes/): the Blender-rendered SciFi module with the flag turning to grains, the camera drawing back to the
+    whole of LHCb, the world falling to a twelfth of its speed from 16.7 s, the bunches meeting at 18.98 s, held to
+    21 s, back to full speed by 25 s, the debris lighting the detector from 23 s; the camera keeps moving; the same end
+    frame (SSIM 0.995). In the earlier cuts the crossing was at 17.42 s: the hit had been on the bloom, not the crossing.
+  - The music (`public/audio/starfire_lhcb.m4a`, scripts/starfire_lhcb.py): the bed fades out over 4.5 s from the clip's
+    start; the file comes up from nothing over 6.5 s from 2.9 s: Starfire's whole 16 s crescendo into its 1:37.4 arrival
+    (Karjera's starfire_finale.m4a, the master's cut; the bed leaves this part out), a breath (the music down to a third
+    on a raised cosine over 1.2 s, held 0.2 s; Tokyo's, 13 Nov), then on the crossing the arrival and the hit; about 12 s
+    down to the bed's loudness, then the bed itself, sample for sample (12.5 min). Played at 0.85 on slides 14-15, where
+    it sounds as the bed at 0.15. The drop counts on the clip's clock (`at` 18.95, `hit` 16.02; the stage nudges the
+    clip's rate to the music). A second tag on slide 14 takes the bed down at once (the review: the first tag's arrive
+    raised it toward 0.85 until the clip started).
+  - The hit (audio/lhcb_boom.wav, scripts/lhcb_boom.py, synthesised): Tokyo's voice as the owner took it on 14 Nov, ported:
+    a low swell running in for 2.6 s, then one smooth tone gliding 92 → 36 Hz over 3 s with its own harmonics (exact
+    multiples, nothing beats) and a soft rush of air, up in 60 ms, ringing on through the slowed debris; no thump, no
+    noise roll, no clipping.
+  - Levels as played (BS.1770 momentary, 400 ms): the bed about -33 LUFS; the hit -9.8 (12.2 LU over the music's
+    arrival; the aftermovie's loudest moment is -10.5); through a 150 Hz high-pass (a laptop) -15.1 (+8.5 LU); through
+    Opus 32 kb/s 16 kHz mono (a Zoom-like path) +15.3 LU; the file's true peak -1.8 dBFS.
+  - Measured in a GPU headless walk with the sound captured (13 → click → 14, back, → 14 again): the hit +0.8 and
+    +15.8 ms after the crossing frame, the clip's rate 0.959-1.023 during the build, no frame over 28 ms, no console
+    error, the captured sound matching the file (r 0.9999).
+  - The review (saved workflow `talk-review`, lenses copy, unslop, visual, state; 15 findings verified, 3 rejected) and its
+    fixes: type to the 18 px floor (slides 3, 4, 5, 6, 8, 9, 11, 12; slide 6's reach lines on a soft dark ground over the
+    globe's rim); slide 10's AUGUSTAS labels (part names and "observed/predicted" hidden, the terraces' names larger);
+    "~12 million potential audience" (was "combined": the source's is a potential audience), "CERN's Director for Research
+    and Computing", "Quantum Zeitgeist (international)"; slide 10's line "9 channels searched … the 18 channels with no
+    search" (the legend's words); slide 14's lines without colon glosses ("Lithuanian teams in DRD1, DRD3 and DRD6", "FCC
+    decision possibly in 2028"); LRT's programme names quoted; slide 15 without `start` (a reload there replayed the hit);
+    stale notes and headmatter comments. Slide 11's three names were the stage's canvas labels, drawn at weight 600
+    before any Space Grotesk face had loaded (the deck bundles 400, 500, 700): now words on the page pinned to the forms
+    (`lppm-pins`, setup/pins.js, and the library's <VisualPin>), in the deck's face. A toolkit fix (labels drawn again
+    once the font is in) is the lasting one.
+  - Open for the owner: slide 10's click shows 27 channel names at about 7-12 px on the canvas (the library's labels):
+    unreadable in the room and over Zoom. Proposed: names only for the observed and evidence channels and the five
+    rows, the rest as towers and the legend.
+  - Recording: Downloads/LPPM_fable/audio/slide13to14_slomo_collision.mp4 (the screen and the sound Chromium played).
+  Rehearse on the Mac with Zoom sharing on: 13 → 14 (the build, the breath, the hit on the crossing, the slow debris);
+  the hit's level in the room against the aftermovie.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -392,7 +405,7 @@ Before the day, on the owner's Mac (the show machine):
 ## Arc
 
 Run sheet A (the owner, 10 Dec 2026), reordered 13 Dec (the students after the honeycomb; "11 should be after 7": the
-directions merged into the honeycomb as clicks 4-6): 15 slides (16 since 16 Dec, the Veritasium slide). A quiet Starfire bed from the globe on; the
+directions merged into the honeycomb as clicks 4-6): 15 slides (16 Dec: the Veritasium slide in, the detector slide out). A quiet Starfire bed from the globe on; the
 aftermovie and the LRT clips have their own sound.
 
 1. Cover: Tokyo's pentaquark gathering out of a cloud as the camera comes in (the library's `pentaquark` 1.1.0); title and name. 0.3 min.
@@ -410,12 +423,11 @@ aftermovie and the LRT clips have their own sound.
     pentaquark search channels by status, then one line on the pace. 1.3 min.
 11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
 12. The review with VU's Faculty of Mathematics and Informatics as Veritasium showed it; "Veritasium / over 5.5 million views". 0.4 min.
-13. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white (three stations), "SciFi" and three facts. 1.0 min.
-14. The module's end through black, the camera moving slowly round it, the light injection pulse; "LIS" beside the block. 1.2 min.
-15. A look to the future: the clip (LHCb's collision on the music's arrival and the boom) to the LHC and FCC rings, then the same rings live, turning slowly; "Thank you". 0.8 min.
-16. Credits, over the rings dimmed.
+13. The module's end through black (the first sight of the SciFi: "SciFi" and three numbers), the camera moving slowly round it, the light injection pulse; "LIS" beside the block. 1.2 min.
+14. A look to the future: the clip from a SciFi module out to the whole of LHCb (first seen here), its collision in slow motion on the music's arrival and the hit, then the LHC and FCC rings, then the same rings live, turning slowly; "Thank you". 0.8 min.
+15. Credits, over the rings dimmed.
 
-Slide 15's clip ends on three lines (Upgrade II, detector R&D, the FCC decision), the rings' names, then "Thank you".
+Slide 14's clip ends on three lines (Upgrade II, detector R&D, the FCC decision), the rings' names, then "Thank you".
 
 ## Figures
 
@@ -467,10 +479,10 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/figures/channels_field.jpg`: this deck's own still of slide 10 at its click (`public/stills/10.jpg`: the field
   at rest with AUGUSTAS small behind it, at the labels' pose); copy it again when that still is re-made.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
-- `public/audio/starfire_lhcb.m4a` (16 Dec): slide 15's culmination and the rest of the talk's music, the same track
+- `public/audio/starfire_lhcb.m4a` (16 Dec): slide 14's culmination and the rest of the talk's music, the same track
   (scripts/starfire_lhcb.py, from Karjera's starfire_finale.m4a, this talk's bed and `audio/`); `audio/lhcb_boom.wav`
-  and `audio/lhcb_riser.wav` (scripts/lhcb_boom.py, synthesised; not served). `lhcb_to_fcc4.mp4` (videos/manifest.toml):
-  slide 15's clip. `public/figures/veritasium.jpg` (LDFK's): slide 12. `.vt-frame` in styles/index.css.
+  (scripts/lhcb_boom.py, synthesised: the Tokyo finale's hit; not served). `lhcb_to_fcc5.mp4` (videos/manifest.toml; videos/recipes/):
+  slide 14's clip. `setup/pins.js` (`lppm-pins`): slide 11's names. `public/figures/veritasium.jpg` (LDFK's): slide 12. `.vt-frame` in styles/index.css.
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
   (55 MB in all). iPhone 15 emulation, fallback forced (`?stage-force=no-webgl2`): slide 8 shows its still, then its
@@ -572,13 +584,15 @@ The owner's decisions, dated, newest last.
   black dip; the interiors keep Tokyo's tints (u light blue, d cyan, c rose, c̄ violet) and soft cores, the cover its
   colour charges and solid quarks. Undo for all of it: `git revert` the adoption commit (the talk's own copies and
   the SVG come back with it).
-- 2026-12-16, the owner: the culmination and the boom on the outlook clip (slide 15 now), with suspense and a longer,
-  heavier boom; "Also need a slide on veritasium paper". Session's calls (the owner may undo each): the Veritasium
-  slide after the three pictures (slide 12), the frame over the dimmed interiors, "over 5.5 million views"; the clip
-  10 s longer at its start so the build has a moving picture; the suspense as a pull-back of the music under a low
-  riser and 0.14 s of silence before the hit; the boom and the riser mixed into the music file; the music after the
-  hit eases to the bed's loudness for "Thank you" and the questions; the detector slide back as it was. Undo: `git
-  revert` the commit.
+- 2026-12-16, the owner: the culmination and the hit on the outlook clip (slide 14), "a slomo effect both in sound and
+  collision then clean low tone bang" (Tokyo's finale), a slide on the Veritasium paper, the SciFi module shown directly
+  and the full detector only at the very end. Session's calls (the owner may undo each): the Veritasium slide after the
+  three pictures (slide 12), over them dimmed, "over 5.5 million views"; the detector slide removed and its "SciFi" and
+  three numbers moved to the module slide; the outlook clip taken again with the collision in slow motion (1/12 for
+  3 s from just before the crossing, back over 4.2 s as Tokyo's `freeze`; the 2 s return is in /tmp only); the hit on
+  the crossing (not the debris' bloom 4 s later), Tokyo's smooth gliding tone, at the aftermovie's loudest; a breath in
+  the music before it; Starfire up from nothing over 6.5 s as the bed fades out (Tokyo's entry); the review's wording
+  fixes, slide 10's line in the legend's words. Undo: `git revert` the commits of 16 Dec.
 
 ## Verify
 

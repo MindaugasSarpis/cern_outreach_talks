@@ -49,8 +49,13 @@ function warmPortraits() {
   if (document.readyState === 'complete') setTimeout(go, 3000); else window.addEventListener('load', () => setTimeout(go, 3000), { once: true })
 }
 
+// LPPM's own (16 Dec): `lppm-pins` (setup/pins.js), where points of the world are on screen, for slide 11's names as words
+// on the page (<VisualPin>) in the deck's own face
+import { installPins } from './pins.js'
+
 export default ({ app }) => {
   warmPortraits()
+  installPins(registerBuilder)
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installVisuals(registerBuilder, { only: ['hex-board'], options: { 'hex-board': { boards: { team: board } } } })

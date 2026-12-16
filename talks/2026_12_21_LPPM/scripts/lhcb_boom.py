@@ -1,31 +1,79 @@
-"""Slide 15's collision sound and the suspense before it (the owner, 16 Dec 2026: "a collision sound (clean, low-tone
-boom, but substantial)"; on the first version: "boom is too short and not substantial, no suspence"), synthesised
-here, so there is no licence to clear. scripts/starfire_lhcb.py mixes both into the music; neither is served.
+"""Slide 15's collision sound, synthesised (no licence to clear); scripts/starfire_lhcb.py mixes it into the music.
 
-audio/lhcb_boom.wav, 48 kHz mono, 16-bit, 6.5 s:
-  - the impact: a sine gliding from 85 Hz down to 31 Hz, 3 ms raised-cosine attack, a body that holds (decays over
-    about 0.6 s and 2 s): a low, long tone, not a click;
-  - what laptops and Zoom carry (little below ~150 Hz there): the body through a tanh saturation (its odd partials,
-    90-300 Hz), an octave partial and a knock gliding 210 → 90 Hz, both dying sooner;
-  - the hit's weight: low-passed noise (1 kHz), 25 ms: a thud, not a crack;
-  - the roll: noise below 140 Hz swelling in 0.12 s and rolling away over ~3 s, its loudness wandering slowly, like
-    far thunder;
-  - a dark room: the whole through a 4 s decaying noise tail low-passed at 500 Hz (30 % wet);
-  - high-passed at 25 Hz, low-passed at 2.5 kHz (nothing harsh); the last second faded; true peak PEAK_DB.
-audio/lhcb_riser.wav, 48 kHz mono, 16-bit, RISE s: the suspense into it, ending at its last sample (the hit's
-  silence comes after it): noise through a band-pass sweeping 70 → 700 Hz and a sine rising 30 → 62 Hz, both
-  swelling (slow at first, steep at the end), low-passed at 3 kHz.
+The owner (16 Dec 2026): "a collision sound (clean, low-tone boom, but substantial)"; "boom is too short and not
+substantial, no suspence"; then "uzsikrauk karjerai (one of the penultimate versions) was nice, there was a slomo
+effect both in sound and collision then clean low tone bang impressive". That is the Tokyo talk's finale as the owner
+took it on 14 Nov 2026 ("Taken as the sound": talks/2026_11_18_Tokyo/videos/finale/lowbang.py, its `--boom` voice, and
+its CLAUDE.md, 13-14 Nov, entries 7-21), ported here unchanged in what it does:
+
+  - the run-in, RUNIN s before the crossing: a low swell, a sine rising 36 → 42 Hz with its octave and brown noise
+    low-passed at 140 Hz, swelling exponentially, gone 0.3 s after the crossing;
+  - on the crossing, one smooth voice "as slow as the picture": a sine gliding 92 → 36 Hz over 3 s and staying there,
+    up in 60 ms (raised cosine), ringing down over 20 s; it carries its own harmonics (2, 3 and 4 times, exact multiples
+    so nothing beats, fading over about 2 s: its first second lies mostly between 80 and 200 Hz, where small speakers
+    and Zoom play), and a soft low rush of air (noise between 90 and 520 Hz) up in 90 ms and gone in about 2 s;
+  - no thump, no crack, no clipper (the owner, 14 Nov: "the low sound could be without vibration, a bit smoother":
+    three low voices close in pitch had beaten against each other).
+
+audio/lhcb_boom.wav, 48 kHz mono, 16-bit, RUNIN + TAIL s, the crossing at RUNIN s, true peak PEAK_DB.
 
 python3 -I scripts/lhcb_boom.py audio
 """
 import subprocess, sys, numpy as np
-from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
+from scipy.signal import resample_poly
 
 SR = 48000
-DUR = 6.5
-RISE = 3.2
+RUNIN = 2.6
+TAIL = 16.0
 PEAK_DB = -1.0
-SEED = 21
+SEED = 1
+
+
+def ramp_exp(t, t0, t1, a, b):
+    """exponential ramp a -> b over [t0, t1], held outside"""
+    x = np.clip((t - t0) / max(t1 - t0, 1e-9), 0, 1)
+    return a * (b / a) ** x
+
+
+def ramp_lin(t, t0, t1, a, b):
+    x = np.clip((t - t0) / max(t1 - t0, 1e-9), 0, 1)
+    return a + (b - a) * x
+
+
+def onepole_lp(x, fc):
+    """two one-pole low-passes in series at fc Hz"""
+    from scipy.signal import lfilter
+    a = 1 - np.exp(-2 * np.pi * fc / SR)
+    y = lfilter([a], [1, -(1 - a)], x)
+    return lfilter([a], [1, -(1 - a)], y)
+
+
+def hit(rng):
+    n = int((RUNIN + TAIL) * SR)
+    t = np.arange(n) / SR
+    tc = RUNIN
+    t0 = tc - 2.6
+    # the run-in swell (lowbang.py voice(): its sub, octave and brown noise)
+    sub = np.where(t < tc, ramp_lin(t, t0, tc, 36, 42), ramp_lin(t, tc, tc + 0.8, 42, 31))
+    ph_s = 2 * np.pi * np.cumsum(sub) / SR
+    w = rng.uniform(-1, 1, n)
+    from scipy.signal import lfilter
+    b = lfilter([0.02 / 1.02], [1, -1 / 1.02], w) * 3.5      # last = (last + 0.02 w) / 1.02
+    noise = onepole_lp(b, 140.0)
+    g = np.where(t < tc, ramp_exp(t, max(t0, 0), tc, 1e-4, 0.7), 0.7)
+    swell = g * (np.sin(ph_s) + 0.3 * np.sin(2 * ph_s) + 0.5 * noise)
+    swell = swell * np.where(t < tc, 1.0, np.exp(-np.maximum(t - tc, 0) / 0.08))
+    # the smooth voice (lowbang.py --boom, 14 Nov)
+    sf = np.where(t < tc, 92, ramp_exp(t, tc, tc + 3.0, 92, 36))
+    sph = 2 * np.pi * np.cumsum(np.where(t < tc, 0, sf)) / SR
+    sg = np.where(t < tc, 0, np.where(t < tc + 0.06, 0.5 * (1 - np.cos(np.pi * (t - tc) / 0.06)), ramp_exp(t, tc + 0.06, tc + 20.0, 1.0, 2e-3)))
+    hg = np.where(t < tc, 0, np.exp(-np.maximum(t - tc, 0) / 2.2))
+    air_g = np.where(t < tc, 0, np.where(t < tc + 0.09, 0.5 * (1 - np.cos(np.pi * (t - tc) / 0.09)), np.exp(-np.maximum(t - tc - 0.09, 0) / 0.9)))
+    air = air_g * (onepole_lp(b, 520.0) - onepole_lp(b, 90.0))
+    smooth = sg * (np.sin(sph) + (0.22 + 0.4 * hg) * np.sin(2 * sph) + 0.26 * hg * np.sin(3 * sph) + 0.12 * hg * np.sin(4 * sph)) + 1.4 * air
+    x = 0.3 * swell + 1.0 * smooth
+    k = int(1.0 * SR); x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+    return x
 
 
 def write(x, out, peak_db):
@@ -36,56 +84,9 @@ def write(x, out, peak_db):
                    input=pcm.tobytes(), check=True)
 
 
-def boom(rng):
-    n = int(DUR * SR); t = np.arange(n) / SR
-    f = 31 + (85 - 31) * np.exp(-t / 0.11)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    att = np.clip(t / 0.003, 0, 1); att = 0.5 - 0.5 * np.cos(np.pi * att)
-    env = att * (0.55 * np.exp(-t / 0.6) + 0.45 * np.exp(-t / 2.0))
-    body = np.sin(ph) * env
-    sat = np.tanh(5.0 * body) / np.tanh(5.0)
-    octave = np.sin(2 * ph + 0.4) * att * np.exp(-t / 0.35) * 0.42
-    fk = 90 + (210 - 90) * np.exp(-t / 0.07)
-    knock = np.sin(2 * np.pi * np.cumsum(fk) / SR) * att * np.exp(-t / 0.2) * 0.62
-    thud = sosfilt(butter(2, 1000, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-t / 0.025) * 0.75
-    roll = sosfilt(butter(4, 140, 'lowpass', fs=SR, output='sos'), rng.standard_normal(n))
-    wander = 0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * t + 1.0) * np.sin(2 * np.pi * 0.37 * t)
-    roll = roll / np.abs(roll).max() * (1 - np.exp(-t / 0.12)) * np.exp(-t / 1.3) * wander * 0.55
-    dry = 0.5 * body + 0.5 * sat + octave + knock + thud + roll
-    ir_t = np.arange(int(4.0 * SR)) / SR
-    ir = sosfilt(butter(2, 500, 'lowpass', fs=SR, output='sos'), rng.standard_normal(len(ir_t))) * np.exp(-ir_t / 0.75)
-    wet = fftconvolve(dry, ir)[:n]
-    x = 0.7 * dry + 0.3 * wet / np.abs(wet).max() * np.abs(dry).max()
-    x = sosfilt(butter(4, 25, 'highpass', fs=SR, output='sos'), x)
-    x = sosfilt(butter(2, 2500, 'lowpass', fs=SR, output='sos'), x)
-    fo = int(1.0 * SR); x[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
-    return x
-
-
-def riser(rng):
-    n = int(RISE * SR); t = np.arange(n) / SR; u = t / RISE
-    amp = (np.exp(3.2 * u) - 1) / (np.exp(3.2) - 1)        # slow, then steep
-    noise = rng.standard_normal(n); out = np.zeros(n); hop = 2400
-    for a in range(0, n, hop):                               # the band-pass sweeps in 50 ms blocks, each filtered with its lead-in
-        fc = 70 * (10 ** u[a])
-        sos = butter(2, [fc * 0.7, fc * 1.4], 'bandpass', fs=SR, output='sos')
-        b0, b1 = max(0, a - hop), min(n, a + hop)
-        y = sosfilt(sos, noise[b0:b1])[a - b0:]
-        out[a:a + len(y)] = y
-    fs = 30 + 32 * u ** 1.5
-    sub = np.sin(2 * np.pi * np.cumsum(fs) / SR) * 0.6
-    x = (out / (np.abs(out).max() + 1e-9) + sub) * amp
-    x = sosfilt(butter(2, 3000, 'lowpass', fs=SR, output='sos'), x)
-    x[:int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))
-    x[-int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))   # cut, not faded: the silence before the hit
-    return x
-
-
 def main(outdir):
-    rng = np.random.default_rng(SEED)
-    write(boom(rng), f'{outdir}/lhcb_boom.wav', PEAK_DB)
-    write(riser(rng), f'{outdir}/lhcb_riser.wav', -3.0)
-    print(f'{outdir}/lhcb_boom.wav {DUR} s, {outdir}/lhcb_riser.wav {RISE} s')
+    write(hit(np.random.default_rng(SEED)), f'{outdir}/lhcb_boom.wav', PEAK_DB)
+    print(f'{outdir}/lhcb_boom.wav {RUNIN + TAIL} s, the crossing at {RUNIN} s')
 
 
 if __name__ == '__main__':

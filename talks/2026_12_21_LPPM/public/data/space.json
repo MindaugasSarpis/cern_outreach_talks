@@ -313,43 +313,31 @@
           ]
         },
         {
-          "type": "label",
-          "text": "molecule",
-          "pos": [
-            -6.7,
-            -3.9,
-            -2.4
-          ],
-          "height": 0.85,
-          "color": "#cfeaff",
-          "upper": false,
-          "tracking": 0.06
-        },
-        {
-          "type": "label",
-          "text": "compact",
+          "type": "lppm-pins",
+          "name": "interior-names",
           "pos": [
             0,
-            -2.25,
-            4.4
+            0,
+            0
           ],
-          "height": 0.72,
-          "color": "#cfeaff",
-          "upper": false,
-          "tracking": 0.06
-        },
-        {
-          "type": "label",
-          "text": "hadroquarkonium",
-          "pos": [
-            6.7,
-            -3.45,
-            -2.4
-          ],
-          "height": 0.85,
-          "color": "#cfeaff",
-          "upper": false,
-          "tracking": 0.06
+          "step": "inside",
+          "anchors": {
+            "molecule": [
+              -6.7,
+              -3.9,
+              -2.4
+            ],
+            "compact": [
+              0,
+              -2.25,
+              4.4
+            ],
+            "hadroquarkonium": [
+              6.7,
+              -3.45,
+              -2.4
+            ]
+          }
         }
       ]
     },

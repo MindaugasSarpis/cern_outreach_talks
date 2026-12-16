@@ -16,7 +16,7 @@ videos:
 stage:
   space: data/space.json
   palette: { base: blue, bg: '#000206' }   # a true black ground, as MasterTalk's
-  sound: { hum: false, flight: false, clip: false }   # no sound but the aftermovie's own (the owner, 7 Dec: "no music (just the aftermovie)")
+  sound: { hum: false, flight: false, clip: false }   # the stage's own sounds off; the music is the talk's <StageSoundtrack>: the Starfire bed from slide 3, the crescendo and the collision's hit on slide 15 (the owner, 8 and 16 Dec)
   options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.5 }   # MasterTalk's; maxBufferWidth 1920 for the owner's Retina Mac
   plugins: [lhcb]           # LHCb's geometry, the cavern floor and cradles, the person
   check: { lang: en }
@@ -25,7 +25,7 @@ title: "LHCb in Lithuania: a stepping stone to active involvement in FCC experim
 info: |
   LHCb in Lithuania - a stepping stone to active involvement in FCC experiments and detector development
   (the owner's title, 13 Dec). LPPM2026 (21 Dec 2026, NFTMC, hybrid): LHCb Week in Vilnius and the LHCb Vilnius group,
-  about 11.5 min of a 15-min slot. Design: docs/superpowers/specs/2026-12-07-lppm-design.md.
+  about 15.5 min timed against a 15-min slot (the overrun accepted by the owner, 8 Dec). Design: docs/superpowers/specs/2026-12-07-lppm-design.md.
 lang: en                  # slides and notes; `pnpm talk lint` reads it
 htmlAttrs:
   lang: en
@@ -115,7 +115,7 @@ steps: { pq: 0 }
 
 <!-- LDFK's cut, with sound (the owner, 8 Dec: "Can have with sound") -->
 <VideoPlayer src="labas_rytas_lhcb.mp4" :controls="false" transition="fade" />
-<div class="clip-cap">LRT Labas rytas, Lietuva, 14 Sep 2026</div>
+<div class="clip-cap">LRT “Labas rytas, Lietuva”, 14 Sep 2026</div>
 
 <!--
 Clip: LRT „Labas rytas, Lietuva“ on the opening morning, 14 Sep 2026: Tim Gershon (LHCb spokesperson) and Mindaugas Šarpis in the studio, 55 s with sound; Gershon, in Lithuanian voice-over, hopes LHCb Week inspires young Lithuanians to do a PhD in Vilnius. It ends and waits for the press.
@@ -130,7 +130,7 @@ steps: { pq: 0 }
 ---
 
 <VideoPlayer src="panorama_lhcb.mp4" :controls="false" transition="fade" />
-<div class="clip-cap">LRT Panorama, 14 Sep 2026</div>
+<div class="clip-cap">LRT “Panorama”, 14 Sep 2026</div>
 
 <!--
 Clip: LRT „Panorama“, 14 Sep 2026, the item „Lietuviai tyrinėja visatą“, 42 s with sound: Tim Gershon on matter and antimatter; the reporter on VU among the experiment's institutes beside MIT, Oxford and Cambridge; Mindaugas Šarpis on an equal member and LHCb's data. It ends and waits for the press.
@@ -158,7 +158,7 @@ clicks: 1                # (13 Dec, the owner: "a few numbers about national and
 <!-- From the Panorama clip's last frame to the globe of LHCb's institutes: a fade through black (a change of place), then the Earth in grains (the library's `globe` 2.0.0, 15 Dec: crisp coasts, the land lit by its relief), appearing outward from Europe; the institutes light from CERN outward, a spark to each, Vilnius last and brightest, and with it Lithuania's outline turns bright white; the camera close on Europe, the Earth filling the frame, the globe turning slowly (the owner, 8 Dec). No numbers on screen before the click. -->
 <BlackDip />
 <!-- The reach of LHCb Week in the media, top left over the black: the VU communication report's two counts, the strongest national item, one international. -->
-<div v-if="$clicks > 0" class="world-facts reach"><div>52 media reports, 10–17 Sep</div><div>~12 million combined audience</div><div>CERN's Research Director on LRT.lt</div><div>International: Quantum Zeitgeist</div></div>
+<div v-if="$clicks > 0" class="world-facts reach"><div>52 media reports, 10–17 Sep</div><div>~12 million potential audience</div><div>CERN's Director for Research and Computing on LRT.lt</div><div>Quantum Zeitgeist (international)</div></div>
 
 <!-- facts: lhcb-collaboration-sep-2026, lhcb-vilnius-joined, lhcb-vilnius-associate-institute, lhcb-week-vilnius-media-reach, lhcb-week-vilnius-media, lhcb-week-vilnius-quantum-zeitgeist -->
 
@@ -300,7 +300,7 @@ steps: { globe: 2, aug: 1, channels: 0 }   # AUGUSTAS at work; the field waits f
 <div class="after-dip"><AugustasLabels of="aug" :aside="$clicks > 0" :pose="{ at: [-0.75, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }" /></div>
 <PentaquarkChannelLabels of="channels" :shown="$clicks > 0" :pose="{ at: [-0.75, 0, 1.45], dist: 12.8, yaw: 8, pitch: 52 }" />
 <!-- One line (the owner, 14 Dec, via Home), once the open field has come up (10 s after the click; at once in print): arithmetic on the table, fact lhcb-pentaquark-channel-pace. -->
-<div class="pace-line" :class="{ on: $clicks > 0 }">At today’s pace (9 channels in 11 years), the 18 open channels take about 23 years.</div>
+<div class="pace-line" :class="{ on: $clicks > 0 }">At today’s pace (9 channels searched in 11 years), the 18 channels with no search take about 23 years.</div>
 
 <!-- facts: lhcb-pentaquark-2019, lhcb-pentaquark-channels-observed, lhcb-pentaquark-channels-evidence, lhcb-pentaquark-channels-searched, lhcb-pcs4338-2022, lhcb-pcs4459-evidence-2020, lhcb-pc4337-bs-evidence-2021, lhcb-jpsippi-exotic-evidence-2016, lhcb-lambdab-lcdbar0k-2023, lhcb-lambdab-sigmacdk-2024, lhcb-jpsi-xi-next-step-2025, lhcb-upgrade2-pentaquark-channels, lhcb-b0-jpsippbar-2019, lhcb-lambdab-chic1ppi-2021, cms-lambdab-jpsixik-2024, lhcb-pentaquark-channel-pace -->
 
@@ -333,6 +333,10 @@ steps: { inside: 1, channels: 0, aug: 0 }
 <!-- The physics: what is inside LHCb's pentaquarks? Three pictures, each alive in grains (Tokyo's forms rebuilt in the cover's vocabulary, the library's `pentaquark-interiors` 2.0.0, so the three are told apart at a glance): a molecule (a charmed baryon and an anti-charmed meson, each in its own skin, well apart, circling, bunches of grains crossing between them), a compact state (five quarks in one tight skin, gluon curls between them), hadroquarkonium (the c c̄ pair in a small skin deep inside a wide faint cloud, the three light quarks far out in it). Telling them apart is the Lithuania–Japan project Penta-Charm's question: the group's measurements against the Japanese theorists' models. -->
 <BlackDip :down="0.5" :hold="1.1" />
 <div class="proj-name after-dip-text" style="left: 40px; top: 34px">Penta-Charm<small>Lithuania · Japan</small></div>
+<!-- The three names (the review, 16 Dec): words on the page in the deck's face, each beside its form as the camera moves (`lppm-pins` in space.json sends where the three are; setup/pins.js). They were the stage's canvas labels, drawn in a fallback face. `left`, `top`: where the settled pose puts them, for the plate and print. -->
+<VisualPin of="interior-names" anchor="molecule" left="294px" top="312px" class="pc-name after-dip-text"><span>molecule</span></VisualPin>
+<VisualPin of="interior-names" anchor="compact" left="474px" top="401px" class="pc-name after-dip-text"><span>compact</span></VisualPin>
+<VisualPin of="interior-names" anchor="hadroquarkonium" left="716px" top="315px" class="pc-name after-dip-text"><span>hadroquarkonium</span></VisualPin>
 
 <!-- facts: pc-molecule-deuteron-like, pc-hadrocharmonium-picture, lhcb-pentaquark-2019 -->
 
@@ -345,7 +349,7 @@ Sources: pc-molecule-deuteron-like (PDG's pentaquark review), pc-hadrocharmonium
 
 ---
 onscreen: words          # (16 Dec, the owner: "Also need a slide on veritasium paper") the name and one number, as slide 11's
-space: { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23, sway: 0, dim: 0.7, ambient: 0 }   # slide 11's last pose, held, the three interiors dimmed behind the frame (slide 13's flight starts from this pose: change the two together)
+space: { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23, sway: 0, dim: 0.7, ambient: 0 }   # slide 11's last pose, held, the three interiors dimmed behind the frame (slide 13's path, the module, starts from this pose: change the two together)
 steps: { inside: 1, channels: 0, aug: 0 }
 ---
 
@@ -365,57 +369,22 @@ Sources: physics-open-mc-overview-2026 (Crossref); the video, youtube.com/watch?
 -->
 
 ---
-space:
-  sway: 0
-  dim: 0
-  ambient: 0
-  hum: false
-  path:   # (8 Dec, the owner: "magnet is not visible ... reimagine") from the black to LHCb side on, centred on the magnet, the whole detector in frame
-    - [0.25, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]   # slide 11's view (15 Dec: its new pose), held while the page goes to black (three keys: the curve stands still)
-    - [0.5, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
-    - [0.75, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
-    - [1.6, { at: [403, -0.8, 0], dist: 16, yaw: -28, pitch: 12 }]
-    - [12, { at: [411, -1.5, 0], dist: 29, yaw: -4, pitch: 5 }]   # the detector's middle (the magnet left of it), far enough for an even perspective
-    - [70, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
-clicks: 1
-steps: { globe: 0, det: 1, inside: 0 }
----
-
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
-<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" :clip-at="0" />
-<!-- LHCb in its real geometry as Innoday drew it (the owner, 8 Dec: "the previous version was better in innoday"): each grain lit by its face against one light, so the magnet and the boxes read as solids, a 1.83 m person baked in at the muon wall's foot; the cavern's floor and the cradles. A change of place: a fade through black. -->
-<BlackDip :down="0.5" :hold="1.1" />
-<!-- The click (merged from the SciFi slide, run sheet A, 10 Dec): the SciFi turns white and the rest fades (the detector's step 3); the camera stays side on. The one word: SciFi. -->
-<StageSteps :set="{ det: 1 }" :clicks="{ 1: { det: 3 } }" />
-<div v-if="$clicks > 0" class="world-name" style="left: 560px; top: 250px">SciFi</div>
-<!-- The owner (13 Dec): "how many km of fibers, how many individual planes and how many cold boxes". -->
-<div v-if="$clicks > 0" class="world-facts" style="left: 560px; top: 295px"><div>over 11,000 km of fibre</div><div>12 layers in 3 stations</div><div>256 cold boxes</div></div>
-
-<!-- facts: lhcb-collaboration-sep-2026, lhcb-scifi, lhcb-scifi-layout, lhcb-scifi-cold-boxes -->
-
-<!--
-Picture: LHCb's Run 3 geometry as grains (LHCb's DD4hep description via HSF Phoenix), coloured by sub-detector; the person is 1.83 m tall. MasterTalk's 100 m and 18.8 m are not shown (no numbers on screen).
-Click: the SciFi tracker's three stations white behind the magnet, the other sub-detectors faint; beside "SciFi" three lines: over 11,000 km of fibre, 12 layers in 3 stations, 256 cold boxes.
-Sources: LHCb's geometry (HSF Phoenix); the person: Innoday's emblem; lhcb-scifi (over 11 000 km of 250 µm fibre), lhcb-scifi-layout (12 layers in three stations, about 6 m × 5 m), lhcb-scifi-cold-boxes (256: one at each readout end of the 128 modules).
-
-(~1 min)
--->
-
----
 clicks: 1
 space:
   sway: 0
   dim: 0
   ambient: 0
-  path:   # from LHCb side on, through black (<BlackDip />), to the module's end; then the library's slow move round it (lis-module's preset `orbit`, 1.5 s later, the station at [600, 0, 0]; the owner, 13 Dec: "more resolved and dynamic, some panning, orbitting")
-    - [0.6, { at: [411, -1.5, 0], dist: 27, yaw: 1, pitch: 4 }]
+  path:   # (16 Dec, the owner: "We can show scifi module directly and only at the very end the full detector. Will be bigger impact. With this zoomout from close up": the detector slide is gone, the full detector is first seen in slide 14's clip) from the Veritasium slide's pose (slide 11's last, held: three keys, so the curve stands still while the page goes to black), through black (<BlackDip />), to the module's end; then the library's slow move round it (lis-module's preset `orbit`, the station at [600, 0, 0]; the owner, 13 Dec: "more resolved and dynamic, some panning, orbitting")
+    - [0.2, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
+    - [0.4, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
+    - [0.6, { at: [800, -1.1, 0.6], dist: 15, yaw: 5, pitch: 23 }]
     - [1.5, { at: [599.786, -0.25, 0], dist: 9, yaw: 120, pitch: 18 }]   # the approach
     - [6.5, { at: [599.786, -0.25, 0], dist: 6.9, yaw: 140, pitch: 14 }]   # the module's end: the fibre up the middle of the frame, the block at its foot
     - [33.5, { at: [599.88, -0.7, -0.02], dist: 5, yaw: 153, pitch: 9 }]   # closer on the block and the foot of the fibre
     - [65.5, { at: [599.8, 0.15, 0], dist: 5.9, yaw: 127, pitch: 17 }]   # up and round toward the read-out end
     - [101.5, { at: [599.45, -0.1, 0], dist: 7.5, yaw: 162, pitch: 7 }]   # low and wide along the mats
     - [137.5, { at: [599.786, -0.25, 0], dist: 6.6, yaw: 141, pitch: 13 }]   # back to rest; the form's own slow turn goes on
-steps: { det: 0, lis: 1, pulse: 1 }
+steps: { det: 0, inside: 0, lis: 1, pulse: 1 }
 ---
 
 <StageSoundtrack src="audio/starfire_bed.m4a" :level="0.15" start />
@@ -424,12 +393,15 @@ steps: { det: 0, lis: 1, pulse: 1 }
 <BlackDip />
 <StageSteps :set="{ pulse: 1 }" :clicks="{ 1: { pulse: 2 } }" />
 <VisualPin of="lis" anchor="block" :dx="10" :dy="16" left="490px" top="384px" class="world-name">LIS</VisualPin>
+<!-- (16 Dec) SciFi and the owner's three numbers (13 Dec: "how many km of fibers, how many individual planes and how many cold boxes"), here since the detector slide went: they come as the black opens -->
+<div class="world-name after-dip-text" style="left: 40px; top: 30px">SciFi</div>
+<div class="world-facts after-dip-text" style="left: 40px; top: 75px"><div>over 11,000 km of fibre</div><div>12 layers in 3 stations</div><div>256 cold boxes</div></div>
 
-<!-- facts: lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
+<!-- facts: lhcb-scifi, lhcb-scifi-layout, lhcb-scifi-cold-boxes, lhcb-scifi-lis, lhcb-scifi-lis-vcsel, lhcb-vilnius-scifi-lis -->
 
 <!--
-Picture: the end of one SciFi module (FreeCAD from the module's STEP file; the library's `lis-module`) as grains; white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
-Sources: lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
+Picture: the end of one SciFi module (FreeCAD from the module's STEP file; the library's `lis-module`) as grains, the first sight of the SciFi (since 16 Dec the whole detector is first seen in the next slide's clip, which draws back from a module like this one to LHCb); top left, "SciFi" and three numbers: over 11,000 km of 250 µm fibre, 12 layers in three stations of about 6 m × 5 m, 256 cold boxes (one at each readout end of the 128 modules); white: the light injection system, its block at the module's edge and the fibre that carries the light across the mats; on the click, the light runs along that fibre.
+Sources: lhcb-scifi, lhcb-scifi-layout, lhcb-scifi-cold-boxes; lhcb-scifi-lis (an external light driver on GBLD chips and a scratched fibre that injects light into the scintillating fibres, for calibration and commissioning), lhcb-scifi-lis-vcsel (a 670 nm VCSEL), lhcb-vilnius-scifi-lis (the group's service task).
 
 (~1.2 min)
 -->
@@ -445,15 +417,17 @@ space:   # under the clip the world stands at the clip's last view of the rings 
 steps: { lis: 0, pulse: 0, rings: 1 }
 ---
 
-<!-- (16 Dec, the owner: "time the LHCb detector slide with a culmination in the audio (something like uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)"; then, on the first version on the detector slide: "for audio has to be slide 14, boom is too short and not substantial, no suspence") Then "Also can use that blender rendered scifi": the clip is Licėjus' recorded close from its first frame (lhcb_to_fcc4.mp4: the Blender render of a SciFi module with the Lithuanian flag, turning to grains, the camera drawing back through LHCb, the beams, the collision at 18.96 s; the same end). The music: on the press the bed dips (`duck`, `out` of this slide's 0.85: 0.12), and at 2.94 s of the clip it cross-fades into starfire_lhcb.m4a (scripts/starfire_lhcb.py): Starfire's whole 16 s crescendo, then the suspense (the music pulls back and a low riser swells for 3 s, a breath of silence), then the boom (audio/lhcb_boom.wav, synthesised) with the track's 1:37 arrival, on the collision: `at` 18.93 s of the clip (the collision's first bright frame is 18.96: measured over four entries the boom lands within about -20 to +50 ms of it, mostly just after, sound after light), `hit` 16.02 s of the file, counted on the clip's clock with the clip's rate nudged to the music (the stage's `clock: clip`, as Innoday's close). After it the file eases to the bed's loudness and goes on as the bed through "Thank you", the credits and the questions (at 0.85 it sounds as the bed at 0.15). -->
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :drop="{ clock: 'clip', at: 18.93, file: 'audio/starfire_lhcb.m4a', hit: 16.02, duck: 0, out: 0.14, fade: 700, xfade: 900, quiet: 1 }" />
+<!-- (16 Dec, the owner: "time the LHCb detector slide with a culmination in the audio (something like uzsikrauk karjerai) and a collision sound (clean, low-tone boom, but substantial)"; "for audio has to be slide 14 … no suspence"; "Also can use that blender rendered scifi"; then "there was a slomo effect both in sound and collision then clean low tone bang impressive", which is the Tokyo talk's finale of 13-14 Nov.) The clip, lhcb_to_fcc5.mp4: Licėjus' recorded close (the Blender-rendered SciFi module with the Lithuanian flag, turning to grains, LHCb) taken again with the collision in slow motion, as Tokyo's finale was (videos/recipes/: the patch to Užsikrauk karjerai's deck and the take's report): the world falls to a twelfth of its speed from 16.7 s, the two bunches meet at 18.98 s, it holds to 21 s and is back to full speed by 25 s, the debris lighting the detector from 23 s; the camera keeps moving; the same end frame. The music: the bed fades out over 4.5 s from the clip's start, and starfire_lhcb.m4a (scripts/starfire_lhcb.py) comes up from nothing over 6.5 s from 2.9 s: Starfire's 16 s crescendo, a breath (down to a third on a raised cosine), and on the crossing the arrival with the long low hit (scripts/lhcb_boom.py: Tokyo's voice, a swell running in, then one smooth tone gliding 92 → 36 Hz over 3 s with its own harmonics and a rush of air, ringing on through the slowed debris). Counted on the clip's clock: `at` 18.95, `hit` 16.02 (the stage nudges the clip's rate to the music). After it the file eases to the bed's loudness and goes on as the bed through "Thank you", the credits and the questions (at 0.85 it sounds as the bed at 0.15). -->
+<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" :drop="{ clock: 'clip', at: 18.95, file: 'audio/starfire_lhcb.m4a', hit: 16.02, duck: 0, out: 0, fade: 4500, xfade: 6500, quiet: 1 }" />
+<!-- (the review, 16 Dec) arrive() of the tag above raises whatever plays to 0.85 at once, and the drop's duck counts on the clip's clock, which starts only when the clip plays (up to ~1.5 s): this second tag's arrive comes after it and takes the bed down instead (to 0.06 in 1.2 s), and the duck then fades it out. -->
+<StageSoundtrack src="audio/starfire_bed.m4a" :level="0.06" />
 <!-- The last slide, a look to the future (the owner, 8 Dec: "then outlook and thankyou slide", "Last slide should be something like lookout to the future"); it stays up through the questions: LDFK's silent clip, LHCb, a collision, the climb to the LHC and FCC rings; the rings' names come with its last frame, then "Thank you". -->
 <!-- 14 Dec (the owner: "last one shouldn't be static as well"): the clip ends mid-move on the two rings; from its last frame the same scene goes on live (the library's `lhc-fcc-rings`, Karjera's close, which the clip was recorded from): the camera keeps the clip's path and slows to rest over 24 s, the LHC's beams go round, and the whole turns a few degrees to and fro through the questions. The rings' names follow the rings (<VisualPin>). Without WebGL the clip holds its last frame, as before. -->
 <VisualAfterClip visual="lhc-fcc-rings" preset="after" :origin="[1000, 0, 0]" :steps="{ rings: 2 }" />
-<VideoPlayer src="lhcb_to_fcc4.mp4" muted :controls="false" transition="fade" />
+<VideoPlayer src="lhcb_to_fcc5.mp4" muted :controls="false" transition="fade" />
 <!-- What comes next (13 Dec, the owner via Home: the title's "FCC experiments and detector development" paid off): three lines, top left, over the dark corner of the clip's end, 4 s before it ends; then the rings' names; "Thank you" last, 2.5 s after them. No group roles claimed in Upgrade II or the FCC. -->
 <AtClipEnd :lead="4">
-  <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuania in detector R&amp;D: DRD1, DRD3, DRD6</div><div>FCC decision: possibly 2028</div></div>
+  <div class="world-facts next-lines"><div>LHCb Upgrade II, planned from 2036</div><div>Lithuanian teams in DRD1, DRD3 and DRD6</div><div>FCC decision possibly in 2028</div></div>
 </AtClipEnd>
 <AtClipEnd :lead="1.5">
   <VisualPin of="rings" anchor="lhcEast" :dx="14" :dy="-12" left="57.5%" top="20%" class="ring-lbl">LHC</VisualPin>
@@ -467,7 +441,7 @@ steps: { lis: 0, pulse: 0, rings: 1 }
 <!-- facts: cern-ls3-hllhc, cern-fcc-council-2025, lhcb-upgrade2-scope, lt-greybook-teams -->
 
 <!--
-Clip: LHCb, a collision, the climb out to the LHC's ring and the FCC's (28 s, silent; Licėjus' recorded close as LDFK cut it). The words come with its last frame: the two rings' names and "Thank you".
+Clip: the SciFi module rendered in Blender with the Lithuanian flag, turning to grains, LHCb, the two bunches meeting at 19 s in slow motion (the world at a twelfth of its speed for 3 s, back to full speed by 25 s; the debris lights the detector at 23 s), the climb out to the LHC's ring and the FCC's (50 s, no sound of its own; Licėjus' recorded close, taken again with the slow motion). Starfire's crescendo, a breath, and the collision's long low hit on the crossing play over it. The words come with its last frame: the two rings' names and "Thank you".
 Credits (not on the slide: the owner, 8 Dec, "No credits on last slide"): Music: Scott Buckley, "Starfire" (scottbuckley.com.au), CC BY 4.0 · Film and stills: Nebula Moments (Rimantas Unkevičius) · LHCb geometry: LHCb collaboration (GPL-3.0), via HSF Phoenix (Apache-2.0) · SciFi module: LHCb SciFi project.
 Next, before "Thank you": LHCb Upgrade II (the Middle scenario endorsed by CERN's Research Board in 2025; installation in LS4, 2034–35, data from Run 5 in 2036; the UK's funding was withdrawn in 2026, so "planned"); Lithuania's teams in CERN's detector R&D collaborations (DRD1, Kaunas University of Technology; DRD3 and DRD6, VU), beside VU's LHCb team; the CERN Council's FCC decision, possibly in 2028.
 Sources: cern-ls3-hllhc (the LHC stopped until 2030, HL-LHC physics from June 2030), cern-fcc-council-2025 (the CERN Council's FCC decision, possibly in 2028), lhcb-upgrade2-scope, lhcb-upgrade2-uk-funding, lt-greybook-teams (CERN's Grey Book, 7 Oct 2026).
@@ -480,7 +454,8 @@ space: { at: [1010.56, -10.024, 44.912], dist: 61.317, yaw: 20.478, pitch: 31.38
 steps: { rings: 2 }
 ---
 
-<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" start />
+<!-- No `start` here (the review, 16 Dec): the credits carry on what plays; opened here or after the file ends, they are silent rather than replaying the crescendo and the hit. -->
+<StageSoundtrack src="audio/starfire_lhcb.m4a" :level="0.85" />
 <!-- The credits, on their own slide after "Thank you" (the owner, 8 Dec: "No credits on last slide", then "So slide after the last with credits"). -->
 <div class="credits-page">
   <p>Music: Scott Buckley, “Starfire” (scottbuckley.com.au), CC BY 4.0, cut</p>

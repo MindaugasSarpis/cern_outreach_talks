@@ -1,5 +1,5 @@
 {
-  "fingerprint": "807cbe1500eedf3bcd5cb9e053a85ff3b933fb43",
+  "fingerprint": "f695c253c9860409dbe33856302c152ced0acf82",
   "fps": 25,
   "hold": 20,
   "slides": [
@@ -12,21 +12,19 @@
     11,
     12,
     13,
-    14,
-    16
+    15
   ],
   "bytes": {
-    "01-plate.mp4": 14833692,
+    "01-plate.mp4": 14833828,
     "06-plate.mp4": 13831308,
-    "07-plate.mp4": 5485301,
-    "08-plate.mp4": 11988456,
+    "07-plate.mp4": 5485292,
+    "08-plate.mp4": 11990017,
     "09-plate.mp4": 13744624,
-    "10-plate.mp4": 14111630,
-    "11-plate.mp4": 14491845,
-    "12-plate.mp4": 14814351,
-    "13-plate.mp4": 9236145,
-    "14-plate.mp4": 14864310,
-    "16-plate.mp4": 8727146
+    "10-plate.mp4": 14109002,
+    "11-plate.mp4": 14315919,
+    "12-plate.mp4": 14817504,
+    "13-plate.mp4": 14992772,
+    "15-plate.mp4": 10091712
   },
   "settle": {
     "01-plate.mp4": null,
@@ -38,8 +36,7 @@
     "11-plate.mp4": null,
     "12-plate.mp4": null,
     "13-plate.mp4": null,
-    "14-plate.mp4": null,
-    "16-plate.mp4": 3.84
+    "15-plate.mp4": 8.84
   },
   "capped": {
     "01-plate.mp4": true,
@@ -51,7 +48,6 @@
     "11-plate.mp4": true,
     "12-plate.mp4": true,
     "13-plate.mp4": true,
-    "14-plate.mp4": true,
-    "16-plate.mp4": false
+    "15-plate.mp4": false
   }
 }

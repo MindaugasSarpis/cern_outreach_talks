@@ -18,9 +18,9 @@ public/audio/starfire_lhcb.m4a:
   - from that bar line on, the bed itself, sample for sample (bed position = track - 66.011 s,
     measured by cross-correlation: r = 0.997), joined by a one-bar linear cross-fade (the same
     material on both sides, so no comb, no bump), to LENGTH s, with the bed's 6 s fade at the end;
-  - the suspense: over the RISE s before the hit the music pulls back to DIP_DB while the riser
-    (audio/lhcb_riser.wav, scripts/lhcb_boom.py) swells, then GAP s of silence, and the music comes back on the
-    arrival's chord change (HIT) with the boom;
+  - the suspense (Tokyo's finale as the owner took it on 13-14 Nov, "slomo … then clean low tone bang"): the hit's own
+    low swell runs in over 2.6 s, the music breathes out on a raised cosine to a third over BREATH s, holds HOLD_B s and
+    comes back on the arrival's chord (HIT);
   - the boom (audio/lhcb_boom.wav, scripts/lhcb_boom.py) mixed in at BOOM s, where the arrival's bass
     comes in (finale 16.02 s), BOOM_DB under its own level: in the file, so it lands on the music to the sample
     on any machine (played as a separate Web Audio voice it came 33-39 ms before the music's arrival in a
@@ -41,11 +41,10 @@ ARRIVAL = 16.00           # s into the finale file: the track's 1:37.38
 HIT = 16.0                # s of crescendo before the arrival (the chord change at finale 16.00): the whole of it, from the
                           # finale's top (the track's 1:21.38, where the bed's first part ends): the clip's 19 s before LHCb's collision hold it
 BOOM = 16.02              # s into the file: the boom's onset, as the arrival's bass comes in (the drop's `hit`)
-BOOM_DB = -1.0            # the boom's gain in the file (its own true peak is -1 dBFS)
-RISE = 3.2                # s of riser before the silence (lhcb_riser.wav's length)
-GAP = 0.14                # s of silence before the hit
-DIP_DB = -10.0            # the music at the end of its pull-back under the riser
-RISER_DB = -13.0          # the riser's gain in the file (its own true peak is -3 dBFS)
+BOOM_DB = -2.6            # the hit's gain in the file (its own true peak is -1 dBFS)
+RUNIN = 2.6               # s into lhcb_boom.wav of its crossing (its run-in swell before it)
+BREATH = 1.2              # s the music eases down to a third before the arrival (Tokyo's breath, 13 Nov)
+HOLD_B = 0.2              # s held there
 BED_OFF = 66.011          # bed position = track - BED_OFF (the bed's second part, 2:27.84-5:00.87)
 JOIN = 156.84             # track s: a bar line (2:54.85 - 6 bars of 3.0005 s), after the climax
 BAR = 3.0005
@@ -92,7 +91,6 @@ def short_term(x, hop=0.1, win=3.0):
 def main(finale, bed_path, sfx, outdir):
     fin, bed = decode(finale), decode(bed_path)
     boom = decode(f'{sfx}/lhcb_boom.wav', 1)   # mono, into both channels at unity (ffmpeg's upmix would set it 3 dB down)
-    riser = decode(f'{sfx}/lhcb_riser.wav', 1)
     _, Lb = short_term(bed)
     bmed = float(np.median(Lb[Lb > Lb.max() - 30]))                   # the bed's median short-term loudness
 
@@ -131,22 +129,21 @@ def main(finale, bed_path, sfx, outdir):
     out[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade))[:, None]
     out *= 10 ** (K_DB / 20)
     music = out.copy()
-    # the suspense: the music pulls back under the riser, a breath of silence, then the arrival and the boom
+    # the breath (Tokyo's, as the owner took it on 13-14 Nov: "breath sounds like a good idea, but needs to be implemented
+    # smoothly"): the music eases down on a raised cosine over BREATH s to a third, holds HOLD_B s, and comes back on the
+    # arrival's chord over 40 ms; the hit's own run-in swell rises under it
     tt = np.arange(len(out)) / SR
-    g0s, gs = HIT - GAP - RISE, HIT - GAP
-    pull = np.clip((tt - g0s) / RISE, 0, 1)
-    d = DIP_DB * (0.5 - 0.5 * np.cos(np.pi * pull))
-    d = np.where((tt >= gs) & (tt < HIT), -60.0, d)
-    up = (tt >= HIT) & (tt < HIT + 0.01)
-    d = np.where(tt >= HIT, 0.0, d); d[up] = -60.0 * (1 - (tt[up] - HIT) / 0.01)
-    d = np.where(tt > HIT + 0.01, 0.0, d)
-    out *= (10 ** (d / 20))[:, None]
-    r0 = int(round(gs * SR)) - len(riser)
-    out[r0:r0 + len(riser)] += riser * 10 ** (RISER_DB / 20)
-    b0 = int(round(BOOM * SR))
+    b_0 = HIT - HOLD_B - BREATH
+    u = np.clip((tt - b_0) / BREATH, 0, 1)
+    gb = np.where(tt < HIT, 1 - (2 / 3) * (0.5 - 0.5 * np.cos(np.pi * u)), 1.0)
+    back = (tt >= HIT) & (tt < HIT + 0.04)
+    gb[back] = 1 / 3 + (2 / 3) * (0.5 - 0.5 * np.cos(np.pi * (tt[back] - HIT) / 0.04))
+    out *= gb[:, None]
+    # the hit: its crossing (RUNIN s into lhcb_boom.wav) on BOOM
+    b0 = int(round((BOOM - RUNIN) * SR))
     out[b0:b0 + len(boom)] += boom * 10 ** (BOOM_DB / 20)
     from scipy.signal import resample_poly
-    w0, w1 = r0, b0 + len(boom)
+    w0, w1 = b0, b0 + len(boom)
     tp = 20 * np.log10(max(np.abs(resample_poly(out[w0:w1, c], 4, 1)).max() for c in (0, 1)))
     if tp > -1.0:
         sys.exit(f'true peak at the boom {tp:.2f} dBFS: over -1 dBFS')
@@ -166,4 +163,4 @@ def main(finale, bed_path, sfx, outdir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])  # finale, bed, the folder with lhcb_boom.wav and lhcb_riser.wav, out
+    main(*sys.argv[1:5])  # finale, bed, the folder with lhcb_boom.wav, out

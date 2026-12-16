@@ -7,7 +7,7 @@ html[data-stage] .cover-lppm { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3
 /* a name of a word for a thing shown in the world (slide 5's SciFi, slide 8's LIS) */
 .world-name { position: absolute; font-size: 1.6rem; font-weight: 600; color: #fff; letter-spacing: 0.02em; text-transform: none; }
 /* slide 12: a few facts under a world-name word */
-.world-facts { position: absolute; font-size: 1.1rem; line-height: 1.45; color: #cfe2ff; text-transform: none; }
+.world-facts { position: absolute; font-size: 1.15rem; line-height: 1.45; color: #cfe2ff; text-transform: none; }
 html[data-stage] .world-facts { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 html[data-stage] .world-name { text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 /* a photograph over the whole frame (slides 6 and 10) */
@@ -20,7 +20,7 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .credits::before { content: ''; position: absolute; left: -2.5rem; right: -2.5rem; bottom: -1rem; height: 3.6rem; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); }
 /* slide 5: a project's name by its arc, its funder small under it */
 .proj-name { position: absolute; font-size: 1.5rem; font-weight: 600; color: #fff; line-height: 1.1; text-transform: none; text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
-.proj-name small { display: block; font-size: 0.95rem; font-weight: 400; color: #cfe2ff; margin-top: 0.2rem; letter-spacing: 0.03em; }
+.proj-name small { display: block; font-size: 1.25rem; font-weight: 400; color: #cfe2ff; margin-top: 0.2rem; letter-spacing: 0.03em; }
 /* slide 9 (15 Dec): a project's name follows its arc (<VisualPin>) and comes up as the camera draws back; at once in print */
 .slidev-layout .proj-pin { animation: proj-in 1.1s ease both; }
 .slidev-layout .proj-pin.p1 { animation-delay: 5.6s; }
@@ -45,17 +45,17 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 .lw-grid .lw-tile img, .lw-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
 .lw-tile video { opacity: 0; transition: opacity 0.3s linear; pointer-events: none; }
 .lw-tile video.on { opacity: 1; }
-.lw-grid figcaption, .lw-media figcaption { margin-top: 0.3rem; font-size: 1rem; color: #fff; text-transform: none; }
-.lw-line { max-width: 640px; margin: 0.9rem auto 0; font-size: 1.05rem; color: #cfe2ff; text-transform: none; letter-spacing: 0.02em; }
+.lw-grid figcaption, .lw-media figcaption { margin-top: 0.3rem; font-size: 1.25rem; color: #fff; text-transform: none; }
+.lw-line { max-width: 640px; margin: 0.9rem auto 0; font-size: 1.25rem; color: #cfe2ff; text-transform: none; letter-spacing: 0.02em; }
 .lw-media { height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; padding: 0 2.5rem; }
 .lw-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; border-radius: 4px; display: block; }
 .lw-outlets { display: flex; flex-direction: column; gap: 0.7rem; color: #fff; text-transform: none; }
 .lw-kpi { font-size: 1.1rem; color: #cfe2ff; }
 .lw-kpi b { display: block; font-size: 2.6rem; line-height: 1; font-weight: 700; color: #fff; }
 .lw-names { margin-top: 0.4rem; font-size: 1.05rem; line-height: 1.5; color: #fff; }
-.clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
+.clip-cap { position: absolute; left: 1.4rem; top: 1.1rem; z-index: 26; font-size: 1.15rem; color: #fff; background: rgba(2, 6, 18, 0.6); padding: 0.2rem 0.6rem; border-radius: 6px; pointer-events: none; }
 /* the students slide (10 Dec): the one number, top left as the directions' word, and the route at the foot */
-.stud-num { position: absolute; left: 2.2rem; top: 1.4rem; font-size: 1.1rem; color: #cfe2ff; text-transform: none; }
+.stud-num { position: absolute; left: 2.2rem; top: 1.4rem; font-size: 1.25rem; color: #cfe2ff; text-transform: none; }
 .stud-num b { display: block; font-size: 3rem; line-height: 1; font-weight: 700; color: #fff; }
 .stud-route { position: absolute; right: 2.2rem; bottom: 1.6rem; font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: 0.03em; text-transform: none; }
 /* the students slide: two of VU's photos side by side, under the number and above the route (13 Dec) */
@@ -78,9 +78,9 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 @keyframes sd-slide-a { from { translate: 0 0; } to { translate: -0.5% 0.25%; } }
 @keyframes sd-slide-b { from { translate: 0 0; } to { translate: 0.5% -0.25%; } }
 /* the globe slide: LHCb Week's media reach, top left over the black (13 Dec) */
-.world-facts.reach { left: 1.6rem; top: 1rem; font-size: 0.95rem; line-height: 1.4; }
+.world-facts.reach { left: 1.6rem; top: 1rem; font-size: 1.15rem; line-height: 1.4; }   /* 18.4 px on the canvas (the review, 16 Dec) */
 /* the outlook slide: what comes next, top left over the dark corner of the clip's end (13 Dec) */
-.next-lines { left: 2.5rem; top: 1.6rem; font-size: 1rem; line-height: 1.5; }
+.next-lines { left: 2.5rem; top: 1.6rem; font-size: 1.15rem; line-height: 1.5; }
 
 /* slides 7 and 8 (15 Dec): the group's board and the students' photographs stand in the live world (the library's
    `hex-board`, `photo-panel`); the DOM honeycomb and the DOM photos are for where the world does not run (a plate or a
@@ -112,3 +112,20 @@ html[data-stage-layer="world"] .slidev-layout .after-dip-text, html[data-stage-l
 .vt-frame { position: absolute; left: 170px; top: 104px; z-index: 1; }
 .vt-frame .sd { width: 640px; height: 348px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 28px rgba(0, 0, 0, 0.85); }
 .vt-frame .sd img { transform-origin: 38% 28%; }   /* the push goes toward the title and the authors, so the journal's name stays in */
+
+/* slide 10 (the review, 16 Dec): AUGUSTAS' labels (the library's <AugustasLabels>) at the 18 px floor; the part names
+   (Strategy, Plan, Datasets …) hidden, the terraces' and the stream's names larger, the spelt-out name on one line */
+.slidev-layout .agl .agl-part { display: none; }
+.slidev-layout .agl .agl-layer, .slidev-layout .agl .agl-io, .slidev-layout .agl .agl-io-end { font-size: 1.2em; }
+.slidev-layout .agl .agl-small { display: none; }   /* 'observed' and 'predicted' ran together at the floor's size: the spectrum reads without them */
+.slidev-layout .agl .agl-spelt { font-size: 0.62em; }   /* ends clear of the frame's right edge */
+/* slide 11 (the review, 16 Dec): the three pictures' names, words on the page pinned to their forms (<VisualPin>, which owns
+   the box's transform: the inner span centres the word on its point) */
+.slidev-layout .pc-name { font-size: 1.3rem; font-weight: 600; color: #cfeaff; letter-spacing: 0.04em; text-transform: none; white-space: nowrap;
+  text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+.slidev-layout .pc-name span { display: inline-block; transform: translate(-50%, -50%); }
+/* slide 6's click (the review, 16 Dec): a soft dark ground behind the four reach lines, where the globe's bright rim runs */
+.world-facts.reach::before { content: ''; position: absolute; left: -1.6rem; top: -1rem; width: calc(100% + 13rem); height: calc(100% + 2.4rem); z-index: -1;
+  background: radial-gradient(ellipse at 30% 35%, rgba(0, 2, 6, 0.9), rgba(0, 2, 6, 0.75) 60%, rgba(0, 2, 6, 0) 85%); }
+/* slide 12 (the review, 16 Dec): the paper's white page a little less glaring on a projector */
+.vt-frame .sd img { filter: brightness(0.9); }
