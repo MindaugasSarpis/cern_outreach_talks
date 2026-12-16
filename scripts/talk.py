@@ -2883,6 +2883,41 @@ def plate_report(out: Path, names: list[str]) -> dict[str, tuple[int | float | N
     return report
 
 
+BLACK_PLATE, LIT_STILL = 2.0, 10.0     # mean luma (0-255): a plate this dark over a still this lit is a failed take
+
+
+def mean_luma(ffmpeg: str, src: Path, last: bool = False) -> float | None:
+    """The mean luma of a picture, or of a video's last frame, at 32x18 (ffmpeg); None if it cannot be read."""
+    cmd = [ffmpeg, "-v", "error", *(["-sseof", "-0.5"] if last else []), "-i", str(src), "-frames:v", "1",
+           "-vf", "scale=32:18,format=gray", "-f", "rawvideo", "-"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode or not r.stdout:
+        return None
+    return sum(r.stdout) / len(r.stdout)
+
+
+def black_plates(out: Path, stills: Path, names: list[str], env: dict) -> list[dict]:
+    """The plates of a take whose last frame is black where the slide's committed still is lit (a lost
+    context in the headless browser records a black world: the globe round, 16 Dec). A plate without a
+    still, a click's plate, or no ffmpeg: not judged."""
+    ffmpeg = which("ffmpeg", env)
+    found = []
+    for n in names:
+        if plate_click(n):
+            continue
+        still = next((stills / f"{plate_no(n):02d}{ext}" for ext in (".jpg", ".jpeg", ".png", ".webp")
+                      if (stills / f"{plate_no(n):02d}{ext}").is_file()), None)
+        if not still or not ffmpeg:
+            continue
+        lp, ls = mean_luma(ffmpeg, out / n, last=True), mean_luma(ffmpeg, still)
+        if lp is not None and ls is not None and lp < BLACK_PLATE and ls > LIT_STILL:
+            found.append({"plate": n, "luma": round(lp, 2), "still": still.name, "still_luma": round(ls, 1)})
+    return found
+
+
 def adopt_inputs(repo: Repo, talk: str) -> tuple[int, dict]:
     """record --plates --adopt: write the per-plate inputs into a plates.json of before them, as they
     were when the take was recorded (take_inputs), without recording. The plates whose inputs have
@@ -2975,6 +3010,18 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     taken = plates_in(out, clicks=clicks)
     if not taken:
         data["error"] = f"the recorder wrote no NN-plate.mp4 into {out}"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    black = black_plates(out, d / "public" / "stills", taken, tool_env())
+    if black:
+        data["black"] = black
+        for b_ in black:
+            OUT.say(f"error: {b_['plate']}: its last frame is black (mean luma {b_['luma']:g}) where its still "
+                    f"{b_['still']} is lit ({b_['still_luma']:g})")
+        bad = sorted({plate_no(b_["plate"]) for b_ in black})
+        data["error"] = (f"{len(black)} plate(s) came out black (a lost WebGL context in the headless browser?); nothing "
+                         f"copied in, the take is in {out}. Record them again: pnpm talk record {wt_slug(talk)} --plates "
+                         f"-- --slides {ranges(bad)}")
         OUT.say(f"error: {data['error']}")
         return 1, data
     dest = d / "public" / "videos"

@@ -2160,3 +2160,26 @@ def test_capped_after_arrival_at_the_asked_max_is_info(od_worktree, counted, tmp
     plates_json(od_worktree, [1, 2], capped={"01-plate.mp4": True, "02-plate.mp4": True})
     code, step, _ = ready_plates(od_worktree, env)
     assert len([w for w in step["warnings"] if "cut off unsettled" in w]) == 2
+
+
+# ---------------------------------------------------------------- a black plate over a lit still (T11)
+
+# ffmpeg -i <src> ... -f rawvideo -: 576 grey bytes; a plate is black (0) unless $FF_LIT, a still is lit (80)
+FAKE_FFMPEG = ('while [ $# -gt 0 ]; do [ "$1" = "-i" ] && in="$2"; shift; done\n'
+               'case "$in" in *-plate.mp4) [ -n "${FF_LIT:-}" ] && c=P || c=Z;; *) c=P;; esac\n'
+               'if [ "$c" = Z ]; then head -c 576 /dev/zero; else head -c 576 /dev/zero | tr "\\000" "P"; fi\n')
+
+
+def test_a_black_plate_over_a_lit_still_fails_record(repo, recorder, tmp_path):
+    talkdir = repo / "talks" / TALK
+    fake_bin(tmp_path / "bin", "ffmpeg", FAKE_FFMPEG)
+    (talkdir / "public" / "stills").mkdir(parents=True)
+    (talkdir / "public" / "stills" / "03.jpg").write_bytes(b"a lit still")      # 04 has no still: not judged
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=recorder)
+    assert code == 1 and [b["plate"] for b in obj["black"]] == ["03-plate.mp4"]
+    assert obj["black"][0]["luma"] == 0 and obj["black"][0]["still_luma"] == 80
+    assert "--slides 3" in obj["error"] and "03-plate.mp4: its last frame is black" in err
+    assert not (talkdir / "public" / "videos" / "03-plate.mp4").exists()          # nothing copied in
+    assert not (talkdir / "videos" / "plates.json").exists()
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env={**recorder, "FF_LIT": "1"})
+    assert code == 0 and "black" not in obj, err
