@@ -97,3 +97,56 @@ def test_refs_that_are_not_tags(tree, env, ref):
 def test_talk_and_active_together(tree, env):
     code, obj, _ = talk(tree, "bump-toolkit", "v0.6.0", "--talk", "stage", "--active", env=env)
     assert code == 2
+
+
+# ---- pin --visuals: the library's own pin and tags (T2 of the LPPM harvest)
+
+VISUALS = "github:MindaugasSarpis/slidev-videos#visuals-v0.8.1&path:/packages/visuals"
+
+
+@pytest.fixture
+def od_visuals(repo, env):
+    code, obj, err = talk(repo, "open", "opendata", "--no-install", env=env)
+    assert code == 0, err
+    wt = repo / ".claude" / "worktrees" / "opendata"
+    pkg_path = wt / "talks" / "2026_10_00_OpenData" / "package.json"
+    pkg = json.loads(pkg_path.read_text())
+    pkg["devDependencies"]["slidev-addon-visuals"] = VISUALS
+    pkg_path.write_text(json.dumps(pkg, indent=2) + "\n")
+    sh(["git", "commit", "-q", "-am", "the library"], wt, env)
+    return wt, pkg_path
+
+
+def test_pin_visuals_moves_only_slidev_addon_visuals(od_visuals, env):
+    wt, pkg_path = od_visuals
+    before = json.loads(pkg_path.read_text())["devDependencies"]
+    code, obj, err = talk(wt, "pin", "opendata", "--visuals", "visuals-v0.9.0", "--no-install", cwd=wt, env=env)
+    assert code == 0, err
+    after = json.loads(pkg_path.read_text())["devDependencies"]
+    assert after["slidev-addon-visuals"] == VISUALS.replace("visuals-v0.8.1", "visuals-v0.9.0")
+    assert after["slidev-addon-stage"] == before["slidev-addon-stage"] and after["slidev-addon-videos"] == before["slidev-addon-videos"]
+    assert [(c["what"], c["before"], c["after"]) for c in obj["changes"]] == [("slidev-addon-visuals", "visuals-v0.8.1", "visuals-v0.9.0")]
+    # the default talk, and both moves in one go
+    code, obj, err = talk(wt, "pin", "v0.6.0", "--visuals", "visuals-v0.9.1", "--no-install", cwd=wt, env=env)
+    assert code == 0, err
+    assert {c["what"]: c["after"] for c in obj["changes"]} == {"slidev-addon-videos": "v0.6.0", "slidev-addon-stage": "v0.6.0",
+                                                               "slidev-addon-visuals": "visuals-v0.9.1"}
+
+
+def test_a_visuals_tag_is_refused_for_the_stage_pin(od_visuals, env):
+    wt, pkg_path = od_visuals
+    before = pkg_path.read_bytes()
+    code, obj, _ = talk(wt, "pin", "opendata", "visuals-v0.9.0", "--no-install", cwd=wt, env=env)
+    assert code == 2 and "--visuals visuals-v0.9.0" in obj["error"]
+    code, obj, _ = talk(wt, "pin", "opendata", "--visuals", "v0.9.0", "--no-install", cwd=wt, env=env)
+    assert code == 2 and "toolkit tag" in obj["error"]
+    code, obj, _ = talk(wt, "pin", "opendata", "--visuals", "0.9.0", "--no-install", cwd=wt, env=env)
+    assert code == 2 and "visuals-vX.Y.Z" in obj["error"]
+    assert pkg_path.read_bytes() == before
+
+
+def test_pin_visuals_needs_a_visuals_pin(repo, env):
+    code, obj, err = talk(repo, "open", "opendata", "--no-install", env=env)
+    wt = repo / ".claude" / "worktrees" / "opendata"
+    code, obj, _ = talk(wt, "pin", "opendata", "--visuals", "visuals-v0.9.0", "--no-install", cwd=wt, env=env)
+    assert code == 1 and "no github: slidev-addon-visuals pin" in obj["error"]

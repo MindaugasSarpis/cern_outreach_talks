@@ -100,6 +100,9 @@ PASSTHROUGH = {"dev", "build", "shots", "record", "safe", "export", "render", "p
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 TAG_RE = re.compile(r"^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 PIN_RE = re.compile(r'("slidev-addon-(?:videos|stage)"\s*:\s*"github:MindaugasSarpis/slidev-videos#)([^"&]+)')
+# the visual library's pin moves on its own tags, visuals-vX.Y.Z (pin --visuals)
+VISUALS_TAG_RE = re.compile(r"^visuals-v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+VISUALS_PIN_RE = re.compile(r'("slidev-addon-visuals"\s*:\s*"github:MindaugasSarpis/(?:slidev-videos|presentation_tools)#)([^"&]+)')
 ENV_PIN_RE = re.compile(r"(slidev-videos(?:\[[\w,-]+\])? @ git\+https://github\.com/MindaugasSarpis/slidev-videos@)([^\"'\s]+)")
 REF_RE = re.compile(r'^(ADDONS_REF\s*=\s*")([^"]+)(")', re.M)
 TYPE_RE = re.compile(r"registerBuilder\(\s*['\"]([\w:-]+)['\"]")
@@ -2879,8 +2882,34 @@ def check_ref(ref: str, allow_sha: bool) -> str:
     """Pins move to release tags; a bare commit only with --allow-sha (both bump-toolkit and pin)."""
     if SHA_RE.match(ref) and not allow_sha:
         raise UsageError(f"{ref} looks like a bare commit; pin a release tag (vX.Y.Z), or pass --allow-sha")
+    if VISUALS_TAG_RE.match(ref):
+        raise UsageError(f"{ref} is a tag of the visual library, not of the toolkit: pin it with --visuals {ref}")
     if not SHA_RE.match(ref) and not TAG_RE.match(ref):
         raise UsageError(f"{ref!r} is not a release tag vX.Y.Z (or a commit, with --allow-sha)")
+    return ref
+
+
+def check_visuals_ref(ref: str, allow_sha: bool) -> str:
+    """The library pin moves to visuals-vX.Y.Z tags; a toolkit tag there is a mistake, a commit needs --allow-sha."""
+    if SHA_RE.match(ref) and not allow_sha:
+        raise UsageError(f"{ref} looks like a bare commit; pin a library tag (visuals-vX.Y.Z), or pass --allow-sha")
+    if TAG_RE.match(ref):
+        raise UsageError(f"{ref} is a toolkit tag; --visuals takes the library's visuals-vX.Y.Z")
+    if not SHA_RE.match(ref) and not VISUALS_TAG_RE.match(ref):
+        raise UsageError(f"{ref!r} is not a library tag visuals-vX.Y.Z (or a commit, with --allow-sha)")
+    return ref
+
+
+def full_sha(ref: str) -> str:
+    """A short commit spelled out from the slidev-videos checkout (pnpm wants the commit pnpm-lock.yaml records)."""
+    if not SHA_RE.match(ref):
+        return ref
+    sv = cfg().path_of("SLIDEV_VIDEOS_DIR")
+    full = git_out(["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], sv) if sv and sv.is_dir() else None
+    if full:
+        return full
+    if len(ref) < 40:
+        OUT.say(f"warning: {ref} is not in {sv}; pinning it as given (pnpm asks GitHub)")
     return ref
 
 
@@ -2892,22 +2921,25 @@ class PinEdit:
         self.changes: list[dict] = []
         self.files: dict[Path, str] = {}
 
-    def edit(self, path: Path, regex: re.Pattern, what) -> None:
+    def edit(self, path: Path, regex: re.Pattern, what, ref: str | None = None) -> bool:
+        """→ whether the regex matched (a pin there to move, moved or not)."""
         if not path.is_file():
-            return
+            return False
+        ref = ref or self.ref
         text = self.files.get(path) or path.read_text(encoding="utf-8")
         found = False
 
         def sub(mm: re.Match) -> str:
             nonlocal found
             found = True
-            if mm.group(2) != self.ref:
+            if mm.group(2) != ref:
                 self.changes.append({"file": str(path.relative_to(self.root)), "what": what(mm) if callable(what) else what,
-                                     "before": mm.group(2), "after": self.ref})
-            return mm.group(1) + self.ref + (mm.group(3) if mm.re.groups >= 3 else "")
+                                     "before": mm.group(2), "after": ref})
+            return mm.group(1) + ref + (mm.group(3) if mm.re.groups >= 3 else "")
         new = regex.sub(sub, text)
         if found:
             self.files[path] = new
+        return found
 
     def write(self, dry_run: bool) -> list[str]:
         for path, text in self.files.items():
@@ -2968,13 +3000,20 @@ def cmd_bump(repo: Repo, a, extra) -> tuple[int, dict]:
 
 
 def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
-    """One talk's two addon pins (slidev-addon-videos, slidev-addon-stage) to a toolkit ref,
-    then pnpm install, in the talk's own worktree. bump-toolkit is the release-wide move
-    (several talks, env.yaml's CLI pin and the scaffolder); pin touches nothing but the talk."""
+    """One talk's two addon pins (slidev-addon-videos, slidev-addon-stage) to a toolkit ref, and/or
+    its library pin (slidev-addon-visuals, --visuals visuals-vX.Y.Z), then pnpm install and the
+    lockfile repair, in the talk's own worktree. bump-toolkit is the release-wide move (several
+    talks, env.yaml's CLI pin and the scaffolder); pin touches nothing but the talk."""
+    visuals = getattr(a, "visuals", None)
     name, ref = (None, a.name) if a.ref is None else (a.name, a.ref)
-    if not ref:
-        raise UsageError("pin [NAME] REF: a toolkit tag vX.Y.Z (a commit with --allow-sha)")
-    check_ref(ref, a.allow_sha)
+    if visuals and a.ref is None and ref and not (TAG_RE.match(ref) or SHA_RE.match(ref) or VISUALS_TAG_RE.match(ref)):
+        name, ref = ref, None                     # pin NAME --visuals TAG: the one word is the talk
+    if not ref and not visuals:
+        raise UsageError("pin [NAME] REF: a toolkit tag vX.Y.Z (a commit with --allow-sha), or --visuals visuals-vX.Y.Z")
+    if ref:
+        check_ref(ref, a.allow_sha)
+    if visuals:
+        check_visuals_ref(visuals, a.allow_sha)
     if not repo.in_worktree:
         raise UsageError("pin changes a talk's worktree, never the main checkout: `pnpm talk open <name>`, then pin there")
     talk, d = resolve_talk(repo, name, invocation_dir())
@@ -2983,18 +3022,18 @@ def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
         raise UsageError(f"{why}; pin runs in the talk's own worktree: `pnpm talk open {wt_slug(talk)}`, then pin there",
                          candidates=[str(w.path) for w in owners(repo, talk)])
     data = {"talk": talk, "ref": ref, "dry_run": a.dry_run}
-    if SHA_RE.match(ref):
-        # pnpm wants the commit pnpm-lock.yaml records; the slidev-videos checkout spells it out
-        sv = cfg().path_of("SLIDEV_VIDEOS_DIR")
-        full = git_out(["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], sv) if sv and sv.is_dir() else None
-        if full:
-            ref = data["ref"] = full
-        elif len(ref) < 40:
-            OUT.say(f"warning: {ref} is not in {sv}; pinning it as given (pnpm asks GitHub)")
-    pe = PinEdit(repo.here, ref)
-    pe.edit(d / "package.json", PIN_RE, addon_what)
-    if not pe.files:
+    if ref:
+        ref = data["ref"] = full_sha(ref)
+    if visuals:
+        visuals = data["visuals"] = full_sha(visuals)
+    pe = PinEdit(repo.here, ref or visuals)
+    if ref and not pe.edit(d / "package.json", PIN_RE, addon_what):
         data["error"] = f"talks/{talk}/package.json has no github: slidev-addon pins (a link: dev loop?)"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    if visuals and not pe.edit(d / "package.json", VISUALS_PIN_RE, addon_what, ref=visuals):
+        data["error"] = (f"talks/{talk}/package.json has no github: slidev-addon-visuals pin to move "
+                         "(add the addon and its pin first)")
         OUT.say(f"error: {data['error']}")
         return 1, data
     written = pe.write(a.dry_run)
@@ -3002,7 +3041,7 @@ def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
     for c in pe.changes:
         OUT.say(f"{c['what']}: {c['before']} -> {c['after']}")
     if not pe.changes:
-        OUT.say(f"{talk} is on {ref} already")
+        OUT.say(f"{talk} is on {' and '.join(r for r in (ref, visuals) if r)} already")
         return 0, data
     if a.dry_run:
         OUT.say("dry run: nothing written")
@@ -3363,9 +3402,11 @@ def build_parser() -> argparse.ArgumentParser:
                     help="ask the scheduler for a GPU (default: when the cluster has GPUs; RENDER_GPUS)")
     sp.add_argument("--no-gpu", dest="gpu", action="store_const", const=False)
     sp.add_argument("--dry-run", action="store_true", help="print how it would run")
-    sp = verb("pin", "both addon pins of one talk to a toolkit tag, then pnpm install", talk=False)
+    sp = verb("pin", "both addon pins of one talk to a toolkit tag (and/or the library's, --visuals), "
+                     "then pnpm install and lock --fix", talk=False)
     sp.add_argument("name", nargs="?", help="the talk (default: the one this worktree changes), then the ref")
     sp.add_argument("ref", nargs="?", help="vX.Y.Z")
+    sp.add_argument("--visuals", metavar="visuals-vX.Y.Z", help="move slidev-addon-visuals to this library tag")
     sp.add_argument("--allow-sha", action="store_true", help="a bare commit instead of a tag")
     sp.add_argument("--dry-run", action="store_true")
     sp.add_argument("--no-install", action="store_true")
