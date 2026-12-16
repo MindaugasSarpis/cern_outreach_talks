@@ -280,6 +280,64 @@ Before the day, on the owner's Mac (the show machine):
   - On the Mac (tier 1) every grain is drawn: 154 100, within the stage's 160 000. 60 fps on the RTX 5080 (d3d12) at tier 0
     and tier 2; not measured on the Mac.
   - Before and after: Downloads/LPPM_fable/globe/.
+- 15-16 Dec 2026, four more slides on Fable (the owner via Home, 15 Dec: "Yes to all for fable visuals"), through the
+  visual library at visuals-v0.8.1 (the globe session did slides 6 and 9 on visuals-v0.7.0 at the same time):
+  - Slide 1, the cover: `pentaquark` 1.1.0. A cloud stands first; five quarks condense in it and light in turn, the
+    gluons draw them together, the cloud's rim closes into the skin (7.6 s) as the camera comes in through the cloud;
+    then a slow drift for five minutes, the form turning on. The quarks are lit bodies of even grains, not soft
+    discs. The preset keeps every quark in the frame and off the title for as long as the slide is up, so the
+    particle ends about 22 % smaller on screen than before (dist 13.9, was 10.8, where a quark crossed the title and
+    left the frame). 97 600 grains at tier 0, 73 200 on the Mac's tier 1.
+  - Slide 7, the group: the library's `hex-board`. The same portraits and names (setup/team.ts, public/team/) as
+    solid hexagonal tiles in the world, drawn after the stage's post-processing: a flat colour is 0 levels off the
+    photograph (the library's fidelity check, with this deck's stage options). The same seven states and six clicks:
+    a year's people fly in from behind the board, turning; on a direction's click its people come forward together
+    on the left and the rest of the board steps back to the right. The board has its own station (`team`, 20 units
+    to the globe's right): from slide 6 the camera pans across in 2.2 s, the globe leaving the frame on the left,
+    and the first year's tiles fly in as it arrives (`arrive: 1.1`). The globe keeps its step until slide 7's first
+    click, so it is seen to leave; from the board's place it is out of the frame.
+  - Slide 8, the students: the two photographs stand in the world 16 units behind the board (`photo-panel`); the
+    camera flies to them through the board as its tiles draw apart (3.2 s), the number and the route come once it is
+    there, and the photographs push in and drift as `<SlowDrift>` did. Back to 7 is the same flight reversed.
+  - Without WebGL, in print and in the overview, slides 7 and 8 show the DOM honeycomb (its clicks work) and the DOM
+    photos as before, on a black ground (`.dom-only`): the plates and stills of these slides hold the world's board.
+  - Slide 10, AUGUSTAS: the library's `augustas-flow` in place of the SVG schematic. Three terraces in grains (the
+    physics tools, the agent's loop, the physicists' four gates), the data streaming in, calls and answers as runs
+    of grains, a gate releasing a result or routing it back, the provenance log as a row that fills, a schematic
+    spectrum. The words are the SVG's, each beside its part (`<AugustasLabels>`). The click is one movement with no
+    camera move: AUGUSTAS draws back behind the field's far right corner and its output runs as one stream along the
+    ground into the field of channels, which is unchanged (`pentaquark-channels` 1.0.0, its labels, the legend, the
+    owner's line). The slide now enters through a black dip, as slides 11 and 12 do (it keeps `globe: 2` in its
+    `steps:`, so slide 9's globe darkens with the dip; from the channels' station the globe is not drawn).
+  - Slide 11, the three pictures: `pentaquark-interiors` 2.0.0. The molecule is two bodies apart, circling, bunches
+    of grains crossing between them; the compact state five quarks in one tight skin with gluon curls; the
+    hadroquarkonium a c c̄ core in a small skin inside a wide faint cloud with the light quarks far out. The camera
+    stands closer (the three across two thirds of the frame). Facts and notes unchanged.
+  - The fades through black of slides 10, 11 and 12 hold the camera still while the page darkens (three hold keys:
+    with one, the path's curve swung back before leaving), and the words of slides 10 and 11 come as the black opens.
+    Slide 12's hold key follows slide 11's new pose.
+  - The talk's own `pentaquark-cc`, `interior` and `<AugustasFlow>` went (setup/pentaquarkcc.js, setup/interiors.js,
+    setup/AugustasFlow.vue): the library draws them.
+  - Measured in a GPU headless browser (RTX 5080, d3d12, 1920×1080, built deck, both sessions' slides together), all
+    15 slides with every click, the worst frame of each step: 16.8 ms on every slide change and click of slides 5 to
+    9 and on slide 10's click (entering slide 10: 33 ms once, was 267 ms); 33 ms entering slides 4 and 12; 50 ms
+    leaving slides 1 and 2. No console error, no lost context, the pixel ratio 1 throughout.
+  - Slide 3 (Home's finding, 16 Dec): with the world drawing under the four looping tiles the stage's frame-rate
+    guard stepped the pixel ratio to 0.5 within about 5 s and kept it for the rest of the deck (the deck before this
+    change did the same in a headless walk). `<RestWorld>` (setup/RestWorld.vue) rests the world under slide 3 as a
+    covering clip does; in the walk from slide 1 the pixel ratio is 1 and the guard 0 on every slide to the end. A
+    guard that recovers is the engine's plan after the talk. On the Mac: `window.__stage.state().dpr` on slide 6.
+  - Stills 01, 07, 08, 10 and 11 re-made (`shots --stills`), and all ten plates re-recorded at --max 30 (115.7 MB in all,
+    the largest 14.9 MB; slides 8 and 10 now have a world to record, they were black). Without WebGL
+    (`shots --force no-webgl2`, every click): slide 7 shows the DOM honeycomb and its six clicks work, slide 8 the DOM
+    photos, slide 10 its plate with the words at their parts and, on the click, the field as a picture (this deck's
+    own still of the click) with the channels' names.
+  - The library's 0.8.0 drew slide 7's names in a fallback typeface where the deck's font arrives after the stage
+    boots (seen against the DOM honeycomb in the comparison stills); 0.8.1 (`hex-board` 1.0.1) draws them again once
+    the font is in.
+  - Before and after (stills, recordings, side-by-side comparisons): Downloads/LPPM_fable/slides_1_7_10_11/.
+  Rehearse on the Mac (tier 1): the cover from a cold load; 6 → 7 and the six clicks; 7 → 8 → 7 → 8 → 9; slide 10's
+  entry, its click and a back-step; 10 → 11 → 12.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -292,19 +350,19 @@ Run sheet A (the owner, 10 Dec 2026), reordered 13 Dec (the students after the h
 directions merged into the honeycomb as clicks 4-6): 15 slides. A quiet Starfire bed from the globe on; the
 aftermovie and the LRT clips have their own sound.
 
-1. Cover: Tokyo's pentaquark (`pentaquark-cc`) gathering; title and name. 0.3 min.
+1. Cover: Tokyo's pentaquark gathering out of a cloud as the camera comes in (the library's `pentaquark` 1.1.0); title and name. 0.3 min.
 2. The LHCb Week aftermovie, whole (2:28). 2.5 min.
 3. The week beyond the sessions: four stills and the social programme as names. 0.5 min.
 4. LRT Labas rytas, Lietuva (with sound). 1.0 min.
 5. LRT Panorama (with sound). 0.8 min.
 6. The globe, close on Europe, Vilnius last; the click: four lines on LHCb Week's media reach. 1.2 min.
-7. LDFK's honeycomb, a click a year (clicks 1-3), then the three directions on the same board (clicks 4-6:
-   Spectroscopy, Detectors, Data). 2.7 min.
-8. Students: two of VU's photos of the 2026 summer students at CERN; "13 VU students at CERN, summer 2026";
-   "course · CERN · thesis". A crossfade in from 7 and out to 9. 0.8 min.
+7. The group's honeycomb live in the world (`hex-board`, after LDFK's), a click a year (clicks 1-3), then the three
+   directions on the same board (clicks 4-6: Spectroscopy, Detectors, Data). The camera pans to it from the globe. 2.7 min.
+8. Students: two of VU's photos of the 2026 summer students at CERN, standing in the world behind the board (the
+   camera flies to them through its tiles); "13 VU students at CERN, summer 2026"; "course · CERN · thesis". 0.8 min.
 9. Projects as arcs from Vilnius: Penta-Charm, MSCA (PHANTOM), ERC (two proposals). 1.2 min.
-10. AUGUSTAS (`setup/AugustasFlow.vue`); the click: the schematic to the corner, the field of 27 pentaquark search
-    channels by status, then one line on the pace. 1.3 min.
+10. AUGUSTAS at work, in grains (`augustas-flow`); the click: it draws back and its output runs into the field of 27
+    pentaquark search channels by status, then one line on the pace. 1.3 min.
 11. Results: the three pictures of a pentaquark's inside; "Penta-Charm / Lithuania · Japan". 1.0 min.
 12. LHCb as Innoday drew it, side on, the person; the click turns the SciFi white (three stations), "SciFi" and three facts. 1.0 min.
 13. The module's end through black, the camera moving slowly round it, the light injection pulse; "LIS" beside the block. 1.2 min.
@@ -327,6 +385,10 @@ Every number on a slide, with its source. Search the facts bank first
 Files of this talk's own (setup/, styles/, vite.config.ts) and what each does.
 A piece a second talk needs moves to the shared kit instead of being copied.
 
+- From the library since 15-16 Dec (visuals-v0.8.1): `pentaquark-colour` (the cover; was `setup/pentaquarkcc.js`),
+  `hex-board` and `photo-panel` (slides 7 and 8; the people handed in from `setup/team.ts` in `setup/main.ts`, where the
+  seven states of slide 7's clicks and the parted board of slide 8 are listed), `augustas-flow` and `<AugustasLabels>`
+  (slide 10; was `setup/AugustasFlow.vue`), `pentaquark-interior` (slide 11; was `setup/interiors.js`).
 - From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.7.0 since 15 Dec; `stage:check --types` lists them): `globe`
   (slides 6 and 9, since 15 Dec; was `setup/globe.js`, `collab-globe`), `lhcb-shaded`
   (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on
@@ -335,28 +397,29 @@ A piece a second talk needs moves to the shared kit instead of being copied.
   `<PentaquarkChannelLabels>` are the addon's components. To take a newer look: move
   the tag in package.json, `pnpm install`, check `git diff pnpm-lock.yaml` keeps every `path: /packages/stage`, review.
 - Lifted from MasterTalk (rc.7), unchanged, a provenance line each: `setup/kgrains.js`,
-  `setup/pentaquark.js` (`kpentaquark`), `setup/BlackDip.vue`; `public/figures/person_grains.png`.
+  `setup/pentaquark.js` (`kpentaquark`, on no slide since 8 Dec), `setup/BlackDip.vue`; `public/figures/person_grains.png`.
   (`setup/globe.js`, `setup/view.js` and `public/data/globe.json` went on 15 Dec: the library's `globe`.)
-- Lifted from LDFK, unchanged: `setup/HexTeam.vue`, `setup/HexTile.vue`, `setup/team.ts` (who, the
-  year each joined, the alumni), `public/team/*.jpg`;
+- Lifted from LDFK, unchanged: `setup/HexTeam.vue`, `setup/HexTile.vue` (since 15 Dec only where the world does not
+  run: slide 7's `.dom-only`), `setup/team.ts` (who, the year each joined, the alumni; also the live board's
+  people), `public/team/*.jpg`;
   `public/figures/scifi.jpg`, `public/figures/lw_hall.jpg`.
 - `styles/index.css`: the cover's title, `.world-name` (one word beside a thing in the world),
-  `.full-photo`, `.team-lppm`, `.credits`; `.aug.aug-aside` (slide 10's schematic in the corner after the click),
-  `.pace-line` (slide 10's one line) and `.field-still` (slide 10's field as a picture where the world does not run).
+  `.full-photo`, `.team-lppm`, `.credits`; `.dom-only` (slides 7 and 8: the DOM board and photos where the world does
+  not run), `.after-dip`, `.after-dip-text` (words that come as a black dip opens), `stud-in` (slide 8's words after the
+  flight), `.pace-line` (slide 10's one line) and `.field-still` (slide 10's field as a picture where the world does not run).
 - `public/data/space.json`: stations `cover`, `globe`, `lhcb` (`det`, the library's `lhcb-shaded`; cradles, floor),
-  `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]), `channels` (slide 10's field, at [1200, 0, 0]).
+  `lis` (the module's end `lis` and `pulse`), `results`, `rings` (the LHC and FCC rings, at [1000, 0, 0]), `channels` (slide 10's AUGUSTAS `aug` and the field, at [1200, 0, 0]), `team` (the board `team` and the two photographs `students`, at [220, 0, 0]).
 
 - `setup/LoopTile.vue`, `setup/SlowDrift.vue`, `setup/motion.js` (LPPM's own, 14 Dec): slide 3's looping tiles and
   slide 8's moving photos; `motion.js` reads the stage's layer and Slidev's render context for both. The four
   `lw_*_loop.mp4` are in `videos/manifest.toml` as `generated` (no raw: made from the aftermovie's web copy).
-- `setup/AugustasFlow.vue` (LPPM's own): the AUGUSTAS schematic, SVG with SMIL motion.
 - `setup/AtClipEnd.vue` (lifted from LDFK): the last slide's words at its clip's end.
 - The globe's station in `public/data/space.json` holds one object, `{ type: globe, name: globe, arcsDelay: 1.3 }` (the
   forming on slide 9 waits for the black dip); everything else is the library's default. `.proj-pin` in `styles/index.css`:
   when slide 9's names come up.
 - `public/figures/students_cern.jpg`, `students_alice.jpg`: VU's article of 3 Sep 2026 (fact vu-students-cern-2026-photos).
-- `public/figures/channels_field.jpg`: the library's golden `pentaquark-channels/golden/look.png` (visuals-v0.5.0) as a
-  JPEG; re-make it when the pin or the table moves.
+- `public/figures/channels_field.jpg`: this deck's own still of slide 10 at its click (`public/stills/10.jpg`: the field
+  at rest with AUGUSTAS small behind it, at the labels' pose); copy it again when that still is re-made.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s
@@ -450,6 +513,15 @@ The owner's decisions, dated, newest last.
   on Europe and ends wide, so the Brussels arcs are seen large before the long one is followed (in one wide view Europe is
   small at the limb: Vilnius and Japan are 73° apart); Penta-Charm's arc still ends at Nagoya. Undo for all of it: `git
   revert` the globe commits (the talk's own copy and the v0.5.0 pin come back with them).
+- 2026-12-15, the owner via Home: "Yes to all for fable visuals": slide 10 as a live world whose click grows into the
+  channel field, slide 7 as a live 3D board flying on into slide 8's photos, slide 11's three interiors rebuilt so
+  they differ at a glance, a stronger cover. Session's calls (the owner may undo each): the cover's particle about
+  22 % smaller, so that no quark leaves the frame or crosses the title (larger: the `dist` of the cover's path keys);
+  the board on a station of its own beside the globe, reached by a pan; faint dust round the board and the
+  photographs (`ambient: 0.35`; black: 0); slide 8's words after the camera arrives; slide 10 entered through a
+  black dip; the interiors keep Tokyo's tints (u light blue, d cyan, c rose, c̄ violet) and soft cores, the cover its
+  colour charges and solid quarks. Undo for all of it: `git revert` the adoption commit (the talk's own copies and
+  the SVG come back with it).
 
 ## Verify
 
