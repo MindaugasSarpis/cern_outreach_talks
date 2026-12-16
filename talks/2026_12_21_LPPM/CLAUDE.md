@@ -355,30 +355,33 @@ Before the day, on the owner's Mac (the show machine):
     Its "SciFi" and three numbers (over 11,000 km of fibre, 12 layers in 3 stations, 256 cold boxes) are on the module
     slide (13), top left, as the black opens; that slide's path starts from slide 12's pose (three hold keys).
     The detector slide as it was: /tmp only (git history: e390c4a).
-  - Slide 14, the outlook: `lhcb_to_fcc5.mp4` (50.1 s): Licėjus' recorded close taken again with the collision in slow
-    motion, as Tokyo's finale was (a Fable subagent; the patch to Užsikrauk karjerai's deck and the take's report in
+  - Slide 14, the outlook: `lhcb_to_fcc6.mp4` (49.4 s): Licėjus' recorded close taken again with the collision in slow
+    motion, as Tokyo's finale was (a Fable subagent; the patches to Užsikrauk karjerai's deck and the takes' reports in
     videos/recipes/): the Blender-rendered SciFi module with the flag turning to grains, the camera drawing back to the
-    whole of LHCb, the world falling to a twelfth of its speed from 16.7 s, the bunches meeting at 18.98 s, held to
-    21 s, back to full speed by 25 s, the debris lighting the detector from 23 s; the camera keeps moving; the same end
-    frame (SSIM 0.995). In the earlier cuts the crossing was at 17.42 s: the hit had been on the bloom, not the crossing.
-  - The music (`public/audio/starfire_lhcb.m4a`, scripts/starfire_lhcb.py): the bed fades out over 4.5 s from the clip's
-    start; the file comes up from nothing over 6.5 s from 2.9 s: Starfire's whole 16 s crescendo into its 1:37.4 arrival
-    (Karjera's starfire_finale.m4a, the master's cut; the bed leaves this part out), a breath (the music down to a third
-    on a raised cosine over 1.2 s, held 0.2 s; Tokyo's, 13 Nov), then on the crossing the arrival and the hit; about 12 s
-    down to the bed's loudness, then the bed itself, sample for sample (12.5 min). Played at 0.85 on slides 14-15, where
-    it sounds as the bed at 0.15. The drop counts on the clip's clock (`at` 18.95, `hit` 16.02; the stage nudges the
-    clip's rate to the music). A second tag on slide 14 takes the bed down at once (the review: the first tag's arrive
-    raised it toward 0.85 until the clip started).
-  - The hit (audio/lhcb_boom.wav, scripts/lhcb_boom.py, synthesised): Tokyo's voice as the owner took it on 14 Nov, ported:
-    a low swell running in for 2.6 s, then one smooth tone gliding 92 → 36 Hz over 3 s with its own harmonics (exact
-    multiples, nothing beats) and a soft rush of air, up in 60 ms, ringing on through the slowed debris; no thump, no
-    noise roll, no clipping.
-  - Levels as played (BS.1770 momentary, 400 ms): the bed about -33 LUFS; the hit -9.8 (12.2 LU over the music's
-    arrival; the aftermovie's loudest moment is -10.5); through a 150 Hz high-pass (a laptop) -15.1 (+8.5 LU); through
-    Opus 32 kb/s 16 kHz mono (a Zoom-like path) +15.3 LU; the file's true peak -1.8 dBFS.
-  - Measured in a GPU headless walk with the sound captured (13 → click → 14, back, → 14 again): the hit +0.8 and
-    +15.8 ms after the crossing frame, the clip's rate 0.959-1.023 during the build, no frame over 28 ms, no console
-    error, the captured sound matching the file (r 0.9999).
+    whole of LHCb (10.8 s), then in on the interaction point (12.2-17.1 s); the world falls to a twelfth of its speed
+    from 17.1 s, the bunches (brighter: white needles) meet at 18.08 s (frame 904) with the camera 8 units away and
+    arcing round, held to 20.3 s, back to full speed by 24.4 s; the debris' first light on the detector at 22.22 s, as
+    the camera pulls back with it; the same end frame (SSIM 0.995). A first take (lhcb_to_fcc5, the wide camera)
+    read as a stall. In the earlier cuts the crossing was at 17.42 s (lhcb_to_fcc4): the hit had been on the bloom.
+  - The music (`public/audio/starfire_lhcb.m4a`, scripts/starfire_lhcb.py): the bed plays through the clip's opening
+    and fades out from 5.5 s as the file comes in by a 5 s cross-fade from 6.2 s: Starfire's crescendo (Karjera's
+    starfire_finale.m4a, the master's cut; the bed leaves this part out), the music pulling back under the riser, 0.14 s
+    of silence, the boom on the crossing (the file's 11.86 s), then the music rising from silence through the slowed
+    debris into Starfire's 1:37.4 arrival as the debris reaches the detector (the file's 16.0 s on the clip's 22.2 s);
+    about 12 s down to the bed's loudness, then the bed itself, sample for sample (12.5 min). Played at 0.85 on slides
+    14-15, where it sounds as the bed at 0.15. The drop counts on the clip's clock (`at` 18.05, `hit` 11.86; the stage
+    nudges the clip's rate to the music). A second tag on slide 14 holds the bed at 0.15 (the review: the first tag's
+    arrive raised it toward 0.85 until the clip started).
+  - The boom and the riser (audio/, scripts/lhcb_boom.py, synthesised): 9e081e1's, which the owner called nice: an
+    85 → 31 Hz body over ~2 s, its saturated partials, an octave and a 210 → 90 Hz knock for laptops and Zoom, a thud,
+    a thunder-like roll, a 4 s dark room; the riser noise swept 70 → 700 Hz with a sine rising 30 → 62 Hz.
+  - Levels as played (BS.1770 momentary, 400 ms): the bed about -33 LUFS; round the crossing the riser and the music
+    about -28.5; the boom -13.6 (+14.9 LU; the aftermovie's loudest moment is -10.5); through a 150 Hz high-pass (a
+    laptop) -23.1 (+8.6 LU); through Opus 32 kb/s 16 kHz mono (a Zoom-like path) -13.8 (+14.9 LU), with the high-pass
+    as well +9.0 LU; the file's true peak -2.0 dBFS.
+  - Measured in a GPU headless walk with the sound captured (13 → click → 14, back, → 14 again): the boom +17.8 and
+    +22.5 ms after the crossing frame, the clip's rate 0.968-1.009 during the build, no frame over 27 ms, no console
+    error, the captured sound matching the file (r 1.0000).
   - The review (saved workflow `talk-review`, lenses copy, unslop, visual, state; 15 findings verified, 3 rejected) and its
     fixes: type to the 18 px floor (slides 3, 4, 5, 6, 8, 9, 11, 12; slide 6's reach lines on a soft dark ground over the
     globe's rim); slide 10's AUGUSTAS labels (part names and "observed/predicted" hidden, the terraces' names larger);
@@ -390,10 +393,20 @@ Before the day, on the owner's Mac (the show machine):
     before any Space Grotesk face had loaded (the deck bundles 400, 500, 700): now words on the page pinned to the forms
     (`lppm-pins`, setup/pins.js, and the library's <VisualPin>), in the deck's face. A toolkit fix (labels drawn again
     once the font is in) is the lasting one.
-  - Open for the owner: slide 10's click shows 27 channel names at about 7-12 px on the canvas (the library's labels):
-    unreadable in the room and over Zoom. Proposed: names only for the observed and evidence channels and the five
-    rows, the rest as towers and the legend.
-  - Recording: Downloads/LPPM_fable/audio/slide13to14_slomo_collision.mp4 (the screen and the sound Chromium played).
+  - Slide 10's click (the owner: "Yes for slide 10"): of the 27 channel names (7-12 px) only the observed and evidence
+    channels keep theirs, as their final states (J/ψ p K⁻, J/ψ p π⁻, J/ψ p p̄, J/ψ Λ p̄, J/ψ Λ K⁻; the b hadron is in the
+    notes), with three rows' names and the legend, all at 18 px or more, none overlapping (styles/index.css: the block
+    "slide 10's click"; its :nth-child selectors follow the library's child order, rows 1-5 then the 27 channels in
+    channels.json's order: revisit after a pin move). The legend's note on dates and sources is in the speaker notes.
+  - The owner on 9e081e1, via Home (16 Dec): "Boom is nice but it was not on bunch crossing but on first interaction
+    with detector. I want slowmo effect and the sound on bunch crossing". So the boom is 9e081e1's again (audio/
+    lhcb_boom.wav and lhcb_riser.wav, scripts/lhcb_boom.py from 9e081e1; the Tokyo-style glide tried in between is gone),
+    and the sound follows the picture: the riser and 0.14 s of silence end on the crossing, the boom hits there, and the
+    music rises from silence through the slowed debris into Starfire's arrival as the debris reaches the detector
+    (scripts/starfire_lhcb.py: CROSS, DEBRIS). The bed plays through the clip's opening and cross-fades into the
+    crescendo from about 7 s.
+  - Recording: Downloads/LPPM_fable/audio/slide13to14_slomo_crossing.mp4 (the screen and the sound Chromium played),
+    preview_slide14_crossing_30s.mp4, and the crossing frames of lhcb_to_fcc6 (18.08 s) and lhcb_to_fcc4 (17.42 s).
   Rehearse on the Mac with Zoom sharing on: 13 → 14 (the build, the breath, the hit on the crossing, the slow debris);
   the hit's level in the room against the aftermovie.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
@@ -481,7 +494,7 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 - `public/audio/starfire_bed.m4a` (MasterTalk's cut of Scott Buckley's "Starfire", CC BY 4.0).
 - `public/audio/starfire_lhcb.m4a` (16 Dec): slide 14's culmination and the rest of the talk's music, the same track
   (scripts/starfire_lhcb.py, from Karjera's starfire_finale.m4a, this talk's bed and `audio/`); `audio/lhcb_boom.wav`
-  (scripts/lhcb_boom.py, synthesised: the Tokyo finale's hit; not served). `lhcb_to_fcc5.mp4` (videos/manifest.toml; videos/recipes/):
+  (scripts/lhcb_boom.py, synthesised: the Tokyo finale's hit; not served). `lhcb_to_fcc6.mp4` (videos/manifest.toml; videos/recipes/):
   slide 14's clip. `setup/pins.js` (`lppm-pins`): slide 11's names. `public/figures/veritasium.jpg` (LDFK's): slide 12. `.vt-frame` in styles/index.css.
 
 - 8 Dec 2026: redeployed 7cd603c (Pages run 48167118378 green, URL 200) with 18 stills and plates capped at 30 s

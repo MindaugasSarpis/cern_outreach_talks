@@ -89,7 +89,7 @@ html[data-stage] .full-photo, .full-photo { position: absolute; inset: 0; z-inde
 html[data-stage-layer="world"] .slidev-layout .dom-only, html[data-stage-layer="world-floor"] .slidev-layout .dom-only { visibility: hidden; }
 html:not([data-stage-layer="world"]):not([data-stage-layer="world-floor"]) .slidev-layout .dom-only { position: absolute; inset: 0; background: #000206; }
 /* slide 10's one line, top left, clear of the field; it comes 10 s after the click, when the open field is up */
-.slidev-layout .pace-line { position: absolute; left: 1.8rem; top: 1.5rem; width: 9.6rem; font-size: 1rem; line-height: 1.35; color: #fff; text-transform: none; letter-spacing: 0.01em; opacity: 0; text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
+.slidev-layout .pace-line { position: absolute; left: 1.8rem; top: 1.5rem; width: 11.5rem; font-size: 1.15rem; line-height: 1.35; color: #fff; text-transform: none; letter-spacing: 0.01em; opacity: 0; text-shadow: 0 0 10px rgba(2, 6, 18, 0.95), 0 0 3px rgba(2, 6, 18, 1); }
 .slidev-layout .pace-line.on { opacity: 1; transition: opacity 1.4s ease 10s; }
 .print .pace-line.on, html.print .pace-line.on { transition: none; }
 /* slide 10's field as a picture, only where the world does not run (the stage marks <html> with what stands under the slide) */
@@ -129,3 +129,23 @@ html[data-stage-layer="world"] .slidev-layout .after-dip-text, html[data-stage-l
   background: radial-gradient(ellipse at 30% 35%, rgba(0, 2, 6, 0.9), rgba(0, 2, 6, 0.75) 60%, rgba(0, 2, 6, 0) 85%); }
 /* slide 12 (the review, 16 Dec): the paper's white page a little less glaring on a projector */
 .vt-frame .sd img { filter: brightness(0.9); }
+/* slide 10's click (the owner, 16 Dec: "Yes for slide 10", to the review's finding that the 27 channel names were
+   7-12 px): names only on the observed and evidence channels, and the rows' names, all at the 18 px floor; the
+   other channels are their towers and the legend; the legend's note on dates and sources is in the speaker notes.
+   A shown channel keeps only its final state (the line that names the system; the decaying b hadron goes), so the
+   J/ψ p and J/ψ Λ rows' own names are dropped. Sub- and superscripts at 0.88em of a 1.3rem line stay over 18 px.
+   Children of .pcl: the five rows (1-5), then the 27 channels in the table's order (6-32), then the legend. */
+.slidev-layout .pcl sub, .slidev-layout .pcl sup { font-size: 0.88em; }
+.slidev-layout .pcl .pcl-ch { display: none; font-size: 0; visibility: hidden; }   /* the arrow's text node: no size, not read as text */
+.slidev-layout .pcl .pcl-ch.pcl-observed, .slidev-layout .pcl .pcl-ch.pcl-evidence { display: block; }
+.slidev-layout .pcl .pcl-ch > span:first-child, .slidev-layout .pcl .pcl-ch > br { display: none; }
+.slidev-layout .pcl .pcl-ch > span:last-child { display: inline-block; font-size: 1.3rem; visibility: visible; }
+.slidev-layout .pcl .pcl-ch:nth-child(6) > span:last-child { transform: translateX(-1.9rem); }   /* J/ψ p K⁻, apart from J/ψ p π⁻ */
+.slidev-layout .pcl .pcl-ch:nth-child(8) > span:last-child { transform: translateX(1.9rem); }    /* J/ψ p p̄ */
+.slidev-layout .pcl .pcl-row { font-size: 1.3rem; }
+.slidev-layout .pcl .pcl-row:nth-child(1), .slidev-layout .pcl .pcl-row:nth-child(4) { display: none; }   /* J/ψ p, J/ψ Λ */
+/* ψ(2S) p · χc p · ηc p: runs right from its row's left end, under its first towers, clear of the pace line */
+.slidev-layout .pcl .pcl-row:nth-child(2) { transform: translate(-0.6rem, 0.2rem); }
+.slidev-layout .pcl .pcl-legend { font-size: 1.15rem; }
+.slidev-layout .pcl .pcl-legend i { width: 0.8rem; height: 0.8rem; }
+.slidev-layout .pcl .pcl-note { display: none; }
