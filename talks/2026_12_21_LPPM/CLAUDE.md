@@ -419,6 +419,24 @@ Before the day, on the owner's Mac (the show machine):
     preview_slide14_crossing_30s.mp4, and the crossing frames of lhcb_to_fcc6 (18.08 s) and lhcb_to_fcc4 (17.42 s).
   Rehearse on the Mac with Zoom sharing on: 13 → 14 (the build, the breath, the hit on the crossing, the slow debris);
   the hit's level in the room against the aftermovie.
+- 17 Dec 2026, the owner: "In lppm i want text showing different parts of Augustas". Slide 10 before the click now names
+  every part of AUGUSTAS, at 18 px or more, none overlapping another word or a part: the three layers, the four tools
+  (Datasets, Calibration, "Amplitude fit / on GPU", "Anomaly / statistics"), the agent's four steps (Plan, Call tools,
+  Verify, Document), the four gates ("Analysis / strategy", Blind results, Unblinding, Publication), LHCb data, Pentaquark
+  spectrum, Provenance log; the spelt-out name at 18 px (it was 16.8). The review of 16 Dec had hidden the part names
+  (the library sets them at 12 px on the terraces, where at 18 px they ran into each other: the columns are ~122 px
+  apart). Now a gate's and an agent step's name hangs under its terrace's front edge, a tool's stands in front of it,
+  the three long ones on two lines; the tools' second lines cross their terrace's front edge (no deeper band there),
+  under a dark halo. The names come up with their terraces, stand at 0.8, and turn full white with a glow while their
+  part is lit: a tool while it works, the agent's steps as its light goes round, a gate as the result reaches it
+  (flickering when it routes back); "Pentaquark spectrum" as a result lands. They go out in the first part of the
+  click's draw-back; the click, the field and the pace line are unchanged. The form is unchanged (same grains and
+  places), so plates and stills stand. Without WebGL the words stand at the plate's held last frame (the path at 30 s),
+  before the click; at the rest pose after it. Talk-side only (no pin moved): setup/AugustasWords.vue,
+  setup/augustasWords.js; the library follow-up is noted under Talk-owned code. GPU walk 9 → 10 → click → 11 and back
+  (RTX 5080, d3d12, 1920×1080, dpr 1): worst frame 16.8 ms on every step, the guard 0, no console error but headless
+  Chromium's Wake Lock refusal. Read at 1280×720 after a 1.5 Mbps zero-latency encode: every name. Before and after:
+  Downloads/LPPM_fable/augustas/.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
@@ -468,8 +486,11 @@ A piece a second talk needs moves to the shared kit instead of being copied.
 
 - From the library since 15-16 Dec (visuals-v0.8.1): `pentaquark-colour` (the cover; was `setup/pentaquarkcc.js`),
   `hex-board` and `photo-panel` (slides 7 and 8; the people handed in from `setup/team.ts` in `setup/main.ts`, where the
-  seven states of slide 7's clicks and the parted board of slide 8 are listed), `augustas-flow` and `<AugustasLabels>`
-  (slide 10; was `setup/AugustasFlow.vue`), `pentaquark-interior` (slide 11; was `setup/interiors.js`).
+  seven states of slide 7's clicks and the parted board of slide 8 are listed), `augustas-flow` (slide 10; was
+  `setup/AugustasFlow.vue`), `pentaquark-interior` (slide 11; was `setup/interiors.js`). Slide 10's words are the talk's
+  own since 17 Dec: `setup/AugustasWords.vue` (the library's `<AugustasLabels>` with the twelve parts' names, lit with
+  their parts) and `setup/augustasWords.js` (`augustas-flow` registered again, wrapped: it sends where those names stand
+  and the parts' lights). Library follow-up: both into `<AugustasLabels>` and the builder's pins, then these two go.
 - From the library since 14 Dec (`slidev-addon-visuals`, visuals-v0.7.0 since 15 Dec; `stage:check --types` lists them): `globe`
   (slides 6 and 9, since 15 Dec; was `setup/globe.js`, `collab-globe`), `lhcb-shaded`
   (slide 12; was `setup/idetector.js`), `lis-module` and `lis-module-pulse` (slide 13; were the kit's `detector` on

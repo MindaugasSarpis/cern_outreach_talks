@@ -113,12 +113,9 @@ html[data-stage-layer="world"] .slidev-layout .after-dip-text, html[data-stage-l
 .vt-frame .sd { width: 640px; height: 348px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 28px rgba(0, 0, 0, 0.85); }
 .vt-frame .sd img { transform-origin: 38% 28%; }   /* the push goes toward the title and the authors, so the journal's name stays in */
 
-/* slide 10 (the review, 16 Dec): AUGUSTAS' labels (the library's <AugustasLabels>) at the 18 px floor; the part names
-   (Strategy, Plan, Datasets …) hidden, the terraces' and the stream's names larger, the spelt-out name on one line */
-.slidev-layout .agl .agl-part { display: none; }
-.slidev-layout .agl .agl-layer, .slidev-layout .agl .agl-io, .slidev-layout .agl .agl-io-end { font-size: 1.2em; }
-.slidev-layout .agl .agl-small { display: none; }   /* 'observed' and 'predicted' ran together at the floor's size: the spectrum reads without them */
-.slidev-layout .agl .agl-spelt { font-size: 0.62em; }   /* ends clear of the frame's right edge */
+/* slide 10's words (AUGUSTAS' parts, layers, input, output, log): setup/AugustasWords.vue, which holds its own styles (17 Dec;
+   the library's <AugustasLabels> and this file's overrides for it, of 16 Dec, are off the slide) */
+
 /* slide 11 (the review, 16 Dec): the three pictures' names, words on the page pinned to their forms (<VisualPin>, which owns
    the box's transform: the inner span centres the word on its point) */
 .slidev-layout .pc-name { font-size: 1.3rem; font-weight: 600; color: #cfeaff; letter-spacing: 0.04em; text-transform: none; white-space: nowrap;

@@ -52,6 +52,10 @@ function warmPortraits() {
 // LPPM's own (16 Dec): `lppm-pins` (setup/pins.js), where points of the world are on screen, for slide 11's names as words
 // on the page (<VisualPin>) in the deck's own face
 import { installPins } from './pins.js'
+// LPPM's own (17 Dec): slide 10's words, <AugustasWords> (the library's <AugustasLabels> with the twelve parts' names, each
+// lit with its part); `augustas-flow` registered again, wrapped, to send where those names stand and the parts' lights
+import { installAugustasWords } from './augustasWords.js'
+import AugustasWords from './AugustasWords.vue'
 
 export default ({ app }) => {
   warmPortraits()
@@ -59,6 +63,7 @@ export default ({ app }) => {
   installKGrains(registerBuilder)
   installPentaquark(registerBuilder)
   installVisuals(registerBuilder, { only: ['hex-board'], options: { 'hex-board': { boards: { team: board } } } })
+  installAugustasWords(registerBuilder)
   app.component('BlackDip', BlackDip)
   app.component('HexTile', HexTile)
   app.component('HexTeam', HexTeam)
@@ -66,4 +71,5 @@ export default ({ app }) => {
   app.component('LoopTile', LoopTile)
   app.component('SlowDrift', SlowDrift)
   app.component('RestWorld', RestWorld)
+  app.component('AugustasWords', AugustasWords)
 }
