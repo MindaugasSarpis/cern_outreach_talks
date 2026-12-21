@@ -437,6 +437,79 @@ Before the day, on the owner's Mac (the show machine):
   (RTX 5080, d3d12, 1920×1080, dpr 1): worst frame 16.8 ms on every step, the guard 0, no console error but headless
   Chromium's Wake Lock refusal. Read at 1280×720 after a 1.5 Mbps zero-latency encode: every name. Before and after:
   Downloads/LPPM_fable/augustas/.
+- 21 Dec 2026, given at LPPM2026 on the owner's MacBook Pro (M2), HDMI to the room, shared to Zoom; the Zoom share was
+  stopped and started again during the talk. The owner: "visuals and all were smooth. The sound I checked before, it
+  was ok, then only the video sound worked and no proper soundtrack." Investigation, branch `talk/lppm-sound-diagnosis`
+  (no deploy, no engine change). Still unknown: web link or zip; Chrome or Safari; one window or the presenter view;
+  whether the bed was heard on slide 3 and the hit on slide 14.
+  - What the deck ran: slidev-addon-stage v1.0.0-rc.8 (commit 6bd8ca6). The music is a plain `<audio>` element per
+    track (packages/stage/stage/soundtrack.js:395, `new Audio(u)`); the AudioContext is read only as a clock. The built
+    index.html has no createMediaElementSource. So Licėjus' cause (2 Dec: music through Web Audio, a context that stays
+    on the output it opened on) does not apply as it stood: in Chrome and Safari the music and the clips are the same
+    kind of element and follow the default output the same way.
+  - The asymmetries in the engine that can give "clips with sound, music silent":
+    1. The music plays only in the audience window (components/StageSoundtrack.vue:57, `live()`); the clips play with
+       sound in the presenter window as well (slidev-addon-videos VideoPlayer.vue:656, `isLive` takes `presenter`). In
+       the presenter view each clip sounds twice and the music once.
+    2. The music's play() needs a press in the audience window. When Chrome refuses it, the engine logs a console
+       warning and waits for the next press in that window (soundtrack.js:226, `m.pending`); presses in the presenter
+       window never reach it. Nothing on screen says so.
+    3. The clips start muted and unmute (VideoPlayer.vue:412). Without a press, Chrome pauses a clip on the unmute
+       ("Unmuting failed and the element was paused instead"), but slide 14's clip is `muted` and plays without one.
+       Slides 6-15 have no unmuted clip, so from slide 6 on a window without a press looks right and is silent.
+    4. The bed is one long-lived element (started on slide 3, paused on 4-5, started again on 6, playing to 14); a clip's
+       element is detached and loaded again for its slide, and starfire_lhcb.m4a is loaded fresh on slide 13. If an
+       output change (the Zoom reshare) left an element that was already playing on the old output, only the bed would
+       be lost; the clips and the finale (made later) would sound. Not reproducible on this machine.
+    5. Levels: the bed at 0.15 is -33.3 LUFS, the clips -16.0 to -16.3, the finale's first minute at 0.85 -27.0 (BS.1770
+       integrated, ffmpeg ebur128). The bed is 17 LU under the clips: anything that turns the whole browser down (macOS
+       lowering other apps' sound during a Zoom call, as users report; the room's volume set for the clips) loses the
+       bed first while the clips stay audible.
+  - Reproduced (scripts/sound_probe.mjs; Chromium 1217 on d3d12, Chrome's own autoplay rule; reading the page through
+    CDP with userGesture false, since Playwright's page.evaluate is itself a gesture; the stage's tools launch with
+    `--autoplay-policy=no-user-gesture-required`, packages/stage/bin/lib/chromium.mjs:40, so no earlier walk could
+    have met a refusal):
+    - one window with one click, on the live site and on the zip opened as file://: the bed plays on 3 and 6-13 at
+      0.15; on 14 the finale's file takes over at 0.85 and plays on into 15. The engine's logic is sound.
+    - presenter window driving, one click in the audience window: the same, and each clip also plays with sound in the
+      presenter window.
+    - presenter window driving, no press in the audience window: every music play() refused (NotAllowedError) on 3, 6,
+      14; the audience window's aftermovie and LRT clips paused at their first frame; the presenter window's clips play
+      with sound. Fits the sound, not "visuals smooth" (unless the audience window got its press after slide 5).
+    - the audience window reloaded on leaving slide 5, driven from the presenter window afterwards: from slide 6 to the
+      end every music play() refused, the picture right (slide 14's clip plays, muted), no sound but clips' from before.
+      (Real Chrome may carry a page's activation over a reload and may allow sound on a site the browser has often
+      played sound on (its media engagement score, likely high for the github.io site, not for file://): so on the web
+      link a reload is less likely to silence it than here.)
+  - Ranked, by what the owner answers:
+    - Bed heard early (slide 3 or 6), gone after the Zoom reshare, the hit on 14 heard: 4 (an output change left the bed's
+      element on the old output), then 5 (Zoom's ducking from the reshare on).
+    - Bed heard early, gone after the reshare, the hit on 14 also missing: the audience window lost its press (reloaded
+      or reopened during the reshare) with the presenter window driving (2, 3); then 5.
+    - Never heard any music, one window: 5 (levels; the check before was without Zoom in the call), or Safari's gesture
+      rule (not testable here: Playwright's WebKit on Linux does not enforce Safari's policy).
+    - Never heard any music, presenter view: 1-3 (no press in the audience window); with the zip the projector's clips
+      would have frozen, with the web link Chrome's media engagement may have let them play.
+  - Proposed for the toolkit (a tools session builds it; Home decides):
+    1. A sound status the presenter can see: the audience window reports over a BroadcastChannel whether the music is
+       playing, refused (waiting for a press), paused or silent, its track and level and the output's name; the presenter
+       view shows it as one line, and the audience window shows "Click once to enable sound" when a play is refused (not
+       under the recorder).
+    2. One window owns the sound: the window that has had a press plays the music and the clips with sound, the other
+       plays the clips muted (ends the doubled clips; a presenter-only setup still works).
+    3. On an output change (stage/sound.js watchOutputs already sees it and badges it): the playing music element is
+       restarted on the new default output (its source set again, seeked to where it was, played); the same for a
+       clip that is playing.
+    4. A gesture-honest test: the walk with Chrome's own autoplay rule and CDP reads without a gesture, in two windows.
+    Built the same evening (the owner: "Go ahead"): 1, 3 and 4 in presentation_tools' release/v1.0.0-rc.10 (3ea5061,
+    a1f5fed: the presenter's sound line, the audience's "Click once to enable sound" while the music is refused, the
+    music and clips moved on an output change, `SLIDEV_STAGE_AUTOPLAY=gesture`); 2 on `fix/sound-armed` (e2e6450): the
+    audience's report says whether it has had a press, the presenter's line says "No press in the audience window
+    yet" from the cover on, the audience's hint shows while a presenter's window is open, and the presenter's window
+    plays its clips muted once an armed audience window reports (venue scenario `clips-heard-once`). Not tagged; LPPM
+    stays on rc.8 (given).
+  - For the talk and the next ones: the bed at 0.15 is quiet for a room; with Zoom in a call, listen to slide 3 and to
+    slide 14's hit before the session. After any reload or reshare, one click in the projected window.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
   Slide 9's world is dimmed to black under the honeycomb, so the plate is black either way; the
   warning does not fail `ready`.
