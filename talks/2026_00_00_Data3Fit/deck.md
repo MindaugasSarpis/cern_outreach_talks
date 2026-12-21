@@ -81,8 +81,8 @@ Sources: record 401 via bake/d0.py (d0-means.json); PDG 2026, pdgLive S032 (the 
 
 ---
 # cut closer to the peak (right of the numbers, dist 10.5: the white window, blue columns either side and the labelled world mark in one frame): the window narrows to 20 MeV/c² and its mean,
-# a white dotted mark at the world mark's height and depth (h step 4: `meanTick: false` and the mean as a step tick), lands on the world mark as one line; on the click the same window slides half
-# an MeV/c² left and the mean's mark, shorter and labelled 1 864.42, stands apart from the dim world mark labelled 1 864.84
+# a white dotted mark at the world mark's height and depth (h step 4: `meanTick: { y, tone }`, the mean drawn like a step tick), lands on the world mark as one line; on the click the same window slides half
+# an MeV/c² left and the mean's mark glides with it, shorter, to 1 864.42 (labelled), apart from the dim world mark labelled 1 864.84
 space: { at: [-2.4, 8.9, 0], dist: 10.5, yaw: -4, pitch: 3, dim: 0.25, ambient: 0, steady: true, sway: 0.3, path: [[0, { at: [-2.4, 8.9, 0], dist: 10.5, yaw: -4, pitch: 3 }]] }
 steps: { h: 4, fit: 0, bowl: 0, ours: 0, big: 0, s1: 0, s2: 0, tau: 0, decay: 0 }
 clicks: 1
@@ -99,7 +99,7 @@ clicks: 1
 
 <!--
 Message: narrowed to 20 MeV/c², the window's mean lands on the world value; the same window moved half an MeV/c² to the left gives a mean 0.4 MeV/c² lower, below it, so a window's mean cannot be the mass.
-Picture: the cut lands closer on the peak, the white window with light-blue columns either side, as the window narrows to 20 MeV/c² (1 855-1 875); its mean, a white dotted mark, stands at 1 864.81 MeV/c² on the dim dotted world mark labelled 1 864.84, and the two read as one line; on the click the window slides 0.53 MeV/c² to the left, onto 1 864.47 MeV/c², where the fit will put the peak, and the mean's mark, shorter now and labelled 1 864.42, stands to the left of the world mark, apart from it.
+Picture: the cut lands closer on the peak, the white window with light-blue columns either side, as the window narrows to 20 MeV/c² (1 855-1 875); its mean, a white dotted mark, stands at 1 864.81 MeV/c² on the dim dotted world mark labelled 1 864.84, and the two read as one line; on the click the window slides 0.53 MeV/c² to the left, onto 1 864.47 MeV/c², where the fit will put the peak, and the mean's mark glides with it, shorter now, to 1 864.42, labelled, left of the world mark and apart from it.
 Caveats: centred on 1 864.47, windows 50, 30, 20 and 10 MeV/c² wide give 1 864.38, 1 864.46, 1 864.42 and 1 864.44 MeV/c², below the world value whatever the width. The background under the peak is not flat, so every window's mean carries some of it. 1 864.47 is the fit's answer (slide 5); here it only places the window.
 Sources: record 401 via bake/d0.py (d0-means.json, centredOnFit); PDG 2026, pdgLive S032.
 (~0.7 min)
@@ -154,9 +154,10 @@ Sources: record 401 via bake/d0.py (d0-fit.json); LHCb, JHEP 03 (2016) 159 (mass
 -->
 
 ---
-# lab 3 slide 4 (the bowl centred right of the number, a margin all round): the camera rises over 1.5 s while the plot (no axis, ticks or caption: h step 13 `axis: false`) tips back 62° and its grains
-# lift away as dust (`cut` that takes them all, gone by about 2.5 s) and its curve fades (fit step 9, 0.8 s), as the χ² bowl gathers under the floor (the screen is never empty); click 1 the ball rolls in, click 2 the Δχ² = 1 ring lights
-space: { at: [-3, -2.8, 6.2], dist: 20, yaw: -12, pitch: 30, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [-7.1, 2.6, 0], dist: 25, yaw: -4, pitch: 5 }], [1.5, { at: [-3, -2.8, 6.2], dist: 20, yaw: -12, pitch: 30 }]] }
+# lab 3 slide 4 (the bowl centred right of the number, a margin all round): the camera rises slowly (2.6 s, little in the first second, so the plot tips back in frame) while the plot (no axis, ticks
+# or caption: h step 13 `axis: false`) tips back 62° and fades in place (`fadeOut` 1.5 s) and its curve fades (fit step 9, 0.8 s), as the χ² bowl gathers out of the plot's own grains (bowl `gatherFrom: h`:
+# grains travel from the plot down into the bowl, the screen is never empty); click 1 the ball rolls in, click 2 the Δχ² = 1 ring lights
+space: { at: [-3, -2.8, 6.2], dist: 20, yaw: -12, pitch: 30, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [-7.1, 2.6, 0], dist: 25, yaw: -4, pitch: 5 }], [1.0, { at: [-6.6, 1.9, 0.8], dist: 24.4, yaw: -5, pitch: 9 }], [2.6, { at: [-3, -2.8, 6.2], dist: 20, yaw: -12, pitch: 30 }]] }
 steps: { h: 13, fit: 9, bowl: 1, ours: 0, big: 0, s1: 0, s2: 0, tau: 0, decay: 0 }
 clicks: 2
 ---
@@ -171,7 +172,7 @@ clicks: 2
 
 <!--
 Message: every pair of knob values, centre and width, has its χ²; the fit is the bottom of that valley.
-Picture: as the camera rises the plot tips back and its grains lift away as dust while its fitted curve fades, and the valley gathers under the floor where the plot stood (the plot carries no axis, numbers or caption now); height is χ² above its minimum (captioned Δχ² at the left rim's back corner), μ runs along the front lip (its numbers 1 864.3, 1 864.5 and 1 864.7, captioned "μ MeV/c²", the same units as the μ on the left) and the width across, from front to back (7.6 and 7.8 on the right edge, captioned "width MeV/c²"); on click 1 the ball, the minimiser, rolls in over the rim along the steps the last slide took; on click 2 the white ring lights where χ² stands 1 above the bottom, and the next slide turns it into a number.
+Picture: as the camera rises the plot tips back and fades while its fitted curve fades, and its grains fly down into the valley, which gathers under the floor where the plot stood (the plot carries no axis, numbers or caption now); height is χ² above its minimum (captioned Δχ² at the left rim's back corner), μ runs along the front lip (its numbers 1 864.3, 1 864.5 and 1 864.7, captioned "μ MeV/c²", the same units as the μ on the left) and the width across, from front to back (7.6 and 7.8 on the right edge, captioned "width MeV/c²"); on click 1 the ball, the minimiser, rolls in over the rim along the steps the last slide took; on click 2 the white ring lights where χ² stands 1 above the bottom, and the next slide turns it into a number.
 Caveats: the other three knobs are re-fitted at each point of the valley. The path starts at 1 863.0, outside the part drawn, so the ball rolls in over the rim. The tipped plot shows no axis, tick numbers or caption and is gone before the μ number and the ball: two μ scales on one screen would read as one.
 Sources: record 401 via bake/d0.py (d0-chi2.json).
 (~1.5 min)
@@ -200,7 +201,7 @@ Sources: record 401 via bake/d0.py (d0-chi2.json slice; d0-fit.json stability).
 -->
 
 ---
-# same station, a step back: the slice drawn to Δχ² 20, its levels 1, 4, 9 and 16 numbered, the ball at the bottom labelled 1 864.47 (no ring: slide 7 said the bar's ends), the world value as a white band
+# same station, a step back: the slice drawn to Δχ² 20, its levels 1, 4, 9 and 16 numbered, the ball at the bottom labelled 1 864.47, the one-error bar unlabelled (s2 `crossLabels: false`: slide 7 said its ends), the world value as a white band
 # high on the right wall (fill 0.5, 4 000 grains), labelled 1 864.84 (the mass plot stands ready out of view, as on slide 7)
 space: { at: [64.5, 4.3, 0], dist: 19, yaw: 0, pitch: 4, dim: 0.25, ambient: 0, steady: true, sway: 0.5 }
 steps: { h: 8, fit: 8, bowl: 0, ours: 0, big: 0, s1: 0, s2: 1, tau: 0, decay: 0 }
@@ -215,7 +216,7 @@ steps: { h: 8, fit: 8, bowl: 0, ours: 0, big: 0, s1: 0, s2: 1, tau: 0, decay: 0 
 
 <!--
 Message: the world value lies high up the wall of our valley, 0.37 MeV/c² away. Δχ² = n² is n errors from the bottom (1 is one error, 4 is two, 9 is three); at the world value Δχ² is 14.5, so it is 3.8 of our errors away, and with its own ± 0.04 added in quadrature, √(0.0965² + 0.04²) = 0.104, the gap is 3.5 σ.
-Picture: the same valley as the last slide, drawn up to Δχ² 20, its levels 1, 4, 9 and 16 numbered at the left end (one, two, three, four errors); the ball rests at the bottom, its value 1 864.47 MeV/c² under it; the white band is the world value, 1 864.84 ± 0.04 MeV/c², a light band between two white edges, standing on the right wall where the wall runs from Δχ² 11.5 to 17.8; the white tick under it is 1 864.84. The band stands between the levels 9 and 16, between three and four errors from the bottom.
+Picture: the same valley as the last slide, drawn up to Δχ² 20, its levels 1, 4, 9 and 16 numbered at the left end (one, two, three, four errors); the ball rests at the bottom, its value 1 864.47 MeV/c² under it, and the short white bar at level 1 is last slide's one error, unlabelled now; the white band is the world value, 1 864.84 ± 0.04 MeV/c², a light band between two white edges, standing on the right wall where the wall runs from Δχ² 11.5 to 17.8; the white tick under it is 1 864.84. The band stands between the levels 9 and 16, between three and four errors from the bottom.
 Caveats: 3.5 σ is 0.368 / 0.1045 = 3.52 from unrounded values; the rounded 0.37 / √(0.10² + 0.04²) gives 3.44, and the course's ± 0.05 gives 3.3. Independent errors add in quadrature. σ here is last talk's significance.
 Misconception: "3.5 σ means the fit is wrong, or new physics". A statistical error says nothing about a scale error, which is the next slide.
 Sources: PDG 2026, pdgLive S032; record 401 via bake/d0.py (d0-fit.json gap; d0-chi2.json pdgOnSlice).
@@ -224,7 +225,7 @@ Sources: PDG 2026, pdgLive S032; record 401 via bake/d0.py (d0-fit.json gap; d0-
 
 ---
 # cut back to the mass plot, close on the summit (dist 5: 0.37 MeV/c² is about 18 px; right of the numbers, which stand on black) between two marks of different heights (our fit dim and lower, the world
-# value white and higher, their labels staggered); the curve stands at once, thinned (fit 8) so its glow leaves the summit's columns and the marks clear; every grain slides by the scale and the summit glides onto the white mark
+# value white and higher, their labels staggered), with a dim mass ruler on the world label's row (1 860 and 1 870, short ticks: the axis itself is far below the frame, so this says "the mass plot"); the curve stands at once, thinned (fit 8) so its glow leaves the summit's columns and the marks clear; every grain slides by the scale and the summit glides onto the white mark
 space: { at: [-1.5, 10.3, 0], dist: 5, yaw: -4, pitch: 3, dim: 0.35, ambient: 0, steady: true, sway: 0.3, path: [[0, { at: [-1.5, 10.3, 0], dist: 5, yaw: -4, pitch: 3 }]] }
 steps: { h: 8, fit: 8, bowl: 0, ours: 0, big: 0, s1: 0, s2: 0, tau: 0, decay: 0 }
 clicks: 1
@@ -241,7 +242,7 @@ clicks: 1
 
 <!--
 Message: each mass is computed from the two tracks' momenta (last talk), and each momentum from how far the magnet bends its track; if that bending is calibrated 0.026 % off, every mass moves by 0.02 % and the gap closes. The experiment's own uncertainty on its momentum scale is 0.03 %, so a result is quoted as value ± stat ± syst.
-Picture: the camera is close on the summit; the dim, lower mark is our fit, 1 864.47 MeV/c², the white, taller one the world value, 1 864.84; on the click every grain's mass is multiplied by 1.000197, the grains slide right by 0.37 MeV/c² and restack (those that change bin flash white for a moment), and the thin curve moves its summit from the dim mark to the white one.
+Picture: the camera is close on the summit of the mass plot, the dim 1 860 and 1 870 on the top row a piece of its mass ruler; the dim, lower mark is our fit, 1 864.47 MeV/c², the white, taller one the world value, 1 864.84; on the click every grain's mass is multiplied by 1.000197, the grains slide right by 0.37 MeV/c² and restack (those that change bin flash white for a moment), and the thin curve moves its summit from the dim mark to the white one.
 Caveats: a two-track mass moves by 0.86 of the momentum scale for a particle decaying at rest, and by 0.77 on average over simulated decay angles, so the momentum shift is about 0.026 % for a mass shift of 0.0197 %. The refit gives 1 864.85 ± 0.10 MeV/c²; the curve's other knobs are held at the fit's values. This shows only that a shift of the size the experiment quotes would close the gap; it does not show that the scale is the cause (energy loss, alignment and the open sample's own processing are others). 0.03 % is the momentum-scale systematic of the 2010-2012 data, an uncertainty rather than a calibration precision. The name on screen is "momentum", so it does not collide with slide 5's p-value.
 Sources: LHCb, Int. J. Mod. Phys. A 30 (2015) 1530022 (momentum scale); record 401 via bake/d0.py (d0-fit.json scale).
 (~1 min)

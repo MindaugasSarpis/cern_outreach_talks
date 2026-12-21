@@ -18,18 +18,19 @@
               "ticks": [1820, 1840, 1860, 1880, 1900,
                         { "v": 1864.84, "tone": "axis", "y": [0.86, 1.1], "label": "none" }] },
             { "window": [1850, 1880] },
-            { "window": [1855, 1875], "meanTick": false,
+            { "window": [1855, 1875], "meanTick": { "y": [0.9, 1.16], "tone": "sel" },
+              "ticks": [1820, 1840, 1860, 1880, 1900,
+                        { "v": 1864.84, "text": "1 864.84", "tone": "axis", "y": [0.9, 1.16], "align": "left" }] },
+            { "window": [1854.47, 1874.47], "meanTick": { "y": [0.9, 1.07], "tone": "sel" },
               "ticks": [1820, 1840, 1860, 1880, 1900,
                         { "v": 1864.84, "text": "1 864.84", "tone": "axis", "y": [0.9, 1.16], "align": "left" },
-                        { "v": 1864.81, "tone": "sel", "y": [0.9, 1.16], "label": "none" }] },
-            { "window": [1854.47, 1874.47],
-              "ticks": [1820, 1840, 1860, 1880, 1900,
-                        { "v": 1864.84, "text": "1 864.84", "tone": "axis", "y": [0.9, 1.16], "align": "left" },
-                        { "v": 1864.42, "text": "1 864.42", "tone": "sel", "y": [0.9, 1.07], "align": "right" }] },
+                        { "v": 1864.42, "text": "1 864.42", "tone": "sel", "y": [0.9, 1.07], "align": "right", "alpha": 0 }] },
             { "window": null, "meanTick": null, "alpha": 0.72, "ticks": [1820, 1840, 1860, 1880, 1900] },
             { "alpha": null, "ticks": null },
             { "tilt": null,
               "ticks": [1820, 1840, 1880, 1900,
+                        { "v": 1860, "tone": "axis", "y": [1.07, 1.1] },
+                        { "v": 1870, "tone": "axis", "y": [1.07, 1.1] },
                         { "v": 1864.47, "text": "1 864.47", "tone": "axis", "y": [0.8, 1.02], "align": "right" },
                         { "v": 1864.84, "text": "1 864.84", "tone": "sel", "y": [0.86, 1.1], "align": "left" }] },
             { "shift": 1.00019716 },
@@ -38,12 +39,12 @@
                         { "v": 1864.47, "text": "1 864.47", "tone": "sel", "y": [0, 1.1] }] },
             { "weights": "psig" },
             { "ticks": null },
-            { "weights": null, "ticks": [], "tilt": 62, "axis": false, "cut": ["M", "<", 0] }
+            { "weights": null, "ticks": [], "tilt": 62, "axis": false, "fadeOut": 1.5 }
           ]
         },
         {
           "type": "dk-curve", "name": "fit", "of": "h", "pos": [0, 0, 0], "grains": 14000,
-          "src": "d0-fit.json", "pull": { "guides": [-2, 2], "y": -0.46, "height": 0.15 }, "split": { "zero": 0.15 },
+          "src": "d0-fit.json", "pull": { "guides": { "at": [-2, 2], "alpha": 0.8, "share": 0.15, "every": 1 }, "y": -0.46, "height": 0.15 },
           "sets": [
             "iterations.0", "iterations.1", "iterations.2", "iterations.3", "iterations.4", "iterations.5",
             { "nSig": "@params.nSig", "mu": "@scale.refitMu", "width": "@params.width", "a": "@params.a", "b": "@params.b" }
@@ -65,7 +66,7 @@
           "type": "dk-landscape", "name": "bowl", "under": "h", "pos": [0, 0, 0], "grains": 60000,
           "src": "d0-chi2.json", "size": [14, 10], "height": 6, "range": [0.4, 0.3],
           "ticks": [1864.3, 1864.5, 1864.7], "yticks": [7.6, 7.8],
-          "words": { "x": "μ MeV/c²", "y": "width MeV/c²", "z": "Δχ²" }
+          "words": { "x": "μ MeV/c²", "y": "width MeV/c²", "z": "Δχ²" }, "gatherFrom": "h"
         },
         {
           "type": "dk-spark", "name": "ours", "pos": [0, 0, 0], "grains": 221,
@@ -100,7 +101,7 @@
           "src": "d0-chi2.json", "size": [14, 0], "height": 8,
           "slice": { "zmax": 20 }, "band": { "x": [1864.8, 1864.88], "tone": "sel", "fill": 0.5, "grains": 4000 },
           "ticks": [{ "v": 1864.47, "text": "1 864.47" }, { "v": 1864.84, "tone": "sel" }], "yticks": [1, 4, 9, 16],
-          "word": "Δχ²", "steps": [0, { "ball": true }]
+          "word": "Δχ²", "crossLabels": false, "steps": [0, { "ball": true, "ring": true }]
         }
       ]
     },
