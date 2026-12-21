@@ -7,8 +7,8 @@ description: Use when a talk in the outreach_talks repo needs a video clip found
 
 Policy since 2026-07-18: every clip plays the 1080p H.264 web tier (at most
 1920 px, 10 Mbps), audio at -16 LUFS. The CLI is `slidev-videos`, the
-editable install of the slidev-videos checkout that every session shares
-(`$SLIDEV_VIDEOS_DIR`, by default `../slidev-videos` beside this repo);
+editable install of the presentation_tools checkout that every session shares
+(`$SLIDEV_VIDEOS_DIR`, by default `../presentation_tools` beside this repo);
 talks wrap it as `pnpm videos:*`. Run every command here from the root of
 the talk's worktree (the path `pnpm talk open <name>` prints): `pnpm talk`
 is a script of the root package, and from `talks/<t>` pnpm answers
@@ -22,7 +22,7 @@ renders and runs the command in the directory it was called from.
 
 ## 1. Reuse before you search
 
-- The library: `src/slidev_videos/shared.toml` in the slidev-videos checkout
+- The library: `src/slidev_videos/shared.toml` in the presentation_tools checkout
   the CLI is installed from (`$SLIDEV_VIDEOS_DIR`; read it, never edit it
   from a talk session). A library clip is referenced by name and never
   listed in a talk manifest.

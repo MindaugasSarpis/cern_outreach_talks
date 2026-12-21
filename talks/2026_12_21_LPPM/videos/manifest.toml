@@ -1,0 +1,169 @@
+# Talk-OWNED clips only. Clips from the slidev-videos library
+# (https://github.com/MindaugasSarpis/slidev-videos, src/slidev_videos/shared.toml)
+# are inherited by name — reference them in the deck, never list them here.
+#
+# POLICY (since 2026-07-18): venues play the 1080p H.264 web tier, loudness
+# -16 LUFS. No HQ tier. Run `pnpm videos:preflight` before the talk.
+# Profiles: remux | standard | standard-tight | silent-loop | high-motion
+
+[defaults]
+# release_tag comes from videos.toml (videos-2026-12-21-lppm).
+
+# [[videos]]
+# name    = "example_clip.mp4"
+# profile = "standard"
+# used_in = ["deck"]
+# notes   = "What this clip is and where it came from."
+
+[[videos]]
+name    = "lhcb_week_aftermovie.mp4"
+profile = "high-motion"
+used_in = ["deck"]
+notes   = """\
+The LHCb Week Vilnius aftermovie, whole (2:28, its own music), film by Nebula \
+Moments (Rimantas Unkevičius). Innoday's web encode (1920x1080 H.264, AAC), as LDFK \
+published it on its release videos-2026-12-00-ldfk; downloaded from there on 7 Dec 2026 \
+and published on this talk's release unchanged (LDFK's manifest has the history)."""
+
+[[videos]]
+name      = "lhcb_to_fcc6.mp4"
+profile   = "remux"
+used_in   = ["deck"]
+generated = true
+notes     = """\
+Licėjus' recorded close (as close2.mp4 on videos-2026-12-02-licejus: Užsikrauk karjerai's slide 16 on its v0.8.3 pin, \
+the two depth labels deleted, the person's grains at weight 0.3) taken again on 16 Dec 2026 with the collision in slow \
+motion and the camera in on the interaction point: the whole detector from 10.8 s, the push in from 12.2 s, the world's \
+rate 1/12 from 17.67 s, the bunches (gain 2.2, size 1.5) meeting at 18.08 s with the camera 8.3 units away and arcing, \
+held to 20.28 s, 0.35 at 22.48 s, 1 at 24.43 s; the debris' first bloom 22.22 s. 49.36 s, silent, 1920x1080 50 fps, x264 \
+slow crf 18 maxrate 8M; the same last frame as lhcb_to_fcc4/5 (SSIM 0.995). The patch and the report: videos/recipes/ \
+(the owner: "I want slowmo effect and the sound on bunch crossing"; a first take, lhcb_to_fcc5.mp4, read as a stall)."""
+
+[[videos]]
+name    = "labas_rytas_lhcb.mp4"
+profile = "remux"
+poster  = "0:08"
+used_in = ["deck"]
+notes   = """\
+LRT „Labas rytas, Lietuva“, 14 Sep 2026 (https://www.lrt.lt/mediateka/irasas/2000863035/), Tim Gershon \
+and Mindaugas Šarpis in the studio, 55 s with sound. LDFK's cut (its manifest has the history), from its \
+release videos-2026-12-00-ldfk, published here unchanged (the owner, 8 Dec 2026). © LRT."""
+
+[[videos]]
+name    = "panorama_lhcb.mp4"
+profile = "remux"
+poster  = "0:30"
+used_in = ["deck"]
+notes   = """\
+LRT „Panorama“, 14 Sep 2026 (https://www.lrt.lt/mediateka/irasas/2000863225/panorama), the item \
+„Lietuviai tyrinėja visatą“, 42 s with sound. LDFK's cut, from its release videos-2026-12-00-ldfk, \
+published here unchanged (the owner, 8 Dec 2026). © LRT."""
+
+# Slide 3's four tiles (14 Dec 2026), played by setup/LoopTile.vue (not <VideoPlayer>, so `generated = true`:
+# no raw, encode and sync leave them alone, check accepts them with no <VideoPlayer src>, publish, pull, venue
+# and preflight carry them). Each is one shot of lhcb_week_aftermovie.mp4 (Nebula Moments, Rimantas Unkevičius)
+# in slow motion: the shot scaled to 640x360, interpolated to 200 fps (ffmpeg minterpolate, mi_mode=mci), then
+# read forward and back on s(u) = a + L (1 - cos(2 pi u / P + phi)) / 2, so the speed eases to zero at each end
+# and frame P is frame 0 (no jump at the loop point); phi puts the still's moment at u = 0. 25 fps, H.264 crf 23,
+# yuv420p, no audio. The aftermovie cuts every 0.5-1 s; these are the shots the stills were taken from.
+
+[[videos]]
+name      = "lw_president_loop.mp4"
+profile   = "silent-loop"
+used_in   = ["slide 3"]
+generated = true
+notes     = "the President's video greeting: aftermovie 25.76-26.56 s (the shot 25.68-26.68), the still lw_president.jpg at 26.00 s; period 5 s"
+
+[[videos]]
+name      = "lw_panel_loop.mp4"
+profile   = "silent-loop"
+used_in   = ["slide 3"]
+generated = true
+notes     = "the AI Factory panel: aftermovie 30.20-30.60 s (the shot 30.16-30.68), the still lw_panel.jpg at 30.52 s; period 4 s"
+
+[[videos]]
+name      = "lw_mapping_loop.mp4"
+profile   = "silent-loop"
+used_in   = ["slide 3"]
+generated = true
+notes     = "the laser projection at the Old Campus reception: aftermovie 86.60-87.44 s (the shot 86.52-87.56), the still lw_mapping.jpg at 87.00 s; period 5 s"
+
+[[videos]]
+name      = "lw_gala_loop.mp4"
+profile   = "silent-loop"
+used_in   = ["slide 3"]
+generated = true
+notes     = "on stage at the gala dinner: aftermovie 99.60-100.28 s (the shot 99.56-100.36), the still lw_gala.jpg at 100.00 s; period 5 s"
+
+# >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost
+
+[[videos]]
+name      = "01-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 1"]
+generated = true
+notes     = "the world of slide 1 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "06-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 6"]
+generated = true
+notes     = "the world of slide 6 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "07-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 7"]
+generated = true
+notes     = "the world of slide 7 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "08-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 8"]
+generated = true
+notes     = "the world of slide 8 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "09-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 9"]
+generated = true
+notes     = "the world of slide 9 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "10-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 10"]
+generated = true
+notes     = "the world of slide 10 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "11-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 11"]
+generated = true
+notes     = "the world of slide 11 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "12-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 12"]
+generated = true
+notes     = "the world of slide 12 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "13-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 13"]
+generated = true
+notes     = "the world of slide 13 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+
+[[videos]]
+name      = "15-plate.mp4"
+profile   = "remux"
+used_in   = ["slide 15"]
+generated = true
+notes     = "the world of slide 15 alone, recorded by slidev-stage-record at 1080p25 with a 20 s hold: the stage plays it where WebGL is missing"
+# <<< plates

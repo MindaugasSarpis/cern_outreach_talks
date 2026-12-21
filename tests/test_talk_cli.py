@@ -582,6 +582,142 @@ def test_two_renders_at_one_commit_keep_their_own_logs(repo, env, tmp_path):
     assert a["summary"]["lines"] == 2 and b["summary"]["lines"] == 2
 
 
+# ---------------------------------------------------------------- the render lock: holder, queue, --wait-max (T4)
+
+def wait_for(pred, timeout=30.0):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if pred():
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def render_proc(repo, env, script, *flags):
+    return subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", *flags, "render", "--", "sh", "-c", script],
+                            cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def test_render_lock_writes_and_clears_its_holder(repo, env, tmp_path):
+    lock = tmp_path / "render.lock"
+    code, obj, err = talk(repo, "render", "--", "sh", "-c", f'cat "{lock}.who"', env=env)
+    assert code == 0, err
+    text = next((tmp_path / "state" / "logs").glob("outreach-render-*.log")).read_text()
+    who = json.loads(next(l for l in text.splitlines() if l.startswith("{")))
+    assert who["verb"] == "render" and who["worktree"] == str(repo) and who["priority"] == 3
+    assert isinstance(who["pid"], int) and who["started"] and who["talk"] == "outreach"
+    assert not Path(f"{lock}.who").exists()                       # cleared on release
+
+
+def test_a_waiter_reports_the_holder_and_gives_up_after_wait_max(repo, env, tmp_path):
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        holder = json.loads(Path(f"{lock}.who").read_text())
+        t0 = time.time()
+        code, obj, err = talk(repo, "--wait-max", "1", "render", "--", "true", env=env)
+        assert code == 75 and obj["exit"] == 75 and 0.9 < time.time() - t0 < 15
+        assert f"held by pid {holder['pid']} (render, outreach, {repo})" in err and "giving up after 1 s" in err
+        assert "--wait-max 1" in obj["error"] and obj["holder"]["pid"] == holder["pid"]
+        assert not any(Path(f"{lock}.q").glob("*.json"))          # its ticket went with it
+        log = Path(obj["log"]).read_text()                         # the wait is in the log, not only on stderr
+        assert "waiting for" in log and f"held by pid {holder['pid']}" in log and "# render wait: gave up after" in log
+        code, obj, err = talk(repo, "render", "--wait-max=0", "--", "true", env={**env})
+        assert code == 75
+        code, obj, err = talk(repo, "render", "--", "true", env={**env, "TALK_WAIT_MAX": "0.3"})
+        assert code == 75
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+    code, obj, err = talk(repo, "--wait-max", "1", "render", "--", "true", env=env)
+    assert code == 0, err
+
+
+def test_render_tickets_run_in_priority_order(repo, env, tmp_path):
+    lock, go, order = tmp_path / "render.lock", tmp_path / "go", tmp_path / "order"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    waiters = []
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        q = Path(f"{lock}.q")
+        for name, prio in (("rest", "3"), ("shots", "2"), ("deploy", "0")):     # queued in this order
+            waiters.append(subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", "render", "--priority", prio,
+                                             "--", "sh", "-c", f"echo {name} >> {order}"],
+                                            cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
+            assert wait_for(lambda n=len(waiters): len(list(q.glob("*.json"))) == n)
+        assert sorted(p.name[0] for p in q.glob("*.json")) == ["0", "2", "3"]
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+    for w in waiters:
+        w.communicate(timeout=60)
+    assert order.read_text().split() == ["deploy", "shots", "rest"]
+
+
+def test_a_stale_ticket_of_a_dead_pid_is_cleaned(repo, env, tmp_path):
+    q = Path(f"{tmp_path / 'render.lock'}.q")
+    q.mkdir(parents=True)
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    stale = q / f"0-{time.time_ns():020d}-{dead.pid}.json"
+    stale.write_text("{}")
+    code, obj, err = talk(repo, "--wait-max", "5", "render", "--", "true", env=env)
+    assert code == 0, err
+    assert not stale.exists()
+
+
+def test_a_bare_flock_by_hand_still_excludes_and_is_named(repo, env, tmp_path):
+    # a session that takes `flock <lock> cmd` by hand: no ticket, no holder record, the flock itself excludes
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    hold = ("import fcntl, os, sys, time\nf = open(sys.argv[1], 'a')\nfcntl.flock(f, fcntl.LOCK_EX)\nprint('held', flush=True)\n"
+            "while not os.path.exists(sys.argv[2]): time.sleep(0.05)\n")
+    bare = subprocess.Popen([sys.executable, "-c", hold, lock, go], stdout=subprocess.PIPE, text=True)
+    try:
+        assert bare.stdout.readline().strip() == "held"
+        code, obj, err = talk(repo, "--wait-max", "0.5", "render", "--", "true", env=env)
+        assert code == 75
+        assert f"held by pid {bare.pid}" in err and "no holder record: a hand-run flock?" in err
+        assert obj["holder"]["bare"] is True
+        # and a run of ours excludes the hand-run flock in turn
+    finally:
+        go.touch()
+        bare.wait(timeout=30)
+    probe = ("import fcntl, sys\nf = open(sys.argv[1], 'a')\n"
+             "try:\n    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); print('FREE')\nexcept BlockingIOError:\n    print('HELD')\n")
+    hold_ours = render_proc(repo, env, f"while [ ! -e {go}2 ]; do sleep 0.05; done")
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        r = subprocess.run([sys.executable, "-c", probe, lock], capture_output=True, text=True)
+        assert r.stdout.strip() == "HELD"
+    finally:
+        Path(f"{go}2").touch()
+        hold_ours.communicate(timeout=60)
+
+
+def test_sessions_shows_the_render_holder_and_queue(repo, env, tmp_path):
+    lock, go = tmp_path / "render.lock", tmp_path / "go"
+    a = render_proc(repo, env, f"while [ ! -e {go} ]; do sleep 0.05; done")
+    w = None
+    try:
+        assert wait_for(lambda: Path(f"{lock}.who").exists())
+        w = subprocess.Popen([sys.executable, repo / "scripts" / "talk.py", "--json", "render", "--priority", "1", "--", "true"],
+                             cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        assert wait_for(lambda: any(Path(f"{lock}.q").glob("*.json")))
+        only_git = tmp_path / "only-git"                     # no tmux: the owner's own tmux server is never asked
+        only_git.mkdir()
+        (only_git / "git").symlink_to(shutil.which("git"))
+        code, obj, err = talk(repo, "sessions", env={**env, "PATH": str(only_git)})
+        rl = obj["render_lock"]
+        assert rl["holder"]["verb"] == "render" and [t["priority"] for t in rl["queue"]] == [1]
+        assert "render lock" in err and "held by pid" in err and "priority 1" in err
+    finally:
+        go.touch()
+        a.communicate(timeout=60)
+        if w:
+            w.communicate(timeout=60)
+
+
 # ---------------------------------------------------------------- the stage tools get the GL settings
 
 def test_stage_tools_get_the_gl_settings(repo, env, tmp_path):
@@ -828,15 +964,34 @@ packages:
 """
 
 
-def test_pin_fails_when_the_install_drops_a_tarballs_subpath(od_worktree, env, tmp_path):
+def pnpm_dropping_subpaths(tmp_path, frozen_exit=0):
+    """A pnpm whose plain install writes the lockfile pnpm 10.33 wrote (the stage tarball without its
+    path), and whose --frozen-lockfile install exits frozen_exit; both log their args."""
     b = tmp_path / "bin"
     (tmp_path / "lock.yaml").write_text(LOCK_NO_SUBPATH)
-    fake_bin(b, "pnpm", f'cp "{tmp_path / "lock.yaml"}" pnpm-lock.yaml\n')
+    fake_bin(b, "pnpm", f'echo "$*" >> "{tmp_path / "pnpm.log"}"\n'
+                        f'case "$*" in *--frozen-lockfile*) exit {frozen_exit};; esac\n'
+                        f'cp "{tmp_path / "lock.yaml"}" pnpm-lock.yaml\n')
+    return b
+
+
+def test_pin_reports_restored_keys_and_runs_frozen_lockfile(od_worktree, env, tmp_path):
+    b = pnpm_dropping_subpaths(tmp_path)
     code, obj, err = talk(od_worktree, "pin", "v0.6.0", cwd=od_worktree, env=path_with(b, env))
-    assert code == 1 and obj["installed"] is True
-    assert obj["lockfile"]["ok"] is False
-    assert [p["missing"] for p in obj["lockfile"]["problems"]] == ["path: /packages/stage"]
-    assert "pnpm-lock.yaml" in obj["error"] and "path: /packages/stage" in obj["error"]
+    assert code == 0, err
+    assert obj["installed"] is True and obj["restored"] == 1 and obj["lockfile"]["ok"] is True
+    assert "path: /packages/stage, tarball:" in (od_worktree / "pnpm-lock.yaml").read_text()
+    assert [l.split()[:2] for l in (tmp_path / "pnpm.log").read_text().splitlines()] == [["install", "--config.confirm-modules-purge=false"],
+                                                                                    ["install", "--frozen-lockfile"]]
+    assert "restored 1 `path:` key(s)" in err
+
+
+def test_pin_fails_when_the_repaired_lockfile_does_not_install_frozen(od_worktree, env, tmp_path):
+    b = pnpm_dropping_subpaths(tmp_path, frozen_exit=1)
+    code, obj, err = talk(od_worktree, "pin", "v0.6.0", cwd=od_worktree, env=path_with(b, env))
+    assert code == 1 and obj["installed"] is True and obj["lockfile"]["ok"] is False
+    assert "repair failed" in obj["error"] and "commit nothing" in obj["error"]
+    assert (od_worktree / "pnpm-lock.yaml").read_text() == LOCK_NO_SUBPATH        # put back as the install left it
 
 
 def test_check_reads_the_lockfile_first(repo, env, tmp_path):
@@ -1215,6 +1370,36 @@ def test_a_merge_that_moves_the_lockfile_reinstalls(tmp_path):
     assert (tmp_path / "pnpm.log").read_text().strip() == "install"
 
 
+def test_the_post_merge_hook_restores_the_subpaths_after_its_install(tmp_path):
+    # the hook's plain pnpm install drops the stage tarball's path; talk.py lock --fix puts it back
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "TALK_TMP": str(tmp_path / "tmp"),
+           "OUTREACH_STATE": str(tmp_path / "state"), "OUTREACH_CONFIG": str(tmp_path / "cfg" / "env"),
+           "OUTREACH_ENV_BIN": str(tmp_path / "no-env"),
+           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    b = pnpm_dropping_subpaths(tmp_path)
+    env["PATH"] = f"{b}:{env['PATH']}"
+    g = lambda *a: subprocess.run(["git", "-C", str(repo), *a], env=env, capture_output=True, text=True, check=True)
+    g("init", "-q", "-b", "main")
+    (repo / "scripts").mkdir()
+    for f in ("lockfile-merge.sh", "post-merge.sh", "talk.py", "new_talk.py"):
+        shutil.copy(ROOT / "scripts" / f, repo / "scripts" / f)
+    (repo / ".gitattributes").write_text((ROOT / ".gitattributes").read_text())
+    good = LOCK_NO_SUBPATH.replace("{integrity: sha512-x, tarball:", "{integrity: sha512-x, path: /packages/stage, tarball:")
+    (repo / "pnpm-lock.yaml").write_text(good)
+    g("add", "."); g("commit", "-q", "-m", "base")
+    g("checkout", "-q", "-b", "talk"); (repo / "a.txt").write_text("talk\n"); g("add", "."); g("commit", "-qm", "talk")
+    g("checkout", "-q", "main"); (repo / "package.json").write_text("{}\n"); g("add", "."); g("commit", "-qm", "main")
+    g("update-ref", "refs/remotes/origin/main", "main")
+    talk_cli.ensure_lock_driver(repo)
+    g("checkout", "-q", "talk")
+    out = g("merge", "-q", "--no-edit", "main")
+    assert (repo / "pnpm-lock.yaml").read_text() == good, out.stderr
+    calls = [l.split()[:2] for l in (tmp_path / "pnpm.log").read_text().splitlines()]
+    assert calls[0] == ["install"] and calls[-1] == ["install", "--frozen-lockfile"]
+
+
 def test_someone_elses_hook_is_left_alone(tmp_path):
     env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
     subprocess.run(["git", "init", "-q", str(tmp_path)], env=env, check=True)
@@ -1348,6 +1533,8 @@ def test_record_plates_records_the_world_alone_and_copies_the_plates_in(repo, re
     assert (talkdir / "public" / "videos" / "04-plate.mp4").read_text() == "plate 04"
     assert not (talkdir / "public" / "videos" / "09-plate.mp4").exists()            # a full take replaces them all
     plates = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert plates.pop("inputs") == {"v": 1, "slides": {}}           # the fixture deck has one slide: plates 3 and 4 draw none of it
+    assert plates.pop("max") == 120
     assert plates == {"fingerprint": talk_cli.plates_fingerprint(repo, TALK), "fps": 25, "hold": 20,
                       "slides": [3, 4], "bytes": {"03-plate.mp4": 8, "04-plate.mp4": 8},
                       "settle": {"03-plate.mp4": 12.5, "04-plate.mp4": 12.5}, "capped": {"03-plate.mp4": False, "04-plate.mp4": False}}
@@ -1614,3 +1801,465 @@ def test_ready_can_skip_the_plates(od_worktree, counted):
     plates_json(od_worktree, [3])
     code, step, _ = ready_plates(od_worktree, env, "--skip", "plates")
     assert code == 0 and step == {"name": "plates", "ok": True, "skipped": "--skip plates"}
+
+
+# ---------------------------------------------------------------- open --lane: a second worktree per talk (T5)
+
+def test_open_lane_makes_a_second_worktree_on_its_own_branch(repo, od_worktree, env):
+    commit_change(od_worktree, env, "# on the talk's branch\n")
+    code, obj, err = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    assert code == 0, err
+    lane = repo / ".claude" / "worktrees" / "opendata-globe"
+    assert obj["created"] is True and obj["branch"] == "talk/opendata-globe" and obj["worktree"] == str(lane)
+    assert obj["base"] == "talk/opendata"
+    assert "# on the talk's branch" in (lane / "talks" / TALK / "deck.md").read_text()    # from talk/<slug>, not main
+    assert sh(["git", "branch", "--show-current"], lane, env).stdout.strip() == "talk/opendata-globe"
+    # found again, and plain open still gives the talk's own worktree, never the lane
+    code, obj, _ = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    assert code == 0 and obj["created"] is False and obj["worktree"] == str(lane)
+    code, obj, _ = talk(repo, "open", "opendata", "--no-install", env=env)
+    assert code == 0 and obj["worktree"] == str(od_worktree) and obj["others"] == []
+    code, obj, _ = talk(repo, "open", "opendata", "--lane", "Bad_Name", "--no-install", env=env)
+    assert code == 2 and "--lane" in obj["error"]
+
+
+def test_two_lanes_have_two_build_dirs(repo, od_worktree, env, monkeypatch):
+    for lane in ("a", "b"):
+        code, _, err = talk(repo, "open", "opendata", "--lane", lane, "--no-install", env=env)
+        assert code == 0, err
+    monkeypatch.setattr(talk_cli, "cfg", lambda: {"TALK_TMP": env["TALK_TMP"]})
+    dirs = {}
+    for name in ("opendata", "opendata-a", "opendata-b"):
+        talk_cli.lane_of.cache_clear()
+        monkeypatch.setitem(talk_cli.RUN, "worktree", str(repo / ".claude" / "worktrees" / name))
+        dirs[name] = talk_cli.build_dir(TALK)
+    assert dirs == {"opendata": Path(env["TALK_TMP"]) / "talk-opendata", "opendata-a": Path(env["TALK_TMP"]) / "talk-opendata-a",
+                    "opendata-b": Path(env["TALK_TMP"]) / "talk-opendata-b"}
+
+
+def test_ready_and_deploy_refuse_in_a_lane(repo, od_worktree, env):
+    code, obj, err = talk(repo, "open", "opendata", "--lane", "globe", "--no-install", env=env)
+    lane = Path(obj["worktree"])
+    code, obj, _ = talk(lane, "ready", "opendata", cwd=lane, env=env)
+    assert code == 2 and "lane globe" in obj["error"] and "never in a lane" in obj["error"]
+    assert obj["candidates"] == [str(od_worktree)]
+    code, obj, _ = talk(lane, "ready", cwd=lane, env=env)            # the lane's talk is the default one
+    assert code == 2 and obj["lane"] == "globe"
+    code, obj, _ = talk(lane, "deploy", "opendata", "--dry-run", cwd=lane, env=env)
+    assert code == 2 and "deploy runs in the talk's own worktree" in obj["error"]
+    # a lane made by hand (no marker) is a lane by its name and branch
+    sh(["git", "worktree", "add", "-q", repo / ".claude" / "worktrees" / "opendata-s1-7", "-b", "talk/opendata-s1-7", "origin/main"],
+       repo, env)
+    hand = repo / ".claude" / "worktrees" / "opendata-s1-7"
+    code, obj, _ = talk(hand, "ready", "opendata", cwd=hand, env=env)
+    assert code == 2 and "lane s1-7" in obj["error"]
+
+
+# ---------------------------------------------------------------- a plate's fingerprint: what the plate draws (T3)
+
+STAGE_DECK = """---
+theme: ../../theme
+title: A stage talk
+stage:
+  space: data/space.json
+transition: fade
+space: { at: [0, 0, 0], dist: 10 }
+---
+
+# Cover
+
+<!-- the cover's notes -->
+
+---
+space: { at: [1, 0, 0], dist: 8 }
+---
+
+# Two
+
+<!-- notes two -->
+
+---
+space: { at: [2, 0, 0], dist: 8 }
+---
+
+# Three
+
+<Foo :n="3" />
+
+<!-- facts: a-fact -->
+
+<!-- notes three -->
+
+---
+space: { at: [3, 0, 0], dist: 8 }
+---
+
+# Four
+"""
+
+
+def stage_talk(wt, env):
+    """OpenData as a stage deck of four slides: a space per slide, setup/, data naming a model, a shared
+    component on slide 3 that imports a helper; committed."""
+    talkdir = wt / "talks" / TALK
+    (talkdir / "deck.md").write_text(STAGE_DECK)
+    (talkdir / "setup").mkdir(exist_ok=True)
+    (talkdir / "setup" / "main.ts").write_text("export default {}\n")
+    (talkdir / "public" / "data").mkdir(parents=True, exist_ok=True)
+    (talkdir / "public" / "data" / "space.json").write_text('{"objects": [{"type": "glb", "src": "models/a.glb"}]}\n')
+    (talkdir / "public" / "models").mkdir(exist_ok=True)
+    (talkdir / "public" / "models" / "a.glb").write_bytes(b"glb one")
+    (talkdir / "CLAUDE.md").write_text("# notes\n")
+    (wt / "components" / "foo").mkdir(parents=True, exist_ok=True)
+    (wt / "components" / "Foo.vue").write_text("<script setup>\nimport h from './foo/helper.js'\n</script>\n")
+    (wt / "components" / "foo" / "helper.js").write_text("export default 1\n")
+    (wt / "theme").mkdir(exist_ok=True)
+    (wt / "theme" / "style.css").write_text("h1 { color: white }\n")
+    sh(["git", "add", "-A"], wt, env)
+    sh(["git", "commit", "-q", "-m", "a stage deck"], wt, env)
+    return talkdir
+
+
+def inputs_now(wt):
+    return talk_cli.plate_inputs(talk_cli.FsTree(wt), TALK)
+
+
+def plates_with_inputs(wt, slides, inputs=None):
+    talkdir = plates_json(wt, slides)
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    take["inputs"] = inputs or inputs_now(wt)
+    (talkdir / "videos" / "plates.json").write_text(json.dumps(take))
+    local_plates(talkdir, *slides)
+    return talkdir
+
+
+def stale_of(wt, env):
+    code, step, err = ready_plates(wt, env)
+    assert code == 0, err
+    return step
+
+
+def test_plates_not_stale_after_a_notes_or_claude_md_edit(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("notes three", "notes three, rewritten").replace("a-fact", "another-fact"))
+    (talkdir / "CLAUDE.md").write_text("# notes, more of them\n")
+    (od_worktree / "theme" / "style.css").write_text("h1 { color: lightblue }\n")
+    (od_worktree / "components" / "Unused.vue").write_text("<template>x</template>\n")      # main's new component
+    (od_worktree / "talks" / "2026_10_00_Innoday" / "package.json").write_text('{"name": "another pin"}\n')
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["stale_slides"] == [] and step["inputs"] == "recorded"
+    assert not any("stale" in w for w in step["warnings"])
+    # the old whole-take rule would have called all of that a change
+    assert json.loads((talkdir / "videos" / "plates.json").read_text())["fingerprint"] != talk_cli.plates_fingerprint(od_worktree, TALK)
+    # what a used component imports is an input of its slide alone
+    (od_worktree / "components" / "foo" / "helper.js").write_text("export default 2\n")
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [3] and "03: slide 3 changed" in step["warnings"][0]
+
+
+def test_a_slides_space_edit_stales_that_plate_and_the_next(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("at: [2, 0, 0], dist: 8", "at: [2, 0, 0], dist: 6"))
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is True and step["stale_slides"] == [3, 4]
+    ids = talk_cli.slide_ids_of(talkdir)
+    assert ids[3].startswith("three-") and ids[4].startswith("four-")
+    assert step["warnings"] == [f"stale: 03 [{ids[3]}], 04 [{ids[4]}] (03: slide 3 changed; 04: slide 3's world changed) "
+                                "(pnpm talk record opendata --plates -- --slides 3-4)"]
+    # a text edit on slide 2 is slide 2's alone: the next plate arrives from slide 2's world, not its words
+    deck.write_text(deck.read_text().replace("# Two", "# Two, retitled"))
+    assert stale_of(od_worktree, env)["stale_slides"] == [2, 3, 4]
+
+
+@pytest.mark.parametrize("edit", ["pin", "data", "setup", "headmatter"])
+def test_a_stage_pin_move_or_a_world_input_stales_all(od_worktree, counted, tmp_path, edit):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2, 3, 4])
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    if edit == "pin":
+        pkg = talkdir / "package.json"
+        pkg.write_text(pkg.read_text().replace("#640eaa57fbe882a7f995379c25fa86b85c8a4e2d&path", "#v1.0.0-rc.8&path"))
+    elif edit == "data":
+        (talkdir / "public" / "models" / "a.glb").write_bytes(b"glb two")         # a file the space names
+    elif edit == "setup":
+        (talkdir / "setup" / "main.ts").write_text("export default { more: 1 }\n")
+    else:
+        deck = talkdir / "deck.md"
+        deck.write_text(deck.read_text().replace("transition: fade", "transition: none"))
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [1, 2, 3, 4] and "the world" in step["warnings"][0]
+
+
+def test_a_partial_take_keeps_the_others_inputs(repo, recorder, tmp_path, env):
+    talkdir = stage_talk(repo, env)
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env={**recorder, "REC_PLATES": "01 02 03 04"})
+    assert code == 0, err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert take["inputs"] == inputs_now(repo) and sorted(take["inputs"]["slides"]) == ["1", "2", "3", "4"]
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("# Two", "# Two, retitled").replace("# Four", "# Four, retitled"))
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", "--out", tmp_path / "take2",
+                          "--", "--slides", "2-2", env={**recorder, "REC_PLATES": "02"})
+    assert code == 0, err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    now = inputs_now(repo)["slides"]
+    assert take["inputs"]["slides"]["2"] == now["2"] and take["inputs"]["slides"]["4"] != now["4"]
+    assert talk_cli.stale_plates(take["inputs"], inputs_now(repo), [1, 2, 3, 4]) == {4: "slide 4 changed"}
+
+
+def test_an_old_plates_json_is_read_against_the_commit_it_was_recorded_at(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_json(od_worktree, [1, 2, 3, 4])                  # the whole-take fingerprint alone, as every talk has today
+    local_plates(talkdir, 1, 2, 3, 4)
+    sh(["git", "add", "-A"], od_worktree, env)
+    sh(["git", "commit", "-q", "-m", "plates"], od_worktree, env)
+    env, _ = gh_listing(tmp_path, env, *(f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)), size=5)
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["inputs"] == "current" and "--adopt" in step["info"][0]
+    (talkdir / "CLAUDE.md").write_text("# notes after the take\n")          # the old rule: every plate stale
+    sh(["git", "commit", "-q", "-am", "notes"], od_worktree, env)
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is False and step["inputs"].startswith("commit ") and "approximately" not in step["inputs"]
+    deck = talkdir / "deck.md"
+    deck.write_text(deck.read_text().replace("# Three", "# Three, retitled"))
+    step = stale_of(od_worktree, env)
+    assert step["stale_slides"] == [3]
+    # the migration: --adopt writes the inputs as at the take; slide 3 stays stale, the rest are current
+    code, obj, err = talk(od_worktree, "record", "opendata", "--plates", "--adopt", cwd=od_worktree, env=env)
+    assert code == 0 and obj["stale_slides"] == [3] and obj["basis"].startswith("commit "), err
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert sorted(take["inputs"]["slides"]) == ["1", "2", "3", "4"] and take["inputs_from"].startswith("commit ")
+    step = stale_of(od_worktree, env)
+    assert step["inputs"] == "recorded" and step["stale_slides"] == [3] and "info" not in step
+    code, obj, _ = talk(od_worktree, "record", "opendata", "--adopt", cwd=od_worktree, env=env)
+    assert code == 2 and "--adopt goes with --plates" in obj["error"]
+
+
+def test_an_old_plates_json_without_history_keeps_the_whole_take_rule(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_json(od_worktree, [1, 2])          # never committed: no commit to read it against
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", size=5)
+    (talkdir / "CLAUDE.md").write_text("# changed\n")
+    step = stale_of(od_worktree, env)
+    assert step["stale"] is True and "stale_slides" not in step
+    assert step["warnings"] == ["stale: the talk changed since the plates were recorded (pnpm talk record opendata --plates)"]
+    code, obj, _ = talk(od_worktree, "record", "opendata", "--plates", "--adopt", cwd=od_worktree, env=env)
+    assert code == 1 and "unknown" in obj["error"]
+
+
+# ---------------------------------------------------------------- click plates, once the talk pins a stage that has them
+
+STAGE_RECORD_WITH_INDEX = "# else if (a === '--plate-only') ...; '--clicks'; else if (a === '--plate-index') ...\n"
+
+
+def pin_stage(talkdir, tag):
+    pkg = talkdir / "package.json"
+    pkg.write_text(re.sub(r"(slidev-addon-stage\": \"[^#]+#)[^&]+", rf"\g<1>{tag}", pkg.read_text()))
+
+
+@pytest.mark.parametrize("v, on", [("v1.0.0-rc.8", False), ("v1.0.0-rc.9", True), ("v1.0.0-rc.10", True), ("v1.0.0", True),
+                                    ("v0.9.4", False)])
+def test_click_plates_are_on_from_the_stage_that_has_them(repo, v, on):
+    talkdir = repo / "talks" / TALK
+    pin_stage(talkdir, v)
+    assert talk_cli.click_plates_on(talkdir) is on
+
+
+def test_record_plates_takes_click_plates_on_a_stage_that_has_them(repo, recorder, tmp_path, env):
+    talkdir = stage_talk(repo, env)
+    fake_bin(tmp_path / "stage-bin", "slidev-stage-record", STAGE_RECORD_WITH_INDEX)
+    rec = {**recorder, "REC_PLATES": "01 02 03 04 04-c1"}
+    # pinned at rc.8: one plate a slide, --clicks none, no index; the click's file the recorder left is not taken
+    pin_stage(talkdir, "v1.0.0-rc.8")
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 0, err
+    args = (tmp_path / "rec.args").read_text().split()
+    assert args[args.index("--clicks") + 1] == "none" and "--plate-index" not in args
+    assert obj["plates"] == [f"{n:02d}-plate.mp4" for n in (1, 2, 3, 4)] and obj["click_plates"] is False
+    assert "clicks" not in json.loads((talkdir / "videos" / "plates.json").read_text())
+    # pinned at rc.9: --clicks world, the index beside the deck, each slide's inputs as its fingerprint
+    pin_stage(talkdir, "v1.0.0-rc.9")
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 0, err
+    args = (tmp_path / "rec.args").read_text().split()
+    assert args[args.index("--clicks") + 1] == "world"
+    assert args[args.index("--plate-index") + 1] == str(talkdir / "public" / "plates.json")
+    fps = json.loads(args[args.index("--fingerprint") + 1])
+    assert fps == {n: talk_cli.plate_key(v) for n, v in inputs_now(repo)["slides"].items()}
+    assert obj["plates"] == ["01-plate.mp4", "02-plate.mp4", "03-plate.mp4", "04-plate.mp4", "04-c1-plate.mp4"]
+    assert (talkdir / "public" / "videos" / "04-c1-plate.mp4").read_text() == "plate 04-c1"
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    assert take["slides"] == [1, 2, 3, 4] and take["clicks"] == {"4": [1]} and take["index"] == "public/plates.json"
+    assert "04-c1-plate.mp4" in take["bytes"]
+    entries = tomllib.loads((talkdir / "videos" / "manifest.toml").read_text())["videos"]
+    assert [e["name"] for e in entries][-1] == "04-c1-plate.mp4" and "after its click 1" in entries[-1]["notes"]
+    assert talk_cli.take_names(take)[-1] == "04-c1-plate.mp4"
+    # a recorder without the index under such a pin is refused before anything runs
+    fake_bin(tmp_path / "stage-bin", "slidev-stage-record", STAGE_RECORD_WITH_PLATES)
+    (tmp_path / "rec.args").unlink()
+    code, obj, _ = talk(repo, "record", "opendata", "--plates", "--no-build", env=rec)
+    assert code == 2 and "--plate-index" in obj["error"] and not (tmp_path / "rec.args").exists()
+
+
+def test_ready_counts_click_plates_and_wants_the_index(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = stage_talk(od_worktree, env)
+    plates_with_inputs(od_worktree, [1, 2])
+    take = json.loads((talkdir / "videos" / "plates.json").read_text())
+    take.update(clicks={"2": [1]}, index="public/plates.json")
+    take["bytes"]["02-c1-plate.mp4"] = 8
+    (talkdir / "videos" / "plates.json").write_text(json.dumps(take))
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", "02-c1-plate.mp4", size=5)
+    step = stale_of(od_worktree, env)
+    assert step["slides"] == 3 and step["bytes"]["02-c1-plate.mp4"] == 5
+    assert any("public/plates.json (the stage's plate index) is missing" in w for w in step["warnings"])
+    (talkdir / "public" / "plates.json").write_text('{"version": 1, "plates": []}\n')
+    assert stale_of(od_worktree, env)["warnings"] == []
+
+
+# ---------------------------------------------------------------- a cut the talk asked for is info (T7)
+
+@pytest.mark.parametrize("space, want", [
+    ({"path": [[0, {"at": [0, 0, 0], "dist": 30, "yaw": 0, "pitch": 0}], [10, {"at": [0, 0, 0], "dist": 14, "yaw": 0, "pitch": 0}],
+               [300, {"at": [0, 0, 0], "dist": 13.9, "yaw": 2, "pitch": 0}]]}, 10.0),
+    ({"path": [[0, {"at": [0, 0, 0], "dist": 30}], [60, {"at": [20, 0, 0], "dist": 30}]]}, 60.0),
+    ({"arrive": 7, "path": []}, 7.0),
+    ({"at": "rings", "dist": 8}, None),
+    ({"path": [[0, {"at": "rings"}]]}, None),
+])
+def test_arrival_is_the_first_key_after_which_the_camera_stays_within_5_percent(space, want):
+    assert talk_cli.arrival_seconds(space) == want
+
+
+def test_capped_after_arrival_at_the_asked_max_is_info(od_worktree, counted, tmp_path):
+    env, _ = counted
+    talkdir = od_worktree / "talks" / TALK
+    (talkdir / "deck.md").write_text(
+        "---\ntitle: T\nspace:\n  path:\n    - [0, { at: [0, 0, 0], dist: 30, yaw: 0, pitch: 0 }]\n"
+        "    - [10, { at: [0, 0, 0], dist: 14, yaw: 0, pitch: 0 }]\n    - [300, { at: [0, 0, 0], dist: 13.9, yaw: 1, pitch: 0 }]\n---\n\n# One\n\n"
+        "---\nspace:\n  path:\n    - [0, { at: [0, 0, 0], dist: 30 }]\n    - [60, { at: [40, 0, 0], dist: 30 }]\n---\n\n# Two\n")
+    plates_json(od_worktree, [1, 2], max=30, capped={"01-plate.mp4": True, "02-plate.mp4": True},
+                settle={"01-plate.mp4": None, "02-plate.mp4": None})
+    local_plates(talkdir, 1, 2)
+    env, _ = gh_listing(tmp_path, env, "01-plate.mp4", "02-plate.mp4", size=5)
+    code, step, err = ready_plates(od_worktree, env, "--strict-plates")
+    assert code == 1                                                  # slide 2 arrives at 60 s, after the 30 s cut
+    ids = talk_cli.slide_ids_of(talkdir)
+    assert step["warnings"] == [talk_cli.capped_warning(TALK, "02-plate.mp4", ids)] and f"02-plate.mp4 [{ids[2]}]" in step["warnings"][0]
+    assert step["info"][-1] == f"01-plate.mp4 [{ids[1]}]: cut at the asked --max 30 s, after the camera arrived at 10 s (the drift goes on past the cut)"
+    assert "info: 01-plate.mp4" in err
+    # a take that did not record its --max: both are warnings, as before
+    plates_json(od_worktree, [1, 2], capped={"01-plate.mp4": True, "02-plate.mp4": True})
+    code, step, _ = ready_plates(od_worktree, env)
+    assert len([w for w in step["warnings"] if "cut off unsettled" in w]) == 2
+
+
+# ---------------------------------------------------------------- a black plate over a lit still (T11)
+
+# ffmpeg -i <src> ... -f rawvideo -: 576 grey bytes; a plate is black (0) unless $FF_LIT, a still is lit (80)
+FAKE_FFMPEG = ('while [ $# -gt 0 ]; do [ "$1" = "-i" ] && in="$2"; shift; done\n'
+               'case "$in" in *-plate.mp4) [ -n "${FF_LIT:-}" ] && c=P || c=Z;; *) c=P;; esac\n'
+               'if [ "$c" = Z ]; then head -c 576 /dev/zero; else head -c 576 /dev/zero | tr "\\000" "P"; fi\n')
+
+
+def test_a_black_plate_over_a_lit_still_fails_record(repo, recorder, tmp_path):
+    talkdir = repo / "talks" / TALK
+    fake_bin(tmp_path / "bin", "ffmpeg", FAKE_FFMPEG)
+    (talkdir / "public" / "stills").mkdir(parents=True)
+    (talkdir / "public" / "stills" / "03.jpg").write_bytes(b"a lit still")      # 04 has no still: not judged
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env=recorder)
+    assert code == 1 and [b["plate"] for b in obj["black"]] == ["03-plate.mp4"]
+    assert obj["black"][0]["luma"] == 0 and obj["black"][0]["still_luma"] == 80
+    assert "--slides 3" in obj["error"] and "03-plate.mp4: its last frame is black" in err
+    assert not (talkdir / "public" / "videos" / "03-plate.mp4").exists()          # nothing copied in
+    assert not (talkdir / "videos" / "plates.json").exists()
+    code, obj, err = talk(repo, "record", "opendata", "--plates", "--no-build", env={**recorder, "FF_LIT": "1"})
+    assert code == 0 and "black" not in obj, err
+
+
+# ---------------------------------------------------------------- renders through the toolkit's queue
+
+FAKE_QUEUE = r'''#!PYTHON
+import json, os, subprocess, sys, time
+a = sys.argv[1:]
+state = os.environ["Q_STATE"]
+if a[:1] != ["queue"] or os.environ.get("Q_NONE"):
+    print("slidev-videos: no such command", file=sys.stderr); sys.exit(2)
+if a[1] == "status":
+    recent = json.load(open(state)) if os.path.exists(state) else []
+    print(json.dumps({"lock": os.environ.get("SLIDEV_RENDER_LOCK", "/tmp/x.lock"), "jobs": [], "recent": recent}))
+    sys.exit(0)
+assert a[1] == "run"
+with open(os.environ["Q_ARGS"], "w") as f:
+    json.dump({"argv": a, "locked": os.environ.get("SLIDEV_STAGE_SHOTS_LOCKED")}, f)
+cut = a.index("--")
+name = a[a.index("--name") + 1]
+if "--wait-max" in a[:cut]:
+    print(f"queue: q7 did not start within --wait-max {a[a.index('--wait-max') + 1]} s (render lock pid 9); cancelled", file=sys.stderr)
+    sys.exit(75)
+print("queue: q7 queued, 1 ahead; render lock pid 9 (record, lppm) for 2m00s", file=sys.stderr)
+env = dict(os.environ, **dict(x.split("=", 1) for x in [a[i + 1] for i, v in enumerate(a[:cut]) if v == "--env"]),
+           SLIDEV_STAGE_SHOTS_LOCKED="/tmp/x.lock")
+sub = time.time_ns()
+code = subprocess.run(a[cut + 1:], env=env).returncode
+json.dump([{"id": "q7", "name": name, "state": "done", "submitted_ns": sub, "start_ts": sub / 1e9 + 2.0,
+            "end_ts": sub / 1e9 + 3.5}], open(state, "w"))
+sys.exit(code)
+'''
+
+
+@pytest.fixture
+def queue_env(env, tmp_path):
+    b = tmp_path / "qbin"
+    fake_bin(b, "slidev-videos", "")
+    (b / "slidev-videos").write_text(FAKE_QUEUE.replace("#!PYTHON", "#!" + sys.executable))
+    return {**path_with(b, env), "RENDER_QUEUE": "auto", "Q_STATE": str(tmp_path / "q.json"), "Q_ARGS": str(tmp_path / "q.args")}
+
+
+def test_a_local_render_goes_through_the_queue_and_logs_its_wait(repo, queue_env, tmp_path):
+    code, obj, err = talk(repo, "render", "--priority", "1", "--",
+                          "sh", "-c", 'echo "slot=$TALK_RENDER_SLOT locked=$SLIDEV_STAGE_SHOTS_LOCKED"', env=queue_env)
+    assert code == 0, err
+    q = json.loads((tmp_path / "q.args").read_text())
+    assert q["argv"][:8] == ["queue", "run", "--name", "render outreach", "--priority", "1", "--env", "TALK_RENDER_SLOT=local"]
+    assert q["locked"] is None                                  # the submitter does not carry the slot's variable
+    assert obj["lock"] is None and obj["argv"][1:3] == ["queue", "run"]
+    log = Path(obj["log"]).read_text()
+    assert "slot=local locked=/tmp/x.lock" in log                # the job ran in the slot the worker holds
+    assert "queue: q7 queued, 1 ahead" in log                    # the queue's wait lines reach the log, not only stderr
+    assert "# render wait: 2.0 s in the queue before job q7 started; it ran 1.5 s" in log
+
+
+def test_the_queues_wait_max_exits_75(repo, queue_env):
+    code, obj, err = talk(repo, "--wait-max", "5", "render", "--", "true", env=queue_env)
+    assert code == 75 and "did not start the job within --wait-max 5 s" in obj["error"]
+
+
+def test_without_a_queue_verb_the_render_lock_runs_it(repo, queue_env, tmp_path):
+    for e in ({**queue_env, "Q_NONE": "1"}, {**queue_env, "RENDER_QUEUE": "0"}):
+        code, obj, err = talk(repo, "render", "--", "true", env=e)
+        assert code == 0 and obj["lock"] == str(tmp_path / "render.lock"), err
+        assert "# render wait: 0 s, the slot" in Path(obj["log"]).read_text()
+    assert not (tmp_path / "q.args").exists()
+
+
+def test_talk_map_ids_writes_the_ids_file(repo, env):
+    shutil.copy(ROOT / "scripts" / "talk_map.py", repo / "scripts" / "talk_map.py")
+    r = subprocess.run([sys.executable, repo / "scripts" / "talk.py", "map", "opendata", "--ids"], cwd=repo, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    ids = json.loads((repo / "talks" / TALK / "slides.ids.json").read_text())["slides"]
+    assert len(ids) == 1 and ids[0]["id"].startswith("opendata-") and ids[0]["id"] in r.stdout

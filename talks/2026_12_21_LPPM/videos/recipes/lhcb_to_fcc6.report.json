@@ -1,0 +1,119 @@
+{
+  "clip": "/tmp/lppm-slomo/lhcb_to_fcc6.mp4",
+  "made": "2026-12-16",
+  "format": {
+    "codec": "h264 High, yuv420p, bt709 tv range",
+    "size": "1920x1080",
+    "fps": 50,
+    "audio": "none",
+    "frames": 2468,
+    "duration_s": 49.36,
+    "bit_rate_bps": 8030460,
+    "bytes": 49578797,
+    "sha256": "fdd1ddf01a66cf117b705c7cf46184804247857b4ccf614ed749d94d9e41e36e"
+  },
+  "crossing": {
+    "clip_s": 18.08,
+    "frame": 904,
+    "meaning": "the first frame after the two bunches meet; frame 903 (18.06 s) is the last before it",
+    "how": "As for lhcb_to_fcc5: the detector's steady light goes off at the collision's uCrossT, so the frame's mean luma falls 30.07 -> 25.33 in that one frame (ffmpeg signalstats, every frame of 16-26 s), read against full-resolution frames of the vertex either side.",
+    "vs_lhcb_to_fcc5_s": -0.9,
+    "vs_lhcb_to_fcc4_s": 0.66,
+    "build_up_before_it_s": 18.08
+  },
+  "first_debris_visible_clip_s": 19.8,
+  "first_bright_frame": {
+    "clip_s": 22.22,
+    "frame": 1111,
+    "meaning": "the debris on the first planes, the bloom starts (mean luma 26.15 at 22.20 s, 26.54 at 22.22 s, rising 0.5 a frame)",
+    "bloom_peak_clip_s": 22.58,
+    "after_crossing_s": 4.14,
+    "world_rate_there": 0.34
+  },
+  "slow_motion": {
+    "rate_starts_falling_clip_s": 17.07,
+    "before_contact_s": 1.01,
+    "at_one_twelfth_from_clip_s": 17.67,
+    "bunches_meet_clip_s": 18.08,
+    "held_at_one_twelfth_until_clip_s": 20.28,
+    "seconds_at_one_twelfth": 2.61,
+    "rate_0.35_at_clip_s": 22.48,
+    "back_to_1_at_clip_s": 24.43,
+    "rate_keys": "world rate 1 until 17.07 s; smoothstep to 1/12 at 17.67 s; 1/12 to 20.28 s; smoothstep to 0.35 at 22.48 s; smoothstep to 1 at 24.427 s",
+    "times_note": "17.07 and 17.67 are computed from the collision's start (within about 0.02 s); 18.08 is measured; the later ones are the keys counted from 18.08 s.",
+    "cascade_starts_clip_s": 26.45,
+    "real_frames": "Recorded on the recorder's stepped clock; all 500 frames of 16-26 s of the encoded clip decode to distinct pictures (framemd5)."
+  },
+  "camera": {
+    "clock": "its own, rate 1 throughout (as before): clip seconds are camera seconds",
+    "0-5.5 s": "as lhcb_to_fcc5 and close2: the flag held 2 s, out of the module's end",
+    "5.5-10.8 s": "the draw-back to the whole detector, 1.2 s sooner than before (the 8.5 s pose at 8.0 s, the 12 s wide pose at 10.8 s)",
+    "10.8-12.2 s": "the whole of LHCb in frame, drifting (dist 24 to 24.4, yaw -18 to -16.5); it stays whole in frame to about 13.2 s",
+    "12.2-17.1 s": "the push in on the interaction point, up to 6.8 units/s at 13.5-14 s, down to 1.3 units/s as the rate starts falling",
+    "17.1-22.2 s": "a slow arc round the crossing through the slow motion: 8.3 units from the interaction point at the crossing (28.6 in lhcb_to_fcc5, so about 3.4 times the size), 7.1 at the closest (20.3 s); yaw -36 to -21 to -15.5 degrees (4-6 degrees a second), 1.2 down to 0.5 units/s; the interaction point at 44 % of the frame's width and 49 % of its height at the crossing",
+    "22.2-26.5 s": "the pull-back with the debris as it runs down the detector (up to 8 units/s), to the deck's own 16.4 s pose at 26.48 s",
+    "26.5-30.06 s": "the deck's orbit to its 26 s key, now at 30.06 s",
+    "from 30.06 s": "the deck's own path, 4.06 s later: the clip is the normal-speed take 4.06 s later (per-frame SSIM against it 0.992-0.998, mean 0.9956), and lhcb_to_fcc5 0.72 s sooner",
+    "how_written": "74 path keys 0.3 s apart from 5.5 s to 26.48 s, sampled with a monotone cubic from eleven control poses (tools/poses6.json, tools/apply_slomo6.py): the engine times a path linearly between keys, so close keys carry the easing"
+  },
+  "bunches": "The deck has no option for the bunches' light (only their colour and speed). Two options added to components/lhc-opening/collision.js in the scratch copy, bunchGain and bunchSize (default 1), and set on the close's collision in space.json: 2.2 and 1.5. With the camera 3.4 times nearer they are white needles with a glow, seen running in from 16.2 s (the far one through the detector) and from the left edge at 16.9 s.",
+  "stall_check": {
+    "measure": "ffmpeg SSIM (yuv) between each frame and the frame 0.5 s later, mean per half second; 1 is a still picture, the grains' twinkle alone gives about 0.88",
+    "lhcb_to_fcc5_12_to_30_s": "0.83-0.88 throughout",
+    "lhcb_to_fcc6_12_to_29.5_s": "0.71-0.79; the least change 19.5-20.5 s (0.77-0.78), the end of the 1/12 hold, where the first debris is already out of the pipe",
+    "by_eye": "Frames 0.4 s apart from 18.2 to 21.4 s (work6/fcc6_hold.png): the bunches pass through each other and thin out along the lit pipe (18.2-19.4 s), the first tracks show at 19.8 s, the cone grows to the first planes by 21.4 s, and the detector turns behind it all the while. 10.8-12.2 s is the one near-still stretch, the whole detector."
+  },
+  "end_frame": {
+    "clip_frame": 2467,
+    "clip_s": 49.34,
+    "matches": "lhcb_to_fcc4.mp4 frame 2264 (45.28 s, its last) and lhcb_to_fcc5.mp4 frame 2503 (its last)",
+    "vs_lhcb_to_fcc4_last": {
+      "ssim_ffmpeg_yuv420p_all": 0.995139,
+      "ssim_luma_only": 0.980516,
+      "ssim_rgb24_per_channel": 0.964601
+    },
+    "vs_lhcb_to_fcc5_last": {
+      "ssim_ffmpeg_yuv420p_all": 0.995639,
+      "ssim_luma_only": 0.984638,
+      "ssim_rgb24_per_channel": 0.971706
+    },
+    "note": "As for lhcb_to_fcc5: the per-RGB-channel figure against lhcb_to_fcc4 is under 0.97 and at the noise between takes; the frames either side score 0.975 (yuv).",
+    "first_frame_vs_lhcb_to_fcc4_first": {
+      "yuv420p": 0.99676,
+      "rgb24": 0.992651
+    }
+  },
+  "recipe": {
+    "source": "outreach_talks main at 2b5f849, talks/2026_10_26_UzsikraukKarjerai slide 16 on its v0.8.3 pin; scratch worktree .claude/worktrees/karjera-slomo (detached), removed afterwards; nothing committed",
+    "patch": "/tmp/lppm-slomo/karjera-slomo6.patch (git apply on main gives the scratch copy this clip was recorded from; it holds lhcb_to_fcc5's three changes too)",
+    "files_changed_in_the_scratch_copy": {
+      "deck.md": "slide 16: the '100 m' and '~200 m' labels deleted; the path: keys 0 and 2 s kept, 74 new keys 5.5-26.48 s, the keys from 26 s on 4.06 s later (30.06 was 26 … 154.06 was 150); <InsideLhcb … :slomo=\"{ ease: 0.6, pre: 0.3, rate: 0.083333, after: [[2.2, 0.083333], [4.4, 0.35], [6.347, 1]] }\">",
+      "setup/InsideLhcb.vue": "the `slomo` prop, as for lhcb_to_fcc5",
+      "setup/detector.js": "the person's grains at weight 0.3, as for close2 and lhcb_to_fcc5",
+      "components/lhc-opening/collision.js": "bunchGain and bunchSize: two uniforms on the bunches' alpha and grain size (4 lines); default 1, so every other collision is unchanged",
+      "public/data/space.json": "the `inside` collision: \"bunchGain\": 2.2, \"bunchSize\": 1.5",
+      "public/videos/lis_flag_50.mp4": "added (gitignored), the release's web encode"
+    },
+    "why_4.06": "The slow motion costs the world 5.05 s (0.68 s up to the crossing, which comes 0.66 s later than in close2; 4.37 s after it), the deck's own freeze cost 0.99 s; the keys from 26 s on move by the difference, on a frame boundary, and the last rate key (6.347 s) is set so the cascade's pulses fall on the same frames as in the normal-speed take 4.06 s later (checked: no residual shift).",
+    "commands": [
+      "cd ~/claude_sessions/outreach_talks && git worktree add --detach .claude/worktrees/karjera-slomo main",
+      "cd .claude/worktrees/karjera-slomo && export PATH=~/micromamba/envs/outreach_talks/bin:$PATH && pnpm install --frozen-lockfile --prefer-offline --filter 'talk-2026-10-26-uzsikraukkarjerai...'",
+      "git apply /tmp/lppm-slomo/karjera-slomo6.patch   # the deck's slide alone, from the baseline deck: python3 /tmp/lppm-slomo/tools/apply_slomo6.py /tmp/lppm-slomo/work/deck.base.md deck.md --tc 18.08 --poses /tmp/lppm-slomo/tools/poses6.json --after '[[2.2, 0.083333], [4.4, 0.35], [6.347, 1]]'",
+      "cd talks/2026_10_26_UzsikraukKarjerai && mkdir -p public/videos && gh release download videos-2026-10-26-uzsikraukkarjerai -R MindaugasSarpis/cern_outreach_talks -p lis_flag_50.mp4 -D public/videos",
+      "VITE_VIDEOS_LOCAL_FIRST=1 pnpm exec slidev build deck.md --out /tmp/lppm-slomo/work6/dist-d --base /",
+      "set -a; . ~/.config/outreach_talks/env; set +a; flock /tmp/slidev-stage-shots.lock pnpm exec slidev-stage-record /tmp/lppm-slomo/work6/dist-d /tmp/lppm-slomo/work6/take-d --slides 16 --clicks none --hold 4 --max 51",
+      "flock /tmp/slidev-stage-shots.lock ffmpeg -i /tmp/lppm-slomo/work6/take-d/16.mp4 -frames:v 2468 -an -r 50 -c:v libx264 -preset slow -crf 18 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -movflags +faststart /tmp/lppm-slomo/lhcb_to_fcc6.mp4"
+    ],
+    "kept": "/tmp/lppm-slomo/work6: the takes a, b, c (trials) and d (the clip's), the builds, the decks, the measurements; /tmp/lppm-slomo/take-index6.json is the recorder's edit list of take d (no page errors, nothing missing)"
+  },
+  "sheet": "/tmp/lppm-slomo/sheet6.png: 12 full frames, 16.08 s (2 s before the crossing) to 24.08 s (6 s after), each with its time and the world's rate",
+  "looked_wrong": [
+    "On the crossing frame the detector's light falls by 16 % in one frame (the deck's own: its steady light goes off at the crossing). It was 9 % of the frame's light in lhcb_to_fcc5; with the detector filling the frame it is a visible step. It is on the frame the hit lands on. Not changed.",
+    "The bloom at 22.3-23.0 s is white over about a quarter of the frame's width, once.",
+    "The push in is not slow until its end: 6.8 units/s at 13.5-14 s, under 3.5 from 15.5 s, 1.3 as the slow motion starts. A slower one would take the time from the whole-detector view (10.8-12.2 s) or from the 16 s of build.",
+    "No flash was added on the crossing itself (Tokyo, entry 18: 'no flash on the crossing'); the collision's own `flash` is the deck's 0.05.",
+    "End-frame SSIM against lhcb_to_fcc4 is under 0.97 on the per-RGB-channel figure (0.965), as for lhcb_to_fcc5; 0.995 on ffmpeg's yuv figure.",
+    "While the camera is within 16 units of the flag (17-25 s) Užsikrauk karjerai's flag picture would rescale by its own law (up to 1.35 times its mark's mat); nothing of it shows in the frames, the flag mark on the SciFi looks as before.",
+    "The crossing is 0.90 s sooner than in lhcb_to_fcc5 (18.08, was 18.98) and the clip 0.72 s shorter (49.36 s): the music's timing has to move with it."
+  ]
+}

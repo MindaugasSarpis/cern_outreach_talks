@@ -81,7 +81,14 @@ where the cluster has GPUs, or `condor_run` on HTCondor (it writes the submit
 file and waits for the job; the job runs in the current directory, so the
 repos must be on a filesystem the execute nodes see). `pnpm talk shots`,
 `record` and `safe` go through the same slot themselves. On one machine
-renders run one at a time under a lock instead.
+renders run one at a time under a lock instead: the holder is written beside
+it (`<lock>.who`: pid, worktree, talk, verb, start), a waiter says who holds
+it and for how long, and waiters queue by priority (tickets in `<lock>.q/`:
+deploy and ready first, then record and pptx, then shots and review, then
+the rest; `render --priority N` sets it). A bare `flock <lock> cmd` by hand
+still excludes and is excluded, it only does not queue. `--wait-max S` on any
+verb that renders gives up after S seconds with exit 75 (`TALK_WAIT_MAX` sets
+a default); `pnpm talk sessions` shows the holder and the queue.
 
 The settings (`pnpm talk config` shows each with where it came from; the
 environment wins over `~/.config/outreach_talks/env`, the file over the
@@ -123,23 +130,25 @@ several and nothing else, is none of theirs.
 | ---- | ------- | ----- |
 | Start a talk: worktree, scaffold, install | `pnpm talk new 2026_11_05_Name --stage blue --lang lt --duration 20` | talk-new |
 | Pick a talk up again | `pnpm talk open NAME` (prints its worktree) | talk-new |
+| A second session on one talk | `pnpm talk open NAME --lane L`: `<slug>-L` on `talk/<slug>-L`, from `talk/<slug>`, its own build dir; `ready` and `deploy` refuse there (merge the lane into `talk/<slug>`) | |
 | Every worktree, its talks, the last deploy | `pnpm talk status` · `pnpm talk list` | |
 | Find a figure before researching it | `pnpm talk facts search WORDS` · `facts add` · `facts show ID` | talk-research |
 | Edit with live reload | `pnpm talk dev NAME` | |
 | Clips: find, encode, publish, frames | `slidev-videos discover WORDS`, then `pnpm videos:*` in the talk | talk-videos |
 | Language, slop, timing, sources | `pnpm talk lint NAME` | lt-copy, talk-quality |
-| What each slide shows, poses and timing | `pnpm talk map NAME` | talk-quality |
+| What each slide shows, poses, timing, the transition at each boundary; its stable id | `pnpm talk map NAME` (`--ids`: the ids alone; it writes `slides.ids.json`, commit it) | talk-quality |
 | Videos, stage and build in one go | `pnpm talk check NAME` | talk-verify |
 | Look at the slides | `pnpm talk shots NAME --slides 3-5` | talk-verify |
 | A review round | `pnpm talk review NAME` | talk-quality |
 | Check every figure's source | `pnpm talk facts check` | talk-verify |
 | Filmed for TV | `pnpm talk new … --broadcast` · `pnpm talk safe NAME` · `pnpm talk record NAME` | talk-broadcast |
-| Plates for a venue PC without WebGL (stage talks) | `pnpm talk record NAME --plates`, then `pnpm videos:publish --only <plates>` in the talk | talk-broadcast, talk-verify |
+| Plates for a venue PC without WebGL (stage talks) | `pnpm talk record NAME --plates` (`-- --slides 7-8`: only the stale ones), then `pnpm videos:publish --only <plates>` in the talk; an older `plates.json`: `--plates --adopt` once | talk-broadcast, talk-verify |
 | The deck as a PPTX, on request only (stage talks) | `pnpm talk pptx NAME`, then commit `videos/pptx.json` | talk-broadcast, talk-verify |
 | Before the venue | `pnpm talk ready NAME` (lint, check, shots, preflight, the plates; the PPTX only if there is one), then `pnpm venue` in the talk | talk-verify |
 | Deploy, when the owner asks | `pnpm talk deploy NAME` (`--dry-run` checks only) | talk-deploy |
-| A render: an encode, a capture, a probe | `pnpm talk render -- COMMAND` | talk-videos, talk-verify |
-| One talk onto a toolkit release | `pnpm talk pin vX.Y.Z`, in the talk's worktree | |
+| A render: an encode, a capture, a probe | `pnpm talk render -- COMMAND` (`--wait-max S` on any verb that renders) | talk-videos, talk-verify |
+| One talk onto a toolkit release | `pnpm talk pin vX.Y.Z`, in the talk's worktree; the visual library: `pnpm talk pin --visuals visuals-vX.Y.Z` | |
+| The lockfile lost a `path: /packages/…` key | `pnpm talk lock --fix` (check and pin name it; a frozen install checks the result) | |
 | Everything onto a toolkit release | `pnpm talk bump-toolkit vX.Y.Z --active` (when the owner asks) | |
 | Start or find a session | `pnpm talk session NAME` (`tools`, `scheduler`) · `pnpm talk sessions` | scheduler |
 | Is this machine set up? | `pnpm talk doctor` · `pnpm talk config` | |
@@ -147,21 +156,39 @@ several and nothing else, is none of theirs.
 - `talk VERB …` does the same from any directory once linked (from the repo
   root: `ln -s "$PWD/scripts/talk" ~/.local/bin/talk`). It also puts the env's
   `bin` first, ahead of a Windows pnpm shim a bare WSL shell may find.
+- A slide has a stable id besides its number: its frontmatter `id:`, else a
+  slug of its heading (or first notes line) and four hex of its content at
+  first sight. `talk map` and `record --plates` keep them in the talk's
+  `slides.ids.json` (commit it), and they find an edited or moved slide again
+  by its content, its heading, then its place. The map, the lint and the
+  plates step print `slide 14 [globe-3f2a]`; once the file exists, the lint
+  warns (`SLIDE-NUM-REF`) on a slide named by number alone in the talk's
+  CLAUDE.md Status.
+- A fact the bank keeps without a source URL is a warning in `facts check`
+  and an error (`FACT-NO-URL`) only in the lint of a talk that cites it.
 - Every verb takes `--json`: one JSON object on stdout, the rest on stderr;
-  exit 0 ok, 1 problems found, 2 usage error. Through pnpm, add `-s`
+  exit 0 ok, 1 problems found, 2 usage error, 75 when `--wait-max` ran out
+  waiting for the render lock. Through pnpm, add `-s`
   (`pnpm -s talk status --json`) or pnpm's own banner lands on stdout.
 - What builds, checks, lint and the tools print goes to
   `$OUTREACH_STATE/logs/<slug>-<verb>-<sha>-<time>.log`, a new file each run;
   the terminal gets one line per step, the first problem lines (the last
   lines too when a step fails) and the log's path, which `--json` carries as
   `log`.
-- Builds for checks and shots go to `$TALK_TMP/talk-<slug>/site`, never a
-  talk's `dist/`; shots land in `talks/<name>/shots/` (not committed). Point
+- Builds for checks and shots go to `$TALK_TMP/talk-<slug>/site`
+  (`talk-<slug>-<lane>` in a lane), never a talk's `dist/`; shots land in `talks/<name>/shots/` (not committed). Point
   `SLIDEV_STAGE_BIN` at a slidev-videos `packages/stage/bin` to use newer
   shots, record or safe tools than the talk's pin.
 - Two ways to move toolkit pins. `pnpm talk pin [NAME] vX.Y.Z` moves one
   talk's two addon pins (`slidev-addon-videos`, `slidev-addon-stage`) and runs
-  `pnpm install`, in the talk's own worktree, and changes nothing else.
+  `pnpm install`, in the talk's own worktree, and changes nothing else;
+  `--visuals visuals-vX.Y.Z` moves the library's `slidev-addon-visuals` (its
+  own tags: a toolkit tag is refused there, a library tag for the stage).
+  A plain `pnpm install` can drop other talks' `path: /packages/…` keys from
+  `pnpm-lock.yaml` (pnpm 10.33); every install talk runs (`pin`, `open`,
+  `new`, the post-merge hook) puts them back with `pnpm talk lock --fix`,
+  which then runs `pnpm install --frozen-lockfile` and restores the file if
+  that fails.
   `pnpm talk bump-toolkit vX.Y.Z --active` (or `--talk NAME …`) is the
   release-wide move: the pins of several talks, env.yaml's CLI pin and the
   scaffolder's `ADDONS_REF`. Both take release tags; a bare commit only with
@@ -274,12 +301,22 @@ along (the `slidev-videos` on the machine must know `generated` entries: the
 release with the live fallback, installed as the env's editable CLI; `record
 --plates` refuses otherwise). `pnpm talk ready` then lists the release and
 checks each plate is on it (a plate that is only local is not in a Pages
-build: the publish line again), or at least local, that the take is current
-(the talk's content), that no plate was cut off unsettled at the recorder's
+build: the publish line again), or at least local, that each plate is
+current (what it draws, `videos/plates.json`'s `inputs`: the world's files
+and pins, the slide's content without notes or comments and the shared
+components it uses, the slide before's world; a notes, CLAUDE.md or theme
+edit stales nothing, and the warning names the stale plates and the
+`-- --slides` to re-record), that no plate was cut off unsettled at the recorder's
 `--max` (the warning names the `-- --max N` to re-record with) and that the
 sizes are within 40 MB a plate and 600 MB a deck: warnings, since a
 re-record takes an hour; `--strict-plates` makes them fail; without
-`plates.json` the step is "skipped: no plates".
+`plates.json` the step is "skipped: no plates". A plate cut at the asked
+`--max` after its camera arrived (`space.arrive`, else the path's last
+5 % move) is an info line, not a warning. `record --plates` fails a plate
+whose last frame is black where the slide's still is lit. A talk that pins
+stage v1.0.0-rc.9 or later also gets a plate for each click on which the
+world changes (`NN-cK-plate.mp4`, `--clicks world`) and the stage's plate
+index `public/plates.json` (commit it).
 
 The venue zip (`pnpm venue`, uploaded to the talk's release, linked from
 `videos/venue.json`) is every talk's standard offline copy. A **PPTX** is

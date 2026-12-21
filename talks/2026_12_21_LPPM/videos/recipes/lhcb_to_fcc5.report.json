@@ -1,0 +1,128 @@
+{
+  "clip": "/tmp/lppm-slomo/lhcb_to_fcc5.mp4",
+  "made": "2026-12-16",
+  "format": {
+    "codec": "h264 High, yuv420p, bt709 tv range",
+    "size": "1920x1080",
+    "fps": 50,
+    "audio": "none",
+    "frames": 2504,
+    "duration_s": 50.08,
+    "bit_rate_bps": 8035880,
+    "bytes": 50335479,
+    "sha256": "d78c1294f4717ff8f03e07981ebd4485f1898bde220764fb6a637515519b4f93"
+  },
+  "crossing": {
+    "clip_s": 18.98,
+    "frame": 949,
+    "meaning": "the first frame after the two bunches meet; frame 948 (18.96 s) is the last before it",
+    "how": "The detector's steady light goes off at the collision's uCrossT (setup/detector.js, uSteady), so the frame's mean luma falls 22.71 -> 20.69 in one frame (ffmpeg signalstats YAVG, every frame); read against full-resolution crops of the vertex frame by frame (the left bunch's bright spot runs in to the middle of the lit beam pipe and stops there). The same step is in close2.mp4 and lhcb_to_fcc4.mp4 at frame 871, 17.42 s: their crossing is 17.42 s, 1.54 s before their first bright frame (18.96 s).",
+    "later_than_in_lhcb_to_fcc4_s": 1.56
+  },
+  "first_bright_frame": {
+    "clip_s": 23.0,
+    "frame": 1150,
+    "meaning": "the debris reaches the first VELO plane and the bloom starts (mean luma leaves its floor of 20.8-20.9; 21.13 at 23.02 s)",
+    "bloom_peak_clip_s": 23.58,
+    "after_crossing_s": 4.02,
+    "world_rate_there": 0.34
+  },
+  "slow_motion": {
+    "rate_starts_falling_clip_s": 16.68,
+    "at_one_twelfth_from_clip_s": 17.88,
+    "bunches_meet_clip_s": 18.98,
+    "held_at_one_twelfth_until_clip_s": 20.98,
+    "seconds_at_one_twelfth": 3.1,
+    "rate_0.35_at_clip_s": 23.18,
+    "back_to_1_at_clip_s": 25.14,
+    "rate_keys": "world rate 1 until 16.68 s; smoothstep to 1/12 at 17.88 s; 1/12 to 20.98 s; smoothstep to 0.35 at 23.18 s; smoothstep to 1 at 25.137 s",
+    "times_note": "16.68 and 17.88 are computed from the collision's start (crossing in the baseline 17.42 s less the 2.5 s run-in, plus the lead 1.767 s), within about 0.02 s; 18.98 is measured; the later ones are the keys counted from 18.98 s.",
+    "camera": "The camera keeps its own clock at rate 1 (as the deck's own freeze did): its slow orbit of the detector goes on through the slow motion, about 0.8 degrees a second and drawing back, no stop. The path's keys from 26 s on are 4.78 s later, so the climb and the rings come as in close2, 4.78 s later.",
+    "what_slows": "Everything on the world's clock: the bunches' run-in, the flash, the debris and its tracks (components/lhc-opening/collision.js, uTime/uTc), the detector's flare front and cascade (setup/detector.js, uCrossT/uCascT), the beams' flow, the fade at 38.5 world s. All checked in the code; none runs on wall time.",
+    "real_frames": "Recorded on the recorder's stepped clock, 1/50 s a frame, the world advancing 1/600 s a frame at 1/12. All 500 frames of 16-26 s decode to distinct pictures (framemd5), in the take and in the encoded clip.",
+    "cascade_starts_clip_s": 27.2,
+    "from_clip_s_on_the_same_as_lhcb_to_fcc4_delayed_by_4.78_s": 30.78
+  },
+  "deviation_from_the_brief": "The brief asked for the return to rate 1 over about 2 s. The clip returns over 4.16 s through 0.35 (as the Tokyo finale's own keys, takes.md slide 3: [[0, 0.3], [0.3, 0.08], [3.2, 0.1], [5.5, 0.35], [7.5, 1]]). With a 2 s return the debris reaches the VELO at rate 0.8, the bloom rises in 0.25 s and at this framing only the 50-pixel beam pipe shows any slow motion; with this one the debris cone grows for 2 s and the bloom rises over 0.55 s at rate 0.34-0.45. The 2 s version is alt/lhcb_to_fcc5_back2s.mp4, recorded the same way.",
+  "build_up_before_crossing_s": 18.98,
+  "end_frame": {
+    "clip_frame": 2503,
+    "clip_s": 50.06,
+    "matches": "lhcb_to_fcc4.mp4 frame 2264 (45.28 s, its last)",
+    "ssim_ffmpeg_yuv420p_all": 0.994998,
+    "ssim_luma_only": 0.980625,
+    "ssim_rgb24_per_channel": 0.963994,
+    "note": "ffmpeg's ssim filter, stills of the two last frames. On its usual yuv420p figure 0.995; luma alone 0.981; per RGB channel 0.964, under 0.97. The RGB figure is at the noise between takes: a plain re-take of close2's recipe scores 0.9706 there, close2's own frame 2264 (which lhcb_to_fcc4 is an encode of) 0.984, and two takes of the same recipe against each other 0.976. The frames either side score 0.975 (yuv), so the cut is on the right frame.",
+    "first_frame_vs_lhcb_to_fcc4_first": {
+      "yuv420p": 0.99676,
+      "rgb24": 0.992651
+    }
+  },
+  "baseline_check": {
+    "what": "close2's recipe recorded again at normal speed (47 s) before any slow motion",
+    "ssim_vs_close2_yuv420p_all_per_frame": {
+      "mean_0_47s": 0.9558,
+      "at_0s": 0.997,
+      "at_3s": 0.753,
+      "at_8s": 0.835,
+      "at_12s": 0.965,
+      "at_17.4s": 0.98,
+      "at_18.96s": 0.98,
+      "at_25s": 0.991,
+      "at_35s": 0.987,
+      "at_40s": 0.979,
+      "at_45.28s": 0.995
+    },
+    "note": "The low figures at 1-9 s are the flag's frame as 320 000 grains (their noise differs run to run); framing, person and timing agree: the crossing's luma step on frame 871 and the first bright frame at 18.96 s in both.",
+    "tail_of_the_clip_vs_baseline_delayed_4.78_s": "per-frame SSIM (yuv) 0.993-0.998 from 30.78 s to the end frame (mean 0.9958, lowest 0.9927), the climb included: from 30.78 s on the clip is the normal-speed take 4.78 s later"
+  },
+  "alternate": {
+    "clip": "/tmp/lppm-slomo/alt/lhcb_to_fcc5_back2s.mp4",
+    "what": "the brief's own numbers: 1/12 for 3.1 s (16.68 falling, 17.88 at 1/12, crossing 18.98), back to 1 over 2 s (1 at 22.98 s)",
+    "frames": 2431,
+    "duration_s": 48.62,
+    "crossing_clip_s": 18.98,
+    "first_bright_frame_clip_s": 22.22,
+    "bloom_peak_clip_s": 22.5,
+    "path_keys_moved_s": 3.323,
+    "end_frame": {
+      "clip_frame": 2430,
+      "ssim_ffmpeg_yuv420p_all": 0.994508,
+      "ssim_luma_only": 0.976349,
+      "ssim_rgb24_per_channel": 0.962879
+    },
+    "deck": "/tmp/lppm-slomo/alt/deck.alt.md",
+    "sha256": "a034a86da1929e2db5f6472374d05f0be5969974b2c75d7f636ad9442d679a63"
+  },
+  "recipe": {
+    "source": "outreach_talks main at 2b5f849, talks/2026_10_26_UzsikraukKarjerai, slide 16, on its own pin (slidev-addon-stage and slidev-addon-videos at v0.8.3, commit 6f5cea7); scratch worktree .claude/worktrees/karjera-slomo (detached), removed afterwards; nothing committed",
+    "patch": "/tmp/lppm-slomo/karjera-slomo.patch (git apply on main gives the scratch copy the clip was recorded from)",
+    "files_changed_in_the_scratch_copy": {
+      "deck.md": "slide 16: the two <WorldLabel>s '100 m' and '~200 m' deleted (as for close.mp4); <InsideLhcb … :slomo=\"{ ease: 1.2, pre: 1.0, rate: 0.083333, after: [[2.0, 0.083333], [4.2, 0.35], [6.157, 1]] }\">; the path's keys from 26 s on moved 4.78 s later (30.78 was 26 … 154.78 was 150)",
+      "setup/detector.js": "line 146, the person's grains (part 10) at weight 0.3 (was the muon walls' 1.4): aPart > 9.5 ? 0.3 : … (close2's change, from Licejus' manifest note)",
+      "setup/InsideLhcb.vue": "a `slomo` prop: on the collision's `start` it sets the world's rate keys so the rate has been at `rate` for `pre` s when the bunches meet (lead = run-in - ease*(1+rate)/2 - pre*rate), and on `cross` it sets `after` in place of `freeze`; camera: 1 in both, as before",
+      "public/videos/lis_flag_50.mp4": "added (gitignored): the web encode from release videos-2026-10-26-uzsikraukkarjerai, sha256 938821c2…"
+    },
+    "why_4.78": "The slow motion costs the world about 5.77 s (1.58 s up to the crossing, which comes 1.56 s later than in close2, measured to a frame; 4.19 s after it, the integral of 1 - rate), the deck's own freeze cost 0.99 s; the camera's keys move by the difference, on a frame boundary, and the last rate key (6.157 s, not 6.2) trims the world's side by 14 ms so that the cascade's pulses fall on the same frames as in the baseline delayed by 4.78 s.",
+    "commands": [
+      "cd ~/claude_sessions/outreach_talks && git worktree add --detach .claude/worktrees/karjera-slomo main",
+      "cd .claude/worktrees/karjera-slomo && export PATH=~/micromamba/envs/outreach_talks/bin:$PATH && pnpm install --frozen-lockfile --prefer-offline --filter 'talk-2026-10-26-uzsikraukkarjerai...'",
+      "git apply /tmp/lppm-slomo/karjera-slomo.patch   # or: the two baseline edits by hand, then python3 /tmp/lppm-slomo/tools/apply_slomo.py <baseline deck.md> deck.md --lag 1.576 --after '[[2.0, 0.083333], [4.2, 0.35], [6.157, 1]]'",
+      "cd talks/2026_10_26_UzsikraukKarjerai && mkdir -p public/videos && gh release download videos-2026-10-26-uzsikraukkarjerai -R MindaugasSarpis/cern_outreach_talks -p lis_flag_50.mp4 -D public/videos",
+      "VITE_VIDEOS_LOCAL_FIRST=1 pnpm exec slidev build deck.md --out /tmp/lppm-slomo/work/dist-main3 --base /",
+      "set -a; . ~/.config/outreach_talks/env; set +a; flock /tmp/slidev-stage-shots.lock pnpm exec slidev-stage-record /tmp/lppm-slomo/work/dist-main3 /tmp/lppm-slomo/work/take-main3 --slides 16 --clicks none --hold 4 --max 53   # d3d12, RTX 5080, Chromium 147, h264_nvenc take, 0.075 s a frame; --clicks none leaves out the click's own take, 16.mp4 is the same",
+      "flock /tmp/slidev-stage-shots.lock ffmpeg -i /tmp/lppm-slomo/work/take-main3/16.mp4 -frames:v 2504 -an -r 50 -c:v libx264 -preset slow -crf 18 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -movflags +faststart /tmp/lppm-slomo/lhcb_to_fcc5.mp4",
+      "python3 /tmp/lppm-slomo/tools/sheet.py /tmp/lppm-slomo/lhcb_to_fcc5.mp4 /tmp/lppm-slomo/sheet.png --times 16.98,17.60,18.40,18.96,18.98,20.00,21.40,22.40,23.00,23.30,23.70,24.98 --cols 3 --scale 960 --notes '…'"
+    ],
+    "tools": "/tmp/lppm-slomo/tools: apply_slomo.py (the deck's slide from the baseline deck), build_record.sh, sheet.py, match.py (a take's frames against one still), ssim_still.py, yavg.py, curve.py",
+    "kept": "/tmp/lppm-slomo/work: the takes (take-base 47 s at normal speed, take-main3 the clip's, take-alt, and the earlier take-v1, take-main, take-main2), the builds, the decks used, the measurements; /tmp/lppm-slomo/take-index.json is the recorder's edit list of the clip's take (no page errors, nothing missing)"
+  },
+  "sheet": "/tmp/lppm-slomo/sheet.png: 12 full frames of the clip, 16.98 s (2 s before the crossing) to 24.98 s (6 s after), each with its time and the world's rate",
+  "looked_wrong": [
+    "End-frame SSIM is under 0.97 on the per-RGB-channel figure (0.964); 0.995 on ffmpeg's yuv figure, 0.981 on luma. See end_frame.note.",
+    "The clip's mean bit rate is 8.04 Mbit/s (lhcb_to_fcc4: 7.99): crf 18 runs into the 8M cap on these grains, as it did there.",
+    "The bunches themselves are small at this framing: the crossing is a spot in a 50-pixel lit stretch of beam pipe left of the VELO, and for 2 s after it little changes but the detector's light (it dims by a tenth on the crossing frame, the deck's own behaviour). The first debris shows from about 21.0 s.",
+    "Between 16.4 s and 30.78 s the camera's orbit runs at two thirds of close2's pace (the same 9.6 s of path over 14.4 s, camera clock at rate 1 throughout); it takes up its old pace at 30.78 s.",
+    "In lhcb_to_fcc4 the bunches meet at 17.42 s, not at the first bright frame 18.96 s: music timed to 18.96 there was on the bloom."
+  ]
+}

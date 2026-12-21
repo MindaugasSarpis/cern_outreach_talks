@@ -33,7 +33,8 @@ def git_env(tmp: Path) -> dict:
                GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid",
                TALK_TMP=str(tmp / "tmp"), OUTREACH_ENV_BIN=str(tmp / "no-env"),
                OUTREACH_CONFIG=str(tmp / "config" / "env"), OUTREACH_STATE=str(tmp / "state"),
-               RENDER_BACKEND="local", RENDER_LOCK=str(tmp / "render.lock"))
+               RENDER_BACKEND="local", RENDER_LOCK=str(tmp / "render.lock"),
+               RENDER_QUEUE="0")     # never the machine's own render queue; the queue tests turn it on
     for k in CLEARED:
         env.pop(k, None)
     return env
@@ -62,7 +63,7 @@ def write_talk(root: Path, name: str, ref: str = SHA, stage: bool = True) -> Non
 
 def seed_tree(root: Path, talks: dict[str, tuple[str, bool]]) -> None:
     (root / "scripts").mkdir(parents=True)
-    for f in ("talk.py", "new_talk.py"):
+    for f in ("talk.py", "new_talk.py", "talk_deck.py"):
         shutil.copy(ROOT / "scripts" / f, root / "scripts" / f)
     (root / "package.json").write_text('{"name": "outreach-talks", "private": true}\n')
     (root / ".gitignore").write_text(".claude/worktrees/\n__pycache__/\n")

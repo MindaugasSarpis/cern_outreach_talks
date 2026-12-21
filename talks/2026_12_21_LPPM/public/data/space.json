@@ -1,0 +1,419 @@
+{
+  "hero": "cover",
+  "stations": [
+    {
+      "id": "cover",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 11,
+        "yaw": 0,
+        "pitch": 2,
+        "sway": 0.8
+      },
+      "objects": [
+        {
+          "type": "pentaquark-colour",
+          "name": "pq",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gather": 3.6,
+      "pulse": 6
+    },
+    {
+      "id": "globe",
+      "pos": [
+        200,
+        0,
+        0
+      ],
+      "look": {
+        "dist": 13,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "globe",
+          "name": "globe",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "arcsDelay": 1.3
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "pos": [
+        220,
+        0,
+        0
+      ],
+      "look": {
+        "dist": 9.6,
+        "yaw": 0,
+        "pitch": 0,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "hex-board",
+          "name": "team",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "arrive": 1.1
+        },
+        {
+          "type": "photo-panel",
+          "name": "students",
+          "pos": [
+            -2.07,
+            0,
+            -16
+          ],
+          "src": "figures/students_cern.jpg",
+          "origin": [
+            0.3,
+            0.65
+          ],
+          "breathe": [
+            0.012,
+            53
+          ],
+          "slide": [
+            -0.005,
+            0.0025,
+            71
+          ]
+        },
+        {
+          "type": "photo-panel",
+          "name": "students",
+          "pos": [
+            2.07,
+            0,
+            -16
+          ],
+          "src": "figures/students_alice.jpg",
+          "origin": [
+            0.75,
+            0.55
+          ],
+          "delay": 0.6,
+          "breathe": [
+            0.012,
+            59
+          ],
+          "slide": [
+            0.005,
+            -0.0025,
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhcb",
+      "pos": [
+        400,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          400,
+          0,
+          0
+        ],
+        "dist": 6,
+        "yaw": 60,
+        "pitch": 6,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "lhcb-shaded",
+          "name": "det",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "supports",
+          "name": "cradles",
+          "of": "det",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "floor": -6.72,
+          "grains": 18000,
+          "alpha": 0.18,
+          "size": 1.2,
+          "color": "#6fa4ff",
+          "parts": [
+            [
+              3.32,
+              9.12,
+              4.0,
+              -3.61
+            ],
+            [
+              9.36,
+              11.32,
+              3.6,
+              -2.92
+            ],
+            [
+              11.44,
+              14.16,
+              5.4,
+              -4.48
+            ],
+            [
+              15.02,
+              18.07,
+              4.6,
+              -4.1
+            ]
+          ],
+          "frame": "legs"
+        },
+        {
+          "type": "floor",
+          "name": "cavern",
+          "of": "det",
+          "pos": [
+            13,
+            -6.72,
+            12
+          ],
+          "step": 2,
+          "grains": 24000,
+          "alpha": 0.4,
+          "color": "#7f9fd8",
+          "area": [
+            44,
+            48
+          ],
+          "size": 1.4
+        }
+      ]
+    },
+    {
+      "id": "lis",
+      "pos": [
+        600,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          599.4,
+          0,
+          0
+        ],
+        "dist": 7.5,
+        "yaw": 28,
+        "pitch": 10,
+        "sway": 1
+      },
+      "gather": 0.2,
+      "objects": [
+        {
+          "type": "lis-module",
+          "name": "lis",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "lis-module-pulse",
+          "name": "pulse",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "pos": [
+        800,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          0,
+          -0.2,
+          0
+        ],
+        "dist": 18.5,
+        "yaw": 0,
+        "pitch": 28,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "pentaquark-interior",
+          "name": "inside",
+          "kind": "molecule",
+          "pos": [
+            -6.7,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "type": "pentaquark-interior",
+          "name": "inside",
+          "kind": "compact",
+          "pos": [
+            0,
+            0,
+            4.4
+          ]
+        },
+        {
+          "type": "pentaquark-interior",
+          "name": "inside",
+          "kind": "hadroquarkonium",
+          "pos": [
+            6.7,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "type": "lppm-pins",
+          "name": "interior-names",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "step": "inside",
+          "anchors": {
+            "molecule": [
+              -6.7,
+              -3.9,
+              -2.4
+            ],
+            "compact": [
+              0,
+              -2.25,
+              4.4
+            ],
+            "hadroquarkonium": [
+              6.7,
+              -3.45,
+              -2.4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "pos": [
+        1000,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          1010.56,
+          -10.024,
+          44.912
+        ],
+        "dist": 61.317,
+        "yaw": 20.478,
+        "pitch": 31.384,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "lhc-fcc-rings",
+          "name": "rings",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "pos": [
+        1200,
+        0,
+        0
+      ],
+      "look": {
+        "target": [
+          1199.25,
+          0,
+          1.45
+        ],
+        "dist": 12.8,
+        "yaw": 8,
+        "pitch": 52,
+        "sway": 0
+      },
+      "objects": [
+        {
+          "type": "augustas-flow",
+          "name": "aug",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "pentaquark-channels",
+          "name": "channels",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "from": [
+            9.17,
+            0.24,
+            -5.45
+          ]
+        }
+      ]
+    }
+  ]
+}

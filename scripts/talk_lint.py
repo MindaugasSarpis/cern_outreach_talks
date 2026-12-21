@@ -47,6 +47,9 @@ Slidev counts it (hidden slides are not counted).
                           beside it: '140 taškų', '20 užklausų', or a `.unit` /
                           `.name` element
   WORDS          warning  more than 60 words on screen (backup slides excepted)
+  FACT-NO-URL    error    a slide cites a fact the bank keeps without a source_url
+  SLIDE-NUM-REF  warning  the talk has slides.ids.json and its CLAUDE.md Status
+                          names a slide by number without its id (numbers move)
   FONT-SMALL     warning  a talk CSS or inline font size under 18 px outside
                           .src, .credit and .k
   NO-SRC         warning  a content slide without a .src line (15 words or more,
@@ -176,6 +179,10 @@ class Finding:
     file: str
     line: int | None = None
     slide: int | None = None
+    slide_id: str | None = None      # the slide's stable id (talk_deck.slide_ids): numbers move, ids do not
+
+
+STATUS_SLIDE_REF = re.compile(r"\b[Ss]lides?\s+(\d+(?:\s*(?:,|and|&|–|-|to)\s*\d+)*)")
 
 
 class Lint:
@@ -184,6 +191,7 @@ class Lint:
         self.release = release
         self.facts_path = facts_path
         self.deck = td.parse_deck(talk / "deck.md")
+        self.ids = td.slide_ids(talk, self.deck)          # read only: `talk map` writes slides.ids.json
         self.findings: list[Finding] = []
         self.css = self._load_css()
         self.upper = self._contexts("uppercase")
@@ -195,7 +203,7 @@ class Lint:
 
     # ---------------------------------------------------------------- utils
     def add(self, code, severity, message, file="deck.md", line=None, slide=None):
-        self.findings.append(Finding(code, severity, message, file, line, slide))
+        self.findings.append(Finding(code, severity, message, file, line, slide, self.ids.get(slide) if slide else None))
 
     def at(self, s: td.Slide, offset: int, code, severity, message):
         self.add(code, severity, message, "deck.md", s.line_at(offset), s.number)
@@ -265,8 +273,30 @@ class Lint:
             if self.lang == "lt":
                 self.check_lt(s, text)
         self.check_timing()
+        self.check_status_refs()
         self.findings.sort(key=lambda f: (f.file != "deck.md", f.file, f.line or 0, f.code))
         return self
+
+    def check_status_refs(self):
+        """SLIDE-NUM-REF: once the talk has slides.ids.json, its CLAUDE.md Status names slides by id: a
+        "slide 14" there goes stale when slides move (LPPM, Dec 2026). A line that also gives the id passes."""
+        notes = self.talk / "CLAUDE.md"
+        if not (self.talk / td.IDS_FILE).is_file() or not notes.is_file():
+            return
+        inside = False
+        for n, line in enumerate(notes.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("## "):
+                inside = line[3:].strip().lower().startswith("status")
+                continue
+            if not inside:
+                continue
+            nums = [int(x) for m in STATUS_SLIDE_REF.finditer(line) for x in re.findall(r"\d+", m.group(1))]
+            bare = [k for k in dict.fromkeys(nums) if k in self.ids and self.ids[k] not in line]
+            if bare:
+                self.add("SLIDE-NUM-REF", "warning",
+                         "Status names " + ", ".join(f"slide {k}" for k in bare) + " by number; numbers move: say "
+                         + ", ".join(f"`{self.ids[k]}`" for k in bare) + " (pnpm talk map NAME --ids)",
+                         "CLAUDE.md", n)
 
     def check_cyrillic(self):
         for f in td.talk_files(self.talk):
@@ -524,6 +554,10 @@ class Lint:
                     self.at(s, m.start(), "FACT-UNKNOWN", "error", f"fact {fid!r} is not in the bank")
                 elif e.get("verdict") not in factsbank.USABLE:
                     self.at(s, m.start(), "FACT-UNUSABLE", "error", f"fact {fid!r} is {e.get('verdict')}")
+                elif factsbank.no_url(e):
+                    # the bank keeps a fact without a URL (a warning there); a talk that cites it errs
+                    self.at(s, m.start(), "FACT-NO-URL", "error",
+                            f"fact {fid!r} has no source_url: give it one (facts.py add --replace), or cite another")
 
     def check_lt(self, s: td.Slide, text: str):
         for stem, why in LT_WORDS.items():
@@ -584,7 +618,7 @@ class Lint:
         lines = []
         for f in self.findings:
             where = f"{f.file}:{f.line}" if f.line else f.file
-            sl = f"slide {f.slide}" if f.slide else ""
+            sl = f"slide {f.slide}" + (f" [{f.slide_id}]" if f.slide_id else "") if f.slide else ""
             lines.append(f"{where:<22} {sl:<9} {'E' if f.severity == 'error' else 'W'} {f.code:<14} {f.message}")
         t = self.timing
         dur = f"{t['duration_minutes']:g} min ({t['duration_source']})" if t.get("duration_minutes") else "no duration"

@@ -1,0 +1,29 @@
+{
+  "name": "talk-2026-12-21-lppm",
+  "private": true,
+  "description": "LHCb Week and the LHCb Vilnius group (2026_12_21)",
+  "scripts": {
+    "dev": "slidev deck.md",
+    "build": "slidev build deck.md",
+    "build:portable": "VITE_VIDEOS_LOCAL_FIRST=1 slidev build deck.md --base ./ --out dist-portable",
+    "export": "slidev export deck.md",
+    "videos:sync": "slidev-videos sync",
+    "videos:encode": "slidev-videos encode",
+    "videos:publish": "slidev-videos publish",
+    "videos:pull": "slidev-videos pull",
+    "videos:check": "slidev-videos check",
+    "videos:clean": "slidev-videos clean",
+    "videos:preflight": "slidev-videos preflight",
+    "venue": "slidev-videos venue",
+    "videos:frames": "slidev-videos frames",
+    "stage:check": "slidev-stage-check . --types augustas-flow,globe,hex-board,photo-panel,lhc-fcc-rings,lhcb-shaded,lis-module,lis-module-pulse,pentaquark-channels,pentaquark-colour,pentaquark-interior"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.14.2"
+  },
+  "devDependencies": {
+    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8",
+    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.8&path:/packages/stage",
+    "slidev-addon-visuals": "github:MindaugasSarpis/slidev-videos#visuals-v0.8.1&path:/packages/visuals"
+  }
+}

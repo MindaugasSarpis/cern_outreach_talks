@@ -1,0 +1,106 @@
+diff --git a/talks/2026_10_26_UzsikraukKarjerai/deck.md b/talks/2026_10_26_UzsikraukKarjerai/deck.md
+index 6c43745..2ddd759 100644
+--- a/talks/2026_10_26_UzsikraukKarjerai/deck.md
++++ b/talks/2026_10_26_UzsikraukKarjerai/deck.md
+@@ -528,28 +528,28 @@ space:
+     - [8.5, { at: [1010.6, -481.75, 1.6], dist: 14, yaw: -50, pitch: 4 }]
+     - [12, { at: [1012, -481.5, 2.5], dist: 24, yaw: -18, pitch: 4 }]     # drawn back: the whole detector at eye level, the 1,83 m person beside it, the flag a small mark on its module
+     - [16.4, { at: [1012, -481.5, 2.5], dist: 25, yaw: -12, pitch: 4 }]   # LHCb's collision crosses on the 1:37 arrival
+-    - [26, { at: [1012, -481.5, 2.5], dist: 28, yaw: 0, pitch: 5 }]       # the crossings come faster (the cascade from ~20 s) …
+-    - [33.8, { at: [1012, -481.5, 2.5], dist: 31, yaw: 10, pitch: 6 }]    # … until it glows evenly: 40 million a second; held at eye level to the breath at 1:54,8
+-    - [38, { at: [1018, -470, 2.5], dist: 38, yaw: 10, pitch: 45 }]     # the climb, beside the shaft (the detector, floor and shaft let go at 38,5 s)
+-    - [40.5, { at: [1023.7, -404, 2.5], dist: 32, yaw: 10, pitch: 76 }] # through the surface, over Point 8
+-    - [42.8, { at: [1028, -407, 24], dist: 72, yaw: 2, pitch: 54 }]     # the accelerators on the 2:03,8 bar (the swell after the breath), north up
++    - [30.780, { at: [1012, -481.5, 2.5], dist: 28, yaw: 0, pitch: 5 }]       # the crossings come faster (the cascade from ~20 s) …
++    - [38.580, { at: [1012, -481.5, 2.5], dist: 31, yaw: 10, pitch: 6 }]    # … until it glows evenly: 40 million a second; held at eye level to the breath at 1:54,8
++    - [42.780, { at: [1018, -470, 2.5], dist: 38, yaw: 10, pitch: 45 }]     # the climb, beside the shaft (the detector, floor and shaft let go at 38,5 s)
++    - [45.280, { at: [1023.7, -404, 2.5], dist: 32, yaw: 10, pitch: 76 }] # through the surface, over Point 8
++    - [47.580, { at: [1028, -407, 24], dist: 72, yaw: 2, pitch: 54 }]     # the accelerators on the 2:03,8 bar (the swell after the breath), north up
+     # 25 Oct (the owner: "The LHC FCC zoomout can be orbiting a bit quicker, zooming out so FCC is visible as a whole but 3D"): down to about 30° so the rings read in depth, both rings whole and filling about 80 % of the frame (each key's look point and distance fitted to the rings at its angle), and an orbit of 1,2° a second (0,5 until now)
+-    - [50, { at: [1031.1, -410, 38.7], dist: 62, yaw: 12, pitch: 32 }]
+-    - [60, { at: [1034.1, -410, 37.7], dist: 61, yaw: 24, pitch: 31.6 }]
+-    - [70, { at: [1036.8, -410, 36.1], dist: 59, yaw: 36, pitch: 31.2 }]
+-    - [80, { at: [1039.1, -410, 34.0], dist: 57, yaw: 48, pitch: 30.8 }]
+-    - [90, { at: [1041.0, -410, 31.5], dist: 54, yaw: 60, pitch: 30.4 }]
+-    - [100, { at: [1042.3, -410, 28.6], dist: 51, yaw: 72, pitch: 30 }]
+-    - [110, { at: [1042.9, -410, 25.6], dist: 48, yaw: 84, pitch: 29.6 }]
+-    - [120, { at: [1042.9, -410, 22.4], dist: 47, yaw: 96, pitch: 29.2 }]
+-    - [130, { at: [1042.3, -410, 19.4], dist: 49, yaw: 108, pitch: 28.8 }]
+-    - [140, { at: [1041.0, -410, 16.5], dist: 53, yaw: 120, pitch: 28.4 }]
+-    - [150, { at: [1039.1, -410, 14.0], dist: 56, yaw: 132, pitch: 28 }]
++    - [54.780, { at: [1031.1, -410, 38.7], dist: 62, yaw: 12, pitch: 32 }]
++    - [64.780, { at: [1034.1, -410, 37.7], dist: 61, yaw: 24, pitch: 31.6 }]
++    - [74.780, { at: [1036.8, -410, 36.1], dist: 59, yaw: 36, pitch: 31.2 }]
++    - [84.780, { at: [1039.1, -410, 34.0], dist: 57, yaw: 48, pitch: 30.8 }]
++    - [94.780, { at: [1041.0, -410, 31.5], dist: 54, yaw: 60, pitch: 30.4 }]
++    - [104.780, { at: [1042.3, -410, 28.6], dist: 51, yaw: 72, pitch: 30 }]
++    - [114.780, { at: [1042.9, -410, 25.6], dist: 48, yaw: 84, pitch: 29.6 }]
++    - [124.780, { at: [1042.9, -410, 22.4], dist: 47, yaw: 96, pitch: 29.2 }]
++    - [134.780, { at: [1042.3, -410, 19.4], dist: 49, yaw: 108, pitch: 28.8 }]
++    - [144.780, { at: [1041.0, -410, 16.5], dist: 53, yaw: 120, pitch: 28.4 }]
++    - [154.780, { at: [1039.1, -410, 14.0], dist: 56, yaw: 132, pitch: 28 }]
+ clicks: 1
+ ---
+ 
+ <!-- 24 Oct: the close rebuilt live (setup/accel.js; until then Innoday's recorded close, close_quick.mp4). LHCb's cavern (slide 10's station): the collision waits 13,86 s so it crosses at 16,36 s (`delay`), the arrival of Starfire's 1:37 on it (the drop on the world's clock); at 23 s the detector is let go and the camera rises out of the cavern to the accelerator map above it (the `accel` station: Point 8's shaft stands over the detector), which then turns slowly. The depths are drawn ~20 times deeper than true so the two levels read; the FCC's eight shafts are evenly placed (indicative). On the click a CMS collision (`bang`) crosses over the FCC's middle 2,5 s later, on Starfire's 2:54,85 downbeat (starfire_downbeat.m4a starts 2,6 s before it), and its debris gathers into „Ačiū už dėmesį“ (`word`). -->
+-<InsideLhcb det="detp" :land-y="-470" :delay="13.86" :fade-at="38.5" :sync-to="{ src: 'starfire_finale', at: 13.52 }" />
++<InsideLhcb det="detp" :land-y="-470" :delay="13.86" :fade-at="38.5" :sync-to="{ src: 'starfire_finale', at: 13.52 }" :slomo="{ ease: 1.2, pre: 1.0, rate: 0.083333, after: [[2.0, 0.083333], [4.2, 0.35], [6.157, 1]] }" />
+ <!-- 25 Oct: the clip's last frame (the flag on the cold box) turns to grains in LHCb's SciFi and shrinks to the detector's scale as the camera pulls back; it goes with the detector at 38,5 s. The point cloud no longer twinkles before the collision (`detp` steady, space.json). -->
+ <!-- 25 Oct (the owner: "Maybe for the finale give lhcb a floor and indicate the schaft"): the cavern's floor and cradles (slide 10's) now come with `detp` too, and the access shaft (`shaft`, space.json) rises from the cavern's roof to the surface at Point 8, beside which the camera climbs; the detector, floor and shaft let go together at 38,5 s (later, the detector showed through the map). And ("could also indicate that LHCb is connected to lhc somehow"): the LHC's two beams through the detector and out of the cavern both ways (`beams`), as on the map that follows -->
+ <LisFlag :fade-at="38.5" />
+@@ -561,8 +561,6 @@ clicks: 1
+ <WorldLabel v-click.hide="1" :at="[1009.66, -408, -9.36]" :above="-440" :delay="44.5" align="left">LHC – mano<br>greitintuvas</WorldLabel>
+ <!-- the FCC label on the ring's south-west side (25 Oct): it stays in the safe box through the faster orbit; on the east side it ran off the bottom -->
+ <WorldLabel v-click.hide="1" :at="[1001.97, -416, 48.78]" :above="-440" :delay="47.5">FCC – jūsų<br>greitintuvas</WorldLabel>
+-<WorldLabel v-click.hide="1" :at="[1023.7, -404, 2.5]" :above="-440" :delay="45.5" :dx="34" :dy="-30">100 m</WorldLabel>
+-<WorldLabel v-click.hide="1" :at="[998.64, -408, 18.41]" :above="-440" :delay="49" align="left">~200 m</WorldLabel>
+ 
+ <!-- facts: lhc-geneva-27km-100m-four-experiments, cern-fcc-study, lt-fcc-unis, cern-ls3-hllhc, sarpis-glasgow-study-and-job, sarpis-phd-heidelberg-to-bonn -->
+ 
+diff --git a/talks/2026_10_26_UzsikraukKarjerai/setup/InsideLhcb.vue b/talks/2026_10_26_UzsikraukKarjerai/setup/InsideLhcb.vue
+index 0bde5db..73a7849 100644
+--- a/talks/2026_10_26_UzsikraukKarjerai/setup/InsideLhcb.vue
++++ b/talks/2026_10_26_UzsikraukKarjerai/setup/InsideLhcb.vue
+@@ -32,6 +32,12 @@ const props = defineProps({
+   // (the close: Starfire's arrival then lands on the crossing, the collision's run-in later); `delay` + 1 s is
+   // the fallback when no music plays
+   syncTo: { type: Object, default: null },
++  // { ease, pre, rate, after }: slow motion round the crossing, in place of `freeze` (the LPPM take, 16 Dec):
++  // the world's rate eases from 1 to `rate` over `ease` s, timed off the collision's start so that it has
++  // been at `rate` for about `pre` s when the bunches meet; from the crossing it follows `after`, keyframes
++  // [[s from the crossing, rate], …] as `freeze`'s, from the rate in force when the first is later than 0.
++  // The camera keeps its own clock (rate 1), as under `freeze`.
++  slomo: { type: Object, default: null },
+ })
+ const musicAt = (src) => { const G = globalThis.__innodaySound; const t = G && [...G.tracks].find(([s]) => s.includes(src))?.[1]; return t && !t.e.paused ? t.e.currentTime : null }
+ const elapsed = () => globalThis.__stage?.state?.()?.elapsed
+@@ -61,7 +67,15 @@ async function start() {
+   let s = null
+   for (let i = 0; i < 80 && id === run && !(s = stage()); i++) await new Promise((r) => setTimeout(r, 100))
+   if (!s || id !== run) return
+-  offCross = bus.on('cross', (e) => { if (e.name === props.collision && id === run) s.api.setRate(props.freeze, { camera: 1 }) })
++  const sm = props.slomo
++  const offC = bus.on('cross', (e) => { if (e.name === props.collision && id === run) s.api.setRate(sm ? sm.after : props.freeze, { camera: 1 }) })
++  // the run-in is `e.cross - e.at` world s at rate 1; the ease covers ease × (1 + rate) / 2 of them, the wait at `rate` pre × rate
++  const offS = bus.on('start', (e) => {
++    if (!sm || e.name !== props.collision || id !== run) return
++    const lead = Math.max(0, (e.cross - e.at) - (sm.ease * (1 + sm.rate) / 2 + sm.pre * sm.rate))
++    s.api.setRate([[lead, 1], [lead + sm.ease, sm.rate]], { camera: 1 })
++  })
++  offCross = () => { offC(); offS() }
+   let col = false, faded = false, down = null
+   const t0 = elapsed()
+   watcher = setInterval(() => {
+diff --git a/talks/2026_10_26_UzsikraukKarjerai/setup/detector.js b/talks/2026_10_26_UzsikraukKarjerai/setup/detector.js
+index 8957bff..8d136db 100644
+--- a/talks/2026_10_26_UzsikraukKarjerai/setup/detector.js
++++ b/talks/2026_10_26_UzsikraukKarjerai/setup/detector.js
+@@ -143,7 +143,7 @@ void main() {
+   // the reveal's flash a third of Innoday's (this talk, 24 Oct review: on the data slide every grain and face flashed at
+   // once and the bloom made a white disc over a third of the frame)
+   vec3 p = position, col = mix(base, uHot, 0.4 * flash);
+-  float w = aPart == 1.0 ? 0.0 : (aPart == 0.0 ? 0.25 : (aPart >= 7.0 ? 1.4 : 1.0));   // (calorimeters and muon walls: 2.0 before their edges were drawn)
++  float w = aPart == 1.0 ? 0.0 : (aPart == 0.0 ? 0.25 : (aPart > 9.5 ? 0.3 : (aPart >= 7.0 ? 1.4 : 1.0)));   // (calorimeters and muon walls: 2.0 before their edges were drawn)
+   float a = (uAlpha * passed * (0.55 + 0.45 * hash(aSeed * 9.0)) + 0.16 * flash) * w;
+   // the face's light and the edges (aShape: the normal in LHCb's frame, its x, y, z → the
+   // world's z, y, x as the positions; w: 1 on a feature edge)
