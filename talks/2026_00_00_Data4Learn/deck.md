@@ -178,7 +178,7 @@ steps: { h: 0, fit: 0, ev: 0, ours: 0, toy: 0, loss: 1, ring: 0, rare: 0, trg: 0
 
 <!--
 Message: training needs a number to make small, the loss, and over the two weights it is a valley; each training step moves the weights downhill, so training is a fit, and the ball rolls to the bottom as in Talk 3's χ² valley.
-Picture: the surface stands at the cut: its height is the lowest loss each pair of weights (w₁, w₂) can reach, with b at its best there, as Talk 3's bowl did with the signal count; the two near edges carry the weights, captioned w₁ and w₂, with ticks 1 to 3 on the w₁ edge and 0 to 2 on the w₂ edge (one 3 at the near corner; the w₁ edge has no 0, so the two edges do not mirror). Seen low along the valley's floor from the trained end, the walls rise left and right of the ball and behind it toward zero weights. The ball waits at the untrained neuron, w = (0, 0) high on the far rim, where every point scored 0.5 and the loss is ln 2 = 0.693 (the first number). At the click it rolls the same descent as slide 6: the 1 000 epochs taken as 30 legs, each leg's height the surface's loss at that epoch's weights, so the ball stays on the surface. The second number follows the ball from 0.693 down to 0.162 at the bottom, (2.10, 2.26), near us.
+Picture: the surface stands at the cut: its height is the lowest loss each pair of weights (w₁, w₂) can reach, with b at its best there, as Talk 3's bowl did with the signal count; the two near edges carry the weights, captioned w₁ (at the middle of its edge) and w₂, with ticks 0 to 3 on the w₁ edge and 0 to 2 on the w₂ edge. Seen low along the valley's floor from the trained end, the walls rise left and right of the ball and behind it toward zero weights. The ball waits at the untrained neuron, w = (0, 0) high on the far rim, where every point scored 0.5 and the loss is ln 2 = 0.693 (the first number). At the click it rolls from where it waits (no fade) the same descent as slide 6: the 1 000 epochs taken as 30 legs, each leg's height the surface's loss at that epoch's weights, so the ball stays on the surface, and each leg timed by its length on the surface, so the ball keeps an even pace instead of dropping off the rim. The second number follows the ball from 0.693 down to 0.162 at the bottom, (2.10, 2.26), near us.
 Caveats: the loss is the average over the points of minus the log of the score given to the right answer. It has three parameters and the picture two, so b is set to its best at each point of the surface. χ² scores how far a curve misses the counts; this loss scores how far the scores miss the yes/no labels. Both are numbers to make small, so both are valleys. One line beyond the series, if wanted: both are minus a log-likelihood. No Δ = 1 ring is drawn, since this talk quotes no error on the weights. Past the bottom the valley rises only gently (0.162 to about 0.18 at weights of 3.4): larger weights make the scores more confident without moving the line much, so the valley is open toward large weights and steep toward zero. Loss heights above 0.76 (the corner of negative weights) are left out of the drawing.
 Sources: train-perceptron.json lossStart, lossEnd and lossProfile with its path (bake/train.py); Talk 3's valley, d0-chi2.json (bake/d0.py).
 (~1.5 min)
@@ -369,14 +369,41 @@ steps: { h: 0, fit: 0, ev: 0, ours: 0, toy: 0, loss: 0, ring: 0, rare: 0, trg: 1
 
 <!--
 Message: the boundary we learned to draw today is what a trigger is: a classifier whose line stands as a gate, answering yes or no for each crossing before anyone looks, at a rate where signal is rare; what it drops is gone.
-Picture: Talk 1's data lane seen close and from above, one packet of grains a bunch crossing, now read as yes or no: the first filter's ring, the boundary as a gate, stands large and bright in the middle of the frame (`idle` 1.2) with the packets arriving from the left. At the click it fires: most packets burst to dust at the ring (the "no" side), and the few on the "yes" side travel on to the right. Talk 1 counted the 1 in 30 kept; here no number, the gate itself is the point. No packet of ours here: the lane is everyone's crossings, not our row.
+Picture: Talk 1's data lane seen close and from above, one packet of grains a bunch crossing, now read as yes or no: the first filter's ring, the boundary as a gate, stands large and bright in the middle of the frame, white like every boundary of this talk (`ringColor: sel`, `idle` 1.2), with the packets arriving from the left. At the click it fires: most packets break in one flash at the ring and go to dust (the "no" side), and the few on the "yes" side travel on to the right. Talk 1 counted the 1 in 30 kept; here no number, the gate itself is the point. No packet of ours here: the lane is everyone's crossings, not our row.
 Caveats: the Talk 1 callback, said if wanted (not on screen since 29 Oct: Talk 1 showed it): 1 crossing in 30 kept, about 30 MHz of non-empty crossings go in and about 1 MHz comes out. The learned selections sit in the second filter: for the current run they were designed with neural networks built to respond monotonically to their inputs, replacing decision trees (papers of 2023-24). No source after 2024 was checked for what runs now, so say "was designed with", in the past tense. The first filter drawn here carries no machine-learning claim.
 Sources: LHCb Starterkit, the dataflow page; Delaney et al., EPJ Web Conf. 295 (2024) 09005 (arXiv:2312.14265).
 (~0.75 min)
 -->
 
 ---
-# close: the second filter and the buffer come on, the kept lane folds into one ball, and the file gathers round it; the last frame is Talk 5's first
+# the second filter: the camera pulls back down the lane from the first gate until both gates and the buffer stand in frame, the buffer fills with what the first filter kept and the second gate fires; no number (Talk 1 counted it)
+space:
+  at: [48, 1, -300]
+  dist: 27
+  yaw: -12
+  pitch: 10
+  dim: 0.25
+  ambient: 0
+  steady: true
+  sway: 0.4
+  path:
+    - [0, { at: [30, 0, -300], dist: 9, yaw: -18, pitch: 12 }]
+    - [2.2, { at: [48, 1, -300], dist: 27, yaw: -12, pitch: 10 }]
+steps: { h: 0, fit: 0, ev: 0, ours: 0, toy: 0, loss: 0, ring: 0, rare: 0, trg: 3, file: 0 }
+---
+
+<!-- facts: lhcb-hlt2-keep-1-in-10-worked, ml-in-lhcb-trigger -->
+
+<!--
+Message: what the first filter keeps waits in a buffer, and a second filter decides again; this is where learned boundaries like today's sit, and what it drops is gone too.
+Picture: the camera pulls back from the first gate in about 2 s until the first gate, the buffer and the second gate stand in one frame; the lane past the first gate is thin (it kept few); the buffer (a slowly turning shell round the lane) fills with the packets the first gate let through, and the second gate's white ring fires: most packets that reach it burst to dust, the few kept travel on to the right. No number on screen: Talk 1 counted both filters.
+Caveats: the second filter keeps about 1 in 10 of what reaches it (said if wanted). Its learned selections were designed with neural networks for the current run (papers of 2023-24; say "were designed with", in the past tense). The drawing is the idea, not the experiment's layout.
+Sources: LHCb Starterkit, the dataflow page; Delaney et al., EPJ Web Conf. 295 (2024) 09005 (arXiv:2312.14265).
+(~0.25 min)
+-->
+
+---
+# close: the buffer and the kept lane fold into one ball while the camera pans along the lane after them, and the file gathers round it; the last frame is Talk 5's first
 space:
   at: [118, 3.1, -300]
   dist: 11
@@ -387,8 +414,8 @@ space:
   steady: true
   sway: 1
   path:
-    - [0, { at: [30, 0, -300], dist: 9, yaw: -18, pitch: 12 }]
-    - [2.2, { at: [106, 2.8, -300], dist: 21, yaw: -9, pitch: 7 }]
+    - [0, { at: [48, 1, -300], dist: 27, yaw: -12, pitch: 10 }]
+    - [2.4, { at: [94, 2.5, -300], dist: 30, yaw: -9, pitch: 7 }]
     - [6, { at: [118, 3.1, -300], dist: 11, yaw: -10, pitch: 6 }]
 steps: { h: 0, fit: 0, ev: 0, ours: 0, toy: 0, loss: 0, ring: 0, rare: 0, trg: 4, file: 1 }
 ---
@@ -401,7 +428,7 @@ steps: { h: 0, fit: 0, ev: 0, ours: 0, toy: 0, loss: 0, ring: 0, rare: 0, trg: 4
 
 <!--
 Message: everything this talk sorted is one file of 91 583 candidates, and next time we delete the plot and make it again from that file.
-Picture: the second filter (about 1 kept in 10) and the buffer come on, the kept packets fold into one turning ball, and the file gathers round it as a ball of 91 583 grains, one a candidate, while the trigger's ball fades. The camera pans along the lane onto the ball's place and ends on Talk 5's first frame.
+Picture: from slide 17's pose on the buffer, the buffer's packets and the kept lane fold into one turning ball (2 s) while the camera pans along the lane after them, and the file gathers round it as a ball of 91 583 grains, one a candidate, while the trigger's ball fades. The camera ends on Talk 5's first frame.
 Caveats: these candidates passed the trigger of 2011 or 2012 (the year is not settled), not the newer one drawn on slide 16, so the ball pictures "kept data becomes a file", not this file's history. For anyone who wants a clean separation to practise on, the 2014 Higgs machine-learning challenge's 818 238 events are open too (CC0).
 Sources: CERN Open Data record 401 and opendata.cern.ch/docs/lhcb-masterclass; CERN Open Data record 328 (ATLAS Higgs Boson Machine Learning Challenge 2014, DOI 10.7483/OPENDATA.ATLAS.ZBP2.M5T8).
 (~0.5 min)

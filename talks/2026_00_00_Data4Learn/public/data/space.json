@@ -68,7 +68,7 @@
         { "type": "dk-landscape", "name": "loss", "pos": [0, 0, 0], "grains": 40000, "src": "train-perceptron.json",
           "key": "lossProfile", "readout": "path", "size": [12, 12], "height": 8,
           "range": [[-0.2, 3.4], [-0.2, 3.4]], "zmax": 0.6,
-          "ticks": [1, 2, 3], "yticks": [0, 1, 2], "words": { "x": "w₁", "y": "w₂" }, "roll": { "legs": 30 },
+          "ticks": [0, 1, 2, 3], "yticks": [0, 1, 2], "words": { "x": "w₁", "y": "w₂", "xAt": "middle" }, "roll": { "legs": 30, "by": "distance", "time": 5 },
           "steps": [0, { "ball": "start" }, { "roll": true }] }
       ]
     },
@@ -97,7 +97,7 @@
         { "type": "dk-scatter", "name": "rare", "pos": [0, 0, 0], "grains": 104000,
           "rare": { "n": 100000, "signal": 100, "tp": 90, "fp": 999, "seed": 401 },
           "size": [13, 12], "axes": false, "crowd": 24, "range": [[0.08, 0.96], [0.08, 0.96]], "readout": "kept", "litDim": 0.15,
-          "steps": [0, { "n": "all", "color": "truth", "fill": 0.8, "lead": 0 }, { "line": "cut", "lit": true }] },
+          "steps": [0, { "n": "all", "color": "truth", "fill": 2.5, "lead": 0 }, { "line": "cut", "lit": true }] },
         { "type": "dk-scatter", "name": "rareSig", "of": "rare", "readout": "signalKept", "pos": [0, 0, 0], "grains": 0 },
         { "type": "dk-scatter", "name": "rareBkg", "of": "rare", "readout": "bkgKept", "pos": [0, 0, 0], "grains": 0 },
         { "type": "dk-scatter", "name": "rarePrec", "of": "rare", "readout": "precision", "pos": [0, 0, 0], "grains": 0 }
@@ -110,7 +110,7 @@
       "objects": [
         { "type": "dk-trigger", "name": "trg", "pos": [0, 0, 0], "grains": 36500,
           "from": 13, "to": 112, "lane": 0.7, "speed": 7, "packets": 1800, "per": 14, "empty": 0.25, "knot": 0.08,
-          "idle": 1.2, "collapseTime": 1.5,
+          "idle": 1.2, "collapseTime": 2, "ringColor": "sel", "wave": 90, "burstGain": 1.5, "burstLife": 0.8,
           "gates": [{ "x": 30, "keep": 0.0333, "ring": 600 }, { "x": 66, "keep": 0.1, "shrink": 0.75, "step": 3 }],
           "buffer": { "at": 49, "len": 12, "r": 4.5, "grains": 6000, "hold": 3, "spin": 0.08, "step": 3 },
           "ours": false, "collapse": 4,
