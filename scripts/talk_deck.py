@@ -356,7 +356,11 @@ _NOTE = re.compile(r"<!--([\s\S]*?)-->")
 
 
 def parse_deck(path: Path) -> Deck:
-    text = path.read_text(encoding="utf-8")
+    return parse_deck_text(path.read_text(encoding="utf-8"), path)
+
+
+def parse_deck_text(text: str, path: Path) -> Deck:
+    """parse_deck on a text already read (a file at another commit: talk.py's plate inputs)."""
     lines = text.split("\n")
     raw: list[tuple[int, int, int, int]] = []   # (start, content_start, end, fm_end) as 0-based line idx
     start = content_start = 0
@@ -677,3 +681,115 @@ def talk_files(talk: Path):
             p = here / name
             if not p.is_symlink() and p.suffix.lower() in exts:
                 yield p
+
+
+# --------------------------------------------------------------------------
+# Stable slide ids: "slide 14" changes when slides move; an id does not.
+#
+# A slide's id is its frontmatter `id:` when it has one, else a slug of its first heading (or its
+# first notes line) and four hex of a hash of its content as it was when the tools first saw it.
+# talks/<name>/slides.ids.json (written by `talk map` and `talk record --plates`, committed with the
+# talk) remembers each id with the slide's content hash at the last write, so a slide that is
+# edited, moved or renumbered keeps its id: it is found again by that hash, else by its slug.
+
+IDS_FILE = "slides.ids.json"
+_HEADING = re.compile(r"(?m)^#{1,6}[ \t]+(.+?)\s*$|<h[1-3]\b[^>]*>([\s\S]*?)</h[1-3]>")
+
+
+def slugify(text: str, words: int = 4, size: int = 22) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text)
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r"<[^>]+>|\{\{[\s\S]*?\}\}", " ", t)
+    parts = re.findall(r"[a-z0-9]+", t)[:words]
+    return "-".join(parts)[:size].strip("-") or "slide"
+
+
+def slide_slug(s: Slide) -> str:
+    body = re.sub(r"<!--[\s\S]*?-->", "", s.body)
+    m = _HEADING.search(body)
+    if m:
+        return slugify(m.group(1) or m.group(2))
+    first = next((ln.strip() for ln in s.notes.splitlines() if ln.strip()), "")
+    if first:
+        return slugify(first)
+    tag = re.search(r"<([A-Z][A-Za-z0-9]*)\b", body)
+    return slugify(tag.group(1)) if tag else slugify(s.layout)
+
+
+def slide_hash(s: Slide) -> str:
+    """The slide as written: frontmatter and content, notes included (whitespace evened out)."""
+    import hashlib
+    fm = json.dumps(s.frontmatter, sort_keys=True, ensure_ascii=False, default=str)
+    text = "\n".join(ln.rstrip() for ln in s.content.splitlines() if ln.strip())
+    return hashlib.sha1((fm + "\0" + text).encode("utf-8", "replace")).hexdigest()
+
+
+def read_ids(talk: Path) -> list[dict]:
+    try:
+        data = json.loads((talk / IDS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [e for e in data.get("slides", []) if isinstance(e, dict) and e.get("id")] if isinstance(data, dict) else []
+
+
+def assign_ids(deck: Deck, recorded: list[dict]) -> list[dict]:
+    """One entry per slide of the deck (hidden ones too), in order: {id, slug, seen, how} where how is
+    "frontmatter", "recorded" (found by its hash, else its slug) or "new"."""
+    out: list[dict | None] = [None] * len(deck.slides)
+    taken: set[str] = set()
+    info = [(slide_slug(s), slide_hash(s)) for s in deck.slides]
+    for i, s in enumerate(deck.slides):
+        fid = s.frontmatter.get("id")
+        if isinstance(fid, (str, int)) and str(fid).strip() and str(fid) not in taken:
+            out[i] = {"id": str(fid), "slug": info[i][0], "seen": info[i][1][:12], "how": "frontmatter"}
+            taken.add(str(fid))
+    left = [e for e in recorded if e["id"] not in taken]
+    by_seen: dict[str, list[dict]] = {}
+    for e in left:
+        by_seen.setdefault(str(e.get("seen")), []).append(e)
+    for i in range(len(deck.slides)):                        # the same content: the same slide
+        if out[i] is None and by_seen.get(info[i][1][:12]):
+            e = by_seen[info[i][1][:12]].pop(0)
+            if e["id"] not in taken:
+                out[i] = {"id": e["id"], "slug": info[i][0], "seen": info[i][1][:12], "how": "recorded"}
+                taken.add(e["id"])
+    for i in range(len(deck.slides)):                        # edited: the same heading, nearest place first
+        if out[i] is None:
+            cands = [(abs(k - i), e) for k, e in enumerate(recorded) if e["id"] not in taken and e.get("slug") == info[i][0]]
+            if cands:
+                e = min(cands, key=lambda c: c[0])[1]
+                out[i] = {"id": e["id"], "slug": info[i][0], "seen": info[i][1][:12], "how": "recorded"}
+                taken.add(e["id"])
+    for i in range(len(deck.slides)):                        # heading and content both edited: the same place
+        if out[i] is None and i < len(recorded) and recorded[i]["id"] not in taken:
+            e = recorded[i]
+            out[i] = {"id": e["id"], "slug": info[i][0], "seen": info[i][1][:12], "how": "recorded"}
+            taken.add(e["id"])
+    for i in range(len(deck.slides)):                        # first sight
+        if out[i] is None:
+            slug, h = info[i]
+            n = 4
+            while f"{slug}-{h[:n]}" in taken:
+                n += 1
+            out[i] = {"id": f"{slug}-{h[:n]}", "slug": slug, "seen": h[:12], "how": "new"}
+            taken.add(out[i]["id"])
+    return out  # type: ignore[return-value]
+
+
+def slide_ids(talk: Path, deck: Deck | None = None, write: bool = False) -> dict[int, str]:
+    """{Slidev number: id} of the visible slides; with write, slides.ids.json updated (only when it
+    changes, so a run that finds nothing new leaves the file as it was)."""
+    deck = deck or parse_deck(talk / "deck.md")
+    entries = assign_ids(deck, read_ids(talk))
+    if write:
+        data = {"version": 1, "slides": [{k: e[k] for k in ("id", "slug", "seen")} for e in entries]}
+        text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+        p = talk / IDS_FILE
+        try:
+            old = p.read_text(encoding="utf-8")
+        except OSError:
+            old = None
+        if old != text:
+            p.write_text(text, encoding="utf-8")
+    return {s.number: e["id"] for s, e in zip(deck.slides, entries) if s.number is not None}

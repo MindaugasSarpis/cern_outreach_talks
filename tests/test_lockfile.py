@@ -116,7 +116,7 @@ def test_talk_lock_names_a_block_that_lost_its_subpath(repo, env):
     code, obj, err = talk(repo, "lock", env=env)
     assert code == 1 and obj["ok"] is False
     assert [p["missing"] for p in obj["problems"]] == ["path: /packages/stage"]
-    assert "pnpm-lock.yaml:" in err and "git checkout origin/main -- pnpm-lock.yaml" in err
+    assert "pnpm-lock.yaml:" in err and "pnpm talk lock --fix" in err
     (repo / "pnpm-lock.yaml").write_text(GOOD)
     code, obj, _ = talk(repo, "lock", env=env)
     assert code == 0 and obj["ok"] is True and obj["problems"] == []
@@ -129,3 +129,99 @@ def test_the_deploy_workflow_checks_the_lockfile_before_any_build():
     assert "python3 scripts/talk.py lock" not in rest
     assert plan.index("python3 scripts/talk.py lock") < plan.index("id: talks")
     assert "needs: plan" in rest.split("\n  assemble:\n", 1)[0]
+
+
+# ---- lock --fix: the lost `path:` keys put back (T1 of the LPPM harvest)
+
+import re  # noqa: E402
+import subprocess  # noqa: E402
+
+from conftest import fake_bin  # noqa: E402
+
+
+def main_lockfile() -> str:
+    """origin/main's pnpm-lock.yaml (the checkout's own when there is no origin/main)."""
+    r = subprocess.run(["git", "show", "origin/main:pnpm-lock.yaml"], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 and r.stdout else (ROOT / "pnpm-lock.yaml").read_text(encoding="utf-8")
+
+
+def strip_paths(text: str, githosted: bool = False) -> str:
+    """What a pnpm 10.33 re-resolve does to the subpath packages: `path: P` gone from their
+    resolutions (and with githosted, `gitHosted: true` too)."""
+    out, key = [], None
+    for line in text.splitlines(keepends=True):
+        m = talk_cli.LOCK_KEY_RE.match(line.rstrip("\n"))
+        if m:
+            key = m.group(1)
+        elif key and line.startswith("    resolution:") and talk_cli.LOCK_SUBPATH_RE.search(key):
+            line = re.sub(r"path: [^,}]+, |, path: [^,}]+(?=})", "", line)
+            if githosted:
+                line = line.replace("gitHosted: true, ", "")
+            key = None
+        out.append(line)
+    return "".join(out)
+
+
+def test_lock_fix_restores_path_in_a_tarball_and_a_git_resolution():
+    main = main_lockfile()
+    lost = strip_paths(main)
+    probs = talk_cli.lock_subpath_problems(lost)
+    kinds = {"git" if "&path:" in p["package"] else "tarball" for p in probs}
+    assert kinds == {"git", "tarball"}                    # both forms are on main, and both lose their keys
+    fixed, done = talk_cli.lock_restore_paths(lost)
+    assert fixed == main and len(done) == len(probs)      # byte for byte: pnpm's key order kept
+
+
+def test_lock_fix_is_idempotent():
+    main = main_lockfile()
+    assert talk_cli.lock_restore_paths(main) == (main, [])
+    once, _ = talk_cli.lock_restore_paths(strip_paths(main))
+    assert talk_cli.lock_restore_paths(once) == (once, [])
+
+
+def test_lock_fix_restores_path_where_githosted_is_gone_too():
+    lost = strip_paths(main_lockfile(), githosted=True)
+    fixed, done = talk_cli.lock_restore_paths(lost)
+    assert done and talk_cli.lock_subpath_problems(fixed) == []
+    line = next(l for l in fixed.splitlines() if l.startswith("    resolution: {integrity:") and "/packages/stage" in l)
+    assert re.match(r"    resolution: \{integrity: [^,]+, path: /packages/stage, tarball: ", line)
+
+
+def test_a_git_resolution_without_its_path_is_named():
+    key = "slidev-addon-stage@git+https://github.com/MindaugasSarpis/slidev-videos.git#" + A + "&path:/packages/stage"
+    text = (f"lockfileVersion: '9.0'\n\npackages:\n\n  {key}:\n"
+            f"    resolution: {{commit: {A}, repo: https://github.com/MindaugasSarpis/slidev-videos.git, type: git}}\n")
+    assert [p["package"] for p in talk_cli.lock_subpath_problems(text)] == [key]
+    fixed, _ = talk_cli.lock_restore_paths(text)
+    assert f"{{commit: {A}, path: /packages/stage, repo: https://github.com/MindaugasSarpis/slidev-videos.git, type: git}}" in fixed
+
+
+def pnpm_logging(tmp_path, env, frozen_exit=0):
+    b = tmp_path / "bin"
+    fake_bin(b, "pnpm", f'echo "$*" >> "{tmp_path / "pnpm.log"}"\ncase "$*" in *--frozen-lockfile*) exit {frozen_exit};; esac\n')
+    return {**env, "PATH": f"{b}:{env['PATH']}"}
+
+
+def test_talk_lock_fix_restores_then_installs_frozen(repo, env, tmp_path):
+    main = main_lockfile()
+    lock_path = repo / "pnpm-lock.yaml"            # a copy in the fixture repo, never the checkout's own
+    lock_path.write_text(strip_paths(main))
+    e = pnpm_logging(tmp_path, env)
+    code, obj, err = talk(repo, "lock", "--fix", env=e)
+    assert code == 0, err
+    assert lock_path.read_text() == main and obj["restored"] > 0 and obj["frozen"] is True
+    assert (tmp_path / "pnpm.log").read_text().split() == ["install", "--frozen-lockfile", "--config.confirm-modules-purge=false"]
+    code, obj, _ = talk(repo, "lock", env=e)
+    assert code == 0 and obj["problems"] == []
+    code, obj, _ = talk(repo, "lock", "--fix", env=e)          # nothing to do: no second install
+    assert code == 0 and obj["restored"] == 0 and len((tmp_path / "pnpm.log").read_text().splitlines()) == 1
+
+
+def test_talk_lock_fix_puts_the_file_back_when_the_frozen_install_fails(repo, env, tmp_path):
+    lost = strip_paths(main_lockfile())
+    (repo / "pnpm-lock.yaml").write_text(lost)
+    code, obj, err = talk(repo, "lock", "--fix", env=pnpm_logging(tmp_path, env, frozen_exit=1))
+    assert code == 1 and "--frozen-lockfile failed" in obj["error"] and "put back" in obj["error"]
+    assert (repo / "pnpm-lock.yaml").read_text() == lost
+    code, obj, _ = talk(repo, "lock", "--fix", "--no-install", env=pnpm_logging(tmp_path, env, frozen_exit=1))
+    assert code == 0 and obj["frozen"] is False and (repo / "pnpm-lock.yaml").read_text() == main_lockfile()

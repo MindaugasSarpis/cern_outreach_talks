@@ -100,6 +100,9 @@ PASSTHROUGH = {"dev", "build", "shots", "record", "safe", "export", "render", "p
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 TAG_RE = re.compile(r"^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 PIN_RE = re.compile(r'("slidev-addon-(?:videos|stage)"\s*:\s*"github:MindaugasSarpis/slidev-videos#)([^"&]+)')
+# the visual library's pin moves on its own tags, visuals-vX.Y.Z (pin --visuals)
+VISUALS_TAG_RE = re.compile(r"^visuals-v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+VISUALS_PIN_RE = re.compile(r'("slidev-addon-visuals"\s*:\s*"github:MindaugasSarpis/(?:slidev-videos|presentation_tools)#)([^"&]+)')
 ENV_PIN_RE = re.compile(r"(slidev-videos(?:\[[\w,-]+\])? @ git\+https://github\.com/MindaugasSarpis/slidev-videos@)([^\"'\s]+)")
 REF_RE = re.compile(r'^(ADDONS_REF\s*=\s*")([^"]+)(")', re.M)
 TYPE_RE = re.compile(r"registerBuilder\(\s*['\"]([\w:-]+)['\"]")
@@ -111,7 +114,10 @@ TYPE_RE = re.compile(r"registerBuilder\(\s*['\"]([\w:-]+)['\"]")
 PLATE_FPS, PLATE_HOLD, PLATE_MAX = 25, 20, 120
 PLATE_MB, PLATES_MB = 40, 600
 MB = 1024 * 1024
-PLATE_RE = re.compile(r"^(\d{2,})-plate\.mp4$")
+# a slide's plate NN-plate.mp4, and (a stage from v1.0.0-rc.9 on) a click's NN-cK-plate.mp4
+PLATE_RE = re.compile(r"^(\d{2,})(?:-c(\d+))?-plate\.mp4$")
+PLATE_INDEX = "plates.json"        # the stage's plate index, public/plates.json (the recorder's --plate-index)
+CLICK_PLATES_FROM = "1.0.0-rc.9"   # the first stage that plays click plates and reads the index
 PLATES_BEGIN = "# >>> plates: written by `pnpm talk record NAME --plates` and replaced by every take; edits here are lost"
 PLATES_END = "# <<< plates"
 PLATES_BLOCK_RE = re.compile(r"\n*^# >>> plates.*?^# <<< plates[^\n]*\n?", re.S | re.M)
@@ -130,6 +136,19 @@ class UsageError(Exception):
     def __init__(self, msg: str, **data):
         super().__init__(msg)
         self.data = data
+
+
+class RenderWaitTimeout(Exception):
+    """Exit 75 (EX_TEMPFAIL): --wait-max ran out before the render slot was free."""
+
+    def __init__(self, msg: str, **data):
+        super().__init__(msg)
+        self.data = data
+
+
+WAIT_EXIT = 75
+# what this run is, for the render lock's holder record and queue: main() fills it in
+RUN: dict = {"verb": None, "worktree": None, "wait_max": None, "priority": None}
 
 
 class Out:
@@ -162,7 +181,7 @@ OUT = Out()
 # lock defaults to it and every headless run here keeps one queue.
 TOOLKIT_LOCK = Path("/tmp/slidev-stage-shots.lock")
 CONFIG_KEYS = ("OUTREACH_ROOT", "SLIDEV_VIDEOS_DIR", "OUTREACH_STATE", "OUTREACH_ENV_BIN", "RENDER_BACKEND",
-               "RENDER_LOCK", "RENDER_GPUS", "RENDER_SRUN_ARGS", "RENDER_BROWSERS", "TALK_TMP")
+               "RENDER_LOCK", "RENDER_QUEUE", "RENDER_GPUS", "RENDER_SRUN_ARGS", "RENDER_BROWSERS", "TALK_TMP")
 # the stage launcher's knobs: talk passes them to shots, record, safe and render as they are
 GL_KEYS = ("SLIDEV_STAGE_GL", "SLIDEV_STAGE_MESA_D3D12", "SLIDEV_STAGE_CHROMIUM_ARGS", "SLIDEV_STAGE_CHROMIUM_ENV")
 BACKENDS = ("slurm", "condor", "local")
@@ -299,6 +318,8 @@ def resolve_config(environ: Mapping[str, str], main: Path) -> Config:
     backend = pick("RENDER_BACKEND", lambda: (detect_backend(environ), "detected (sbatch, condor_submit on PATH)"))
     pick("RENDER_LOCK", lambda: (TOOLKIT_LOCK, "default: the stage tools' lock, which exists here")
          if TOOLKIT_LOCK.exists() else state / "render.lock")
+    # local renders through `slidev-videos queue` where the CLI has it (auto), never (0)
+    pick("RENDER_QUEUE", "auto")
     pick("RENDER_GPUS", "auto")
     pick("RENDER_SRUN_ARGS", lambda: default_srun_args(environ) if backend == "slurm" else "")
     # node-local Playwright browsers (scripts/playwright-local.sh); used by a job only where complete
@@ -536,7 +557,7 @@ def ensure_lock_driver(root: Path) -> None:
 
 
 def lock_fix(wt: Path) -> list[str]:
-    return [f"git -C {wt} checkout origin/main -- pnpm-lock.yaml && (cd {wt} && pnpm install) "
+    return [f"git -C {wt} checkout origin/main -- pnpm-lock.yaml && (cd {wt} && pnpm install && python3 scripts/talk.py lock --fix) "
             f"&& git -C {wt} add pnpm-lock.yaml && git -C {wt} commit -m 'chore: pnpm-lock.yaml from main, reinstalled'"]
 
 
@@ -677,21 +698,61 @@ def own_talks(wt: Path) -> list[str]:
     return talks_touched(wt) or talks_touched(wt, notes=True)
 
 
+LANE_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
+LANE_MARK = "talk-lane"           # in a lane worktree's own git dir: {"talk", "lane"}
+
+
+@functools.lru_cache(maxsize=None)
+def lane_of(wt: Path, branch: str | None = None) -> dict | None:
+    """{talk, lane} when the worktree is a lane, a second worktree of one talk (`open NAME --lane L`:
+    .claude/worktrees/<slug>-<L> on talk/<slug>-<L>): its marker in the worktree's git dir, or that
+    naming (a lane made by hand). Else None."""
+    gitdir = git_out(["rev-parse", "--absolute-git-dir"], wt) if wt.is_dir() else None
+    if gitdir:
+        mark = read_json(Path(gitdir) / LANE_MARK)
+        if mark.get("talk") and mark.get("lane"):
+            return {"talk": mark["talk"], "lane": mark["lane"]}
+    if branch is None:
+        branch = git_out(["branch", "--show-current"], wt) if wt.is_dir() else None
+    for t in talks_in(wt) if wt.is_dir() else []:
+        slug = wt_slug(t)
+        if wt.name.startswith(slug + "-") and branch == f"talk/{wt.name}" and LANE_RE.match(wt.name[len(slug) + 1:]):
+            return {"talk": t, "lane": wt.name[len(slug) + 1:]}
+    return None
+
+
 def owns(path: Path, branch: str | None, talk: str) -> bool:
-    """The worktree is the talk's own: named after it, on its talk/<slug> branch, or changing
-    that talk and no other (own_talks). A branch that changes several talks (tooling, a toolkit
-    move, every talk's notes) is none of theirs, so open, session, deploy and pin never pick it."""
+    """The worktree is the talk's own: named after it, on its talk/<slug> branch, one of its lanes,
+    or changing that talk and no other (own_talks). A branch that changes several talks (tooling, a
+    toolkit move, every talk's notes) is none of theirs, so open, session, deploy and pin never pick it."""
     slug = wt_slug(talk)
-    return path.name == slug or branch == f"talk/{slug}" or own_talks(path) == [talk]
+    return (path.name == slug or branch == f"talk/{slug}" or (lane_of(path, branch) or {}).get("talk") == talk
+            or own_talks(path) == [talk])
 
 
-def owners(repo: Repo, talk: str) -> list[Worktree]:
-    """Linked worktrees that are the talk's own (owns)."""
+def owners(repo: Repo, talk: str, lanes: bool = False) -> list[Worktree]:
+    """Linked worktrees that are the talk's own (owns); its lanes only with lanes=True, last."""
     slug = wt_slug(talk)
     res = [w for w in worktrees(repo)
            if not (w.main or w.prunable or not w.path.is_dir()) and owns(w.path, w.branch, talk)]
-    res.sort(key=lambda w: (w.path.name != slug, w.branch != f"talk/{slug}"))   # the one named after the talk first
+    if not lanes:
+        res = [w for w in res if (lane_of(w.path, w.branch) or {}).get("talk") != talk]
+    res.sort(key=lambda w: ((lane_of(w.path, w.branch) or {}).get("talk") == talk,
+                            w.path.name != slug, w.branch != f"talk/{slug}"))   # the one named after the talk first
     return res
+
+
+def refuse_in_lane(repo: Repo, talk: str, verb: str) -> None:
+    """ready and deploy run in the talk's own worktree, never in a lane: a lane's take or stamp
+    would ship work the talk's branch has not got."""
+    lane = lane_of(repo.here)
+    if lane and lane["talk"] == talk:
+        slug = wt_slug(talk)
+        own = owners(repo, talk)
+        raise UsageError(f"{repo.here.name} is lane {lane['lane']} of {talk}: {verb} runs in the talk's own worktree"
+                         f"{' (' + str(own[0].path) + ')' if own else ''}, never in a lane. Merge talk/{slug}-{lane['lane']} "
+                         f"into talk/{slug} there, then {verb} from it", lane=lane["lane"],
+                         candidates=[str(w.path) for w in own])
 
 
 def default_talk(repo: Repo, cwd: Path) -> str | None:
@@ -708,6 +769,9 @@ def default_talk(repo: Repo, cwd: Path) -> str | None:
         named = [t for t in talks_in(repo.here) if wt_slug(t) == repo.here.name]
         if len(named) == 1 and not touched:         # the talk's own worktree, nothing changed yet
             return named[0]
+        lane = lane_of(repo.here)
+        if lane and not touched:                    # a lane of the talk, nothing changed yet
+            return lane["talk"]
     return None
 
 
@@ -841,12 +905,7 @@ def take_fingerprint(root: Path, talk: str) -> str:
     after a merge or a pull, where every mtime is new and no byte is. Left out: public/videos* (the
     clips, published on their own, and the plates themselves) and what the takes write (plates.json,
     pptx.json, the manifest). The stills stay in: a plate drifts over its own."""
-    own = {Path("talks", talk, "videos", n) for n in ("plates.json", "pptx.json", "manifest.toml")}
-    public = ("talks", talk, "public")
-
-    def skip(rel: Path) -> bool:
-        return (rel in own or bool(PLATE_RE.match(rel.name))
-                or (rel.parts[:3] == public and len(rel.parts) > 4 and rel.parts[3].startswith("videos")))
+    skip = take_skip(talk)
     h = hashlib.sha1()
     for rel, p in talk_files(root, talk, skip):
         try:
@@ -859,11 +918,377 @@ def take_fingerprint(root: Path, talk: str) -> str:
     return h.hexdigest()
 
 
-plates_fingerprint = take_fingerprint      # the plates' name for it (record --plates, ready's plates step)
+plates_fingerprint = take_fingerprint      # the whole-take rule of plates.json before per-plate inputs
+
+
+def take_skip(talk: str):
+    """What a take's fingerprint leaves out: what the takes write (plates.json, pptx.json, the manifest,
+    the stage's index public/plates.json), the plates, and public/videos*."""
+    own = {Path("talks", talk, "videos", n) for n in ("plates.json", "pptx.json", "manifest.toml")}
+    own.add(Path("talks", talk, "public", PLATE_INDEX))
+    public = ("talks", talk, "public")
+
+    def skip(rel: Path) -> bool:
+        return (rel in own or bool(PLATE_RE.match(rel.name))
+                or (rel.parts[:3] == public and len(rel.parts) > 4 and rel.parts[3].startswith("videos")))
+    return skip
+
+
+# ---------------------------------------------------------------- what a plate draws (its inputs)
+#
+# A plate is the world alone: the recorder hides the slide's DOM (.slidev-layout and the rest of
+# lib/record-page.mjs's PLATE_HIDDEN), so the notes, the theme, styles/, CLAUDE.md, another talk's
+# pins, and shared components a slide does not use cannot change it. Each plate's inputs, as three
+# hashes, are kept per slide in videos/plates.json ("inputs"):
+#   deck  what every plate's world is made of: the headmatter's world keys (stage:, videos:, the
+#         aspect, the addons, the default transition), setup/**, public/data/** and the files the data
+#         names, vite.config.*, the talk's package.json dependencies and its own importer in
+#         pnpm-lock.yaml (the pins as resolved; no other talk's entries)
+#   own   the slide: its frontmatter (less the deck's metadata on slide 1), its content with every
+#         HTML comment (notes, facts ids) taken out, and the shared components it names, with the
+#         files they import
+#   prev  the slide before: its world keys (space, steps, clicks, transition, stage) and its component
+#         tags with their attributes (a plate arrives from the slide before at its last click, its
+#         clip run out, under the transition the slide before names)
+
+HEAD_WORLD = ("stage", "videos", "aspectRatio", "canvasWidth", "addons", "transition", "colorSchema")
+HEAD_META = {"title", "titleTemplate", "info", "lang", "htmlAttrs", "duration", "sources", "onscreen", "author",
+             "keywords", "exportFilename", "download", "fonts", "theme", "routerMode", "drawings", "record",
+             "presenter", "favicon", "seoMeta", "mdc", "highlighter", "lineNumbers", "monaco", "remoteAssets",
+             "selectable", "contextMenu", "wakeLock", "browserExporter", "export", "info"}
+SLIDE_WORLD = ("space", "steps", "clicks", "transition", "stage")
+COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+COMPONENT_TAG_RE = re.compile(r"<([A-Z][A-Za-z0-9]*|[a-z][a-z0-9]*(?:-[a-z0-9]+)+)\b([^>]*)>")
+IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}/[^'"]+)['"]""")
+CODE_SUFFIXES = (".vue", ".js", ".mjs", ".ts", ".json", ".glsl", ".frag", ".vert")
+
+
+class FsTree:
+    """The checkout's files by path relative to its root (posix strings)."""
+
+    def __init__(self, root: Path):
+        self.root = root
+
+    def read(self, rel: str) -> bytes | None:
+        try:
+            p = self.root / rel
+            return None if p.is_symlink() and p.is_dir() else p.read_bytes()
+        except OSError:
+            return None
+
+    def files(self, rel: str) -> list[str]:
+        base = self.root / rel
+        out = []
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+            for f in sorted(filenames):
+                out.append((Path(dirpath) / f).relative_to(self.root).as_posix())
+        return out
+
+
+class GitTree:
+    """The same at a commit (git ls-tree, git cat-file): the take a plates.json was committed with."""
+
+    def __init__(self, root: Path, rev: str):
+        self.root, self.rev = root, rev
+        out = git(["ls-tree", "-r", "-z", rev], root).stdout or ""
+        self.blobs: dict[str, str] = {}
+        for entry in out.split("\0"):
+            if "\t" in entry:
+                meta, path = entry.split("\t", 1)
+                mode, kind, _sha = meta.split()
+                if kind == "blob" and mode != "120000":          # a symlink (a talk's components/) is not followed
+                    self.blobs[path] = _sha
+
+    def read(self, rel: str) -> bytes | None:
+        if rel not in self.blobs:
+            return None
+        r = subprocess.run(["git", "cat-file", "blob", self.blobs[rel]], cwd=self.root, capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+
+    def files(self, rel: str) -> list[str]:
+        """Under rel, in os.walk's order (a directory's files, then its subdirectories), SKIP_DIRS left out."""
+        pre = rel.rstrip("/") + "/"
+        tree: dict = {}
+        for p in self.blobs:
+            if p.startswith(pre):
+                parts = p[len(pre):].split("/")
+                if any(x in SKIP_DIRS for x in parts[:-1]):
+                    continue
+                node = tree
+                for x in parts[:-1]:
+                    node = node.setdefault(x, {})
+                node.setdefault("\0files", []).append(parts[-1])
+
+        def walk(node, prefix):
+            for f in sorted(node.get("\0files", [])):
+                yield prefix + f
+            for d in sorted(k for k in node if k != "\0files"):
+                yield from walk(node[d], prefix + d + "/")
+        return list(walk(tree, pre))
+
+
+def tree_take_fingerprint(tree, talk: str) -> str:
+    """take_fingerprint, read from a tree (a commit): the old whole-take rule, to find the commit a
+    plates.json of before the per-plate inputs was recorded at."""
+    skip = take_skip(talk)
+    h = hashlib.sha1()
+    rels = [r for base in (f"talks/{talk}", "theme", "components") for r in tree.files(base)] + ["pnpm-lock.yaml", "package.json"]
+    for rel in rels:
+        if skip(Path(rel)):
+            continue
+        data = tree.read(rel)
+        if data is None:
+            continue
+        h.update(f"{rel}\0{len(data)}\0{hashlib.sha1(data).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
+def canon(v) -> str:
+    return json.dumps(v, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def lock_importer(text: str, importer: str) -> str:
+    """The importer block of one workspace package in pnpm-lock.yaml (its specifiers and resolved
+    versions), as text: the talk's own lock entries, no other talk's."""
+    out, inside, in_importers = [], False, False
+    for line in text.splitlines():
+        if line and not line[0].isspace():
+            in_importers = line.rstrip() == "importers:"
+            inside = False
+            continue
+        if not in_importers:
+            continue
+        if line.startswith("  ") and not line.startswith("   ") and line.strip():
+            inside = line.strip().rstrip(":").strip("'\"") == importer
+            continue
+        if inside:
+            out.append(line.rstrip())
+    return "\n".join(l for l in out if l.strip())
+
+
+def json_strings(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from json_strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from json_strings(x)
+
+
+def component_files(tree, talk: str):
+    """{component name: [files]} of the shared components/ (and a talk's own components/ when it is a
+    directory, not the symlink), and the tree's code files there, for imports."""
+    files = tree.files("components") + tree.files(f"talks/{talk}/components")
+    by_name: dict[str, list[str]] = {}
+    for f in files:
+        if f.endswith(".vue"):
+            by_name.setdefault(Path(f).stem, []).append(f)
+    return by_name, set(files)
+
+
+def with_imports(tree, start: list[str], known: set[str]) -> list[str]:
+    """The files, and the relative imports they make (transitively) that the tree has."""
+    seen, todo = [], list(start)
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.append(f)
+        data = tree.read(f)
+        if data is None or not f.endswith(CODE_SUFFIXES):
+            continue
+        for m in IMPORT_RE.finditer(data.decode("utf-8", "replace")):
+            target = os.path.normpath(str(Path(f).parent / m.group(1))).replace(os.sep, "/")
+            for cand in (target, *(target + s for s in CODE_SUFFIXES), target + "/index.js", target + "/index.ts"):
+                if cand in known:
+                    todo.append(cand)
+                    break
+    return seen
+
+
+def pascal(tag: str) -> str:
+    return "".join(x[:1].upper() + x[1:] for x in tag.split("-")) if "-" in tag else tag
+
+
+def world_of(slide) -> str:
+    """What of a slide the next slide's plate arrives from: its world keys and its component tags."""
+    if slide is None:
+        return ""
+    fm = {k: slide.frontmatter[k] for k in SLIDE_WORLD if k in slide.frontmatter}
+    body = COMMENT_RE.sub("", slide.body)
+    tags = [(pascal(m.group(1)), " ".join(m.group(2).split())) for m in COMPONENT_TAG_RE.finditer(body)]
+    return canon({"fm": fm, "tags": tags})
+
+
+def slide_text(slide) -> str:
+    """The slide's content without notes or comments, whitespace evened out."""
+    body = COMMENT_RE.sub("", slide.content)
+    return "\n".join(l.rstrip() for l in body.splitlines() if l.strip())
+
+
+def sha(*parts: str) -> str:
+    h = hashlib.sha1()
+    for p in parts:
+        h.update(p.encode("utf-8", "replace") + b"\0")
+    return h.hexdigest()
+
+
+def plate_inputs(tree, talk: str) -> dict:
+    """{"v": 1, "slides": {"N": {"deck", "own", "prev"}}} for every slide of the deck, by Slidev's
+    number (hidden slides left out): what each plate draws (see above)."""
+    import talk_deck
+    t = f"talks/{talk}"
+    text = (tree.read(f"{t}/deck.md") or b"").decode("utf-8", "replace")
+    deck = talk_deck.parse_deck_text(text, Path(t) / "deck.md")
+    head = deck.headmatter or {}
+    h = hashlib.sha1()
+    h.update(canon({k: head.get(k) for k in HEAD_WORLD if k in head}).encode())
+    data_files = tree.files(f"{t}/public/data")
+    named = []
+    for f in data_files:
+        if f.endswith(".json"):
+            try:
+                named += [x.lstrip("/") for x in json_strings(json.loads(tree.read(f) or b"null"))]
+            except ValueError:
+                pass
+    refs = sorted({f"{t}/public/{x}" for x in named if "." in x and tree.read(f"{t}/public/{x}") is not None} - set(data_files))
+    vite = [f for f in tree.files(t) if f.count("/") == 2 and Path(f).name.startswith("vite.config.")]
+    for f in tree.files(f"{t}/setup") + data_files + refs + vite:
+        data = tree.read(f)
+        if data is not None:
+            h.update(f"{f}\0{hashlib.sha1(data).hexdigest()}\n".encode())
+    pkg = {}
+    try:
+        pkg = json.loads(tree.read(f"{t}/package.json") or b"{}")
+    except ValueError:
+        pass
+    h.update(canon({k: pkg.get(k) for k in ("dependencies", "devDependencies", "optionalDependencies")}).encode())
+    h.update(lock_importer((tree.read("pnpm-lock.yaml") or b"").decode("utf-8", "replace"), t).encode())
+    deck_hash = h.hexdigest()
+    by_name, known = component_files(tree, talk)
+    slides, prev = {}, None
+    for s in deck.visible:
+        fm = {k: v for k, v in s.frontmatter.items() if k not in HEAD_META and not (s.index == 0 and k in HEAD_WORLD)}
+        used = sorted({pascal(m.group(1)) for m in COMPONENT_TAG_RE.finditer(COMMENT_RE.sub("", s.body))})
+        comp = with_imports(tree, [f for n in used for f in sorted(by_name.get(n, []))], known)
+        ch = hashlib.sha1()
+        for f in comp:
+            ch.update(f"{f}\0{hashlib.sha1(tree.read(f) or b'').hexdigest()}\n".encode())
+        slides[str(s.number)] = {"deck": deck_hash, "own": sha(canon(fm), slide_text(s), ch.hexdigest()),
+                                 "prev": sha(world_of(prev))}
+        prev = s
+    return {"v": 1, "slides": slides}
+
+
+def plate_key(inputs: dict) -> str:
+    """One string for a plate's three hashes (the stage index's fingerprint of the plate)."""
+    return sha(inputs.get("deck", ""), inputs.get("own", ""), inputs.get("prev", ""))[:16]
+
+
+def take_commits(root: Path, talk: str) -> list[str]:
+    """The commits a plates.json of the old rule may have been recorded at: the last that wrote it,
+    and its parent."""
+    last = git_out(["log", "-1", "--format=%H", "--", f"talks/{talk}/videos/plates.json"], root)
+    if not last:
+        return []
+    parent = git_out(["rev-parse", "--verify", "--quiet", f"{last}^"], root)
+    return [last] + ([parent] if parent else [])
+
+
+def take_inputs(root: Path, talk: str, take: dict) -> tuple[dict | None, str | None]:
+    """The inputs a take was recorded with, and how they are known: "recorded" (plates.json has them),
+    "current" (an old plates.json whose whole-take fingerprint still matches the checkout), "commit
+    <sha>" (one whose fingerprint matches the tree of the commit that wrote it, or its parent),
+    "commit <sha>, approximately" (none matches: the commit that wrote it). (None, None) without a
+    fingerprint or a git history: the whole-take rule applies."""
+    rec = take.get("inputs")
+    if isinstance(rec, dict) and isinstance(rec.get("slides"), dict):
+        return rec, "recorded"
+    fp = take.get("fingerprint")
+    if not isinstance(fp, str):
+        return None, None
+    if fp == take_fingerprint(root, talk):
+        return plate_inputs(FsTree(root), talk), "current"
+    commits = take_commits(root, talk)
+    for c in commits:
+        tree = GitTree(root, c)
+        if tree_take_fingerprint(tree, talk) == fp:
+            return plate_inputs(tree, talk), f"commit {c[:12]}"
+    if commits:
+        return plate_inputs(GitTree(root, commits[0]), talk), f"commit {commits[0][:12]}, approximately"
+    return None, None
+
+
+def stale_plates(was: dict, now: dict, slides: list[int]) -> dict[int, str]:
+    """{slide: why} for the plates whose inputs differ."""
+    out = {}
+    for n in slides:
+        a, b = (was.get("slides") or {}).get(str(n)), (now.get("slides") or {}).get(str(n))
+        if a == b:
+            continue
+        if not a:
+            out[n] = "no inputs recorded"
+        elif not b:
+            out[n] = "the slide is gone"
+        else:
+            why = [w for k, w in (("deck", "the world"), ("own", f"slide {n}"), ("prev", f"slide {n - 1}'s world")) if a.get(k) != b.get(k)]
+            if why:
+                out[n] = " and ".join(why) + " changed"
+    return out
+
+
+def ranges(ns: list[int]) -> str:
+    """[7, 8, 10] → "7-8,10"."""
+    out, ns = [], sorted(set(ns))
+    i = 0
+    while i < len(ns):
+        j = i
+        while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1:
+            j += 1
+        out.append(f"{ns[i]}-{ns[j]}" if j > i else str(ns[i]))
+        i = j + 1
+    return ",".join(out)
+
+
+def version_key(v: str) -> tuple:
+    """Semver precedence: 1.0.0-rc.9 < 1.0.0-rc.10 < 1.0.0."""
+    v = v.lstrip("v").split("+", 1)[0]
+    main, _, pre = v.partition("-")
+    nums = tuple(int(x) if x.isdigit() else 0 for x in main.split(".")[:3])
+    if not pre:
+        return (nums, 1, ())
+    return (nums, 0, tuple((0, int(x), "") if x.isdigit() else (1, 0, x) for x in pre.split(".")))
+
+
+def stage_version(d: Path) -> str | None:
+    """The stage the talk pins: the tag in its slidev-addon-stage spec, else the installed package's version."""
+    deps = {**read_json(d / "package.json").get("dependencies", {}), **read_json(d / "package.json").get("devDependencies", {})}
+    spec = deps.get("slidev-addon-stage") or ""
+    ref = spec.split("#", 1)[1].split("&", 1)[0] if "#" in spec else ""
+    if TAG_RE.match(ref):
+        return ref.lstrip("v")
+    return read_json(d / "node_modules" / "slidev-addon-stage" / "package.json").get("version")
+
+
+def click_plates_on(d: Path) -> bool:
+    """The talk pins a stage that plays click plates and reads the plate index (CLICK_PLATES_FROM)."""
+    v = stage_version(d)
+    try:
+        return bool(v) and version_key(v) >= version_key(CLICK_PLATES_FROM)
+    except ValueError:
+        return False
 
 
 def build_dir(talk: str) -> Path:
-    return Path(cfg()["TALK_TMP"]) / f"talk-{wt_slug(talk)}"
+    """$TALK_TMP/talk-<slug>, or talk-<slug>-<lane> in a lane: two worktrees of one talk never share
+    a build, a plates take or shots."""
+    here = RUN.get("worktree")
+    lane = lane_of(Path(here)) if here else None
+    suffix = f"-{lane['lane']}" if lane and lane["talk"] == talk else ""
+    return Path(cfg()["TALK_TMP"]) / f"talk-{wt_slug(talk)}{suffix}"
 
 
 def installed(root: Path, talkdir: Path) -> bool:
@@ -983,19 +1408,27 @@ def stage_bin(kind: str, talkdir: Path) -> Path | None:
 
 # ---------------------------------------------------------------- the render slot
 
-def proc_locks_held_by_ancestor(lock: Path) -> bool:
-    """An ancestor of this process holds a flock on `lock` (a run started inside `flock <lock> ...`)."""
+def flock_holders(lock: Path) -> set[int]:
+    """The pids /proc/locks names as holding a flock on `lock` (flock(1) by hand included)."""
     try:
         ino = lock.stat().st_ino
         text = Path("/proc/locks").read_text()
     except OSError:
-        return False
+        return set()
     holders = set()
     for line in text.splitlines():
         parts = line.split()
         if len(parts) > 5 and parts[1] == "FLOCK" and "->" not in parts:
             if parts[5].rsplit(":", 1)[-1] == str(ino):
                 holders.add(int(parts[4]))
+    return holders
+
+
+def proc_locks_held_by_ancestor(lock: Path) -> bool:
+    """An ancestor of this process holds a flock on `lock` (a run started inside `flock <lock> ...`)."""
+    holders = flock_holders(lock)
+    if not holders:
+        return False
     pid = os.getppid()
     for _ in range(64):
         if pid in holders:
@@ -1010,40 +1443,237 @@ def proc_locks_held_by_ancestor(lock: Path) -> bool:
     return False
 
 
+def pid_alive(pid) -> bool:
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return True
+
+
+def proc_age(pid: int) -> float | None:
+    """Seconds since the process started (/proc/<pid>/stat's starttime, /proc/stat's btime)."""
+    try:
+        start = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19])
+        btime = next(int(l.split()[1]) for l in Path("/proc/stat").read_text().splitlines() if l.startswith("btime "))
+        return max(0.0, time.time() - (btime + start / os.sysconf("SC_CLK_TCK")))
+    except (OSError, ValueError, IndexError, StopIteration):
+        return None
+
+
+def ago(seconds: float | None) -> str:
+    if seconds is None:
+        return "?"
+    s = int(seconds)
+    return f"{s // 3600}h{s % 3600 // 60:02d}m" if s >= 3600 else f"{s // 60}m{s % 60:02d}s" if s >= 60 else f"{s}s"
+
+
+# The render queue's order: what blocks a venue first (deploy, ready), then recordings, then looks
+# (shots, review), then the rest (render, export, safe, a suite run through talk render).
+PRIORITY = {"deploy": 0, "ready": 0, "record": 1, "pptx": 1, "shots": 2, "review": 2}
+PRIORITY_REST = 3
+
+
 class RenderLock:
     """The machine's render lock ($RENDER_LOCK; flock(1) and flock(2) agree). A run already in
-    the slot (talk render, a stage tool told so, a hand-run `flock <lock> ...`) does not take it again."""
+    the slot (talk render, a stage tool told so, a hand-run `flock <lock> ...`) does not take it again.
 
-    def __init__(self, path: Path | None = None):
+    Beside the lock: `<lock>.who`, the holder (pid, worktree, talk, verb, started), written on
+    acquire and removed on release, so a waiter can say who it waits for and how long they have
+    held it; and `<lock>.q/`, one ticket per waiter, `<priority>-<ns>-<pid>.json`, so waiters go in
+    priority order (PRIORITY), first come first within one. Only the first ticket tries the lock; a
+    ticket whose pid is dead is removed by whoever sees it. A hand-run `flock <lock> cmd` takes no
+    ticket and writes no holder: it still excludes and is excluded by the flock itself, it only
+    does not queue (a waiter names it by its pid from /proc/locks). `wait_max` seconds of waiting
+    raise RenderWaitTimeout (exit 75)."""
+
+    POLL = 0.2
+
+    def __init__(self, path: Path | None = None, *, verb: str | None = None, talk: str | None = None,
+                 wait_max: float | None = None, priority: int | None = None):
         self.path = Path(path or cfg()["RENDER_LOCK"])
+        self.who = Path(f"{self.path}.who")
+        self.queue = Path(f"{self.path}.q")
+        self.verb = verb or RUN.get("verb") or "render"
+        self.talk = talk if talk is not None else (LOG.ctx[1] if LOG.ctx else None)
+        self.wait_max = wait_max if wait_max is not None else RUN.get("wait_max")
+        pr = priority if priority is not None else RUN.get("priority")
+        self.priority = int(pr) if pr is not None else PRIORITY.get(self.verb, PRIORITY_REST)
         self.f = None
+        self.ticket: Path | None = None
+        self.waited: float | None = None
 
     def held(self) -> bool:
         return (os.environ.get("TALK_RENDER_SLOT") is not None
                 or os.environ.get("SLIDEV_STAGE_SHOTS_LOCKED") == str(self.path)
                 or proc_locks_held_by_ancestor(self.path))
 
+    # ---- the holder record and the queue, also read by `talk sessions`
+    def holder(self) -> dict | None:
+        """The live holder: its record, else a bare flock's pid from /proc/locks; None when free."""
+        rec = read_json(self.who)
+        if rec and pid_alive(rec.get("pid")) and int(rec["pid"]) in (flock_holders(self.path) or {int(rec["pid"])}):
+            started = rec.get("started_ts")
+            return {**rec, "age": time.time() - started if isinstance(started, (int, float)) else None}
+        pids = sorted(flock_holders(self.path) - {os.getpid()})
+        if pids:
+            return {"pid": pids[0], "bare": True, "age": proc_age(pids[0])}
+        return None
+
+    def tickets(self) -> list[dict]:
+        """The live tickets in queue order; dead ones removed."""
+        out = []
+        try:
+            names = sorted(p.name for p in self.queue.iterdir() if p.suffix == ".json")
+        except OSError:
+            return out
+        for n in names:
+            p = self.queue / n
+            try:
+                prio, ns, pid = n[:-5].split("-")
+                rec = {**read_json(p), "ticket": n, "priority": int(prio), "pid": int(pid), "since_ns": int(ns)}
+            except ValueError:
+                continue
+            if not pid_alive(rec["pid"]):
+                p.unlink(missing_ok=True)
+                continue
+            out.append(rec)
+        return out
+
+    def describe(self, h: dict | None) -> str:
+        if not h:
+            return "free"
+        if h.get("bare"):
+            return f"held by pid {h['pid']} for {ago(h.get('age'))} (no holder record: a hand-run flock?)"
+        what = ", ".join(x for x in (h.get("verb"), h.get("talk"), h.get("worktree")) if x)
+        return f"held by pid {h['pid']} ({what}) for {ago(h.get('age'))}"
+
+    def record(self) -> dict:
+        return {"pid": os.getpid(), "worktree": str(RUN.get("worktree") or os.getcwd()), "talk": self.talk,
+                "verb": self.verb, "priority": self.priority, "started_ts": time.time(),
+                "started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+
+    def _try(self) -> bool:
+        try:
+            fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return True
+        except BlockingIOError:
+            return False
+
+    def _write_who(self) -> None:
+        tmp = Path(f"{self.who}.{os.getpid()}")
+        try:
+            tmp.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+            os.replace(tmp, self.who)
+        except OSError:
+            tmp.unlink(missing_ok=True)
+
     def __enter__(self):
         if self.held():
             return self
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.f = open(self.path, "a")
+        if not self.tickets() and self._try():          # free, and nobody queued before us
+            self.waited = 0.0
+            LOG.write(f"# render wait: 0 s, the slot {self.path} was free")
+            self._write_who()
+            return self
+        self.queue.mkdir(parents=True, exist_ok=True)
+        self.ticket = self.queue / f"{self.priority}-{time.time_ns():020d}-{os.getpid()}.json"
+        self.ticket.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+        t0, said = time.monotonic(), None
         try:
-            fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            OUT.say(f"waiting for {self.path} (another render) ...")
-            fcntl.flock(self.f, fcntl.LOCK_EX)
+            while True:
+                line = self.tickets()
+                mine = next((i for i, t in enumerate(line) if t["ticket"] == self.ticket.name), None)
+                if mine is None:                       # removed by someone (a cleanup): take a place again
+                    self.ticket.write_text(json.dumps(self.record()) + "\n", encoding="utf-8")
+                    continue
+                if mine == 0 and self._try():
+                    break
+                h = self.holder()
+                news = (self.describe(h), mine)
+                if news != said:
+                    ahead = f"; {mine} ahead in the queue" if mine else ""
+                    line = (f"waiting for {self.path} (another render): {news[0]}{ahead}"
+                            + (f"; giving up after {self.wait_max:g} s" if self.wait_max is not None else ""))
+                    OUT.say(line)
+                    LOG.write(f"# {dt.datetime.now().isoformat(timespec='seconds')} {line}")    # the waits, measurable later
+                    said = news
+                waited = time.monotonic() - t0
+                if self.wait_max is not None and waited >= self.wait_max:
+                    LOG.write(f"# render wait: gave up after {waited:.1f} s (--wait-max {self.wait_max:g}): {self.describe(h)}")
+                    raise RenderWaitTimeout(
+                        f"the render slot was not free within --wait-max {self.wait_max:g} s: {self.describe(h)}",
+                        lock=str(self.path), holder=h, waited=round(waited, 1))
+                time.sleep(self.POLL)
+        except BaseException:
+            self.f.close()
+            self.f = None
+            raise
+        finally:
+            self.ticket.unlink(missing_ok=True)
+        self.waited = round(time.monotonic() - t0, 1)
+        LOG.write(f"# render wait: {self.waited:g} s for {self.path}")
+        OUT.say(f"render slot: waited {self.waited:g} s")
+        self._write_who()
         return self
 
     def __exit__(self, *exc):
         if self.f:
+            if read_json(self.who).get("pid") == os.getpid():
+                self.who.unlink(missing_ok=True)
             fcntl.flock(self.f, fcntl.LOCK_UN)
             self.f.close()
+            self.f = None
 
 
 def truthy(v: str | None) -> bool | None:
     v = (v or "").strip().lower()
     return True if v in ("1", "yes", "true", "on") else False if v in ("0", "no", "false", "off") else None
+
+
+def queue_cli(env: dict) -> str | None:
+    """`slidev-videos` with a `queue` verb on the tools' PATH, or None (then the flock, RenderLock, as
+    before). RENDER_QUEUE=0 turns it off. The answer must be the queue's status object, so a CLI
+    without the verb (or a stand-in) is not taken for one."""
+    if truthy(cfg()["RENDER_QUEUE"]) is False:
+        return None
+    exe = which("slidev-videos", env)
+    if not exe:
+        return None
+    r = run([exe, "queue", "status", "--json"], env=env, capture=True, timeout=20, quiet=True)
+    try:
+        status = json.loads(r.stdout) if r.returncode == 0 else None
+    except ValueError:
+        status = None
+    return exe if isinstance(status, dict) and isinstance(status.get("jobs"), list) and "lock" in status else None
+
+
+def queue_wait(q: str, env: dict, name: str, since_ns: int) -> dict | None:
+    """The queue's record of the job `queue run` just ran (by its name, submitted after since_ns):
+    {id, waited_s, ran_s}, for the log; None when the status does not say."""
+    r = run([q, "queue", "status", "--json"], env=env, capture=True, timeout=20, quiet=True)
+    try:
+        status = json.loads(r.stdout)
+    except ValueError:
+        return None
+    jobs = [j for j in (status.get("jobs") or []) + (status.get("recent") or [])
+            if isinstance(j, dict) and j.get("name") == name and (j.get("submitted_ns") or 0) >= since_ns]
+    if not jobs:
+        return None
+    j = max(jobs, key=lambda x: x.get("submitted_ns") or 0)
+    sub = (j.get("submitted_ns") or 0) / 1e9
+    out = {"id": j.get("id"), "state": j.get("state")}
+    if j.get("start_ts") and sub:
+        out["waited_s"] = round(j["start_ts"] - sub, 1)
+    if j.get("start_ts") and j.get("end_ts"):
+        out["ran_s"] = round(j["end_ts"] - j["start_ts"], 1)
+    return out
 
 
 def cluster_gpus(backend: str, env: dict) -> bool:
@@ -1114,6 +1744,20 @@ def render_plan(cmd: list, env: dict, gpu: bool | None = None) -> dict:
         return {"backend": backend, "argv": cmd, "env": {}, "lock": None, "gpu": None, "note": f"already in {inside}"}
     if backend == "local":
         lock = str(cfg()["RENDER_LOCK"])
+        q = queue_cli(env)
+        if q:
+            # the toolkit's queue (docs/render-queue.md there): the same flock, the same records, one
+            # worker; the priority, name and --wait-max are RenderLock's
+            verb = RUN.get("verb") or "render"
+            pr = RUN.get("priority")
+            prio = int(pr) if pr is not None else PRIORITY.get(verb, PRIORITY_REST)
+            name = " ".join(x for x in (verb, LOG.ctx[1] if LOG.ctx else None) if x)
+            wait = ["--wait-max", f"{RUN['wait_max']:g}"] if RUN.get("wait_max") is not None else []
+            argv = [q, "queue", "run", "--name", name, "--priority", str(prio), *wait,
+                    "--env", "TALK_RENDER_SLOT=local", "--", *cmd]
+            # no SLIDEV_STAGE_SHOTS_LOCKED here: the worker sets it for the job
+            return {"backend": "local", "argv": argv, "lock": None, "queue": True, "queue_name": name, "gpu": None,
+                    "env": {"SLIDEV_RENDER_LOCK": lock}}
         return {"backend": "local", "argv": cmd, "lock": lock, "gpu": None,
                 "env": {"TALK_RENDER_SLOT": "local", "SLIDEV_STAGE_SHOTS_LOCKED": lock}}
     if gpu is None:
@@ -1139,8 +1783,25 @@ def render_run(cmd: list, cwd: Path, env: dict, gpu: bool | None = None) -> tupl
         # what runs, --ntasks=1 and --gres included, not only the setting
         OUT.say(f"render slot: {shlex.join(plan['slot'])} (RENDER_SRUN_ARGS: {cfg().sources['RENDER_SRUN_ARGS']})")
     if plan["lock"]:
-        with RenderLock(Path(plan["lock"])):
+        with RenderLock(Path(plan["lock"])) as lk:
+            plan["waited_s"] = lk.waited
             return run(plan["argv"], cwd=cwd, env=env, log=True), plan
+    if plan.get("queue"):
+        env.pop("SLIDEV_STAGE_SHOTS_LOCKED", None)      # else `queue run` takes itself to be in the slot already
+        since = time.time_ns()
+        LOG.write(f"# render: through the queue as {plan['queue_name']!r}, submitted {dt.datetime.now().isoformat(timespec='seconds')}")
+        r = run(plan["argv"], cwd=cwd, env=env, log=True)       # the queue's wait lines (stderr) land in the log too
+        job = queue_wait(plan["argv"][0], env, plan["queue_name"], since)
+        if job:
+            plan["job"] = job
+            if job.get("waited_s") is not None:
+                plan["waited_s"] = job["waited_s"]
+            LOG.write(f"# render wait: {job.get('waited_s', '?')} s in the queue before job {job.get('id')} started"
+                      + (f"; it ran {job['ran_s']} s" if job.get("ran_s") is not None else ""))
+        if r.returncode == WAIT_EXIT and "did not start within --wait-max" in (r.stdout or ""):
+            raise RenderWaitTimeout(f"the render queue did not start the job within --wait-max {RUN['wait_max']:g} s",
+                                    lock=env.get("SLIDEV_RENDER_LOCK"), waited=RUN["wait_max"])
+        return r, plan
     return run(plan["argv"], cwd=cwd, env=env, log=True), plan
 
 
@@ -1184,7 +1845,7 @@ def run_stage_bin(repo: Repo, kind: str, talk: str, args: list, *, no_build=Fals
     data["gl"] = gl_settings(env)
     LOG.begin(repo.here, wt_slug(talk), kind)
     r, plan = render_run([node, b, build_dir(talk) / "site", *args], d, env)
-    data["render"] = {k: plan[k] for k in ("backend", "lock", "gpu") if plan.get(k) is not None}
+    data["render"] = {k: plan[k] for k in ("backend", "lock", "queue", "gpu", "waited_s") if plan.get(k) is not None}
     data["tool_exit"] = r.returncode
     data["summary"] = summarize(r.stdout, r.returncode == 0, keep=r"\b(renderer|backend)\b|WARNING")
     if LOG.path:
@@ -1269,11 +1930,13 @@ def stage_types(d: Path) -> list[str]:
 # (fixed on main, e3a23df). A missing `gitHosted` alone is sound: 10.33 writes new
 # blocks without it, and they build.
 LOCK_KEY_RE = re.compile(r"^  '?([^\s'][^']*?)'?:\s*$")
-LOCK_FIX = "take main's (git checkout origin/main -- pnpm-lock.yaml), pnpm install, and check again"
+# a tarball key ends `…#path:/packages/stage`, a git one `…#<sha>&path:/packages/stage`
+LOCK_SUBPATH_RE = re.compile(r"[#&]path:([^&#\s]+)$")
+LOCK_FIX = "pnpm talk lock --fix (puts each lost `path:` back, then pnpm install --frozen-lockfile)"
 
 
 def lock_subpath_problems(text: str) -> list[dict]:
-    """Every block in `packages:` keyed `…#path:P` whose resolution lacks `path: P`:
+    """Every block in `packages:` keyed `…#path:P` or `…&path:P` whose resolution lacks `path: P`:
     [{package, missing, line}], in the file's order."""
     problems: list[dict] = []
     section, key = None, None
@@ -1288,11 +1951,39 @@ def lock_subpath_problems(text: str) -> list[dict]:
             key = m.group(1)
             continue
         if key and line.startswith("    resolution:"):
-            want = "path: " + key.split("#path:", 1)[1] if "#path:" in key else ""
+            sub = LOCK_SUBPATH_RE.search(key)
+            want = f"path: {sub.group(1)}" if sub else ""
             if want and not re.search(r"[{,]\s*" + re.escape(want) + r"\s*[,}]", line.split(":", 1)[1]):
                 problems.append({"package": key, "missing": want, "line": n})
             key = None
     return problems
+
+
+def lock_restore_paths(text: str) -> tuple[str, list[dict]]:
+    """Put `path: P` back into every `packages:` resolution whose key ends in `#path:P` or `&path:P`
+    (lock_subpath_problems). The other keys stay as pnpm wrote them; `path` goes before the first
+    key that sorts after it, as pnpm orders them (git: commit, path, repo, type; tarball: gitHosted,
+    integrity, path, tarball). → the text, and the problems it fixed."""
+    probs = lock_subpath_problems(text)
+    if not probs:
+        return text, []
+    lines = text.splitlines(keepends=True)
+    fixed = []
+    for p in probs:
+        i = p["line"] - 1
+        line = lines[i]
+        body = line.rstrip("\r\n")
+        nl = line[len(body):]
+        head, brace, rest = body.partition("{")
+        if not brace or "}" not in rest:
+            continue                                   # not pnpm's flow form: left for a person
+        inner, _, tail = rest.rpartition("}")
+        items = [x.strip() for x in inner.split(",") if x.strip()]
+        at = next((j for j, x in enumerate(items) if x.split(":", 1)[0].strip() > "path"), len(items))
+        items.insert(at, p["missing"])
+        lines[i] = head + "{" + ", ".join(items) + "}" + tail + nl
+        fixed.append(p)
+    return "".join(lines), fixed
 
 
 def lock_step(root: Path) -> dict:
@@ -1308,8 +1999,73 @@ def lock_step(root: Path) -> dict:
     return res
 
 
+def pnpm_install(wt: Path, *args: str) -> int:
+    """pnpm install in a checkout, never prompting (agents have no TTY, and a prompt there exits 0
+    having done nothing); its output goes to the verb's log."""
+    env = tool_env()
+    pnpm = which("pnpm", env)
+    if not pnpm:
+        OUT.say("error: pnpm not found")
+        return 127
+    r = run([pnpm, "install", *args, "--config.confirm-modules-purge=false"], cwd=wt, env=env,
+            stdin=subprocess.DEVNULL, log=True)
+    if r.returncode:
+        say_summary(summarize(r.stdout, False))
+    return r.returncode
+
+
+def lock_repair(root: Path, frozen: bool = True) -> dict:
+    """lock --fix: restore the lost `path:` keys (lock_restore_paths), then `pnpm install
+    --frozen-lockfile` must pass, which also installs what the restored keys name. A failure there
+    means the lockfile is wrong for another reason: the file goes back as it was. pin, install()
+    (open, new) and the post-merge hook run this after every plain `pnpm install`, the operation
+    that drops the keys (pnpm 10.33, e3a23df)."""
+    lock = root / "pnpm-lock.yaml"
+    res: dict = {"name": "lockfile", "restored": 0, "fixed": []}
+    if not lock.is_file():
+        return {**res, "ok": True, "problems": [], "note": "no pnpm-lock.yaml"}
+    before = lock.read_text(encoding="utf-8")
+    after, fixed = lock_restore_paths(before)
+    left = lock_subpath_problems(after)
+    res.update(restored=len(fixed), fixed=fixed)
+    if not fixed:
+        res.update(ok=not left, problems=left)
+        if left:
+            res["error"] = f"{len(left)} resolution(s) lack their `path:` and are not in pnpm's flow form: edit them by hand"
+        return res
+    if left:
+        res.update(ok=False, problems=left, error=f"{len(left)} resolution(s) could not be restored; nothing written")
+        return res
+    lock.write_text(after, encoding="utf-8")
+    for p in fixed:
+        OUT.say(f"pnpm-lock.yaml:{p['line']}: {p['package']}: `{p['missing']}` restored")
+    res.update(ok=True, problems=[], frozen=frozen)
+    if not frozen:
+        OUT.say("not checked with pnpm install --frozen-lockfile (--no-install): run it before committing")
+        return res
+    code = pnpm_install(root, "--frozen-lockfile")
+    if code:
+        lock.write_text(before, encoding="utf-8")
+        res.update(ok=False, frozen_exit=code,
+                   error=(f"pnpm install --frozen-lockfile failed (exit {code}) after restoring {len(fixed)} `path:` "
+                          "key(s): the lockfile disagrees with the pins for another reason; put back as it was. Take "
+                          "main's (git checkout origin/main -- pnpm-lock.yaml), pnpm install, pnpm talk lock --fix"))
+    return res
+
+
 def cmd_lock(repo: Repo, a, extra) -> tuple[int, dict]:
-    """The lockfile check alone: deploy.yml's plan job runs it before any build."""
+    """The lockfile check alone: deploy.yml's plan job runs it before any build. --fix repairs it."""
+    if getattr(a, "fix", False):
+        LOG.begin(repo.here, "outreach", "lock")
+        res = lock_repair(repo.here, frozen=not a.no_install)
+        if res.get("error"):
+            OUT.say(f"error: {res['error']}")
+        elif res["restored"]:
+            OUT.say(f"restored {res['restored']} `path:` key(s) in pnpm-lock.yaml"
+                    + (", and pnpm install --frozen-lockfile passed: commit it" if res.get("frozen") else ""))
+        else:
+            OUT.say("pnpm-lock.yaml: every subpath is there; nothing to restore")
+        return (0 if res["ok"] else 1), res
     res = lock_step(repo.here)
     if res["ok"]:
         OUT.say("pnpm-lock.yaml: every tarball keeps its subpath")
@@ -1506,18 +2262,23 @@ def cmd_new(repo: Repo, a, extra) -> tuple[int, dict]:
     return 0, data
 
 
-def install(wt: Path) -> int:
-    env = tool_env()
-    pnpm = which("pnpm", env)
-    if not pnpm:
-        OUT.say("error: pnpm not found")
-        return 1
+def install(wt: Path, report: dict | None = None) -> int:
+    """pnpm install, then the lockfile repair (lock_repair): a plain install may drop other talks'
+    `path:` keys, and nothing that installs leaves them dropped. `report` gets the repair's result."""
     LOG.begin(wt, wt.name, "install")
-    # Never prompt (agents have no TTY, and a prompt there exits 0 having done nothing).
-    r = run([pnpm, "install", "--config.confirm-modules-purge=false"], cwd=wt, env=env, stdin=subprocess.DEVNULL, log=True)
-    if r.returncode:
-        say_summary(summarize(r.stdout, False))
-    return r.returncode
+    code = pnpm_install(wt)
+    if code:
+        return 1 if code == 127 else code
+    rep = lock_repair(wt)
+    if report is not None:
+        report["lockfile"] = rep
+    if rep["restored"] and rep["ok"]:
+        OUT.say(f"pnpm install dropped {rep['restored']} `path:` key(s) from pnpm-lock.yaml; restored, "
+                "and pnpm install --frozen-lockfile passed")
+    if not rep["ok"]:
+        OUT.say(f"error: {rep.get('error', 'pnpm-lock.yaml lost its subpaths')}")
+        return 1
+    return 0
 
 
 def known_talks(repo: Repo) -> dict[str, list[str]]:
@@ -1536,10 +2297,63 @@ def known_talks(repo: Repo) -> dict[str, list[str]]:
     return where
 
 
-def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool = False) -> tuple[int, dict]:
-    """The talk's worktree, made from origin/main (or its talk/<slug> branch) when it has none."""
+def open_lane(repo: Repo, talk: str, lane: str, no_install: bool = False, dry_run: bool = False) -> tuple[int, dict]:
+    """A second worktree of the talk: .claude/worktrees/<slug>-<lane> on talk/<slug>-<lane>, made from
+    talk/<slug> (origin/main when the talk has no branch yet), with its own build dir; ready and
+    deploy refuse there. Found again when it exists."""
+    if not LANE_RE.match(lane):
+        raise UsageError(f"--lane {lane!r}: lower-case letters, digits, '.' and '-'")
+    slug = wt_slug(talk)
+    name = f"{slug}-{lane}"
+    wt, branch = repo.main / ".claude" / "worktrees" / name, f"talk/{name}"
+    data = {"talk": talk, "lane": lane}
+    for w in worktrees(repo):
+        if w.path.resolve() == wt.resolve() or w.branch == branch:
+            data.update(worktree=str(w.path), branch=w.branch, created=False)
+            return 0, data
+    if git(["cat-file", "-e", f"origin/main:talks/{talk}"], repo.main).returncode != 0 and \
+            git(["rev-parse", "--verify", "--quiet", f"refs/heads/talk/{slug}"], repo.main).returncode != 0:
+        data["error"] = f"talks/{talk} is on neither origin/main nor talk/{slug}: a lane starts from one of them"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    has_branch = git(["rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"], repo.main).returncode == 0
+    base = f"talk/{slug}" if git(["rev-parse", "--verify", "--quiet", f"refs/heads/talk/{slug}"], repo.main).returncode == 0 \
+        else "origin/main"
+    add = ["git", "worktree", "add", wt, branch] if has_branch else \
+        ["git", "worktree", "add", wt, "-b", branch, base, "--no-track"]
+    data["base"] = None if has_branch else base
+    if dry_run:
+        OUT.say("dry run: would run " + shlex.join(str(x) for x in add))
+        data.update(worktree=str(wt), branch=branch, created=False, would_create=True)
+        return 0, data
+    r = run(add, cwd=repo.main, capture=True)
+    if r.returncode:
+        data["error"] = f"git worktree add failed: {r.stderr.strip()}"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    gitdir = git_out(["rev-parse", "--absolute-git-dir"], wt)
+    if gitdir:
+        (Path(gitdir) / LANE_MARK).write_text(json.dumps({"talk": talk, "lane": lane}) + "\n", encoding="utf-8")
+    lane_of.cache_clear()
+    data.update(worktree=str(wt), branch=branch, created=True, installed=False)
+    OUT.say(f"lane {lane} of {talk}: {wt} on {branch}" + (f", from {base}" if not has_branch else "")
+            + f"; its builds go to {Path(cfg()['TALK_TMP']) / ('talk-' + name)}; ready and deploy run in the talk's own worktree")
+    if not no_install:
+        LOG.begin(wt, name, "open")
+        data["installed"] = install(wt) == 0
+        if LOG.path:
+            data["log"] = str(LOG.path)
+    return (0 if no_install or data["installed"] else 1), data
+
+
+def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool = False,
+                  lane: str | None = None) -> tuple[int, dict]:
+    """The talk's worktree, made from origin/main (or its talk/<slug> branch) when it has none;
+    with lane, a second one (open_lane)."""
     where = known_talks(repo)
     talk = match_talk(name, sorted(where))
+    if lane:
+        return open_lane(repo, talk, lane, no_install, dry_run)
     found = owners(repo, talk)
     data = {"talk": talk}
     if found:
@@ -1577,7 +2391,7 @@ def open_worktree(repo: Repo, name: str, no_install: bool = False, dry_run: bool
 
 
 def cmd_open(repo: Repo, a, extra) -> tuple[int, dict]:
-    code, data = open_worktree(repo, a.name, a.no_install)
+    code, data = open_worktree(repo, a.name, a.no_install, lane=getattr(a, "lane", None))
     if data.get("worktree"):
         OUT.show(data["worktree"])
     return code, data
@@ -1733,6 +2547,7 @@ def cmd_delegate(repo: Repo, a, extra) -> tuple[int, dict | None]:
         return code, None
     talk, d = resolve_talk(repo, a.name, invocation_dir())
     args = [str(d)] + (["--release"] if getattr(a, "release", False) else [])
+    args += [f for f, on in (("--ids", getattr(a, "ids", False)), ("--no-write", getattr(a, "no_write", False))) if on]
     if a.verb != "lint":
         code, _ = run_delegate(repo, a.verb, args)
         return code, None
@@ -1756,22 +2571,110 @@ def cmd_delegate(repo: Repo, a, extra) -> tuple[int, dict | None]:
     return code, None
 
 
-def plate_name(no: int) -> str:
-    return f"{int(no):02d}-plate.mp4"
+def plate_name(no: int, click: int = 0) -> str:
+    return f"{int(no):02d}{f'-c{int(click)}' if click else ''}-plate.mp4"
 
 
 def plate_no(name: str) -> int:
     return int(PLATE_RE.match(name).group(1))
 
 
-def plates_in(d: Path) -> list[str]:
-    """The NN-plate.mp4 in a directory, by slide number (lexical order would put 100 before 11)."""
-    return sorted((p.name for p in d.glob("*-plate.mp4") if PLATE_RE.match(p.name)), key=plate_no)
+def plate_click(name: str) -> int:
+    return int(PLATE_RE.match(name).group(2) or 0)
 
 
-def capped_warning(talk: str, name: str) -> str:
+def plates_in(d: Path, clicks: bool = False) -> list[str]:
+    """The NN-plate.mp4 in a directory (and the NN-cK-plate.mp4 with clicks), by slide and click
+    number (lexical order would put 100 before 11)."""
+    return sorted((p.name for p in d.glob("*-plate.mp4") if PLATE_RE.match(p.name) and (clicks or not plate_click(p.name))),
+                  key=lambda n: (plate_no(n), plate_click(n)))
+
+
+def take_names(take: dict) -> list[str]:
+    """The plates a take lists: a slide's own (`slides`), then its clicks' (`clicks`: {"10": [1]})."""
+    slides = take.get("slides") if isinstance(take.get("slides"), list) else []
+    clicks = take.get("clicks") if isinstance(take.get("clicks"), dict) else {}
+    names = [plate_name(n) for n in slides if isinstance(n, int)]
+    for n in slides:
+        if isinstance(n, int):
+            names += [plate_name(n, k) for k in clicks.get(str(n), []) if isinstance(k, int) and k > 0]
+    return sorted(names, key=lambda x: (plate_no(x), plate_click(x)))
+
+
+ARRIVE_SHARE = 0.05     # the camera has arrived once no later key moves it more than 5 % of its distance
+
+
+def camera_at(pose: dict) -> tuple[float, float, float] | None:
+    """Where a pose puts the camera: `at` plus `dist` along yaw and pitch (degrees); None if it is not
+    numbers (a station's name, a relative pose)."""
+    try:
+        at = [float(x) for x in pose["at"]]
+        dist, yaw, pitch = float(pose.get("dist", 0)), math.radians(float(pose.get("yaw", 0))), math.radians(float(pose.get("pitch", 0)))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if len(at) != 3:
+        return None
+    return (at[0] + dist * math.cos(pitch) * math.sin(yaw), at[1] + dist * math.sin(pitch),
+            at[2] + dist * math.cos(pitch) * math.cos(yaw))
+
+
+def arrival_seconds(space) -> float | None:
+    """When a slide's camera arrives: `space.arrive` (seconds), else the first key of `space.path` after
+    which no key moves the camera more than ARRIVE_SHARE of that key's distance (the rule E6 gives the
+    stage). None without a path of numeric poses."""
+    if not isinstance(space, dict):
+        return None
+    if isinstance(space.get("arrive"), (int, float)) and not isinstance(space.get("arrive"), bool):
+        return float(space["arrive"])
+    path = space.get("path")
+    if not isinstance(path, list) or not path:
+        return None
+    keys = []
+    for k in path:
+        if not (isinstance(k, list) and len(k) == 2 and isinstance(k[1], dict)):
+            return None
+        try:
+            t = float(k[0])
+        except (TypeError, ValueError):
+            return None
+        pos = camera_at(k[1])
+        if pos is None:
+            return None
+        keys.append((t, pos, float(k[1].get("dist", 0) or 0)))
+    for i, (t, pos, dist) in enumerate(keys):
+        if all(math.dist(pos, p) <= ARRIVE_SHARE * max(dist, 1e-9) for _, p, _ in keys[i + 1:]):
+            return t
+    return None
+
+
+def slide_arrivals(d: Path) -> dict[int, float | None]:
+    """{slide number: arrival_seconds} of the deck."""
+    import talk_deck
+    try:
+        deck = talk_deck.parse_deck(d / "deck.md")
+    except OSError:
+        return {}
+    return {s.number: arrival_seconds(s.frontmatter.get("space")) for s in deck.visible}
+
+
+def slide_ids_of(d: Path, write: bool = False) -> dict[int, str]:
+    """{number: stable id} of the talk's slides (talk_deck.slide_ids); {} when the deck cannot be read."""
+    try:
+        import talk_deck
+        return talk_deck.slide_ids(d, write=write)
+    except (OSError, ValueError):
+        return {}
+
+
+def tagged(name: str, ids: dict[int, str]) -> str:
+    """A plate, or a slide number, with the slide's stable id: "07-plate.mp4 [globe-3f2a]"."""
+    no = plate_no(name) if PLATE_RE.match(name) else int(name)
+    return f"{name} [{ids[no]}]" if no in ids else name
+
+
+def capped_warning(talk: str, name: str, ids: dict[int, str] | None = None) -> str:
     """The recorder stopped this plate at its --max before the slide settled: it ends mid-flight."""
-    return (f"{name}: cut off unsettled at the recorder's --max "
+    return (f"{tagged(name, ids or {})}: cut off unsettled at the recorder's --max "
             f"(re-record: pnpm talk record {wt_slug(talk)} --plates -- --max N)")
 
 
@@ -1787,9 +2690,10 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
         return step("plates", None, d, skip="no plates")
     OUT.say("-- plates (each on the release or local, the take current, within budget)")
     take = read_json(pj)
-    slides = take.get("slides") if isinstance(take.get("slides"), list) else []
-    names = [plate_name(n) for n in slides if isinstance(n, int)]
+    slides = [n for n in take.get("slides") or [] if isinstance(n, int)] if isinstance(take.get("slides"), list) else []
+    names = take_names(take)
     warnings: list[str] = []
+    info: list[str] = []
     if not names:       # a merge's conflict markers, a hand edit: a warning like the rest, the file state named
         warnings.append("videos/plates.json is unreadable or lists no slides (a merge conflict, a hand edit?): "
                         f"restore it from the last take, or pnpm talk record {wt_slug(talk)} --plates")
@@ -1812,12 +2716,42 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
                 warnings.append(f"{n}: local only, not on release {tag} (pnpm videos:publish --only {n})")
             elif n in missing and n not in assets:
                 warnings.append(f"{n}: not local, not on release {tag} (pnpm talk record {wt_slug(talk)} --plates, then publish)")
-    stale = bool(names) and take.get("fingerprint") != plates_fingerprint(repo.here, talk)
-    if stale:
-        warnings.append(f"stale: the talk changed since the plates were recorded (pnpm talk record {wt_slug(talk)} --plates)")
+    # stale: per plate, by what it draws (plate_inputs); a plates.json of before the inputs is read
+    # against the commit it was recorded at, else by the whole-take rule
+    slug = wt_slug(talk)
+    ids = slide_ids_of(d)
+    inputs, basis = take_inputs(repo.here, talk, take) if names else (None, None)
+    why: dict[int, str] = {}
+    if inputs is None:
+        stale = bool(names) and take.get("fingerprint") != plates_fingerprint(repo.here, talk)
+        if stale:
+            warnings.append(f"stale: the talk changed since the plates were recorded (pnpm talk record {slug} --plates)")
+    else:
+        why = stale_plates(inputs, plate_inputs(FsTree(repo.here), talk), slides)
+        stale = bool(why)
+        if stale:
+            warnings.append(f"stale: {', '.join(tagged(f'{n:02d}', ids) for n in sorted(why))} ("
+                            + "; ".join(f"{n:02d}: {w}" for n, w in sorted(why.items()))
+                            + f") (pnpm talk record {slug} --plates -- --slides {ranges(list(why))})")
+        if basis != "recorded":
+            info.append(f"videos/plates.json has the whole-take fingerprint of before the per-plate inputs; read per plate "
+                        f"against {basis}. pnpm talk record {slug} --plates --adopt writes them in (then commit it)")
+    if take.get("index") and not (d / "public" / PLATE_INDEX).is_file():
+        warnings.append(f"public/{PLATE_INDEX} (the stage's plate index) is missing: the stage asks for no click plate "
+                        f"(restore it from the last take, or pnpm talk record {slug} --plates)")
     capped = take.get("capped") if isinstance(take.get("capped"), dict) else {}
     cut = [n for n in names if capped.get(n) is True]       # a take before the settle report says nothing: no warning
-    warnings += [capped_warning(talk, n) for n in cut]
+    # a plate cut at the --max the take asked for, on a slide whose camera had arrived before it, is the
+    # cut the talk asked for (a slow drift that never settles): info. Unknown arrival, or after the cut: a warning
+    asked = take.get("max") if isinstance(take.get("max"), (int, float)) and not isinstance(take.get("max"), bool) else None
+    arrivals = slide_arrivals(d) if cut and asked is not None else {}
+    for n in cut:
+        arr = arrivals.get(plate_no(n)) if not plate_click(n) else None
+        if arr is not None and arr <= asked:
+            info.append(f"{tagged(n, ids)}: cut at the asked --max {asked:g} s, after the camera arrived at {arr:g} s "
+                        "(the drift goes on past the cut)")
+        else:
+            warnings.append(capped_warning(talk, n, ids))
     recorded = take.get("bytes") if isinstance(take.get("bytes"), dict) else {}
     sizes = {n: local[n] if n in local else released[n] if n in released else int(recorded.get(n) or 0) for n in names}
     warnings += [f"{n}: {sizes[n] / MB:.1f} MB, over the {PLATE_MB} MB a plate may take" for n in names if sizes[n] > PLATE_MB * MB]
@@ -1826,9 +2760,15 @@ def plates_step(repo: Repo, talk: str, strict: bool = False) -> dict:
         warnings.append(f"{total / MB:.1f} MB of plates, over the {PLATES_MB} MB a deck may take")
     for w in warnings:
         OUT.say(f"   warning: {w}")
+    for i in info:
+        OUT.say(f"   info: {i}")
     ok = not (strict and warnings)
     res = {"name": "plates", "ok": ok, "slides": len(names), "local": len(local), "released": len(released),
            "stale": stale, "capped": cut, "bytes": sizes, "warnings": warnings}
+    if inputs is not None:
+        res.update(stale_slides=sorted(why), inputs=basis)
+    if info:
+        res["info"] = info
     if unpublished:
         res["publish"] = f"pnpm videos:publish --only {' '.join(unpublished)}"
         OUT.say(f"   to put the local plates on the release, in talks/{talk}: {res['publish']}")
@@ -1843,6 +2783,7 @@ def ready_stamp(repo: Repo, talk: str) -> Path:
 
 def cmd_ready(repo: Repo, a, extra) -> tuple[int, dict]:
     talk, d = resolve_talk(repo, a.name, invocation_dir())
+    refuse_in_lane(repo, talk, "ready")
     skip = {x.strip() for v in (a.skip or []) for x in v.split(",") if x.strip()}   # --skip a --skip b, or --skip a,b
     unknown = skip - {"lint", "check", "shots", "pages", "preflight", "venue", "plates", "pptx", "safe"}
     if unknown:
@@ -1979,10 +2920,11 @@ def plates_block(names: list[str], fps, hold) -> str:
     """The manifest's [[videos]] entries for the plates, between markers write_plates_block replaces."""
     lines = [PLATES_BEGIN]
     for n in names:
-        no = plate_no(n)
+        no, k = plate_no(n), plate_click(n)
+        what = f"slide {no}" + (f" after its click {k}" if k else "")
         lines += ["", "[[videos]]", f'name      = "{n}"', 'profile   = "remux"', f'used_in   = ["slide {no}"]',
                   "generated = true",
-                  f'notes     = "the world of slide {no} alone, recorded by slidev-stage-record at 1080p{fps} with a '
+                  f'notes     = "the world of {what} alone, recorded by slidev-stage-record at 1080p{fps} with a '
                   f'{hold} s hold: the stage plays it where WebGL is missing"']
     return "\n".join(lines + [PLATES_END, ""])
 
@@ -2040,31 +2982,120 @@ def plate_report(out: Path, names: list[str]) -> dict[str, tuple[int | float | N
     return report
 
 
+BLACK_PLATE, LIT_STILL = 2.0, 10.0     # mean luma (0-255): a plate this dark over a still this lit is a failed take
+
+
+def mean_luma(ffmpeg: str, src: Path, last: bool = False) -> float | None:
+    """The mean luma of a picture, or of a video's last frame, at 32x18 (ffmpeg); None if it cannot be read."""
+    cmd = [ffmpeg, "-v", "error", *(["-sseof", "-0.5"] if last else []), "-i", str(src), "-frames:v", "1",
+           "-vf", "scale=32:18,format=gray", "-f", "rawvideo", "-"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode or not r.stdout:
+        return None
+    return sum(r.stdout) / len(r.stdout)
+
+
+def black_plates(out: Path, stills: Path, names: list[str], env: dict) -> list[dict]:
+    """The plates of a take whose last frame is black where the slide's committed still is lit (a lost
+    context in the headless browser records a black world: the globe round, 16 Dec). A plate without a
+    still, a click's plate, or no ffmpeg: not judged."""
+    ffmpeg = which("ffmpeg", env)
+    found = []
+    for n in names:
+        if plate_click(n):
+            continue
+        still = next((stills / f"{plate_no(n):02d}{ext}" for ext in (".jpg", ".jpeg", ".png", ".webp")
+                      if (stills / f"{plate_no(n):02d}{ext}").is_file()), None)
+        if not still or not ffmpeg:
+            continue
+        lp, ls = mean_luma(ffmpeg, out / n, last=True), mean_luma(ffmpeg, still)
+        if lp is not None and ls is not None and lp < BLACK_PLATE and ls > LIT_STILL:
+            found.append({"plate": n, "luma": round(lp, 2), "still": still.name, "still_luma": round(ls, 1)})
+    return found
+
+
+def adopt_inputs(repo: Repo, talk: str) -> tuple[int, dict]:
+    """record --plates --adopt: write the per-plate inputs into a plates.json of before them, as they
+    were when the take was recorded (take_inputs), without recording. The plates whose inputs have
+    changed since stay stale; the rest are current under the new rule."""
+    d = repo.here / "talks" / talk
+    pj = d / "videos" / "plates.json"
+    take = read_json(pj)
+    data: dict = {"talk": talk, "adopt": True}
+    if not take_names(take):
+        data["error"] = f"talks/{talk}/videos/plates.json lists no plates: nothing to adopt (pnpm talk record {wt_slug(talk)} --plates)"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    inputs, basis = take_inputs(repo.here, talk, take)
+    data["basis"] = basis
+    if basis == "recorded":
+        OUT.say("videos/plates.json has its per-plate inputs already")
+        return 0, data
+    if inputs is None:
+        data["error"] = ("the take's whole-take fingerprint matches neither this checkout nor a commit that wrote "
+                         f"plates.json: what its plates were drawn from is unknown. Record them: pnpm talk record {wt_slug(talk)} --plates")
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    slides = [n for n in take["slides"] if isinstance(n, int)]
+    take["inputs"] = {"v": 1, "slides": {str(n): inputs["slides"][str(n)] for n in slides if str(n) in inputs["slides"]}}
+    take["inputs_from"] = basis
+    pj.write_text(json.dumps(take, indent=2) + "\n", encoding="utf-8")
+    why = stale_plates(take["inputs"], plate_inputs(FsTree(repo.here), talk), slides)
+    data.update(stale_slides=sorted(why), written=str(pj))
+    OUT.say(f"videos/plates.json: the per-plate inputs of {len(take['inputs']['slides'])} plate(s), as at {basis}; commit it"
+            + (f". Stale since: {ranges(list(why))} (pnpm talk record {wt_slug(talk)} --plates -- --slides {ranges(list(why))})"
+               if why else "; every plate current"))
+    return 0, data
+
+
 def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     """record --plates: the world alone for every non-clip slide (the recorder's --plate-only, at
     1080p25 with a 20 s hold and 120 s at most, unless the args after -- say otherwise: a deck's close
     can take 50 s to settle, and the recorder's own --max 40 cut it off mid-flight) into
     $TALK_TMP/talk-<slug>/plates, copied to public/videos/NN-plate.mp4 (gitignored; local first in dev
     and the venue build, else the talk's videos release). videos/plates.json records the take for ready
-    (per plate its bytes, when it settled and whether --max cut it off, from the recorder's index.json;
-    a plate cut off is warned here and in ready's plates step); the manifest's plates block
-    carries the files through videos:publish, pull, venue and preflight. A take without --slides
-    replaces the last one, plates of slides that are gone included; a take with --slides adds its
-    plates to those in public/videos/, which both files then list in full (the recorder's out dir
-    holds this take alone, and $TALK_TMP does not survive a reboot)."""
+    (per plate its bytes, when it settled and whether --max cut it off, from the recorder's index.json,
+    and what it draws, plate_inputs; a plate cut off is warned here and in ready's plates step); the
+    manifest's plates block carries the files through videos:publish, pull, venue and preflight. A take
+    without --slides replaces the last one, plates of slides that are gone included; a take with
+    --slides adds its plates to those in public/videos/, which both files then list in full (the
+    recorder's out dir holds this take alone, and $TALK_TMP does not survive a reboot), and marks only
+    its own slides' inputs current.
+
+    A talk that pins a stage from CLICK_PLATES_FROM on (click_plates_on) also gets a plate for each
+    click on which the world changes (--clicks world, NN-cK-plate.mp4) and the stage's plate index,
+    public/plates.json (the recorder's --plate-index, with each slide's inputs as --fingerprint);
+    plates.json then lists the clicks' plates (`clicks`). An older pin keeps one plate per slide."""
+    if getattr(a, "adopt", False):
+        return adopt_inputs(repo, talk)
     d = repo.here / "talks" / talk
     b = stage_bin("record", d)
     if b and not supports(b, "--plate-only"):
         raise UsageError(f"this slidev-stage-record has no --plate-only ({b}): pin the talk to the release that carries "
                          f"the live fallback (pnpm talk pin {wt_slug(talk)} <tag>), or SLIDEV_STAGE_BIN")
+    clicks = click_plates_on(d)
+    if clicks and b and not supports(b, "--plate-index"):
+        raise UsageError(f"talks/{talk} pins stage {stage_version(d)}, which plays click plates from public/{PLATE_INDEX}, "
+                         f"and this slidev-stage-record has no --plate-index ({b}): install the talk (pnpm install), "
+                         "or point SLIDEV_STAGE_BIN at that release's packages/stage/bin")
     videos_cli_knows_generated(tool_env())
     out = (invocation_dir() / a.out).resolve() if a.out else build_dir(talk) / "plates"
     given = {x.split("=")[0] for x in extra}
     args = [] if "--plate-only" in given else ["--plate-only"]
-    # --clicks none: the stage plays NN-plate.mp4 alone, never the recorder's NN-cK-plate.mp4 of a click
-    for flag, default in (("--fps", PLATE_FPS), ("--hold", PLATE_HOLD), ("--max", PLATE_MAX), ("--clicks", "none")):
+    now = plate_inputs(FsTree(repo.here), talk)
+    # --clicks none before the click plates: such a stage plays NN-plate.mp4 alone, never a click's
+    for flag, default in (("--fps", PLATE_FPS), ("--hold", PLATE_HOLD), ("--max", PLATE_MAX),
+                          ("--clicks", "world" if clicks else "none")):
         if flag not in given:
             args += [flag, str(default)]
+    if clicks:
+        if "--plate-index" not in given:
+            args += ["--plate-index", d / "public" / PLATE_INDEX]
+        if "--fingerprint" not in given:
+            args += ["--fingerprint", json.dumps({n: plate_key(v) for n, v in now["slides"].items()}, separators=(",", ":"))]
     full = "--slides" not in given
     if full and out.is_dir():
         for p in out.glob("*-plate.mp4"):
@@ -2072,11 +3103,26 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     LOG.begin(repo.here, wt_slug(talk), "record")
     code, data = run_stage_bin(repo, "record", talk, [out, *args, *extra], no_build=a.no_build, rebuild=a.rebuild)
     data["out"] = str(out)
+    data["click_plates"] = clicks
     if code:
         return code, data
-    taken = plates_in(out)
+    taken = plates_in(out, clicks=clicks)
     if not taken:
         data["error"] = f"the recorder wrote no NN-plate.mp4 into {out}"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    ids = slide_ids_of(d, write=True)          # the take names its slides by id too; slides.ids.json, commit it
+    black = black_plates(out, d / "public" / "stills", taken, tool_env())
+    if black:
+        data["black"] = black
+        for b_ in black:
+            b_["id"] = ids.get(plate_no(b_["plate"]))
+            OUT.say(f"error: {tagged(b_['plate'], ids)}: its last frame is black (mean luma {b_['luma']:g}) where its still "
+                    f"{b_['still']} is lit ({b_['still_luma']:g})")
+        bad = sorted({plate_no(b_["plate"]) for b_ in black})
+        data["error"] = (f"{len(black)} plate(s) came out black (a lost WebGL context in the headless browser?); nothing "
+                         f"copied in, the take is in {out}. Record them again: pnpm talk record {wt_slug(talk)} --plates "
+                         f"-- --slides {ranges(bad)}")
         OUT.say(f"error: {data['error']}")
         return 1, data
     dest = d / "public" / "videos"
@@ -2084,10 +3130,10 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     for n in taken:
         shutil.copy2(out / n, dest / n)
     if full:
-        for n in plates_in(dest):
+        for n in plates_in(dest, clicks=clicks):
             if n not in taken:
                 (dest / n).unlink()
-    names = plates_in(dest)         # what the talk has now: this take, and the earlier plates a partial take keeps
+    names = plates_in(dest, clicks=clicks)    # what the talk has now: this take, and the earlier plates a partial take keeps
     fps, hold = number(flag_value(extra, "--fps"), PLATE_FPS), number(flag_value(extra, "--hold"), PLATE_HOLD)
     report = plate_report(out, taken)                                   # this take's settle, per plate
     last = read_json(d / "videos" / "plates.json")                     # a partial take keeps the earlier plates' entries
@@ -2095,20 +3141,40 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
     last_capped = last.get("capped") if isinstance(last, dict) and isinstance(last.get("capped"), dict) else {}
     settle = {n: report[n][0] if n in taken else last_settle.get(n) for n in names}
     capped = {n: report[n][1] if n in taken else last_capped.get(n) is True for n in names}
-    take = {"fingerprint": plates_fingerprint(repo.here, talk), "fps": fps, "hold": hold,
-            "slides": [plate_no(n) for n in names], "bytes": {n: (dest / n).stat().st_size for n in names},
+    # what each plate draws: this take's slides as they are now; a partial take keeps the others' as recorded
+    last_inputs, _ = take_inputs(repo.here, talk, last) if not full and take_names(last) else (None, None)
+    took = {plate_no(n) for n in taken}
+    per = {}
+    for no in sorted({plate_no(n) for n in names}):
+        if full or no in took:
+            if str(no) in now["slides"]:
+                per[str(no)] = now["slides"][str(no)]
+        elif last_inputs and str(no) in last_inputs.get("slides", {}):
+            per[str(no)] = last_inputs["slides"][str(no)]
+    take = {"fingerprint": plates_fingerprint(repo.here, talk), "inputs": {"v": 1, "slides": per}, "fps": fps, "hold": hold,
+            "max": number(flag_value(extra, "--max"), PLATE_MAX),
+            "slides": [plate_no(n) for n in names if not plate_click(n)], "bytes": {n: (dest / n).stat().st_size for n in names},
             "settle": settle, "capped": capped}
+    if clicks:
+        by: dict[str, list[int]] = {}
+        for n in names:
+            if plate_click(n):
+                by.setdefault(str(plate_no(n)), []).append(plate_click(n))
+        take["clicks"] = by
+        take["index"] = f"public/{PLATE_INDEX}"
     (d / "videos").mkdir(exist_ok=True)
     (d / "videos" / "plates.json").write_text(json.dumps(take, indent=2) + "\n", encoding="utf-8")
     write_plates_block(d / "videos" / "manifest.toml", names, fps, hold)
     publish = f"pnpm videos:publish --only {' '.join(taken)}"
     cut = [n for n in names if capped[n]]
     for n in cut:
-        OUT.say(f"warning: {capped_warning(talk, n)}")
+        OUT.say(f"warning: {capped_warning(talk, n, ids)}")
+    data["ids"] = {plate_no(n): ids[plate_no(n)] for n in taken if plate_no(n) in ids}
     data.update(plates=names, taken=taken, copied=str(dest), fps=fps, hold=hold, publish=publish,
                 bytes=sum(take["bytes"].values()), capped=cut)
     OUT.say(f"{len(taken)} plate(s) recorded, {len(names)} in {dest} ({data['bytes'] / MB:.1f} MB); videos/plates.json "
-            f"and the manifest's plates block written (commit them). To put this take on the release, in talks/{talk}:")
+            f"{'and public/' + PLATE_INDEX + ' ' if clicks else ''}and the manifest's plates block written (commit them). "
+            f"To put this take on the release, in talks/{talk}:")
     OUT.show(f"{'publish':<14} {publish}")
     return 0, data
 
@@ -2116,6 +3182,8 @@ def record_plates(repo: Repo, talk: str, a, extra: list) -> tuple[int, dict]:
 def cmd_stage(repo: Repo, a, extra) -> tuple[int, dict]:
     """record / safe: the stage package's bins against the talk's build."""
     talk, d = resolve_talk(repo, a.name, invocation_dir())
+    if a.verb == "record" and getattr(a, "adopt", False) and not getattr(a, "plates", False):
+        raise UsageError("--adopt goes with --plates: pnpm talk record NAME --plates --adopt")
     if a.verb == "record" and getattr(a, "plates", False):
         return record_plates(repo, talk, a, extra)
     args = list(extra)
@@ -2461,6 +3529,8 @@ def cmd_deploy(repo: Repo, a, extra) -> tuple[int, dict]:
     talk = match_talk(a.name, where) if a.name else default_talk(repo, invocation_dir())
     if not talk:
         raise UsageError("which talk? deploy NAME")
+    if repo.in_worktree:
+        refuse_in_lane(repo, talk, "deploy")
     wt = deploy_worktree(repo, talk)
     data = {"talk": talk, "worktree": str(wt), "dry_run": a.dry_run, "url": f"{new_talk.PAGES}/{talk}/"}
     LOG.begin(wt, wt_slug(talk), "deploy")
@@ -2779,8 +3849,34 @@ def check_ref(ref: str, allow_sha: bool) -> str:
     """Pins move to release tags; a bare commit only with --allow-sha (both bump-toolkit and pin)."""
     if SHA_RE.match(ref) and not allow_sha:
         raise UsageError(f"{ref} looks like a bare commit; pin a release tag (vX.Y.Z), or pass --allow-sha")
+    if VISUALS_TAG_RE.match(ref):
+        raise UsageError(f"{ref} is a tag of the visual library, not of the toolkit: pin it with --visuals {ref}")
     if not SHA_RE.match(ref) and not TAG_RE.match(ref):
         raise UsageError(f"{ref!r} is not a release tag vX.Y.Z (or a commit, with --allow-sha)")
+    return ref
+
+
+def check_visuals_ref(ref: str, allow_sha: bool) -> str:
+    """The library pin moves to visuals-vX.Y.Z tags; a toolkit tag there is a mistake, a commit needs --allow-sha."""
+    if SHA_RE.match(ref) and not allow_sha:
+        raise UsageError(f"{ref} looks like a bare commit; pin a library tag (visuals-vX.Y.Z), or pass --allow-sha")
+    if TAG_RE.match(ref):
+        raise UsageError(f"{ref} is a toolkit tag; --visuals takes the library's visuals-vX.Y.Z")
+    if not SHA_RE.match(ref) and not VISUALS_TAG_RE.match(ref):
+        raise UsageError(f"{ref!r} is not a library tag visuals-vX.Y.Z (or a commit, with --allow-sha)")
+    return ref
+
+
+def full_sha(ref: str) -> str:
+    """A short commit spelled out from the slidev-videos checkout (pnpm wants the commit pnpm-lock.yaml records)."""
+    if not SHA_RE.match(ref):
+        return ref
+    sv = cfg().path_of("SLIDEV_VIDEOS_DIR")
+    full = git_out(["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], sv) if sv and sv.is_dir() else None
+    if full:
+        return full
+    if len(ref) < 40:
+        OUT.say(f"warning: {ref} is not in {sv}; pinning it as given (pnpm asks GitHub)")
     return ref
 
 
@@ -2792,22 +3888,25 @@ class PinEdit:
         self.changes: list[dict] = []
         self.files: dict[Path, str] = {}
 
-    def edit(self, path: Path, regex: re.Pattern, what) -> None:
+    def edit(self, path: Path, regex: re.Pattern, what, ref: str | None = None) -> bool:
+        """→ whether the regex matched (a pin there to move, moved or not)."""
         if not path.is_file():
-            return
+            return False
+        ref = ref or self.ref
         text = self.files.get(path) or path.read_text(encoding="utf-8")
         found = False
 
         def sub(mm: re.Match) -> str:
             nonlocal found
             found = True
-            if mm.group(2) != self.ref:
+            if mm.group(2) != ref:
                 self.changes.append({"file": str(path.relative_to(self.root)), "what": what(mm) if callable(what) else what,
-                                     "before": mm.group(2), "after": self.ref})
-            return mm.group(1) + self.ref + (mm.group(3) if mm.re.groups >= 3 else "")
+                                     "before": mm.group(2), "after": ref})
+            return mm.group(1) + ref + (mm.group(3) if mm.re.groups >= 3 else "")
         new = regex.sub(sub, text)
         if found:
             self.files[path] = new
+        return found
 
     def write(self, dry_run: bool) -> list[str]:
         for path, text in self.files.items():
@@ -2859,7 +3958,8 @@ def cmd_bump(repo: Repo, a, extra) -> tuple[int, dict]:
         data["note"] = "no talks named: only env.yaml and the scaffolder (--active or --talk NAME for talks)"
     OUT.say(f"{len(changes)} pin{'s' * (len(changes) != 1)} to move to {ref}" + (" (dry run)" if a.dry_run else ""))
     if written:
-        OUT.say("next: pnpm install (the lockfile follows the pins), then pnpm talk check <talk> for each")
+        OUT.say("next: pnpm install && pnpm talk lock --fix (the lockfile follows the pins, the subpaths kept), "
+                "then pnpm talk check <talk> for each")
     if not OUT.json:
         print(json.dumps(data, indent=2))      # the diff is this verb's human output too
         data["_printed"] = True
@@ -2867,13 +3967,20 @@ def cmd_bump(repo: Repo, a, extra) -> tuple[int, dict]:
 
 
 def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
-    """One talk's two addon pins (slidev-addon-videos, slidev-addon-stage) to a toolkit ref,
-    then pnpm install, in the talk's own worktree. bump-toolkit is the release-wide move
-    (several talks, env.yaml's CLI pin and the scaffolder); pin touches nothing but the talk."""
+    """One talk's two addon pins (slidev-addon-videos, slidev-addon-stage) to a toolkit ref, and/or
+    its library pin (slidev-addon-visuals, --visuals visuals-vX.Y.Z), then pnpm install and the
+    lockfile repair, in the talk's own worktree. bump-toolkit is the release-wide move (several
+    talks, env.yaml's CLI pin and the scaffolder); pin touches nothing but the talk."""
+    visuals = getattr(a, "visuals", None)
     name, ref = (None, a.name) if a.ref is None else (a.name, a.ref)
-    if not ref:
-        raise UsageError("pin [NAME] REF: a toolkit tag vX.Y.Z (a commit with --allow-sha)")
-    check_ref(ref, a.allow_sha)
+    if visuals and a.ref is None and ref and not (TAG_RE.match(ref) or SHA_RE.match(ref) or VISUALS_TAG_RE.match(ref)):
+        name, ref = ref, None                     # pin NAME --visuals TAG: the one word is the talk
+    if not ref and not visuals:
+        raise UsageError("pin [NAME] REF: a toolkit tag vX.Y.Z (a commit with --allow-sha), or --visuals visuals-vX.Y.Z")
+    if ref:
+        check_ref(ref, a.allow_sha)
+    if visuals:
+        check_visuals_ref(visuals, a.allow_sha)
     if not repo.in_worktree:
         raise UsageError("pin changes a talk's worktree, never the main checkout: `pnpm talk open <name>`, then pin there")
     talk, d = resolve_talk(repo, name, invocation_dir())
@@ -2882,18 +3989,18 @@ def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
         raise UsageError(f"{why}; pin runs in the talk's own worktree: `pnpm talk open {wt_slug(talk)}`, then pin there",
                          candidates=[str(w.path) for w in owners(repo, talk)])
     data = {"talk": talk, "ref": ref, "dry_run": a.dry_run}
-    if SHA_RE.match(ref):
-        # pnpm wants the commit pnpm-lock.yaml records; the slidev-videos checkout spells it out
-        sv = cfg().path_of("SLIDEV_VIDEOS_DIR")
-        full = git_out(["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], sv) if sv and sv.is_dir() else None
-        if full:
-            ref = data["ref"] = full
-        elif len(ref) < 40:
-            OUT.say(f"warning: {ref} is not in {sv}; pinning it as given (pnpm asks GitHub)")
-    pe = PinEdit(repo.here, ref)
-    pe.edit(d / "package.json", PIN_RE, addon_what)
-    if not pe.files:
+    if ref:
+        ref = data["ref"] = full_sha(ref)
+    if visuals:
+        visuals = data["visuals"] = full_sha(visuals)
+    pe = PinEdit(repo.here, ref or visuals)
+    if ref and not pe.edit(d / "package.json", PIN_RE, addon_what):
         data["error"] = f"talks/{talk}/package.json has no github: slidev-addon pins (a link: dev loop?)"
+        OUT.say(f"error: {data['error']}")
+        return 1, data
+    if visuals and not pe.edit(d / "package.json", VISUALS_PIN_RE, addon_what, ref=visuals):
+        data["error"] = (f"talks/{talk}/package.json has no github: slidev-addon-visuals pin to move "
+                         "(add the addon and its pin first)")
         OUT.say(f"error: {data['error']}")
         return 1, data
     written = pe.write(a.dry_run)
@@ -2901,29 +4008,34 @@ def cmd_pin(repo: Repo, a, extra) -> tuple[int, dict]:
     for c in pe.changes:
         OUT.say(f"{c['what']}: {c['before']} -> {c['after']}")
     if not pe.changes:
-        OUT.say(f"{talk} is on {ref} already")
+        OUT.say(f"{talk} is on {' and '.join(r for r in (ref, visuals) if r)} already")
         return 0, data
     if a.dry_run:
         OUT.say("dry run: nothing written")
         return 0, data
     if not a.no_install:
         LOG.begin(repo.here, wt_slug(talk), "pin")
-        code = install(repo.here)
-        data["installed"] = code == 0
+        # pnpm may rewrite other talks' tarball blocks as it reinstalls (e3a23df): install() restores
+        # their `path:` keys and checks the result with pnpm install --frozen-lockfile
+        rep: dict = {}
+        code = install(repo.here, report=rep)
+        data["installed"] = code == 0 or "lockfile" in rep
         data["log"] = str(LOG.path) if LOG.path else None
         data["lockfile_changed"] = "pnpm-lock.yaml" in porcelain_paths(git_out(["status", "--porcelain"], repo.here) or "")
-        if code:
+        if "lockfile" in rep:
+            data["lockfile"] = rep["lockfile"]
+            data["restored"] = rep["lockfile"]["restored"]
+        if code and "lockfile" not in rep:
             data["error"] = "pnpm install failed; the pins are written (fix it and run pnpm install again)"
             OUT.say(f"error: {data['error']}")
             return 1, data
-        # pnpm may rewrite other talks' tarball blocks as it reinstalls (e3a23df)
-        data["lockfile"] = lock_step(repo.here)
-        if not data["lockfile"]["ok"]:
-            missing = sorted({p["missing"] for p in data["lockfile"]["problems"]})
-            data["error"] = (f"pnpm install rewrote pnpm-lock.yaml: {len(data['lockfile']['problems'])} tarball block(s) "
-                             f"lack {', '.join(missing)}; commit nothing and {LOCK_FIX}")
+        if code:
+            data["error"] = (f"pnpm install rewrote pnpm-lock.yaml and the repair failed: {rep['lockfile'].get('error')}; "
+                             "commit nothing")
             OUT.say(f"error: {data['error']}")
             return 1, data
+        if data.get("restored"):
+            OUT.say(f"restored {data['restored']} `path:` key(s) pnpm install dropped; pnpm install --frozen-lockfile passed")
     OUT.say(f"next: pnpm talk review {wt_slug(talk)}, then commit talks/{talk}/package.json and pnpm-lock.yaml")
     return 0, data
 
@@ -3138,8 +4250,15 @@ def cmd_sessions(repo: Repo, a, extra) -> tuple[int, dict]:
         OUT.show(f"{w['index'] + ':' + w['name']:<22} {fmt(w['status'])}")
     for st in status_only:
         OUT.show(f"{'-:' + st['name']:<22} {fmt(st)}  (no window)")
+    lock = RenderLock(Path(cfg()["RENDER_LOCK"]))
+    holder, queue = lock.holder(), lock.tickets()
+    OUT.show(f"{'render lock':<22} {lock.path}: {lock.describe(holder)}")
+    for t in queue:
+        OUT.show(f"{'  queued':<22} priority {t['priority']}: pid {t['pid']} ({', '.join(str(t[k]) for k in ('verb', 'talk', 'worktree') if t.get(k))}) "
+                 f"for {ago(time.time() - t['since_ns'] / 1e9)}")
     return 0, {"session": TMUX_SESSION, "running": windows is not None, "windows": rows,
-               "status_only": status_only, "status_file": str(status_path)}
+               "status_only": status_only, "status_file": str(status_path),
+               "render_lock": {"path": str(lock.path), "holder": holder, "queue": queue}}
 
 
 def cmd_config(repo: Repo, a, extra) -> tuple[int, dict]:
@@ -3169,7 +4288,9 @@ class Parser(argparse.ArgumentParser):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = Parser(prog="talk", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = Parser(prog="talk", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+               epilog="Any verb that takes the render slot also takes --wait-max S: wait at most S seconds "
+                      "for the render lock, then exit 75 ($TALK_WAIT_MAX sets a default).")
     sub = p.add_subparsers(dest="verb", metavar="verb", parser_class=Parser)
 
     def verb(name: str, help: str, talk: bool = True) -> argparse.ArgumentParser:
@@ -3192,13 +4313,18 @@ def build_parser() -> argparse.ArgumentParser:
     sp = verb("open", "print the talk's worktree; make one from origin/main if it has none", talk=False)
     sp.add_argument("name")
     sp.add_argument("--no-install", action="store_true")
+    sp.add_argument("--lane", metavar="L", help="a second worktree <slug>-L on talk/<slug>-L, from talk/<slug>; "
+                                                "its own build dir; ready and deploy refuse there")
     verb("list", "the talks, their pins and worktrees", talk=False)
     sp = verb("status", "every worktree and the last Pages run", talk=False)
     sp.add_argument("--no-fetch", action="store_true")
     verb("dev", "pnpm dev in the talk (more args after --)")
     sp = verb("build", "build into $TALK_TMP/talk-<slug>/site")
     sp.add_argument("--pages", action="store_true", help="the Pages base /<repo>/<talk>/ instead of /")
-    verb("lock", "pnpm-lock.yaml: every tarball keeps its #path: subpath (deploy.yml runs it)", talk=False)
+    sp = verb("lock", "pnpm-lock.yaml: every tarball keeps its #path: subpath (deploy.yml runs it)", talk=False)
+    sp.add_argument("--fix", action="store_true",
+                    help="put each lost `path:` back, then pnpm install --frozen-lockfile (a failure restores the file)")
+    sp.add_argument("--no-install", action="store_true", help="with --fix: write the repair, skip the frozen install")
     sp = verb("check", "the lockfile's subpaths, videos:check, stage:check, build")
     sp.add_argument("--pages", action="store_true")
     sp = verb("shots", "slidev-stage-shots of the build into talks/<t>/shots/")
@@ -3213,7 +4339,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--release", action="store_true")
     sp = verb("facts", "scripts/facts.py search|add|show|check ...", talk=False)
     sp.add_argument("rest", nargs=argparse.REMAINDER)
-    verb("map", "scripts/talk_map.py")
+    sp = verb("map", "scripts/talk_map.py: one line per slide with its stable id (writes slides.ids.json), the transitions")
+    sp.add_argument("--ids", action="store_true", help="the slides' stable ids only")
+    sp.add_argument("--no-write", action="store_true", help="leave slides.ids.json as it is")
     sp = verb("ready", "lint --release, check, shots, pages, videos:preflight, venue --dry-run, the plates, the PPTX")
     sp.add_argument("--skip", action="append", metavar="STEP", help="lint, check, shots, pages, preflight, venue, plates, pptx, safe")
     sp.add_argument("--safe", action="store_true", help="run the safe-area check even if the talk is not marked broadcast")
@@ -3229,7 +4357,10 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--out")
             sp.add_argument("--plates", action="store_true",
                             help="the world alone for every non-clip slide (--plate-only --fps 25 --hold 20 --max 120, each "
-                                 "unless given after --) into public/videos/, videos/plates.json and the manifest's plates block")
+                                 "unless given after --) into public/videos/, videos/plates.json and the manifest's plates block; "
+                                 "a stage from v1.0.0-rc.9 on: click plates too (--clicks world) and public/plates.json")
+            sp.add_argument("--adopt", action="store_true",
+                            help="with --plates: write the per-plate inputs into an older plates.json (as at the take), recording nothing")
     sp = verb("pptx", "the deck as a PPTX of the stage's takes, one autoplaying video per slide and click, on the "
                       "talk's videos release, and videos/pptx.json (the recorder's flags after --)")
     sp.add_argument("--rerecord", action="store_true", help="record the takes again though the take is current")
@@ -3253,10 +4384,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--gpu", dest="gpu", action="store_const", const=True, default=None,
                     help="ask the scheduler for a GPU (default: when the cluster has GPUs; RENDER_GPUS)")
     sp.add_argument("--no-gpu", dest="gpu", action="store_const", const=False)
+    sp.add_argument("--priority", type=int, choices=range(0, 4), metavar="0-3",
+                    help="its place in the render queue (0 deploy/ready, 1 record, 2 shots/review, 3 the rest: default)")
     sp.add_argument("--dry-run", action="store_true", help="print how it would run")
-    sp = verb("pin", "both addon pins of one talk to a toolkit tag, then pnpm install", talk=False)
+    sp = verb("pin", "both addon pins of one talk to a toolkit tag (and/or the library's, --visuals), "
+                     "then pnpm install and lock --fix", talk=False)
     sp.add_argument("name", nargs="?", help="the talk (default: the one this worktree changes), then the ref")
     sp.add_argument("ref", nargs="?", help="vX.Y.Z")
+    sp.add_argument("--visuals", metavar="visuals-vX.Y.Z", help="move slidev-addon-visuals to this library tag")
     sp.add_argument("--allow-sha", action="store_true", help="a bare commit instead of a tag")
     sp.add_argument("--dry-run", action="store_true")
     sp.add_argument("--no-install", action="store_true")
@@ -3294,6 +4429,35 @@ def split_json_flag(argv: list[str]) -> list[str]:
     return head + argv[cut:]
 
 
+def split_wait_max(argv: list[str]) -> tuple[list[str], float | None]:
+    """--wait-max S (or --wait-max=S) anywhere before a `--` belongs to talk itself, for any verb
+    that takes the render slot: wait at most S seconds for it, then exit 75. $TALK_WAIT_MAX is
+    the default."""
+    cut = argv.index("--") if "--" in argv else len(argv)
+    head, val, i = [], os.environ.get("TALK_WAIT_MAX") or None, 0
+    while i < cut:
+        x = argv[i]
+        if x == "--wait-max":
+            if i + 1 >= cut:
+                raise UsageError("--wait-max takes a number of seconds")
+            val, i = argv[i + 1], i + 2
+            continue
+        if x.startswith("--wait-max="):
+            val = x.split("=", 1)[1]
+        else:
+            head.append(x)
+        i += 1
+    if val is None:
+        return head + argv[cut:], None
+    try:
+        secs = float(val)
+    except ValueError:
+        raise UsageError(f"--wait-max {val!r}: a number of seconds") from None
+    if secs < 0:
+        raise UsageError("--wait-max takes a number of seconds, 0 or more")
+    return head + argv[cut:], secs
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["--"]:           # pnpm forwards the -- delimiter verbatim
@@ -3311,9 +4475,12 @@ def main(argv: list[str] | None = None) -> int:
         verb = "facts"
     else:
         argv = split_json_flag(argv)
-        verb = next((x for x in argv if not x.startswith("-")), None)
+        verb = None
     result: dict = {"verb": verb}
     try:
+        if not facts:
+            argv, RUN["wait_max"] = split_wait_max(argv)
+            verb = result["verb"] = next((x for x in argv if not x.startswith("-")), None)
         parser = build_parser()
         if facts:
             a, extra = argparse.Namespace(verb="facts", rest=rest), []
@@ -3329,6 +4496,7 @@ def main(argv: list[str] | None = None) -> int:
         if extra and a.verb not in PASSTHROUGH:
             raise UsageError(f"unrecognized arguments: {' '.join(extra)}")
         repo = find_repo(invocation_dir())
+        RUN.update(verb=a.verb, worktree=str(repo.here), priority=getattr(a, "priority", None))
         if (repo.here / ".gitattributes").is_file():
             ensure_lock_driver(repo.here)   # so git never text-merges pnpm-lock.yaml (.gitattributes)
         code, data = VERBS[a.verb](repo, a, extra)
@@ -3346,6 +4514,13 @@ def main(argv: list[str] | None = None) -> int:
         code, printed = 2, False
         result.update(e.data)
         result.update(ok=False, exit=2, error=str(e))
+    except RenderWaitTimeout as e:
+        OUT.say(f"error: {e}")
+        code, printed = WAIT_EXIT, False
+        result.update(e.data)
+        result.update(ok=False, exit=WAIT_EXIT, error=str(e))
+        if LOG.path:
+            result.setdefault("log", str(LOG.path))
     except KeyboardInterrupt:
         code, printed = 130, False
         result.update(ok=False, exit=130, error="interrupted")

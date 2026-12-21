@@ -177,11 +177,43 @@ the package.
   for a plate it reports cut off) → `pnpm videos:publish --only <the plates
   it prints>` → `pnpm talk ready` (the plates step lists the release: each
   plate on it, or local only (a Pages build has no `public/videos/`, so not
-  published means the living still), or missing; the take current by
-  content, so another checkout or a pull does not make it stale; no plate
-  cut off unsettled at the recorder's `--max`; within 40 MB a plate and
+  published means the living still), or missing; each plate current by what
+  it draws (below), so another checkout, a pull or a notes edit does not
+  make it stale; no plate cut off unsettled at the recorder's `--max` (one
+  cut at the asked `--max` after its camera arrived, `space.arrive` or the
+  path's last move over 5 % of `dist`, is info); within 40 MB a plate and
   600 MB a deck; warnings unless `--strict-plates`, an unreadable
-  `plates.json` included) → `pnpm talk deploy`. The venue zip (`pnpm venue`)
+  `plates.json` included) → `pnpm talk deploy`.
+- **A plate's fingerprint is what it draws.** `videos/plates.json` keeps,
+  per slide, three hashes (`inputs`): the deck's world (the headmatter's
+  `stage:`, `videos:`, aspect, addons and default transition; `setup/**`;
+  `public/data/**` and the files the data names; `vite.config.*`; the
+  talk's dependencies and its own importer in `pnpm-lock.yaml`), the slide's
+  own (its frontmatter, its content with every HTML comment taken out, the
+  shared components it uses and the files they import), and the slide
+  before's world (its `space`, `steps`, `clicks`, `transition`, `stage` and
+  component tags). The notes, `CLAUDE.md`, the theme, `styles/`, unused
+  components and other talks' pins are not inputs (the recorder hides the
+  slide's DOM). `ready` names the stale plates and the `-- --slides` to
+  record again; a take with `--slides` marks only its slides current.
+  **Migrating a talk:** nothing is required. A `plates.json` with only the
+  old whole-take `fingerprint` is read per plate against the checkout when
+  that fingerprint still matches it, else against the commit that last wrote
+  `plates.json` (or its parent) whose tree it matches, else that commit
+  approximately; without a git history the whole-take rule stays. `ready`
+  says which it used. To write the inputs in once: `pnpm talk record <t>
+  --plates --adopt` (records nothing), commit `videos/plates.json`; the next
+  `record --plates` writes them anyway.
+- **Click plates** (a talk that pins stage v1.0.0-rc.9 or later; an older
+  pin keeps one plate a slide and `--clicks none`): `record --plates` passes
+  `--clicks world` (a plate `NN-cK-plate.mp4` for each click on which the
+  world changes), `--plate-index public/plates.json` (the stage's index,
+  commit it) and each slide's inputs as `--fingerprint`; `plates.json` lists
+  the clicks (`"clicks": {"10": [1]}`) and the manifest block their files.
+  `ready` warns when `public/plates.json` is missing. `record --plates`
+  refuses a recorder without `--plate-index` under such a pin, and fails a
+  plate whose last frame is black (mean luma under 2) where the slide's
+  still is lit (over 10). The venue zip (`pnpm venue`)
   pulls the plates with the clips. A clip slide has no plate: the clip ends
   and waits for the press, so no `advance-on-end` unless the owner asks for
   that clip by name (lint `ADVANCE`).
@@ -324,3 +356,33 @@ warning with `--release` (`CHECK-OPTIONAL`) in the notes or another
 comment; in the slide text it is an open check like the others, since
 Slidev shows the bracket. Settle each and delete the mark; the headmatter
 `info` may name them.
+
+## Talk tools: tracked
+
+From the LPPM harvest (presentation_tools
+`docs/visual-engine/harvest-lppm.md`, table (c)), not built yet. Each names
+the test that proves it done.
+
+- **T6, `ready` checks the stills.** A stage talk with `motion: floor` or
+  plates has `public/stills/NN.jpg` for every non-clip slide, none older
+  than its plate's take; a phone budget (15 MB a plate) as a warning.
+  Test (`tests/test_talk_cli.py`): "ready fails stills when one is
+  missing"; "ready warns a plate over the phone budget".
+- **T8, `pnpm talk walk NAME [--gpu] [--force no-webgl2] [--device
+  iphone-15]`.** Every slide and click: the worst frame per step,
+  `__stage.state()`'s `dpr` and `guard`, console errors, lost contexts,
+  failed requests; a step whose `guard` rose is named with its slide. Test:
+  "walk reports a guard step with its slide" (a fixture deck with
+  `?stage-frame-delay` on one slide).
+- **T9, `pnpm talk stream-test NAME --slides …`.** Record, re-encode at a
+  named profile (`zoom-720p`, `teams-1080p`), SSIM per slide, a contact
+  sheet, inside the render lock. Test: "stream-test writes SSIM per slide"
+  (ffmpeg on a two-frame fixture).
+- **T10, `pnpm talk release NAME --orphans`.** The release's assets that no
+  manifest entry and no `plates.json` names; `--delete` only with the deploy
+  grant. Test: "orphans are the assets nothing names" (gh mocked).
+- **T5's toolkit half: `videos:pull` keeps a newer local plate.** A lane's
+  `pnpm videos:pull` replaced its fresh local plates with the release's;
+  `slidev-videos pull` should skip a plate whose local file is newer than
+  `plates.json`'s take (or take `--no-plates`). Owner: the toolkit. Test
+  (presentation_tools `tests/`): "pull keeps a newer local plate".

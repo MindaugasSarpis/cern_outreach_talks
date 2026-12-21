@@ -324,10 +324,42 @@ class Cli(unittest.TestCase):
         self.assertFalse([w for w in json.loads(out)["warnings"] if " runs; " in w])
 
 
+class NoUrl(unittest.TestCase):
+    """A fact without a source URL warns in the bank-wide check and errs only in a talk that cites it."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        (self.tmp / "research").mkdir()
+        self.bank = self.tmp / "research" / "facts.jsonl"
+        fx.write_bank([good(), good(id="private-report", source_url=None)], self.bank)
+
+    def test_the_bank_loads_and_check_warns(self):
+        entries, problems = fx.load_bank(self.bank)
+        self.assertEqual(problems, [])
+        self.assertEqual(len(entries), 2)
+        rc, out, _ = run("check", "--facts", str(self.bank), "--json")
+        res = json.loads(out)
+        self.assertEqual(rc, 0)
+        self.assertEqual(res["errors"], [])
+        self.assertIn("private-report: source_url is missing; a talk that cites it fails its lint", res["warnings"])
+
+    def test_check_names_the_talk_that_cites_it(self):
+        talk = self.tmp / "talks" / "2099_01_01_T"
+        talk.mkdir(parents=True)
+        (talk / "deck.md").write_text("---\ntitle: T\n---\n\n# One\n\n<!-- facts: private-report -->\n")
+        rc, out, _ = run("check", "--facts", str(self.bank), "--json")
+        self.assertEqual(rc, 0)
+        self.assertIn("private-report: source_url is missing; the lint of 2099_01_01_T fails on it", json.loads(out)["warnings"])
+
+    def test_add_still_wants_a_url(self):
+        self.assertIn("source_url is missing", fx.validate(good(source_url=None)))
+
+
 class CommittedBank(unittest.TestCase):
     def test_bank_is_valid(self):
         entries, problems = fx.load_bank(fx.BANK)
-        self.assertEqual(problems, [])
+        self.assertEqual(problems, [])                 # a fact without a URL warns in `check`, see NoUrl
         self.assertGreaterEqual(len(entries), 228)
         ids = [e["id"] for e in entries]
         self.assertEqual(len(ids), len(set(ids)))

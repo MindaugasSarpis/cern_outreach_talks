@@ -126,6 +126,25 @@ class LithuanianFixture(unittest.TestCase):
         self.assertEqual([f.message for f in codes(self.l, "FACT-UNKNOWN")], ["fact 'lt-missing-fact' is not in the bank"])
         self.assertEqual(len(codes(self.l, "FACT-UNUSABLE")), 1)
 
+    def test_a_cited_fact_without_a_url_is_an_error_for_this_talk(self):
+        import facts as fx
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            entries = [json.loads(l) for l in BANK.read_text().splitlines() if l.strip()]
+            nourl = dict(entries[0], id="a-private-report", source_url=None, verdict="confirmed",
+                         verified_on="2026-12-14", verified_by="test")
+            fx.write_bank(entries + [nourl], tmp / "facts.jsonl")
+            talk = tmp / "2099_01_01_T"
+            talk.mkdir()
+            (talk / "deck.md").write_text("---\ntitle: T\n---\n\n# One\n\n<!-- facts: a-private-report -->\n\n<!-- notes -->\n")
+            found = codes(talk_lint.Lint(talk, False, tmp / "facts.jsonl").run(), "FACT-NO-URL")
+            self.assertEqual([(f.severity, f.slide) for f in found], [("error", 1)])
+            self.assertIn("'a-private-report' has no source_url", found[0].message)
+            other = tmp / "2099_01_02_U"                  # a talk that does not cite it is not affected
+            other.mkdir()
+            (other / "deck.md").write_text("---\ntitle: U\n---\n\n# One\n")
+            self.assertEqual(codes(talk_lint.Lint(other, True, tmp / "facts.jsonl").run(), "FACT-NO-URL"), [])
+
     def test_lithuanian_typography(self):
         self.assertTrue(any("6,8" in f.message for f in codes(self.l, "LT-DECIMAL")))
         self.assertEqual(len(codes(self.l, "LT-QUOTES")), 1)
@@ -385,6 +404,95 @@ class Map(unittest.TestCase):
         self.assertEqual(lt["slides"][2]["at"], "hero")
         self.assertEqual(lt["slides"][3]["minutes"], 1.0)
 
+    def test_map_lists_the_forward_transition_from_the_slide_left(self):
+        # LPPM put `transition: fade` on slides 7 and 8 to get 7 -> 8 and 8 -> 9 (T12)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            talk = Path(tmp) / "2099_01_01_T"
+            talk.mkdir()
+            (talk / "deck.md").write_text(
+                "---\ntitle: T\ntransition: none\n---\n\n# One\n\n---\ntransition: fade\n---\n\n# Two\n\n"
+                "---\ntransition: slide-left\n---\n\n# Three\n\n---\nhide: true\n---\n\n# Hidden\n\n"
+                "---\ntransition: fade-out | zoom\n---\n\n# Four\n\n# Five is the same slide\n\n---\n\n# Five\n")
+            m = talk_map.build(talk)
+            self.assertEqual([(t["from"], t["to"], t["forward"], t["backward"], t["set_by"]) for t in m["transitions"]], [
+                (1, 2, "none", "none", "deck"),                 # slide 1's is the headmatter's
+                (2, 3, "fade", "fade", "slide 2"),              # the slide left sets it, both ways
+                (3, 4, "slide-left", "slide-right", "slide 3"),  # a named reverse; the hidden slide is not a boundary
+                (4, 5, "fade-out", "zoom", "slide 4"),          # forward | backward
+            ])
+            self.assertIn("3 | 4", talk_map.human(m))
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- stable slide ids
+
+IDS_DECK = ("---\ntitle: T\n---\n\n# LHCb in Lithuania\n\n<!-- notes one -->\n\n---\n\n# The group\n\nwords\n\n"
+            "---\nid: globe\n---\n\n# The globe\n\n---\nlayout: default\n---\n\n<Hero />\n\n<!-- The finale, with music -->\n")
+
+
+class SlideIds(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.talk = self.tmp / "2099_01_01_T"
+        self.talk.mkdir()
+        (self.talk / "deck.md").write_text(IDS_DECK)
+
+    def test_first_sight_frontmatter_and_slugs(self):
+        ids = td.slide_ids(self.talk)
+        self.assertRegex(ids[1], r"^lhcb-in-lithuania-[0-9a-f]{4}$")
+        self.assertRegex(ids[2], r"^the-group-[0-9a-f]{4}$")
+        self.assertEqual(ids[3], "globe")                                   # the frontmatter's id wins
+        self.assertRegex(ids[4], r"^the-finale-with-music-[0-9a-f]{4}$")  # no heading: the first notes line
+        self.assertFalse((self.talk / td.IDS_FILE).exists())               # reading writes nothing
+
+    def test_ids_survive_renumbering_and_edits(self):
+        first = td.slide_ids(self.talk, write=True)
+        recorded = json.loads((self.talk / td.IDS_FILE).read_text())
+        self.assertEqual([e["id"] for e in recorded["slides"]], [first[n] for n in (1, 2, 3, 4)])
+        deck = IDS_DECK.replace("# The group\n\nwords", "# The group\n\nother words")         # edited, heading kept
+        deck = deck.replace("---\n\n# The group", "---\n\n# A new slide\n\n---\n\n# The group")  # one inserted before it
+        deck = deck.replace("# LHCb in Lithuania", "# LHCb, Vilnius")                          # a retitled cover
+        (self.talk / "deck.md").write_text(deck)
+        now = td.slide_ids(self.talk, write=True)
+        self.assertEqual(now[1], first[1])                  # its heading and content changed: found at its place
+        self.assertRegex(now[2], r"^a-new-slide-[0-9a-f]{4}$")
+        self.assertEqual((now[3], now[4], now[5]), (first[2], first[3], first[4]))   # renumbered, same ids
+        before = (self.talk / td.IDS_FILE).read_text()
+        td.slide_ids(self.talk, write=True)
+        self.assertEqual((self.talk / td.IDS_FILE).read_text(), before)      # nothing new: the file as it was
+
+    def test_map_writes_and_lists_the_ids(self):
+        out = io.StringIO()
+        with __import__("contextlib").redirect_stdout(out), __import__("contextlib").redirect_stderr(io.StringIO()):
+            talk_map.main([str(self.talk), "--no-write", "--json"])
+        self.assertFalse((self.talk / td.IDS_FILE).exists())
+        rows = json.loads(out.getvalue())["slides"]
+        self.assertEqual(rows[2]["id"], "globe")
+        out = io.StringIO()
+        with __import__("contextlib").redirect_stdout(out):
+            self.assertEqual(talk_map.main([str(self.talk), "--ids"]), 0)
+        self.assertTrue((self.talk / td.IDS_FILE).exists())
+        lines = out.getvalue().splitlines()
+        self.assertEqual(len(lines), 4)
+        self.assertIn("globe", lines[2])
+        self.assertIn("frontmatter", lines[2])
+
+    def test_lint_names_the_id_and_warns_on_a_status_number(self):
+        (self.talk / "CLAUDE.md").write_text("# T\n\n## Status\n\n- slide 2 is done; slides 3 and 4 wait\n"
+                                             "- slide 3 (`globe`) recorded\n\n## Decisions\n\n- slide 2 stays\n")
+        lt = talk_lint.Lint(self.talk, False, BANK).run()
+        self.assertEqual(codes(lt, "SLIDE-NUM-REF"), [])               # no slides.ids.json yet: numbers are all there is
+        ids = td.slide_ids(self.talk, write=True)
+        lt = talk_lint.Lint(self.talk, False, BANK).run()
+        found = codes(lt, "SLIDE-NUM-REF")
+        self.assertEqual([(f.file, f.line, f.severity) for f in found], [("CLAUDE.md", 5, "warning")])
+        self.assertIn(f"`{ids[2]}`", found[0].message)
+        self.assertIn("slide 4", found[0].message)
+        words = [f for f in lt.findings if f.slide == 2]
+        self.assertTrue(all(f.slide_id == ids[2] for f in words))
+        self.assertTrue(any(f"slide 2 [{ids[2]}]" in line for line in lt.human().splitlines()) or not words)
