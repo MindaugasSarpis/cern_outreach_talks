@@ -65,11 +65,15 @@
       {
        "n": 1000,
        "sort": "heap",
-       "oursFrom": "v"
+       "oursFrom": "v",
+       "oursSlot": 3
       },
       {
        "n": "all",
        "oursSlot": 420
+      },
+      {
+       "replay": false
       },
       {
        "cut": [
@@ -97,7 +101,11 @@
        "selGain": 1.1,
        "meanTick": false,
        "lead": 0,
-       "fill": 1.2
+       "fill": 1.2,
+       "dust": {
+        "lift": 0.4,
+        "time": 2.0
+       }
       },
       {
        "cut": null,
@@ -129,7 +137,8 @@
      "flight": 4,
      "track": 5,
      "land": {
-      "of": "h"
+      "of": "h",
+      "lift": 0.5
      },
      "flightTime": 0.65,
      "landTime": 1.0,
@@ -454,8 +463,8 @@
       0
      ],
      "grains": 14000,
-     "src": "t2.json",
-     "key": "first186",
+     "src": "d0-significance.json",
+     "key": "staysAbove5From10",
      "lo": 1820,
      "bin": 10,
      "word": "mass MeV/c²",
@@ -587,7 +596,9 @@
       0
      ],
      "flight": 3,
-     "track": 6
+     "track": 6,
+     "flightTime": 1.0,
+     "decayTime": 2.2
     },
     {
      "type": "dk-spark",
@@ -601,7 +612,8 @@
      "steps": [
       null,
       {
-       "on": "v1"
+       "on": "v1",
+       "delay": 1.0
       }
      ]
     }
@@ -682,8 +694,8 @@
      ],
      "errors": {
       "tone": "crowd",
-      "alpha": 1,
-      "size": 1.4,
+      "alpha": 0.8,
+      "size": 1.0,
       "fill": 0.12
      },
      "glowTint": 0
@@ -890,7 +902,8 @@
        ],
        "lead": 0,
        "fall": 0.5,
-       "fill": 0.5
+       "fill": 0.5,
+       "replay": false
       },
       {
        "n": 3500,
@@ -931,7 +944,8 @@
      "steps": [
       0,
       {
-       "set": 0
+       "set": 0,
+       "replay": false
       },
       {
        "set": 1

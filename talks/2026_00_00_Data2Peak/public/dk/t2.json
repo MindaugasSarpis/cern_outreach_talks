@@ -7887,18 +7887,6 @@
   1841.6,
   1844.8
  ],
- "first186": [
-  17,
-  16,
-  0,
-  23,
-  29,
-  27,
-  0,
-  17,
-  10
- ],
- "first186About": "rows 1-186 of record 401 in file order that fall in 1820-1840, 1850-1880 or 1890-1910 MeV/c2 (139 rows), counted in 10 MeV/c2 bins from 1 820: window 79 = staysAbove5From.on, side bands 60 = staysAbove5From.off. A dk-hist reads it with src 't2.json', key 'first186', lo 1820, bin 10.",
  "source": {
   "by": "talks/2026_00_00_Data2Peak/bake/remap.py",
   "from": [

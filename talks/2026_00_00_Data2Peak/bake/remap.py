@@ -9,9 +9,9 @@ Writes two files into public/dk/ (the kit's manifest does not list them yet: not
                           m' = 1816 + (m - 1.45) x 320 MeV/c2 per GeV keeps every count, every z and
                           every alarm: 30 bins of 3.2 MeV/c2 on 1 816-1 912 MeV/c2, the series' range.
                           Only the x values move (edges, alarmAt, roll values, the curve sets).
-                        - `first186`: rows 1-186 of record 401 (file order) that fall in the three
-                          bands (1820-1840, 1850-1880, 1890-1910 MeV/c2), counted in 10 MeV/c2 bins
-                          from 1 820 (slide 14's coarse picture: 139 rows).
+                          (Slide 14's coarse counts of rows 1-186 were `first186` here until the kit bake
+                          gave them as d0-significance.json `staysAbove5From10` (steward2, 30 Oct); this
+                          script still recounts them from d0.f32 and checks the bake's list.)
   t2-falling-big.f32    - falling-big.f32 (the toy grown to 3 500 rows, file order) under the same map,
                           one float32 column M in MeV/c2 (a dk-hist reads it with cols ['M'], bin 3.2).
 
@@ -135,17 +135,14 @@ def main():
             rows += 1
     sig = json.loads((DK / "d0-significance.json").read_text())["staysAbove5From"]
     assert sum(first[3:6]) == sig["on"] and sum(first[0:2]) + sum(first[7:9]) == sig["off"], (first, sig)
+    coarse = json.loads((DK / "d0-significance.json").read_text())["staysAbove5From10"]
+    assert first == coarse, ("staysAbove5From10", first, coarse)
 
     out = {
         "about": ("Data2Peak's talk-owned data (bake/remap.py), from the kit bake's toys.json, falling-big.f32, "
                   "d0.f32 and d0-significance.json."),
         "falling": remap_falling(toys["falling"]),
         "growWindow": window,
-        "first186": first,
-        "first186About": ("rows 1-186 of record 401 in file order that fall in 1820-1840, 1850-1880 or 1890-1910 "
-                          f"MeV/c2 ({rows} rows), counted in 10 MeV/c2 bins from 1 820: window {sum(first[3:6])} = "
-                          f"staysAbove5From.on, side bands {sum(first[0:2]) + sum(first[7:9])} = staysAbove5From.off. "
-                          "A dk-hist reads it with src 't2.json', key 'first186', lo 1820, bin 10."),
         "source": {"by": "talks/2026_00_00_Data2Peak/bake/remap.py",
                    "from": ["public/dk/toys.json", "public/dk/falling-big.f32", "public/dk/d0.f32",
                             "public/dk/d0-significance.json"],
@@ -159,7 +156,7 @@ def main():
         return 0 if ok else 1
     (DK / "t2.json").write_text(text)
     (DK / "t2-falling-big.f32").write_bytes(blob)
-    print(f"remap: t2.json (first186 {first}, window {window}), t2-falling-big.f32 ({len(vals)} rows)")
+    print(f"remap: t2.json (window {window}; slide 14's {rows} rows {first} = the bake's staysAbove5From10), t2-falling-big.f32 ({len(vals)} rows)")
     return 0
 
 

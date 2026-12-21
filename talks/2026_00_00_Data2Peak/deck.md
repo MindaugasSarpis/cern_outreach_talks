@@ -55,8 +55,10 @@ Sources: CERN Open Data record 401, LHCb, DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR (C
 -->
 
 ---
-# one decay alone (the sparse vertex): a cut to the decay station; the world slows through the split
-space: { at: [-41.5, 3, -80], dist: 10, yaw: -4, pitch: 4, dim: 0.25, ambient: 0, steady: true, sway: 0.5, rate: [[0, 1], [1.6, 0.3], [3.4, 1]], path: [[0, { at: [-41.5, 3, -80], dist: 10, yaw: -4, pitch: 4 }]] }
+# one decay alone (the sparse vertex): a cut to the decay station, framed close (dist 7); the vertex's own durations
+# (space.json v1: a 1.0 s flight, a slow 2.2 s split) in place of the world's rate, so no near-black crawl before the split;
+# the ring (s1, delay 1.0) comes with the split, not on the flying grain (last pass, 30 Oct)
+space: { at: [-41.5, 3, -80], dist: 7, yaw: -4, pitch: 4, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [-41.5, 3, -80], dist: 7, yaw: -4, pitch: 4 }]] }
 steps: { s: 0, v1: 2, s1: 1 }
 ---
 
@@ -79,8 +81,12 @@ Sources: CERN Open Data record 401 row 1 (bake/d0.py); the kit's dk-vertex (seed
 # the landing (the dense vertex): a cut back to the floor; our grain lifts off the summit, splits, folds into one grain and lands on the empty axis
 # the vertex's own durations (space.json v: 0.65 + 0.8 + 0.4 + 0.55 + 1.0 = 3.4 s) land the grain by about 3.4 s at the world's own speed;
 # the pile stands back and left of the axis (upper left, above the number block), the empty axis in the right two thirds, and the
-# grain flies right out of the pile, splits over the axis's left end and arcs down onto 1 880
-space: { at: [-6, 2.0, -3], dist: 24, yaw: -6, pitch: 14, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [-6, 2.0, -3], dist: 24, yaw: -6, pitch: 14 }]] }
+# grain flies right out of the pile, splits over the axis's left end and arcs down onto 1 880 (land.lift 0.5: its ring clear of "1880").
+# The camera opens close on the pile (dist 12) so the split reads, holds through the fold (1.4 s) and widens to the axis by
+# the landing (3.4 s). The last key is slide 4's camera with its target moved 13 units along the view line toward the camera
+# (the same picture), out of the floor station's reach (12): a path's last key at a station assembles it on that key, and
+# the hidden vertex would wait 3.4 s for it; out in the open it flies at once (the heap, h and s stand and stay)
+space: { at: [-7.32, 5.15, 9.54], dist: 11, yaw: -6, pitch: 14, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [-17, 4.5, -14], dist: 12, yaw: -6, pitch: 12 }], [1.4, { at: [-17, 4.5, -14], dist: 12, yaw: -6, pitch: 12 }], [3.4, { at: [-7.32, 5.15, 9.54], dist: 11, yaw: -6, pitch: 14 }]] }
 steps: { v1: 0, s1: 0, heap: 2, h: 1, v: 3, s: 2 }
 ---
 
@@ -170,13 +176,14 @@ Sources: CERN Open Data record 401 (d0-flat.json, bake/d0.py); PDG, Review of Pa
 
 ---
 # re-rolled: a cut to the same 14 bins at the same scale (1 461 at 4.3 units), whole columns first (the 2.6 % point), standing within
-# 1 s, re-drawn 24 times (the first at about 1.2 s, then one every 3 s) inside the light-blue ±√N band; from 8 s the camera cranes in to
-# the tops, where the jumps are big, ending as slide 6 framed them (level, square on, ±38 about 65 px), so the tops move inside the
+# 1 s, re-drawn 24 times (the first at about 1.2 s, then one every 3 s, all 24 by about 71 s) inside the light-blue ±√N band (thinner
+# edges since the last pass: size 1.0, alpha 0.8); from 2 s the camera cranes in to
+# the tops, where the jumps are big, ending at 6 s as slide 6 framed them (level, square on, ±38 about 65 px), so the tops move inside the
 # band. Square on (yaw 0) throughout, the gaps between the columns open. The band is the model's own mean ± √mean (20 451 / 14 =
 # 1 460.8 ± 38.2: dk-hist draws errors 'band' round the expectation for a model), not the drawn columns.
 # The roll station's centre stands 15 units behind its plot, so this pose is not *at* it: the
-# engine assembles a station on a path's last key (12 s here), and the plot would wait for its 6 s fallback; out in the open it fills at once
-space: { at: [-82.32, 4.29, 60], dist: 4.2, yaw: 0, pitch: 0, dim: 0.25, ambient: 0, steady: true, sway: 0.3, path: [[0, { at: [-81.9, 4.3, 60], dist: 9.5, yaw: 0, pitch: 4 }], [8, { at: [-81.9, 4.3, 60], dist: 9.5, yaw: 0, pitch: 4 }], [12, { at: [-82.32, 4.29, 60], dist: 4.2, yaw: 0, pitch: 0 }]] }
+# engine assembles a station on a path's last key (6 s here), and the plot would wait for its 6 s fallback; out in the open it fills at once
+space: { at: [-82.32, 4.29, 60], dist: 4.2, yaw: 0, pitch: 0, dim: 0.25, ambient: 0, steady: true, sway: 0.3, path: [[0, { at: [-81.9, 4.3, 60], dist: 9.5, yaw: 0, pitch: 4 }], [2, { at: [-81.9, 4.3, 60], dist: 9.5, yaw: 0, pitch: 4 }], [6, { at: [-82.32, 4.29, 60], dist: 4.2, yaw: 0, pitch: 0 }]] }
 steps: { heap: 0, h: 0, v: 0, s: 0, m6: 0, m6u: 0, m6d: 0, g7: 1, roll: 1 }
 ---
 
@@ -271,12 +278,14 @@ Sources: PDG, Review of Particle Physics 2024, Statistics; toys.json tail (bake/
 # column and the 140 entries stand about 5 units tall); the bake's own alarm bin turns white, roll by
 # roll, each roll held 2 s, with a white mark under each lit bin (alarmMark); brighter grains (alpha 1.7); the plot in the right two
 # thirds, clear of the three numbers (slide 12 keeps this pose); the first roll and its line stand within about 1.5 s (a fast first fill), the white bin at selGain 1.3 and
-# no white landing glow, so a roll reads as a bin moving; the sweep rests on roll 2 (reroll end 3), slide 12's first frame
+# no white landing glow, so a roll reads as a bin moving; the sweep runs all 20 rolls (2 s each, about 40 s) and rests on roll 2
+# (reroll end 3, about 41.5 s), slide 12's first frame. The numbers follow their picture: "20 rolls" at once, "7 alarms" at 38 s
+# (the seventh alarm, roll 18, lights at about 37.5 s), "2.5 σ largest" at 42 s, once the sweep rests on that roll
 space: { at: [77.4, 3.4, 60], dist: 12.3, yaw: -4, pitch: 4, dim: 0.25, ambient: 0, steady: true, sway: 0.5, path: [[0, { at: [77.4, 3.4, 60], dist: 12.3, yaw: -4, pitch: 4 }]] }
 steps: { gz: 0, z: 0, gl: 1, look: 1, e: 1 }
 ---
 
-<div class="nums" style="--d1: 1.5s; --d2: 2.5s; --d3: 3.5s">
+<div class="nums" style="--d1: 1.5s; --d2: 38s; --d3: 42s">
   <p><b>20</b><span class="unit">rolls</span></p>
   <p><b>7</b><span class="unit">alarms</span></p>
   <p><b>2.5</b><span class="unit">σ</span><span class="name">largest</span></p>
@@ -294,12 +303,14 @@ Sources: toys.json falling.rolls (bake/toys.py); PDG, Review of Particle Physics
 -->
 
 ---
-# grown to 3 500: roll 2 with its alarm bin white over the expected line (slide 11's last frame), standing within 1 s; on the click
+# grown to 3 500: roll 2 with its alarm bin white over the expected line (slide 11's last frame), standing at once (grow and eg
+# step 1 replay: false, last pass); h (step 4, the full plot, replay: false) and our ring s stand at the floor out of view, so
+# slide 13 cuts onto them standing (the kit keeps a standing form on arrival); on the click
 # 3 360 more entries rain in light blue (a quiet landing glow, 0.3, the grains dimmed to alpha 0.9 as the columns grow), the line
 # rescales, the white bin sinks onto it;
 # 1.1 σ fades in 5.5 s after the click, as the count reaches 3 500 (a v-click line's delay runs from its click: styles/index.css)
 space: { at: [77.4, 3.4, 60], dist: 12.3, yaw: -4, pitch: 4, dim: 0.25, ambient: 0, steady: true, sway: 0.5 }
-steps: { look: 0, e: 0, grow: 1, eg: 1 }
+steps: { look: 0, e: 0, grow: 1, eg: 1, h: 4, s: 2 }
 clicks: 1
 ---
 
@@ -322,11 +333,12 @@ Sources: toys.json falling.bigRoll, falling-big.f32 (bake/toys.py); LEPS, PRL 91
 -->
 
 ---
-# window and sidebands: a cut back to the floor; the plot refills, the grains outside three bands lift away as dust (ours with them),
-# the window turns a softer white (selGain 1.1); the bands stand by about 2 s (a fast refill), then a light-blue line across the window at the counted background
+# window and sidebands: a cut back to the floor onto the full plot standing with our ring (slide 12 stood them out of view; the
+# kit keeps them on arrival); the grains outside three bands lift away as dust (h step 5's dust: lift 0.4, 2 s; ours and its ring
+# with them), the window whitens in a 0.8 s sweep (selGain 1.1); then a light-blue line across the window at the counted background
 # (b over the window's 15 bins, 1 405 a bin); the click takes the ring away
 space: { at: [-6.2, 3.4, 0], dist: 24, yaw: -4, pitch: 5, dim: 0.25, ambient: 0, steady: true, sway: 1, path: [[0, { at: [-6.2, 3.4, 0], dist: 24, yaw: -4, pitch: 5 }]] }
-steps: { gl: 0, grow: 0, eg: 0, h: 4, s: 2, bk: 1 }
+steps: { gl: 0, grow: 0, eg: 0, h: 5, s: 2, bk: 1 }
 clicks: 1
 ---
 
@@ -348,7 +360,7 @@ Sources: CERN Open Data record 401; d0-significance.json (bake/d0.py).
 -->
 
 ---
-# in file order: the 186 first rows of the file, counted in 10 MeV bins (hf10: t2.json first186, 139 of them in the three
+# in file order: the 186 first rows of the file, counted in 10 MeV bins (hf10: d0-significance.json staysAbove5From10, 139 of them in the three
 # bands, 100 grains a count (unit 0.01) so each bin reads as a column, the scale 36 a bin, depth 0.5 like the 2 MeV plots, all
 # landed by about 1.3 s): three window columns of 23, 29 and 27 a softer white (selGain 0.8), the side bands light blue; once they stand, the light-blue background level (15 a bin) and the bright white 5 σ
 # height (26.2 a bin: 79 in the window against 78.5) draw across the window, the columns standing at it, one under and two over.
@@ -372,7 +384,7 @@ clicks: 1
 <!--
 Message: read in the file's order, the excess passes 5 σ after 186 candidates and never falls back.
 Picture: the 186 candidates read, counted in wide bins of 10 MeV/c², the count climbing as they land; the light-blue line ("the background the side bands count under the window, 45 in all, 15 a bin"); the bright white line ("the height the window needs for 5 σ, about 26 a bin"); the three window columns standing at it, one just under, two just over ("79 in the window against 78.5: just past 5 σ"); [click] back to the fine bins, the rest pours in, and the two lines come back at the whole file's levels with the window far over them ("from here it only grows").
-Caveats: file order is not time order: say "in the file". At 186 rows b = 0.75 × 60 = 45 and the 5 σ height is (45 + 5√45)/3 = 26.2 a 10 MeV/c² bin (d0-significance.json staysAbove5From.set, 5.236 a 2 MeV/c² bin); the background line reads 60 from d0-significance.json and spreads it over the side bands' 40 MeV/c², 15 a 10 MeV/c² bin. Of the 186 rows read, 139 fall in the three bands and are drawn (t2.json first186: 17, 16 | 23, 29, 27 | 17, 10 by 10 MeV/c² from 1 820; bake/remap.py checks the window's 79 and the side bands' 60 against d0-significance.json). z first touches 5 at candidate 27 (14 in the window, 5 in the side bands) and dips again, so say only "stays above"; the end value is about 138 σ.
+Caveats: file order is not time order: say "in the file". At 186 rows b = 0.75 × 60 = 45 and the 5 σ height is (45 + 5√45)/3 = 26.2 a 10 MeV/c² bin (d0-significance.json staysAbove5From.set, 5.236 a 2 MeV/c² bin); the background line reads 60 from d0-significance.json and spreads it over the side bands' 40 MeV/c², 15 a 10 MeV/c² bin. Of the 186 rows read, 139 fall in the three bands and are drawn (d0-significance.json staysAbove5From10: 17, 16 | 23, 29, 27 | 17, 10 by 10 MeV/c² from 1 820, the kit bake's own; bake/remap.py checks them, the window's 79 and the side bands' 60 against d0.f32). z first touches 5 at candidate 27 (14 in the window, 5 in the side bands) and dips again, so say only "stays above"; the end value is about 138 σ.
 Sources: CERN Open Data record 401; d0-significance.json, d0-z.f32 (bake/d0.py).
 (~0.9 min)
 -->
@@ -429,7 +441,7 @@ Clip 4.1 s, then the hold.
 # background level alone across the window, the first click lays the white 5 σ height on top of it, the second click takes
 # both away to the bare peak (talk 3's cover state)
 space: { at: [-1, 3.2, 0], dist: 25, yaw: -4, pitch: 5, dim: 0.3, ambient: 0, steady: true, sway: 1, path: [[0, { at: [-1, 6, 0], dist: 32, yaw: -4, pitch: 16 }], [4, { at: [-1, 3.2, 0], dist: 25, yaw: -4, pitch: 5 }]] }
-steps: { hf: 0, bkf: 0, b5f: 0, hf10: 0, bkf10: 0, b5f10: 0, h: 5, s: 2, bk: 1, b5: 0 }
+steps: { hf: 0, bkf: 0, b5f: 0, hf10: 0, bkf10: 0, b5f10: 0, h: 6, s: 2, bk: 1, b5: 0 }
 clicks: 2
 ---
 
