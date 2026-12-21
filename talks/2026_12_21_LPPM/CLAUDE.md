@@ -501,6 +501,13 @@ Before the day, on the owner's Mac (the show machine):
        restarted on the new default output (its source set again, seeked to where it was, played); the same for a
        clip that is playing.
     4. A gesture-honest test: the walk with Chrome's own autoplay rule and CDP reads without a gesture, in two windows.
+    Built the same evening (the owner: "Go ahead"): 1, 3 and 4 in presentation_tools' release/v1.0.0-rc.10 (3ea5061,
+    a1f5fed: the presenter's sound line, the audience's "Click once to enable sound" while the music is refused, the
+    music and clips moved on an output change, `SLIDEV_STAGE_AUTOPLAY=gesture`); 2 on `fix/sound-armed` (e2e6450): the
+    audience's report says whether it has had a press, the presenter's line says "No press in the audience window
+    yet" from the cover on, the audience's hint shows while a presenter's window is open, and the presenter's window
+    plays its clips muted once an armed audience window reports (venue scenario `clips-heard-once`). Not tagged; LPPM
+    stays on rc.8 (given).
   - For the talk and the next ones: the bed at 0.15 is quiet for a room; with Zoom in a call, listen to slide 3 and to
     slide 14's hit before the session. After any reload or reshare, one click in the projected window.
 - Known engine note: plate 09 is "cut off unsettled at the recorder's --max" (also at --max 180).
