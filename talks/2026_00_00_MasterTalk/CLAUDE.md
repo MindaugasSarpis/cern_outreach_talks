@@ -340,6 +340,12 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   slide 17's single click); his SpaceEngine Pillars capture (decision 80). Not re-reviewed after the second fix
   round: the clips' frames and slides 11, 12, 17, 19, 22, 23, 25, 31, 32 were checked by the agents that
   changed them, not by an independent pass.
+- 21 Dec: toolkit pin v1.0.0-rc.8 → v1.0.0-rc.10 (f892b9a, after a merge of main; Home's go-ahead, the owner's pause
+  on content stands). `pnpm talk ready` passed on f892b9a: lint 0/0, check, shots, pages (the headless walk, 36 slides,
+  nothing failed), preflight, venue; plates ok with 5 warnings (the old-numbering plates above). rc.10 adds the
+  presenter's sound line, the audience window's "Click once to enable sound" and two tones in Shift+C (Y/1/2/N);
+  `stage:check` now names six registered types no slide uses (histogram, pairs, streams, ghost, quintet, spark).
+  The open steps above (walks, plates, zip) are unchanged. Not deployed.
 
 ## Arc
 
