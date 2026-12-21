@@ -44,8 +44,8 @@ space:
   rate: [[0, 1], [8.6, 1], [9.2, 0.02]]    # bullet time from the crossing on
   cameraRate: 1                            # the camera keeps moving while the world freezes
   path:
-    - [0, { at: [40, 12, -30], dist: 260, yaw: -70, pitch: 25 }]
-    - [5, { at: [6, 1, 0], dist: 60, yaw: -40, pitch: 16 }]
+    - [0, { at: [20, 6, -15], dist: 120, yaw: -70, pitch: 22 }]   # near enough that the detector reads as a form from the first frame (it read only from about 5.8 s from 260 out)
+    - [5, { at: [6, 1, 0], dist: 45, yaw: -40, pitch: 16 }]
     - [9, { at: [-1.5, 1.4, 0], dist: 12, yaw: -24, pitch: 10 }]   # the landing, the crossing right of the title (T5's close cranes back to it)
 steps: { det: 1, glow: 0, trg: 0, lane: 0, s1: 1, g1: 0, tb: 0, g2: 0, heap: 0, s2: 0 }
 ---
@@ -182,7 +182,7 @@ space:
   path:
     - [0, { at: [400.45, 0.2, 0], dist: 1.8, yaw: -12, pitch: 6 }]   # the 1 TB sphere stands from frame 0 (tb: 1 since slide 5)
     - [4.5, { at: [400.45, 0.2, 0], dist: 1.8, yaw: -12, pitch: 6 }]   # held while the pile of 4 gathers beside it (1.6 s + 3.2 s): one sphere, then one second
-    - [9, { at: [404, 5, 0], dist: 17, yaw: -70, pitch: -2 }]   # back, from the small piles' side: the whole day (it gathers from 5 s), the pile of 4 (about 40 px) and the 1 TB sphere (15 px) in the foreground below it
+    - [9, { at: [403, 6, 0], dist: 18, yaw: -65, pitch: -6 }]   # back, from the small piles' side: the whole day (it gathers from 5 s) with about 120 px above it, the pile of 4 (about 45 px) and the 1 TB sphere (16 px) apart in the foreground below it, right of the number (the most this row's spacing allows with the day whole)
 steps: { det: 0, glow: 0, trg: 0, g1: 1, tb: 3 }
 ---
 
@@ -209,7 +209,7 @@ space:
   ambient: 0
   sway: 0.3
   path:
-    - [0, { at: [404, 5, 0], dist: 17, yaw: -70, pitch: -2 }]   # slide 6's last pose; the 1 TB sphere and the pile of 4 fade (tb sets[4] = piles 2, 3)
+    - [0, { at: [403, 6, 0], dist: 18, yaw: -65, pitch: -6 }]   # slide 6's last pose; the 1 TB sphere and the pile of 4 fade (tb sets[4] = piles 2, 3)
     - [2, { at: [409, 4, 0], dist: 50, yaw: -20, pitch: 8 }]   # pull back first, so the tape pile gathers in the distance (its spheres come from behind it)
     - [5, { at: [418, 7, 0], dist: 80, yaw: 0, pitch: 8 }]
 steps: { g1: 1, tb: 4 }
@@ -249,7 +249,7 @@ space:
 steps: { det: 2, glow: 0, g1: 0, tb: 0, trg: 0, lane: 1, s1: 2 }
 ---
 
-<!-- dk-trigger `lane`: this slide's sparse lane (600 crossings, so each knot stands apart); step 1 runs, step 2 gate 1 (keep 1/30) fires 0.4 s after the click. dk-spark s1 rings our knot (on: lane). Slides 9-10 return to the dense `trg`. -->
+<!-- dk-trigger `lane`: this slide's sparse lane (600 crossings, so each knot stands apart); step 1 runs, with ours waiting in frame at x 27, upstream of the ring; step 2 gate 1 (keep 1/30) fires 0.4 s after the click, the drop one burst at the ring (wave 90, burstGain 1.5, burstLife 0.8) while ours glides through it (2.5 s, capped at 30 px so the near pass stays a knot: oursMaxPx). dk-spark s1 rings our knot (on: lane). Slides 9-10 return to the dense `trg`. -->
 <StageSteps :set="{ lane: 1 }" :clicks="{ 1: { lane: 2 } }" />
 
 <div class="nums" style="--d1: 5s; --d2: 0.5s">
@@ -283,12 +283,12 @@ steps: { det: 0, lane: 0, trg: 3, s1: 3 }
 <!-- dk-trigger: step 3 the buffer; step 4 the flood (gate 1 off: [4], the buffer on) -->
 <StageSteps :set="{ trg: 3 }" :clicks="{ 1: { trg: 4 } }" />
 
-<!-- the click swaps the second line in place: 80 h leaves, and the second block (one line, anchored at the same bottom) brings 2.1 h where it stood -->
+<!-- the click swaps the second line in place: 80 h leaves, and the second block (one line, anchored at the same bottom) brings 2.1 h where it stood 2.5 s after the click, as the flood reaches the shell -->
 <div class="nums" style="--d1: 3s; --d2: 4.2s">
   <p><b>30</b><span class="unit">PB</span><span class="name">buffer</span></p>
   <p v-click.hide="1"><b>80</b><span class="unit">h</span><span class="name">at 1 MHz</span></p>
 </div>
-<div class="nums" v-click="1" style="--d1: 0.2s">
+<div class="nums" v-click="1" style="--d1: 2.5s">
   <p><b>2.1</b><span class="unit">h</span><span class="name">full readout</span></p>
 </div>
 
@@ -362,13 +362,13 @@ space:
   steady: true
   path:
     - [0, { at: [404, 4, 0], dist: 70, yaw: -4, pitch: 10 }]
-    - [6, { at: [402, 4, 0], dist: 28, yaw: -4, pitch: 10 }]   # target 2 left of the clip's: the white kept pile stands clear of the second number line
+    - [6, { at: [402, 4.6, 0], dist: 30, yaw: -4, pitch: 10 }]   # target 2 left of the clip's: the white kept pile stands clear of the second number line; dist 30 and y 4.6 leave about 100 px above the day
 steps: { det: 0, trg: 7, g1: 1, tb: 5 }   # trg 7: ours glides on to x 98, unseen, so slide 13 opens with it in frame
 ---
 
-<!-- dk-lineup step 5 = sets[5] = piles [2, 4]: the day read out (345 600 TB) and the day kept (864 TB, white, beside it) gather at once (the day's wait is 0 on step 5) as the clip's dust clears; numbers once they stand (grow 3.2 s) -->
+<!-- dk-lineup step 5 = sets[5] = piles [2, 4]: the day read out (345 600 TB) and the day kept (864 TB, white, beside it) gather at once (the day's wait is 0 on step 5) as the clip's dust clears; numbers once the kept pile stands (about 3.8 s) -->
 
-<div class="nums" style="--d1: 2.6s; --d2: 3.2s">
+<div class="nums" style="--d1: 3.8s; --d2: 4.2s">
   <p><b>864</b><span class="unit">TB</span><span class="name">kept</span></p>
   <p><b>345 600</b><span class="unit">TB</span><span class="name">read out</span></p>
 </div>
@@ -390,12 +390,12 @@ Sources: LHCb, JINST 19 (2024) P05065; arXiv:2305.10515; LHCb data-processing ra
 ---
 # one row: a cut past the second filter at the lane's end; our kept knot folds into one white grain, ringed, as the floor fades in below
 space: { dim: 0.2, ambient: 0, sway: 0.4, steady: true, path: [[0, { at: [98, 0, 0], dist: 9, yaw: -20, pitch: 14 }]] }   # pitch 14: the floor below is in frame as it fades in (faint: the series floor)
-steps: { det: 0, g1: 0, tb: 0, trg: 8, g2: 1, s2: 1, heap: 0 }   # g2 step 1: the floor brighter than slide 14's (alpha by step), so it reads 9 units below
+steps: { det: 0, g1: 0, tb: 0, trg: 8, g2: 1, s2: 1, heap: 0 }   # g2 step 1: the floor brighter and in larger grains than slide 14's (alpha and size by step), so it reads 9 units below
 ---
 
-<!-- dk-trigger step 8: ours, already at x 98 (step 7, slide 12), folds where it stands over 1.2 s from the cut ({ at: 98, fold: true, glide: 1.2 }); dk-spark s2 rings it (on: trg; the ring gathers in over 0.6 s, haloGather) -->
+<!-- dk-trigger step 8: ours, already at x 98 (step 7, slide 12), is a knot for 0.6 s after the cut, then folds where it stands over 2.4 s ({ at: 98, fold: true, glide: 2.4, lag: 0.6 }); the numbers come as the fold closes; dk-spark s2 rings it (on: trg; the ring gathers in over 0.6 s, haloGather) -->
 
-<div class="nums" style="--d1: 1.5s; --d2: 2.1s; --d3: 2.7s">
+<div class="nums" style="--d1: 2.6s; --d2: 3.1s; --d3: 3.6s">
   <p><b>1 880.6</b><span class="unit">MeV/c²</span><span class="name">mass</span></p>
   <p><b>3 001</b><span class="unit">MeV/c</span><span class="name">momentum</span></p>
   <p><b>0.413</b><span class="unit">ps</span><span class="name">decay time</span></p>
@@ -429,9 +429,9 @@ space:
 steps: { det: 0, trg: 0, g2: 2, heap: 1, s2: 2 }   # g2 step 2: the series floor (T2's cover's alpha)
 ---
 
-<!-- dk-heap step 1: the rain (6 s; the count follows the heap, which lands on 91 583 since the steward's fix); our grain starts at the fold point (oursFrom { at: [-2, 9, 0] }, slide 13's x 98) and glides onto the summit last; s2 rings it (on: heap). -->
+<!-- dk-heap step 1: the rain (6 s; the count follows the heap, which lands on 91 583 since the steward's fix); our grain starts at the fold point (oursFrom { at: [-2, 9, 0] }, slide 13's x 98) and glides onto the summit last; s2 rings it (on: heap). The count rises from 1.5 s, with the first landings. -->
 
-<div class="nums" style="--d1: 1s">
+<div class="nums" style="--d1: 1.5s">
   <p><b><StageCount for="heap" :to="91583" /></b><span class="name">candidates</span></p>
 </div>
 
