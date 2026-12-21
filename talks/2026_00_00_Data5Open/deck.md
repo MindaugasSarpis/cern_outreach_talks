@@ -88,14 +88,23 @@ Sources: CERN Open Data record 401; d0-fit.json written by the kit's bake/d0.py.
 -->
 
 ---
-# same station, the camera moves in on the ball (set right of centre, clear of the numbers) while the plot goes to dust (h0's cut fails every row)
-space: { at: [-28.0, 3.0, 0], dist: 9, yaw: -14, pitch: 7, dim: 0.25, ambient: 0, steady: true, sway: 1 }
+# same station, the plot goes to dust (h0's cut fails every row) and the camera moves in on the ball (set right of centre, clear of the numbers)
+# (final review, 30 Oct: the dust read as a fade in place while the camera pulled in. The dust now lifts and spreads over 2 s (h0 step 2 `dust`), and the camera holds slide 2's pose for 1 s before it moves, so the plot is seen leaving)
+space:
+  dim: 0.25
+  ambient: 0
+  steady: true
+  sway: 1
+  path:
+    - [0, { at: [-16.5, 1.0, 0], dist: 24.5, yaw: 0, pitch: 5 }]
+    - [1, { at: [-16.5, 1.0, 0], dist: 24.5, yaw: 0, pitch: 5 }]
+    - [4.5, { at: [-28.0, 3.0, 0], dist: 9, yaw: -14, pitch: 7 }]
 steps: { pipe: 1, h0: 2, fit0: 0, s: 0 }
 ---
 
-<!-- Slide 3: h0 steps to { cut: ['M', '<', 0], axis: false }: all 91 583 grains lift away as dust and the frame fades with them, the curve fades, the ball turns on unchanged. -->
+<!-- Slide 3: h0 steps to { cut: ['M', '<', 0], axis: false, dust: { lift: 0.7, spread: 0.15, time: 2 } }: all 91 583 grains rise and spread away as dust over 2 s and the frame fades with them, the curve fades, the ball turns on unchanged; the camera moves in from 1 s to 4.5 s. -->
 
-<div class="nums" style="--d1: 4s; --d2: 5.2s">
+<div class="nums" style="--d1: 4.8s; --d2: 6s">
   <p><b>1 289 541</b><span class="unit">B</span></p>
   <p><b>2ebf133a</b><span class="name">checksum</span></p>
 </div>
@@ -136,19 +145,20 @@ space:
   ambient: 0
   steady: true
   sway: 0.3
-  # (review, 29 Oct: at the pulled-back pose the 1 TB sphere was a dot nobody found. The cut lands close on it, at the right of the frame beside its number, holds 1.5 s, and pulls back to the pose that fits the grown pile by 5 s, while the 800 TB pile gathers; gap 0.3 brings the sphere nearer the pile)
+  # (review, 29 Oct: at the pulled-back pose the 1 TB sphere was a dot nobody found. The cut lands close on it, holds 1.5 s, and pulls back to the pose that fits the grown pile by 5 s; gap 0.3 brings the sphere nearer the pile)
+  # (final review, 30 Oct: at dist 2.4 the sphere was a small ball at the bottom centre and the 800 TB pile gathered round the lens, cropped. The sphere stands at [-60, 0.1, -150] (anchor 0, resting on the floor); the first key frames it right of centre at the height of its "1 TB" line, about 150 px across at 1080p, under the soft light (`lit: 'soft'`); the 800 TB pile waits 3 s (`wait`), so it gathers behind the pile's place once the camera has pulled back)
   path:
-    - [0, { at: [-60.35, 0.3, -150], dist: 2.4, yaw: -10, pitch: 6 }]
-    - [1.5, { at: [-60.35, 0.3, -150], dist: 2.4, yaw: -10, pitch: 6 }]
+    - [0, { at: [-60.28, 0.02, -150], dist: 1.4, yaw: -10, pitch: 6 }]
+    - [1.5, { at: [-60.28, 0.02, -150], dist: 1.4, yaw: -10, pitch: 6 }]
     - [5, { at: [-58.4, 1.8, -150], dist: 7.5, yaw: -10, pitch: 6 }]
 steps: { pipe: 1, g5: 1, tb: 2 }
 ---
 
-<!-- Slide 5: dk-lineup tb: the 1 TB sphere (standing from slide 4's tb 1) and the 800 TB pile gathering beside it on the cut (step 2, Run 1); click 1: the same pile grows in place to 4 PB (step 3, grow: { from: 1 }). Each drawn sphere of the pile is 3 × the 1 TB sphere's radius (grain 27: 27 × its volume). The spheres gather from behind the piles (from, reach 0.2), never past the lens. No world labels: the numbers are the .nums lines, 1 TB at once, 800 TB as its pile gathers and 4 PB on the click. -->
+<!-- Slide 5: dk-lineup tb: the 1 TB sphere (standing from slide 4's tb 1) and the 800 TB pile gathering beside it on the cut (step 2, Run 1); click 1: the same pile grows in place to 4 PB (step 3, grow: { from: 1 }). Each drawn sphere of the pile is 3 × the 1 TB sphere's radius (grain 27: 27 × its volume). The spheres gather from behind the piles (from, reach 0.2), never past the lens; the 800 TB pile waits 3 s (wait) until the camera has pulled back from the close-up; the 1 TB marble is lit soft. No world labels: the numbers are the .nums lines, 1 TB at once, 800 TB as its pile gathers and 4 PB on the click. -->
 
 <StageSteps :set="{ tb: 2 }" :clicks="{ 1: { tb: 3 } }" />
 
-<div class="nums" style="--d1: 0.8s; --d2: 2.5s; --d3: 0.4s">
+<div class="nums" style="--d1: 0.8s; --d2: 3.4s; --d3: 0.4s">
   <p><b>1</b><span class="unit">TB</span></p>
   <p><b>800</b><span class="unit">TB</span><span class="name">Run 1</span></p>
   <p v-click="1"><b>4</b><span class="unit">PB</span><span class="name">Runs 1–2</span></p>
@@ -209,7 +219,7 @@ steps: { pipe: 4, s: 2 }
 <!--
 Message: a second program, 122 lines, reads the table, sorts the masses into bins of 2 MeV/c² and fits the curve; it is in the folder too, line for line.
 Picture: the whole chain so far, left to right: the file's ball, the converter of slide 6, one short block (34 lines), the table, the ring still on row 1, and, typing in at the right, the fitting code, two tall columns, one grain row a real line of it (its shape, not readable code), folded into two columns as an editor's minimap does: the top of the first column reads the table, the middle bins it, the end fits. The number is its length, 122 lines, against the converter's 34: the two programs are told apart by their shapes.
-Caveats: the code drawn is bake/d0.py lines 87-208 (from reading the rows to the Levenberg-Marquardt fit). It fits a Gaussian plus a straight line in 45 bins of 2 MeV on 1 820-1 910 MeV/c² (84 680 candidates), Talk 3's fit: say the 45 bins on slide 8 or 9, as the plot fills. Its line pitch matches the converter's, so the two scripts' lengths compare truly. The drawn line shapes come from the kit's code-lines.json, baked from an earlier d0.py (918 lines, sha256 053d8070…); the kit's d0.py has since grown to 927 lines below the fit (the drawn range is unchanged; notes/kit-requests.md 22).
+Caveats: the code drawn is bake/d0.py lines 87-208 (from reading the rows to the Levenberg-Marquardt fit). It fits a Gaussian plus a straight line in 45 bins of 2 MeV on 1 820-1 910 MeV/c² (84 680 candidates), Talk 3's fit: say the 45 bins on slide 8 or 9, as the plot fills. Its line pitch matches the converter's, so the two scripts' lengths compare truly. The drawn line shapes come from the kit's code-lines.json, re-baked on 30 Oct against d0.py as it stands (935 lines, sha256 8a955e73…; the lines added since sit below the fit, so the drawn range 87-208 is unchanged).
 Sources: components/data-kit/bake/d0.py; code-lines.json (bake/code.py).
 (~0.5 min)
 -->
@@ -232,7 +242,7 @@ steps: { pipe: 5, h1: 1, h2: 0, fit1: 0, s: 3 }
 <!--
 Message: the file and two scripts put the deleted plot back.
 Picture: from left to right the file, the converter (slide 6), the table, the fitting code (slide 7), both dimmed, and the plot it fills; white sweeps run down both scripts and a head reads the sheet as the stream passes on. The first pass is light blue, like slide 2's plot: on slides 8 and 9 the colour marks the pass, not a selection. Our grain lands again in the 1 880-1 882 MeV/c² bin, ringed. Say here that the code sorts the masses into 45 bins of 2 MeV/c² (the number slide 7 used to show).
-Caveats: the fitting code drawn is bake/d0.py lines 87-208 (from reading the rows to the Levenberg-Marquardt fit; the script has 918 lines, sha256 053d8070…). The fit is deterministic (fixed start values); the seed (mulberry32, 401) only places the picture's grains. The world replays the bake's result; the real rerun is `python3 bake/d0.py --check`, which recomputes every output and fails on any difference.
+Caveats: the fitting code drawn is bake/d0.py lines 87-208 (from reading the rows to the Levenberg-Marquardt fit; the script has 935 lines, sha256 8a955e73…). The fit is deterministic (fixed start values); the seed (mulberry32, 401) only places the picture's grains. The world replays the bake's result; the real rerun is `python3 bake/d0.py --check`, which recomputes every output and fails on any difference.
 Sources: components/data-kit/bake/d0.py; code-lines.json (bake/code.py).
 (~0.75 min)
 -->
@@ -334,7 +344,7 @@ clicks: 1
 steps: { hp: 0, hs: 3, s: 5 }
 ---
 
-<!-- Slide 12: hs step 3 { select: 0, n: 0 }: the empty axis with the plot's two edges drawn as dim dotted lines the plot's height (step ticks at 1 816 and 1 912), so the empty plot reads as a plot, the selection fixed and "1 selection" on screen; keep this hold short in a take (1.5-2 s before the click); click 1: hs step 4 fills selection 0 once and holds; dk-spark on hs rings our grain as it lands. -->
+<!-- Slide 12: hs step 3 { select: 0, n: 0, axisAlpha: 2 }: the empty axis, its baseline twice as bright so the empty plot reads as a plot waiting for its data (the two dotted edge ticks of 29 Oct dropped: the kit's axisAlpha, steward2), the selection fixed and "1 selection" on screen; keep this hold short in a take (1.5-2 s before the click); click 1: hs step 4 fills selection 0 once and holds (the baseline back at 1); dk-spark s step 5 on hs with when: 'landed' rings our grain only once it has landed. -->
 
 <StageSteps :set="{ hs: 3 }" :clicks="{ 1: { hs: 4 } }" />
 
@@ -355,6 +365,7 @@ Sources: J. R. Klein and A. Roodman, Annu. Rev. Nucl. Part. Sci. 55 (2005) 141; 
 ---
 # the close, the series' only long flight here: a crane back down the chain, from the held plot past the fitting code, the sheet and the converter to the ball, up and over it to the heap, over the filters, to Talk 1's cover landing in bullet time, our grain's ring gliding back down the lane to the crossing
 # (series check, 29 Oct: the last frame is Talk 1's first: its landing pose, dim 0, sway 0.5, the lane off (trg 0 at 33.5 s, faded by 34.7), a white ringed point at the crossing (at 24 s dk-spark s lifts our grain out of the heap and glides it 11.5 s to the vertex, T1 s1's default size and ring; s2, the heap's ring, goes as it lifts; s lives in the pipe station, whose forms the landing does not re-assemble: a spark in the route station replays its `from` move when the camera reaches the station at 37 s); the route station's look is the same pose, so a cold open or a still lands there too)
+# (final review, 30 Oct: one ring at a time: the heap's ring (s2) comes on at 16 s, as the camera rises over the ball toward the heap, not from t 0 (it stood beside and over the ball while s rang our grain there); a [5.2] key pulls wide (dist 33) between the selection plot and the fitting code, so both ends share the frame and the first leg has no black second; s step 8 rises off the heap and arcs over the lane with the crane (a `path`, steward2), still at the vertex by 35.5 s; the numbers and the credit leave at 43 s, so the last frame is the bare world T1's cover title lands on; the detector in the palette's dust at T1's alpha 0.6, muons #9fd8ff, as T1's cover)
 # (motion review, 29 Oct: the pipeline stands along the first leg (pipe 4) and the selection station sits at x 60, so no stretch is empty; the [16.5] key rises over the ball, never nearer it than its dist-11 hold; the [28.5] key pulls wide (dist 34) as the heap leaves and the leg to the first filter is short (3 s), so the faint stretch of lane between them lasts about a second; the landing is T1's { at: [-1.5, 1.4, 0], dist: 12, yaw: -24, pitch: 10 } offset to the route station, with T1's timing: the crossing 0.3 s before the rate ramp, the landing in it)
 space:
   recorded: plate
@@ -366,6 +377,7 @@ space:
   path:
     - [0, { at: [56.5, 0.6, 0], dist: 25, yaw: 0, pitch: 4 }]
     - [3, { at: [56.5, 0.6, 0], dist: 25, yaw: 0, pitch: 4 }]
+    - [5.2, { at: [21, 2.5, 0], dist: 33, yaw: -5, pitch: 5 }]
     - [7.5, { at: [-25.5, 3.1, 0], dist: 11, yaw: -10, pitch: 6 }]
     - [13, { at: [-25.5, 3.1, 0], dist: 11, yaw: -10, pitch: 6 }]
     - [16.5, { at: [-30, 4, -20], dist: 24, yaw: -16, pitch: 16 }]
@@ -374,25 +386,25 @@ space:
     - [28.5, { at: [-66, 1, -40], dist: 34, yaw: -16, pitch: 10 }]
     - [31.5, { at: [-130, 0.3, -40], dist: 16, yaw: -18, pitch: 8 }]
     - [37, { at: [-161.5, 1.4, -40], dist: 12, yaw: -24, pitch: 10 }]
-steps: { pipe: 4, hs: 4, s: 6, det: 1, trg: 3, heap: 2, s2: 1, crossing: 1 }
+steps: { pipe: 4, hs: 4, s: 6, det: 1, trg: 3, heap: 2, s2: 0, crossing: 1 }
 ---
 
-<!-- Slide 13: the pipeline's converter, sheet and fitting code stand along the first leg (pipe 4); dk-spark s glides from our grain in hs to the ball; dk-heap settled at the lane's end with our grain on its summit, ringed (s2 step 1); at 24 s s step 8 lifts our grain out of the heap (from: 'heap') and glides it 11.5 s down the lane to the crossing's vertex ([-160, 0, -40], world), where it stands as T1's s1 does (its ring at alpha 0.85: measured against T1's cover still, the default 1.35 drew it brighter), and s2 goes; dk-trigger running with both filters and the buffer on (minPx 2.5, alpha 1.2: the lane carries the wide leg), no packet of ours, turned off at 33.5 s; the kit detector at T1's alpha; lhc-collision crosses at 36.3 s (approach 36.3) as the rate falls to 0.02 from 36.6 to 37.2, and the camera lands at 37 s. The timed steps are <RouteCrossing>'s `later` (setStepLater, world time). -->
+<!-- Slide 13: the pipeline's converter, sheet and fitting code stand along the first leg (pipe 4); dk-spark s glides from our grain in hs to the ball; dk-heap settled at the lane's end with our grain on its summit, ringed from 16 s (s2 step 1, set late so only one ring shows while s rings our grain on the ball); at 24 s s step 8 lifts our grain out of the heap (from: 'heap') and carries it 11.5 s along a path (rising off the heap, arcing over the lane with the crane: [-38, 4], [-70, 6], [-126, 4] at 1.5, 4.5 and 7.5 s, then 4 s down to the vertex) to the crossing's vertex ([-160, 0, -40], world), where it stands as T1's s1 does (its ring at alpha 0.85: measured against T1's cover still, the default 1.35 drew it brighter), and s2 goes; dk-trigger running with both filters and the buffer on (minPx 2.5, alpha 1.2: the lane carries the wide leg), no packet of ours, turned off at 33.5 s; the kit detector at T1's alpha; lhc-collision crosses at 36.3 s (approach 36.3) as the rate falls to 0.02 from 36.6 to 37.2, and the camera lands at 37 s; "1 crossing" and the credit leave at 43 s (.nums.out, .credit.out). The timed steps are <RouteCrossing>'s `later` (setStepLater, world time). -->
 
-<RouteCrossing name="crossing" :later="[['s', 8, 24], ['s2', 0, 24], ['trg', 0, 33.5]]" />
+<RouteCrossing name="crossing" :later="[['s2', 1, 16], ['s', 8, 24], ['s2', 0, 24], ['trg', 0, 33.5]]" />
 
-<div class="nums swap" style="--d1: 8s; --o1: 13s; --d2: 37.5s">
+<div class="nums swap out" style="--d1: 8s; --o1: 13s; --d2: 37.5s; --o2: 43s">
   <p><b>91 583</b><span class="unit">candidates</span></p>
   <p><b>1</b><span class="name">crossing</span></p>
 </div>
 
-<div class="credits credit">LHCb detector geometry: LHCb's DD4hep description, © CERN for the benefit of the LHCb Collaboration, GPL-3.0; converted by HSF Phoenix, Apache-2.0.</div>
+<div class="credits credit out" style="--o: 43s">LHCb detector geometry: LHCb's DD4hep description, © CERN for the benefit of the LHCb Collaboration, GPL-3.0; converted by HSF Phoenix, Apache-2.0.</div>
 
 <!-- facts: record401-candidates-91583, record24506-licence, lhcb-record401-year, d0-row1-values-worked -->
 
 <!--
 Message: every grain came from a crossing, through the filters and code; the open file makes the last steps (table, code, plot) redoable, but what the filters dropped is gone (Talk 1), and this row's own crossing cannot be found.
-Picture: each stop is a talk: the held plot (Talks 2, 3 and this one), the fitting code, the table and the converter (this talk), the ball (this talk; its count stands only while the ball is held), the heap on the floor with our grain on top (Talk 1's close), the second filter, the buffer and the first filter (Talks 1 and 4), the crossing in the detector (Talk 1's cover). Our grain's ring glides from the plot to the ball; on the heap it rings our grain on the summit, then lifts it out and carries it back down the lane, over the filters, to the crossing, where it stands as the white ringed point of Talk 1's cover. No packet of ours runs, only the generic lane, and the lane fades before the landing, so the last frame is Talk 1's first. Narration cue at the detector: "a crossing, not row 1's".
+Picture: each stop is a talk: the held plot (Talks 2, 3 and this one), the fitting code, the table and the converter (this talk), the ball (this talk; its count stands only while the ball is held), the heap on the floor with our grain on top (Talk 1's close), the second filter, the buffer and the first filter (Talks 1 and 4), the crossing in the detector (Talk 1's cover). Our grain's ring glides from the plot to the ball; on the heap it rings our grain on the summit, then lifts it out and carries it back down the lane, over the filters, to the crossing, where it stands as the white ringed point of Talk 1's cover. No packet of ours runs, only the generic lane, and the lane fades before the landing; "1 crossing" and the credit leave at 43 s, so the last frame is Talk 1's first, the bare world its title lands on. Narration cue at the detector: "a crossing, not row 1's".
 Caveats: the crossing drawn is a different real crossing (CERN Open Data record 24506, 2012, 8 TeV, CC0), not row 1's. The file's run and event numbers are zero, so row 1's own crossing cannot be found. The file's rows passed the Run 1 filters, not the Run 3 ones drawn in Talk 1: say "filters like these". The ring at the crossing marks where a row begins, as on Talk 1's cover; it does not say that row 1 came from this crossing. The data-taking year is Run 1 (2011 or 2012). The lane runs forward while the camera travels back: the filters' dust never reassembles. Recorded as a plate (the chain and the crossing are over the live grain budget); live, it runs at a lower tier.
 Sources: CERN Open Data records 401 and 24506; components/lhc-opening/event.json; the kit's LHCb geometry (GPL-3.0 / Apache-2.0).
 (~2 min)

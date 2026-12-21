@@ -26,6 +26,9 @@ html[data-stage] .credit {
   font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 9px; line-height: 1.35; color: rgba(207, 228, 245, 0.55);
   opacity: 0; animation: dk-nums-in 1.5s ease 6s forwards;
 }
+/* .credit.out leaves at its --o with the close's numbers, so the take's last frame is the bare
+   world Talk 1's cover title lands on (final review, 30 Oct: the series loop T5 -> T1). */
+html[data-stage] .credit.out { animation: dk-nums-in 1.5s ease 6s forwards, dk-nums-out 1s ease var(--o, 999s) forwards; }
 @media print { html[data-stage] .credit { animation: none; opacity: 1; } }
 
 /* The cover stands from frame 1 as Talk 4's last frame (motion review, 29 Oct): the stage
