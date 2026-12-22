@@ -133,7 +133,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = (
     "outreach-talks-videos-discover/1.0 "
-    "(CERN outreach slide decks; mailto:mindaugassarpis@gmail.com)"
+    "(CERN outreach slide decks)"
 )
 TIMEOUT_S = 15.0
 
