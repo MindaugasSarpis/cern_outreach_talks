@@ -346,6 +346,12 @@ The plan for Act 1: `docs/superpowers/plans/2026-12-03-mastertalk-act1.md`.
   presenter's sound line, the audience window's "Click once to enable sound" and two tones in Shift+C (Y/1/2/N);
   `stage:check` now names six registered types no slide uses (histogram, pairs, streams, ghost, quintet, spark).
   The open steps above (walks, plates, zip) are unchanged. Not deployed.
+- 23 Dec, lane `talk/mastertalk-rc11` (worktree `mastertalk-rc11`, from talk/mastertalk da79784), for the owner's Mac
+  sound check of rc.11: toolkit pin v1.0.0-rc.10 → v1.0.0-rc.11 (2cb515e; the lock keeps every `path: /packages/stage`).
+  Lint 0/0, `pnpm talk check` ok, `pnpm venue` ok (preflight clean; zip 1 438 769 130 bytes, 133 files, not uploaded).
+  A file:// walk in Chromium 1→31: no failed request but clip-preload aborts, only Google Fonts from the web; the
+  presenter window drives the audience window, its line "No press in the audience window yet…", then
+  "Music: wonder_out.m4a, 45 %" on slide 2. Not deployed, not merged; content unchanged.
 
 ## Arc
 
